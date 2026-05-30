@@ -1,0 +1,322 @@
+% template for TMD handbook 
+\documentclass[12pt]{article}
+%\documentclass[twoside,12pt]{article}
+\pdfoutput=1
+% some useful packages
+\usepackage[textwidth=6.8in,textheight=9.in]{geometry}
+\usepackage{graphicx}% Include figure files
+\usepackage{epsfig}
+\usepackage{longtable}
+% index commands - before hyperref otherwise hyperlinks in index pages dont work
+%\usepackage{ragged2e}
+%\usepackage[justific=standard]{idxlayout}
+%\renewcommand*{\indexjustific}{\justifying}
+\usepackage{imakeidx}
+\makeindex[columns=2,  
+            title=Index, 
+          options= -s index-style.ist,
+            intoc]
+\usepackage{amsmath,amssymb}
+% amsmath must also be called before hyperref otherwise links to subequations do not work
+\usepackage{hyperref}
+\usepackage{wrapfig}
+\usepackage{dsfont} 
+%\usepackage[hyperindex=true]{hyperref}
+%\usepackage[numbers,sort&compress]{natbib}
+%\usepackage{lineno}
+\usepackage{multirow}   
+\usepackage{color}
+\usepackage{verbatim}
+\usepackage{rotating}
+\usepackage{subfig}
+\usepackage{colortbl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{url}
+\usepackage{bm}
+\usepackage{slashed}
+\usepackage{placeins}
+\usepackage{makecell}
+\usepackage{slashed}
+\usepackage[normalem]{ulem}
+\usepackage{hhline}
+\usepackage{tikz}
+\usepackage[mathscr]{eucal}  %a nice font for adjoint Wilson line, soft fn
+\usepackage[compat=1.0.0]{tikz-feynman}
+%\usepackage{morefloats}
+
+\usepackage[font={small}]{caption}
+
+%%%%%LG%%%%%%
+\usepackage{bigstrut}
+%\usepackage[T1]{fontenc} % if needed
+\usepackage{slashbox}
+\usepackage{tabularx}
+
+%
+% NEEDED FOR ONE SMILEY 
+%
+\usepackage{ wasysym }
+
+% JHEP - bibliography style
+\bibliographystyle{JHEP}
+% Add any useful definition here
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% macros 
+%  NOTE ALL MACROS SHOULD GO IN THIS TEX FILE NOT BELOW
+%
+\input{./macros/macros}
+
+%%%%%%%%%%% BEGIN: Make it look like a book
+\usepackage{newpxtext,newpxmath}
+
+% format header, sections, etc
+\usepackage{titlesec,fancyhdr,enumitem}
+
+% Section headings
+\titleformat{\section}[hang]{\Huge\bfseries}{\color{NavyBlue}\thesection{\color{NavyBlue}\,-\,}}{0pt}{\color{NavyBlue}\Huge\bfseries}
+
+\titlespacing{\subsection}{0pt}{1ex}{0.5ex}
+\titleformat*{\subsection}{\color{NavyBlue}\large\bfseries}
+\titlespacing{\subsubsection}{0pt}{1ex}{0.5ex}
+\titleformat*{\subsubsection}{\color{NavyBlue}\bfseries}
+
+
+
+
+
+\usepackage{times,multicol,graphicx}
+\usepackage{xcoffins}
+\usepackage{times,color}
+%\newcommand\cbox[2][.8]{{\setlength\fboxsep{0pt}\colorbox[gray]{#1}{#2}}}
+
+
+
+%===================  NEW COMMANDS  ==================================
+
+% % NOTE:  YOU MAY NOT DEFINE NEW COMMANDS HERE, there is a file macros.tex for that!
+
+\pagestyle{empty}
+\begin{document}
+
+%\begin{document}
+
+% Enter preprint numbers here
+\vspace{-.3cm}
+\rightline{\small
+%\begin{minipage}[c]{1.5in}
+\begin{minipage}[r]{4.2in}
+\noindent{Preprints:} JLAB-THY-23-3780, LA-UR-21-20798, MIT-CTP/5386 \\
+\end{minipage}
+}
+
+%\linenumbers
+\vspace{-1.2cm}
+\hspace{-0.4cm}
+\includegraphics[width=1.3in]{./tmd-logo/tmd_collaboration.pdf} 
+
+% Title
+\vspace{-.4cm}
+\begin{center}
+{\LARGE \bf TMD Handbook}
+\end{center}
+\vspace{-0.1cm}
+
+
+% authors
+\input{./authors/authors}
+
+% abstract
+\vspace{-.2cm}
+\input{./abstract/abstract}
+\thispagestyle{empty}
+
+\newpage
+%===================  Title Page =====================================
+
+   \NewCoffin \result
+  \NewCoffin \name
+  \NewCoffin \affiliations
+  \NewCoffin \logo
+  \NewCoffin \subname
+  \NewCoffin \authors
+  \NewCoffin \rulei
+
+\SetHorizontalCoffin \result {}
+\SetHorizontalCoffin \name {\fontsize{52}{50}\sffamily\bfseries TMD Handbook}
+
+
+
+\SetHorizontalCoffin \affiliations {\fontsize{10}{10}\sffamily 
+%                       NMSU \textbullet{}Temple \textbullet{} MIT \textbullet{}PSU Berks\textbullet{} UMD \textbullet{}UCLA \textbullet{}LANL \textbullet{}UKY \textbullet{}Duke \textbullet{} JLab \textbullet{}BNL \textbullet{}ODU \textbullet{}LBNL \textbullet{}UVA \textbullet{}UConn 
+%                     \textbullet{} 
+%
+%                     \today}
+April 6, 2023}
+                     
+\SetVerticalCoffin \subname {440pt} {\raggedleft\fontsize{20}{22}\sffamily 
+\color{NavyBlue}
+A modern introduction %\\
+to the physics of \\
+Transverse Momentum Dependent %\\
+distributions}
+
+\SetVerticalCoffin \logo {400pt} {
+\includegraphics[width=8cm]{./tmd-logo/tmd_collaboration.pdf} 
+}
+
+\SetVerticalCoffin \authors {140pt}
+{\raggedright \fontsize{12}{14}\sffamily
+%\bfseries                  
+Renaud~Boussarie\\
+Matthias~Burkardt \\
+Martha~Constantinou \\
+William~Detmold\\
+Markus~Ebert\\
+Michael~Engelhardt\\
+Sean~Fleming\\
+Leonard~Gamberg\\
+Xiangdong~Ji\\
+Zhong-Bo~Kang\\
+Christopher~Lee\\
+Keh-Fei~Liu\\
+Simonetta~Liuti\\
+Thomas~Mehen $^*$\\
+Andreas~Metz\\
+John~Negele\\
+Daniel~Pitonyak\\
+Alexei~Prokudin\\
+Jian-Wei~Qiu \\
+Abha~Rajan \\
+Marc~Schlegel \\
+Phiala~Shanahan\\
+Peter~Schweitzer\\
+Iain~W.~Stewart $^*$\\
+Andrey~Tarasov\\
+Raju~Venugopalan\\
+Ivan~Vitev\\
+Feng~Yuan\\
+Yong~Zhao \\[8pt]
+$*$ - Editors
+}
+
+
+\RotateCoffin \affiliations {270}
+
+\SetHorizontalCoffin \rulei  {\color{NavyBlue}\rule{6.25in}{1pc}}
+%\SetHorizontalCoffin \rulei  {\color{NavyBlue}\rule{6.25in}{5pc}}
+
+
+\JoinCoffins \result                \name 
+\JoinCoffins \result[\name-b,\name-l] \subname     [t,l](-24mm,-14mm)
+\JoinCoffins \result[\name-t,\name-r] \rulei   [b,r](0mm,4mm)
+\JoinCoffins \result[\name-b,\name-r] \rulei     [B,r](0mm,-8mm)
+\JoinCoffins \result[\name-B,\name-r] \affiliations     [B,l](12mm,20mm)
+\JoinCoffins \result[\name-B,\name-r] \authors     [t,r](10mm,-52mm)
+\JoinCoffins \result[\name-b,\name-l] \logo   [t,l](-10mm,-100mm)
+%\JoinCoffins \result[\name-b,\name-l] \subname     [t,l](-36mm,-158mm)
+\TypesetCoffin \result
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%% END title page: Make it look like a book
+
+\clearpage
+% table of content
+\tableofcontents
+\clearpage
+
+% Header and footer
+\pagestyle{fancy}
+\lhead{TMD Handbook}
+\rhead{\thepage}
+\cfoot{}
+
+
+% Referals to alternate phrases for index items:
+%
+\index{factorization|see {TMD factorization}}
+\index{rapidity anomalous dimension|see {Collins-Soper evolution kernel}}
+\index{twist-3 TMDs|see {subleading power TMDs}}
+\index{soft drop|see {groomed jet observable}}
+\index{model!parton model|see {parton model}}
+\index{soft factor|see {TMD soft function}}
+\index{Efremov-Teryaev-Qiu-Sterman matrix element|see {Qiu-Sterman (QS) function}}
+
+% Instructions:
+% section - introduction
+\newpage
+\input{./sec-introduction/sec-introduction} 
+
+% section - definition
+\newpage
+\input{./sec-definition/sec-definition}
+
+% section - factorization
+\newpage
+\input{./sec-factorization/sec-factorization}
+
+% section - evolution
+\newpage
+\input{./sec-evolution/sec-evolution}
+
+% section - phenomenology
+\newpage
+\input{./sec-phenomenology/sec-phenomenology}
+
+% section - lattice
+\newpage  
+\input{./sec-latticeQCD/sec-latticeQCD}
+
+% section - models
+\newpage
+\input{./sec-models/sec-models}
+ 
+% section - smallx
+\newpage
+\input{./sec-smallx/sec-smallx}
+
+% section - jet physics
+\newpage
+\input{./sec-jets/sec-jets}
+
+% section - twist 3 TMDs
+\newpage
+\input{./sec-twist3/sec-twist3}
+%\input{./sec-twist3/sec-twist3-empty}
+
+% section - GTMD
+\newpage
+\input{./sec-gtmds/sec-gtmds}
+
+% section - summary and outlook
+\newpage
+\input{./sec-outlook/sec-outlook}
+
+% section - acknowledgements
+\newpage
+\input{./sec-acknowledgement/sec-acknowledgement}
+
+% section - appendix
+\newpage
+\appendix
+\input{./sec-appendix/app-glossary}
+\input{./sec-appendix/app-Feynman-rules}
+\input{./sec-appendix/app-Fourier}
+\input{./sec-appendix/app-definitions}
+\input{./sec-appendix/app-RGkernels}
+
+\input{./sec-appendix/acronyms}
+
+\input{./sec-appendix/chaptercontacts}
+
+%start index on new page
+\newpage
+\printindex
+
+% Start bib on new page
+\newpage  
+\bibliography{tmd} 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

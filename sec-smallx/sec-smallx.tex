@@ -1,0 +1,469 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Small-x TMDs}
+\label{sec:smallx}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Gluon Saturation and TMDs at Small x}
+\label{sec:saturation}
+
+\index{small-x region}We will begin this section with a discussion of gluon saturation in the Regge asymptotics of QCD and an effective field theory (EFT) description of this regime. This discussion is important because the EFT description, called the Color Glass Condensate (CGC) \index{Color Glass Condensate (CGC)},  strongly constrains the structure of small-$x$ TMDs. For instance, as we shall discuss, the BFKL equation that describes the evolution of unintegrated gluon distributions at small $x$ can be recovered straightforwardly within the CGC EFT. Conversely, small-$x$ TMDs computed by extrapolating the TMD framework to small $x$ must have a regime of overlap with the CGC EFT which can help test and refine the dynamical assumptions within this framework. 
+  
+There are compelling theoretical arguments and strong experimental hints that suggest that  gluon distributions saturate at small Bjorken-$x$~\cite{Gribov:1984tu,Mueller:1985wy,McLerran:1993ni,McLerran:1993ka,Iancu:2003xm,Kovchegov:2012mbw}. Gluon saturation occurs when the nonlinear terms in the field strength tensor are of the same magnitude as the kinetic terms which is the case when the gauge fields are $O(1/g)$, or when the occupancy of field modes is $O(1/\alpha_S)$. In QCD's Regge limit, a probe with arbitrarily fine resolution $Q^2\gg \Lambda_{\rm QCD}^2$ will encounter such large field strengths at sufficiently small $x_{\rm Bj}$; the corresponding scale $Q\rightarrow Q_S(x)$ is appropriately called the saturation scale.  
+This classicalization scale is also the scale which unitarizes the interaction of the probe with the target; the $S$-matrix for a probe of inverse size $\geq 1/Q$ goes rapidly to zero  
+and its unitarization is accompanied by a significant slowing down in the growth rate of the cross section. Since $Q_S(x) \gg \Lambda_{\rm QCD}$ in Regge asymptotics, one can have $\alpha_S(Q_S)\ll 1$, which self-consistently satisfies the condition of high occupancy. 
+
+As the very large $O(1/g)$ field strengths suggest, gluon saturation at small $x$ is an emergent nonperturbative phenomenon. Its dynamical origin is due to many-body screening and recombination higher twist effects that become large with increasing energy at fixed resolution and compete with the bremsstrahlung of soft gluons that is the dominant effect for weak field strengths. Because the coupling governing the emergent nonperturbative dynamics is  weak, one can systematically study how strong fields dynamically modify the landscape of many-body parton distributions inside a nucleon or nucleus. In particular, in this region of high parton densities, the effective degrees of freedom and their dynamics are qualitatively  different from those in the dilute ``Bjorken limit'' of QCD. In the latter, leading twist  DGLAP~~\cite{Gribov:1972ri,Lipatov:1974qm,Altarelli:1977zs,Dokshitzer:1977sg} evolution can be employed to understand the QCD evolution of parton distributions. 
+
+The necessity for the emergence of gluon saturation can already be deduced from perturbative QCD. The dynamics of QCD evolution in this framework is governed by phase-space logarithms in $Q^2$ and $x$, that arise at each rung of the evolution ladder, and have the generic structure $\alpha_S \ln(Q^2) \ln(1/x)$. 
+In the small-$x$ Regge limit of QCD, large logarithms $\alpha_S\ln(1/x)\sim O(1)$  dominate over the DGLAP logs $\alpha_S\ln(Q^2)$, which suggests that the dominant contributions to QCD evolution at small $x$ are obtained by  organizing the perturbative series accordingly to resum such ``leading logs in $x$" (LLx) contributions. 
+The renormalization group equation describing this LLx evolution  is the BFKL \index{BFKL evolution equation} equation~\cite{Kuraev:1977fs,Balitsky:1978ic}, the solution of which, as anticipated,  demonstrates a very rapid growth of the gluon distribution, far more so than obtained by solving the DGLAP equation which does not fully account for the large $\alpha_S\ln(1/x)$ contributions. 
+
+The $\alpha_S^{n+1}\ln^n(1/x)$ resummation of next-to-leading logs in $x$ (NLLx), to each $n$th order in perturbation theory generates the NLLx BFKL equation~\cite{Fadin:1998py,Ciafaloni:1998gs}; careful treatment of collinear poles that appear in the kernel of the NLLx BFKL equation leads to robust results that give a significantly slower growth in gluon distributions at small $x$ relative to the LLx BFKL equation~\cite{Ciafaloni:2003rd}. It is nevertheless significantly faster than DGLAP evolution at small $x$, growing at rate that will violate unitarity asympototically if unchecked. Since this growth leads to growing occupancy of field modes,  gluon saturation provides a dynamical self-regulating nonperturbative unitarization mechanism in QCD at weak coupling.  
+
+Since first principles perturbative computations quickly run into the problem of dealing with
+all-order twist contributions~\cite{Mueller:1985wy}, an alternate approach is to construct an effective field theory  that captures the many-body dynamics of the saturation regime and can be matched to perturbative computations at large-$x$ and momentum resolutions in their overlapping regime of validity. As noted earlier, the EFT describing the gluon saturation regime is the CGC~\cite{Iancu:2003xm,Gelis:2010nm,Kovchegov:2012mbw,Blaizot:2016qgz}, whose construction~\cite{McLerran:1993ka} relies on the following ingredients \index{Color Glass Condensate (CGC)}:
+\begin{enumerate}
+    \item A Born-Oppenheimer separation between large-$x$ and and small-$x$ modes; the former can be treated as heavy static modes on the light front while the latter are dynamical modes~\cite{Susskind:1967rg,Bardakci:1968zqb}. 
+    \item Due to large coherence lengths at small-$x$, the correspondingly large number of colored static modes constitute higher dimensional (classical) representations of color charge. An explicit construction demonstrates that summations over the color charges of large-$x$ modes can be replaced by a path integral over classical color sources whose mean color charge density is zero, but its variance scales as (for a nucleus with atomic number $A\gg 1$) $\sim A^{1/3}$ for $x\ll A^{-1/3}$~\cite{McLerran:1993ka,McLerran:1993ni,Jeon:2004rk}.
+    \item The large-$x$ static color sources (represented by a source density $\rho$) has the most general gauge invariant coupling~\cite{Jalilian-Marian:2000pwi} to the small-$x$ degreees of freedom, represented by the Yang-Mills action. 
+\end{enumerate}
+
+
+This CGC EFT implicitly contains a scale $x_0$ that separates the large-$x$ static degrees of freedom that are distributed according to a nonperturbative gauge invariant weight functional $W_{x_0}[\rho]$. As we will discuss shortly, the requirement that physics be independent of this scale generates the small-$x$ renormalization group equations describing QCD evolution in the saturation regime. 
+
+But before we discuss these, we note that the CGC effective action has a classical saddle point 
+$A_{\rm cl.}^\mu \equiv A_{\rm cl.}^\mu[\rho]$ which is an explicit functional of $\rho$ and is of $O(1/g)$. In the McLerran-Venugopalan (MV) \index{model!McLerran-Venugopalan (MV) model} model~\cite{McLerran:1993ka,McLerran:1993ni,McLerran:1994vd} for a large nucleus, where $W_{x_0}[\rho]$ is a Gaussian in $\rho$, the nonperturbative classical dynamics of $n$-point correlators of saturated gauge fields can be computed explicitly. For example, the number distribution in light-cone gauge is seen straightforwardly to give the Weizs\"{a}cker-Williams distribution \index{Weizs\"{a}cker-Williams gluon distribution} at large $k_\perp > Q_S$ but for $k_\perp \leq Q_S$ demonstrates a softer logarithmic dependence on $k_\perp$. Thus even at the classical level in light-cone gauge one sees a clear manifestation, in this non-Abelian  Weizs\"{a}cker-Williams distribution, of the role of non--linearities in taming the growth of gluon distributions. Since the Weizs\"{a}cker-Williams distribution provides the bremsstrahlung kernel for QCD evolution in the ``linear" regime, its tree-level modification due to gluon saturation provides a preview of a qualitatively different corresponding QCD evolution in this regime. 
+
+In light-cone gauge, the non-trivial classical gauge fields $A_{\rm cl}^i$ are so-called ``pure gauge" fields carrying zero field strength that are 
+separated by a discontinuity at $x^-=0$~\cite{McLerran:1993ka,McLerran:1993ni}, corresponding to highly singular field strengths (transverse electric and magnetic fields) that only have support at $x^-=0$. In contrast, in Lorenz gauge, the only nonzero component of the gauge field is $A_{\rm cl}^+$, which itself is singular at $x^-=0$, and are therefore often called ``shock wave" background field configurations~\cite{Balitsky:1995ub}.  By solving the Dirac equation in such a background, and likewise the Yang-Mills small fluctuation equations, one can construct respectively quark and gluon propagators in this shock wave background~\cite{McLerran:1994vd,Balitsky:1995ub}. Remarkably, in Lorenz gauge, these quark and gluon propagators have a very simple structure; in momentum space, they can be expressed as the convolution of free propagators with the insertion respectively of non-local momentum-dependent quark and gluon effective vertices~\cite{McLerran:1998nk,Ayala:1995hx,Balitsky:2001mr}. These effective vertices are proportional to Fourier transforms of the respective fundamental and adjoint Wilson lines of 
+the shock wave field $A_{\rm cl}^{+,a} = -\frac{\rho^a}{\nabla_\perp^2}\delta(x^-)$. Note that this implies a dependence to all orders in powers of  the large-$x$ color charge densities $\rho$. 
+
+The structure of these effective propagators allows one to establish an 
+exact correspondence~\cite{Caron-Huot:2013fea,Bondarenko:2017vfc,Ayala:2017rmh,Hentschinski:2018rrf,Bondarenko:2018kqs,Bondarenko:2018eid} of the CGC EFT to Lipatov's Reggeon field theory~\cite{Lipatov:1996ts}. The color charge densities $\rho$ can be related to the Reggeon degrees of freedom~\cite{Caron-Huot:2013fea} and color singlet combinations of these 
+to Pomeron\index{pomeron} and Odderon\index{odderon} degrees of freedom~\cite{Hatta:2005as,Jeon:2005cf}. Historically, 
+such nonperturbative effective degrees of freedom were found to provide successful descriptions of high energy scattering but a first principles understanding from QCD has remained elusive. The correspondence noted here may therefore provide a useful link between the CGC EFT and intrinsically nonperturbative~\cite{Brower:2006ea} modern approaches to Reggeon/Pomeron physics\index{pomeron}.  
+
+We now turn to the computation of physical observables in the CGC EFT and the renormalization group (RG) evolution equations that emerge from their proper treatment. A simple example is provided by the inclusive structure functions $F_2$ and $F_L$, which in general can be expressed in terms of bilinears of the quark propagators, ${\rm Tr}\left(S_A(x,y)\gamma^\mu S_A(y,x)\gamma^\nu\right)$ in arbitrary background fields. In the CGC EFT, the leading order result for $F_{2,L}$ is obtained by replacing $A\rightarrow A_{\rm cl}$, and $S_A$ by the shock wave propagators we mentioned earlier. One immediately recovers the Glauber-Mueller dipole model~\cite{Mueller:1989st}, with $F_{2,L} \propto \left(1-\langle{\cal S}\rangle\right)$, where ${\cal S}=\frac{1}{N_c}{\rm Tr}\left(V(x_\perp) V^\dagger(y_\perp)\right)$ is the dipole S-matrix, $V(x_\perp)= P\exp\left(i\frac{\rho}{\nabla_\perp^2}(x_\perp)\right)$ and $\langle {\cal S}\rangle = 
+\int[D\rho] \,W_{x_0}[\rho]\, {\cal S}$. 
+
+For the MV model with Gaussian distributed color sources $W_{x_0}[\rho]$ with weight $\mu_A^2$ (corresponding to the color charge squared per unit area),
+one obtains 
+\begin{equation}
+    \langle {\cal S}\rangle (r_\perp) = \exp\left(- \frac{r_\perp^2 Q_S^2}{4}\ln\left(\frac{1}{r_\perp^2 \Lambda_{\rm QCD}^2}\right) \right)\,,
+\end{equation}
+where $Q_S^2 = \alpha_S C_F \mu_A^2$ with $C_F=(N_c^2-1)/2N_c$. For $r_\perp^2 Q_S^2\ll 1$, one recovers the color transparency limit of QCD for the dipole cross section; for $r_\perp^2 Q_S^2\gg 1$, $\langle{\cal S}\rangle\rightarrow 0$, corresponding to the ``color opacity" or black disc limit of QCD~\cite{Frankfurt:2011cs}.   
+
+At next-to-leading order, including the contribution of real and virtual slow gluons in the shock wave background, leads to the relation~\cite{Balitsky:1995ub,Kovchegov:1998bi}:
+\begin{equation}
+    \frac{d\langle{\cal S}\rangle}{dY} = -\frac{\alpha_s N_c}{2 \pi^2} \int d^2 z_\perp\, \frac{(x_\perp -y_\perp)^2}{(x_\perp-z_\perp)^2 (z_\perp-y_\perp)^2}\, \langle {\cal S}(x_\perp,y_\perp)
+    - {\cal S}(x_\perp,z_\perp)\,{\cal S}(z_\perp,y_\perp)\rangle \,,
+    \label{eq:JIMWLK-dipole}
+\end{equation}
+where $Y= \ln(x_0/x)$ denotes the rapidity. In the large $N_c$ limit, and for $A\gg 1$, $\langle {\cal S}\,{\cal S} \rangle\approx \langle {\cal S}\rangle \langle {\cal S}\rangle$, leading to a closed form non-linear equation, the Balitsky-Kovchegov (BK) equation~\cite{Balitsky:1995ub,Kovchegov:1998bi} \index{Balitsky-Kovchegov (BK) equation}, for the dipole S-matrix. When $\langle {\cal S}\rangle \sim 1$, one can write $\langle {\cal S}\rangle\sim 1-\langle {\cal N}\rangle$, where the dipole amplitude $\langle{\cal N}\rangle$ ($\ll 1$) satisfies the BFKL equation. In the opposite limit, $\langle S\rangle\approx 0$, the BK equation unitarizes the cross section, as noted previously. In between these two regimes, lies a ``geometrical scaling" regime, where the dipole amplitude obeys leading twist shadowing; in other words, it satisfies leading twist BFKL evolution but is still sensitive to the presence of a saturation scale~\cite{Iancu:2002tr}. Interestingly, small-$x$ data from HERA data exhibit this geometric scaling phenomenon~\cite{Stasto:2000er}.
+
+In general, Eq.~(\ref{eq:JIMWLK-dipole}) represents the RG equation for the evolution of the two-point correlator of Wilson lines. One can similarly write down the corresponding evolution equation for an arbitrary number of Wilson line correlators, which generates the 
+Balitsky-JIMWLK hierarchy~\cite{Balitsky:1995ub,JalilianMarian:1997gr,JalilianMarian:1997dw,Iancu:2000hn,Ferreiro:2001qy}. The entire content of this hierarchy, and of the CGC EFT to LLx,  can alternatively be written as an evolution equation for the weight functional $W_Y[\rho]$:
+\begin{equation}
+    \frac{d W_Y[\rho]}{dY} = {\cal H}_{\rm JIMWLK}\otimes W_{Y}[\rho]\,,
+\end{equation}
+where ${\cal H}_{\rm JIMWLK}$ represents the JIMWLK Hamiltonian\index{JIMWLK evolution equation}. This equation has the structure of a Fokker-Planck equation in the space of functions $\rho$ and can therefore be equivalently written as a Langevin equation for the Wilson lines $V$~\cite{Blaizot:2002np}.
+This Langevin equation can be solved numerically~\cite{Rummukainen:2003ns,Dumitru:2011vk} which allows us to determine the solution to Eq.~(\ref{eq:JIMWLK-dipole}) for finite $N_c$ as well as the evolution equations for higher point Wilson line correlators to LLx accuracy. 
+
+\begin{figure}[htb]
+ \begin{center}
+ \includegraphics[width=100mm]{./sec-smallx/figs/RegionsOfWaveFunction.pdf}
+ \end{center}
+ \caption{\label{Smallx_Fig0} The map of high energy QCD in the ($Q^2$, $Y = \ln (1/x)$) plane. (This plot is adopted from Ref.~\cite{Accardi:2012qut}).}
+\end{figure}
+ 
+Our discussion up to this point can be summarized in Fig.~\ref{Smallx_Fig0} which shows the different regimes of QCD evolution at small-$x$. The line corresponding to the saturation scale $Q_S^2(Y)$, as noted corresponds to the boundary where classicalization and unitarization occurs. In nuclei, it is estimated that $Q_S^2(Y) \sim (A/x)^\delta$, where $\delta\approx 0.3$~\cite{Kowalski:2007rw}. At small-$x$, the CGC EFT predicts that distributions are universal after appropriate scaling of $Q_S$ with $A$. This suggests that 
+saturation effects can be observed precociously in DIS off nuclei at lower energies than in DIS off protons. 
+
+
+This LLx framework in the CGC EFT has now been extended to next-to-leading-log (NLLx) accuracy 
+for both BK~\cite{Balitsky:2008zza,Balitsky:2013fea,Kovchegov:2006vj}  and JIMWLK evolution~\cite{Lublinsky:2016meo,Kovner:2013ona,Kovner:2014lca,Grabovsky:2013mba,Caron-Huot:2013fea}. In particular, the NLL evolution kernels for the Wilson lines~\cite{Balitsky:2013fea}, for dipoles~\cite{Balitsky:2008zza}, for 3-point operators~\cite{Balitsky:2014mca} and for quadrupoles~\cite{Grabovsky:2015cza} have been used to derive the full NLL JIMWLK Hamiltonian~\cite{Kovner:2014lca}, which was then confirmed by a more explicit computation~\cite{Lublinsky:2016meo}. An unanticipated synergy between non-global logarithms and small-$x$ evolution has also enabled one to use computations to NNLO in the former to extract parts of the NNL BK kernel~\cite{Caron-Huot:2015bja}. Complete analytical expressions have been obtained for a varied range of physical observables. The fully inclusive DIS cross section was computed in~\cite{Balitsky:2010ze} and in~\cite{Beuf:2017bpd}, then confirmed in~\cite{Hanninen:2017ddy}. Semi-inclusive processes have been studied both for $pA$ collisions in the dilute-dense hybrid factorization ansatz~\cite{Chirilli:2011km,Altinoluk:2014eka}, and for $eA$ collisions~\cite{Caucal:2021ent,Roy:2019hwr,Roy:2019cux}, where the  NLO impact factor has been computed for di-jet and photon+di-jet final states. Finally, exclusive $eA$ collisions have been studied for dijet production~\cite{Boussarie:2016ogo} and for the production of a light vector meson~\cite{Boussarie:2016bkq}.
+
+This general picture of interactions at small-$x$, in terms of the RG evolution of the shockwave classical fields, does not depend on the type of scattering reaction. It should therefore be valid for transverse momentum dependent (TMD) processes. The first step of TMD studies at small-$x$ would be the implementation of the available theoretical tools most effectively represented by the CGC formalism to a variety of TMD observables. In particular, there have been important developments that have brought to the fore the connections between the TMD formalism and the small-$x$ CGC formalism in various contexts~\cite{Marquet:2009ca,Dominguez:2010xd,Dominguez:2011wm,Metz:2011wb,Balitsky:2016dgz,Altinoluk:2019fui, Altinoluk:2019wyu}. It was realized for instance that TMD-like hard processes which involve a hard scale $Q$ in addition to the transverse momenta of the observables offer unique possibilities to probe the saturation regime. 
+
+The most important point of convergence is the fact that unintegrated gluon distributions are important ingredients in both the TMD and CGC frameworks. In the latter, there is a classification of 
+scatterings into dilute-dilute, dilute-dense and dense-dense depending on the field strengths of the color sources in the projectile and target and the transverse momenta of interest~\cite{Gelis:2007kn,Gelis:2010nm}. Unintegrated distributions appear at small-$x$ in dilute-dilute ($p+p$ scattering for instance) and dilute-dense ($p+A$ scattering being a natural example). In the latter case, the unintegrated distributions in the target are sensitive to coherent multi-parton interactions. Several processes have been proposed in the literature to study the unintegrated gluon distributions 
+including semi-inclusive DIS~\cite{Marquet:2009ca}, low $p_T$ Drell-Yan~\cite{Baier:2004tj}, and back-to-back di-hadron correlations in forward $pA$ processes~\cite{Marquet:2007vb}. Recently, considerable progress has  been made in computing Sudakov double logarithms that can be resummed consistently in the small-$x$ formalism~\cite{Mueller:2012uf,Mueller:2013wwa,Balitsky:2015qba,Xiao:2017yya,Balitsky:2020jzt}. These computations provide a solid theoretical foundation for further rigorous investigations that probe the dynamics of the saturation regime with hard processes.
+
+
+\subsection{Weizs\"acker-Williams and Dipole Gluon Distributions}
+\label{sec:WW-DGD}
+
+It is important to emphasize 
+that the properties of the QCD dynamics typical for small $x$ lead to a very different picture of TMD scattering compared to the standard TMD framework at large $x$.  
+Indeed, it was in the context of the CGC framework that the existence of {\it two} different unintegrated gluon distributions (UGDs) was first proven~\cite{Kharzeev:2003wz}. This observation is related to the question of \textit{non-universality} for TMD distributions due to the process-dependence of their gauge link structures, since then taken into account in the standard TMD approach~\cite{Dominguez:2010xd,Dominguez:2011wm}. The topic of non-universality at small $x$ is discussed in great detail in~\cite{Petreska:2018cbf}. 
+
+Two types of gluon TMD distributions are the most common. The first such distribution, the Weizs\"{a}cker-Williams (WW) \index{Weizs\"{a}cker-Williams gluon distribution} gluon distribution, is calculated from the correlator of two classical gluon fields of relativistic hadrons (the non-Abelian Weizs\"{a}cker-Williams fields) ~\cite{McLerran:1993ni,McLerran:1993ka,JalilianMarian:1996xn,Kovchegov:1996ty}. The WW gluon distribution can be defined following the conventional gluon distribution~\cite{Collins:1981uw,{Ji:2005nu}}. Following Eq.~(\ref{eq:fg}), we can define the WW gluon distribution as,
+\begin{eqnarray}
+xG_{WW}(x,k_{\perp })&=&\int \frac{d\xi ^{-}d^2\xi _{\perp }}{(2\pi
+)^{3}P^{+}}e^{-ixP^{+}\xi^{-}+ik_{\perp }\cdot \xi _{\perp }}   \langle P|G^{+i}(\xi ^{-},\xi _{\perp }){\cW}_\sqsubset(\xi^\mu,0) G^{+i}(0)|P\rangle \ ,  \label{g1}
+\end{eqnarray}
+where $G^{\mu \nu }$ is the gauge field strength tensor and ${\cW}_\sqsubset(\xi^\mu,0)$ represents the gauge link in the adjoint representation and points to the past ($-\infty$). 
+This gluon distribution can also be defined in the fundamental representation~\cite{Bomhof:2006dp},
+\begin{eqnarray}
+xG_{WW}(x, k_\perp) &=& \frac{2}{P^+} \int \frac{d\xi^- d^2\xi_\perp}{(2\pi)^3}~ e^{-ixP^+\xi^- + ik_\perp \xi_\perp} 
+\nonumber\\
+&&\times\, {\rm Tr}~ \langle P|  G^{+i}(\xi^-,\xi_\perp){ W}_\sqsubset(\xi^\mu,0) G^{+i}(0^-, 0_\perp){ W}_\sqsubset^\dagger(\xi^\mu,0) | P\rangle\, .
+ \label{GWW}
+\end{eqnarray}
+Here, ${ W}_\sqsubset(\xi^\mu,0)$ represents the gauge link in the fundamental representation. We note that for the WW gluon distribution, the two gauge links in the above definition point to the same direction (to $-\infty$). This gluon distribution 
+corresponds to the gluon distributions associated with Higgs Boson production in hadronic collisions as described in \sec{TMDHiggs}. 
+The above $G_{WW}(x,k_\perp)$ is referred to as $f_1^g$ there. 
+If we want to study the gluon distribution associated with semi-inclusive deep inelastic scattering, the gauge links will point to the future ($+\infty$). The universality of the gluon distributions in the different processes will follow the discussions in previous sections, see, e.g., Sec.~\ref{sec:universality} and \ref{sec:procdep}. 
+In the following, for brevity we do not include explicitly the transverse gauge links which connects the Wilson lines in Eqs. (\ref{GWW}, \ref{g1}) at $\xi^- \to +\infty$. Also note that all transverse gauge links are subdominant in the small-$x$ regime, 
+which is why we will neglect them hereafter~\footnote{In a singular gauge, such as the light-cone gauge, we need to consider the transverse gauge link contributions at the spatial infinity~\cite{Belitsky:2002sm,Hatta:2006ci}.}. 
+
+
+The structure of the WW distribution used in the CGC approach coincides with the gluon TMD distribution  at large $x$ and has a clear physical interpretation as the number density of gluons inside the hadron in light-cone gauge. This makes it the primary candidate to study the transition region between dilute and dense regimes. Since the WW distribution is constructed from semi-infinite future-pointing Wilson lines (and past-pointing lines for the Drell-Yan process) it takes into account only final state interactions (initial state for DY) 
+which occur after (before) 
+the initial interaction of the hard probe with the target.
+
+This makes it qualitatively different from the second gluon distribution, defined as the Fourier transformation of the color dipole cross section \index{dipole gluon distribution}:
+\begin{eqnarray}
+xG_{dip.}(x, k_\perp) &=& \frac{2}{P^+} \int \frac{d\xi^- d^2\xi_\perp}{(2\pi)^3}~ e^{-ixP^+\xi^- + ik_\perp \xi_\perp} 
+\nonumber\\
+&&\times {\rm Tr}~ \langle P| G^{+i}(\xi^-,\xi_\perp){ W}_\sqsubset(\xi^\mu,0) G^{+i}(0^-, 0_\perp){ W}_\sqsupset^\dagger(\xi^\mu,0)  | P\rangle\, , \label{GD}
+\end{eqnarray}
+where the two gauge links point to the opposite directions and they form a loop. These gauge links 
+stretch between minus and plus infinity and take into account both final and initial interactions, which reflects in the shockwave nature of scattering at small-$x$ and separation of scales between projectile and target. 
+Unlike the WW distribution, the dipole gluon distribution does not have a clear parton interpretation.
+  
+Within the CGC framework, the WW gluon distribution can be written in terms of the correlator of four Wilson lines as, 
+\begin{equation}
+xG_{WW}(x,k_\perp)=-\frac{2}{\alpha_S}\int\frac{d^2v_\perp}{(2\pi)^2}\frac{d^2v'_\perp}{(2\pi)^2}\;e^{-ik_\perp\cdot(v_\perp-v'_\perp)}\left\langle\text{Tr}\left[\partial_iU(v_\perp)\right]U^\dagger(v'_\perp)\left[\partial_iU(v_\perp')\right]U^\dagger(v_\perp)\right\rangle_{x},\label{GWW1}
+\end{equation}   
+where the Wilson line $U(v_{\perp})$ is defined as a gauge link from $(-\infty)$ to $(+\infty)$. By using the notation of Eq.~(\ref{eq:Wilson_lines}), we have $U(v_{\perp})=W_n(v_\perp,-\infty,+\infty)$. In the above equation, subscript $x$ represents the momentum fraction carried by the gluon when we evaluate the matrix element. The precise $x$ value is determined by the kinematics of the process. In addition, the normalizations of the states are different in the CGC computations. For example, Eq.~(\ref{GWW}) is normalized covariantly and the hadronic state $|P\rangle$ is relativistically normalized to $\langle P'|P\rangle=(2\pi)^32P^+\delta(P^+-P^{\prime+})\delta^{(2)}(P_\perp-P'_\perp)$, while the average in Eq. (\ref{GWW1}) and Eq.~(\ref{GD1}) below is taken over the CGC wave function and is normalized that $\langle1\rangle_{x}=1$, so that $\langle \hat {\cal O}\rangle_x=\frac{\langle P|\hat {\cal O}|P\rangle}{\langle P|P\rangle}$.  
+
+
+Similarly, the dipole gluon distribution can be directly evaluated in the CGC framework, 
+\begin{equation}
+xG_{dip.}(x,k_\perp)= k_\perp^2\frac{2}{\alpha_S}\int\frac{d^2v_\perp}{(2\pi)^2}\frac{d^2v'_\perp}{(2\pi)^2}\;e^{-ik_\perp\cdot(v_\perp-v'_\perp)}\left\langle\text{Tr}U(v_\perp)U^\dagger(v_\perp')\right\rangle_{x} .\label{GD1}
+\end{equation}
+To make the connections between the CGC results of Eqs.~(\ref{GWW1},\ref{GD1}) and those in Eqs.~(\ref{GWW},\ref{GD}) more clearly, one can apply the derivative on the Wilson line,
+\begin{equation}
+\partial_iU(v_\perp)=ig_S\int_{-\infty}^\infty \text{d}v^-\, W_n(v_\perp,-\infty,v^-)\,\left(\partial_iA^+(v^-,v_\perp)\right)\,W_n(v_\perp,v^-,\infty) \ . \label{eq:derivativelink}
+\end{equation}
+Notice that $\left(\partial_iA^+(v^-,v_\perp)\right)$ is the leading part of the
+gauge invariant field strength tensor $G^{i+}(v_\perp)$ at small-$x$. 
+Therefore, the above correlator can be written in terms of
+a gauge invariant matrix element~\cite{Dominguez:2010xd,Dominguez:2011wm},
+\begin{eqnarray}
+&&-\langle\text{Tr}\left[\partial_iU(v_\perp)\right]U^\dagger(v'_\perp)\left[\partial_jU(v'_\perp)\right]U^\dagger(v_\perp)
+\rangle_{x}\nonumber\\
+&&~~~~=g_S^2\int_{-\infty}^\infty\text{d}v^-\text{d}v^{\prime-}
+\left\langle\text{Tr}\left[G^{i+}(\vec{v})
+{ W}_\sqsubset(v,v') G^{j+}(\vec{v}'){ W}_\sqsubset^\dagger(v,v') 
+\right]\right\rangle_{x} \ .
+\end{eqnarray}
+To recover the gluon distribution function as written in Eq.~(\ref{GWW}), it is necessary to account for the different normalizations used to calculate the average of Wilson lines, see the discussions after Eq.~(\ref{GWW1}).
+
+The above two gluon distributions form the fundamental building blocks of all unpolarized TMD gluon distributions at small $x$ in the planar limit~\cite{Dominguez:2011wm,Dominguez:2012ad}. It was realized that the WW gluon distribution could be directly accessed in the dijet production process in DIS while the photon-jet correlations measurement in $pA$ collisions can access the dipole gluon distribution directly~\cite{Dominguez:2010xd}. More complicated dijet production processes in $pA$ collisions will involve both of these gluon distributions through a convolution in transverse momentum space~\cite{Dominguez:2011wm}. Related phenomena have also been intensively investigated in the TMD factorization framework~\cite{Bomhof:2006dp,Collins:2007nk,Vogelsang:2007jk,Rogers:2010dm}, where the associated parton distributions are found to be non-universal. Detailed analyses~\cite{Dominguez:2011wm} have shown that these  results in the TMD formalism can be related to the small-$x$ calculations for dijet production~\cite{Marquet:2007vb}. Phenomenological applications of this formalism to the RHIC data on forward di-hadron productions in $dA$/$pA$ collisions have been carried out in Refs.~\cite{Albacete:2010pg,Stasto:2011ru,Stasto:2018rci,Albacete:2018ruq}.
+More importantly, precision studies of dijet/di-hadron process in DIS at the future EIC will provide a unique perspective to probe the gluon saturation at small $x$ in large nuclei~\cite{Accardi:2012qut,Zheng:2014vka}. 
+
+In addition, the azimuthal correlated (linearly polarized) TMD gluon distribution has played an important role in describing cross sections in hard processes at small $x$~\cite{Metz:2011wb}. For example, the linearly polarized WW gluon distribution  
+$xh_{WW}^\perp(x,k_\perp)$ is identical to $xG_{WW}(x,k_\perp)$ at large transverse momentum and  
+agrees with the perturbative QCD results. For the case $\Lambda ^{2}\ll k_{\perp}^{2}\ll Q_{s}^{2}$ one finds  
+$xh_{WW}^\perp(x,k_\perp)$ is suppressed as compared to $xG_{WW}(x,k_\perp)$.
+On the other hand, for the dipole gluon distribution, we have the following simple result,
+\begin{equation}
+    xh_{dip.}^{\perp }(x,k_{\perp }) = xG_{dip.}(x,k_\perp) \ ,
+\end{equation}
+for all $k_\perp$ region, 
+which means that it has as many linearly polarized gluon pairs as unpolarized gluon pairs. The phenomenological implication of the above discussed linearly polarized gluon distributions have been investigated in a number of papers, 
+in particular, that we may study them in great detail at the future EIC~\cite{Boer:2010zf,Boer:2016fqd,Boer:2017xpy,Dumitru:2015gaa,Dumitru:2018kuw,Mantysaari:2019csc,Mantysaari:2019hkq}.
+
+
+\subsection{TMD Evolution and Resummation}
+\label{sec:TMDsmallxevol}
+
+The QCD evolution effects play an important role in describing the scale dependence of these gluon distributions. 
+This includes the small-$x$ evolution, i.e., the BFKL/BK
+evolution~\cite{Balitsky:1995ub,Kovchegov:1999yj}, and the so-called TMD evolution, i.e., the
+Collins-Soper evolution~\cite{Collins:1981uk,Collins:1981uw}. With the small-$x$ approximations
+applied in Eq.~(\ref{GWW1}, \ref{GD1}), the small-$x$ evolution effects are taken into account with
+the associated evolution equations. However, from those equations, the Collins-Soper evolution
+effects are not explicit. Recent developments have paved the way to perform resummation of large logarithms in the TMD gluon distributions at small  $x$~\cite{Zhou:2016tfe,Balitsky:2015qba,Marzani:2015oyb,Mueller:2012uf,Mueller:2013wwa,Xiao:2017yya}. It has been shown the above two resummations (Sudakov and small $x$) can be
+performed consistently at the cross section level. 
+
+To study the scale dependence of TMDs at small $x$, we go back to the full QCD definitions of the TMDs, in which the scale dependence naturally shows up in the associated TMD factorization for hard scattering processes. In the gauge invariant definitions of the gluon distributions, as shown in Eqs.~(\ref{GWW}, \ref{GD}), there are un-cancelled light-cone singularities from high order gluon radiations. The regularization introduces the scheme dependence for the un-subtracted gluon TMDs. However, the final result for the subtracted gluon TMDs will be independent of the rapidity regulator and the scheme, 
+see more discussions in Sec.~\ref{sec:TMDdefn} and \ref{sec:evolution}.  
+
+Similar to the case of the hard scattering processes studied in Refs.~\cite{Mueller:2012uf,Mueller:2013wwa}, the most important high order gluon radiation come from two regions: (1) soft gluon and (2) collinear gluon. The soft gluon radiation leads to the Collins-Soper evolution, whereas the collinear gluon contributes to the DGLAP resummation formulated in terms of the integrated parton distributions in the CSS resummation formalism. In the current case, these collinear gluon radiation contributions actually become the small-$x$ evolution contributions, which are described by the associated BK/JIMWLK equations~\cite{Balitsky:1995ub,Kovchegov:1999yj,JalilianMarian:1997jx, Iancu:2003xm}. The above two contributions are well separated in phase space. That is the reason that we can achieve resummations of large logarithms from these two sources consistently. The final results for the TMDs can be written as~\cite{Xiao:2017yya},
+\begin{eqnarray}
+xG_{WW}(x,k_\perp,\zeta_c=\mu_F=Q)&=&-\frac{2}{\alpha_S}
+\int \frac{d^2v_\perp d^2v_\perp'}{(2\pi)^4}e^{ik_\perp\cdot r_\perp}
+{\cal H}^{WW}(\alpha_s(Q))e^{-{\cal S}_{sud}(Q^2,r_\perp^2)} \nonumber\\
+&&\times\, {\cal F}^{WW}_{Y=\ln 1/x}(v_\perp,v'_\perp)\ ,\label{resum}
+\end{eqnarray}
+where $r_\perp=v_\perp-v'_\perp$, $\zeta_c$ is the regulator for the end-point singularity in the TMD distributions in the Collins 2011 scheme~\cite{Collins:2011zzd}, and $\mu_F$ is the associated factorization scale. In the final factorization formula, these two scales are usually taken as the same as the hard momentum scale $Q$ in hard scattering processes.  Meanwhile, ${\cal F}^{WW}_Y$ is the Fourier transform of the WW gluon distribution, as in Eq.~(\ref{GWW1}),
+\begin{equation}
+{\cal F}^{WW}_Y(v_\perp,v'_\perp)=
+\left\langle{\rm Tr}\left[
+\partial_\perp^\beta U(v_\perp) U^\dagger(v'_\perp)\partial_\perp^\beta
+U(v'_\perp)U^\dagger(v_\perp)\right]\right\rangle_x \ ,\label{fww}
+\end{equation}
+and $Y$ represents the rapidity of the gluon from the nucleus, $Y\sim \ln (1/x)$. The Sudakov form factor contains an all order resummation
+\begin{eqnarray}
+{\cal S}_{sud}=\int_{c_0^2/r_\perp^2}^{Q^2}\frac{d\mu^2}{\mu^2}\left[A\ln\frac{Q^2}{\mu^2}+B\right] \ ,  \label{sud1}
+\end{eqnarray}
+where $c_0=2e^{-\gamma_E}$ with $\gamma_E$ the Euler constant. The hard coefficients $A$ and $B$ can be calculated perturbatively~\cite{Collins:1984kg}: $A=\sum\limits_{i=1}^\infty A^{(i)}\left(\frac{\alpha_s}{\pi}\right)^i$ and $B=\sum\limits_{i=1}^\infty B^{(i)}\left(\frac{\alpha_s}{\pi}\right)^i$. One-loop results for these coefficients can be found in Ref.~\cite{Xiao:2017yya}. It is interesting to note that $B^{(1)}=0$ which is different from the TMD gluon distribution in the collinear framework. Reconciling these two frameworks has been a theoretical challenge in small-$x$ physics, see discussions in Ref.~\cite{Mueller:2012uf,Mueller:2013wwa,Xiao:2017yya, Balitsky:2015qba,Balitsky:2016dgz}.  
+Similarly, we can write down the result for the dipole-gluon TMD~\cite{Xiao:2017yya},
+\begin{eqnarray}
+xG_{dip.}(x,k_\perp,\zeta_c=\mu_F=Q)&=&-\frac{2}{\alpha_S}
+\int \frac{d^2v_\perp d^2v'_\perp}{(2\pi)^4}e^{ik_\perp\cdot r_\perp}{\cal H}^{DP}(\alpha_s(Q))e^{-{\cal S}_{sud}(Q^2,r_\perp^2)}\nonumber\\
+&&\times\, {\vec{\nabla}}^2_{r_\perp}{\cal F}^{DP}_{Y=\ln 1/x}(v_\perp,v'_\perp)\
+,\label{resum2}
+\end{eqnarray}
+where  ${\cal F}^{DP}_{Y}(v_\perp,v'_\perp)$ 
+is defined as,
+\begin{equation}
+{\cal F}^{DP}_Y(v_\perp,v'_\perp)=\left\langle{\rm Tr}\left[ U(v_\perp)
+U^\dagger(v'_\perp)\right]\right\rangle_x \ .\label{fdp}
+\end{equation}
+In the above equations, both ${\cal F}^{WW}_Y$ and ${\cal F}_Y^{DP}$ are the renormalized quadrupole and dipole amplitudes, respectively, which obey the associated small-$x$ evolution equations. The TMD evolution effects are included in the Sudakov factor. The remaining factors, ${\cal H}^{WW}(\alpha_s(Q))$ and ${\cal H}^{DP}(\alpha_s(Q))$, which are of order $1$, are the perturbatively calculable finite hard parts.
+
+
+
+\subsection{Spin-dependent TMDs}
+\label{sec:smallxSDtmds}
+The problem of identifying the basic TMD distributions at small $x$ is of course not limited to the case of unpolarized scattering. In fact, it is essential to the study of the spin structure of the hadron. And, in particular, resolution to the so-called ``spin crisis" which states that while we know the value of the proton's spin it is not known how different components of the proton's dynamics contribute to it, see detailed discussions in Sec.~\ref{decom_spin}. 
+
+A major source of uncertainty is the spin content of the proton at small $x$.  However, this study is highly non-trivial because, to leading eikonal order, longitudinal spin effects at small $x$ are highly suppressed. For example, the MV model~\cite{McLerran:1993ni,McLerran:1993ka} provides the following solution for the classical field formed by the small-$x$ gluons:
+\begin{eqnarray}
+A_{\rm cl}^+(x) = -\frac{1}{\partial^2_\perp} \rho(x_\perp)\delta(x^-);\ \ \ A_{\rm cl}^- = A_{\rm cl}^\perp = 0\,.
+\label{MV}
+\end{eqnarray}
+ As noted, this solution has the form of a shockwave, with the small-$x$ gluons of the hadron shrunk to a single point $x^-=0$. To study longitudinal spin at small $x$, one has to, in general, extend the leading order eikonal solution of Eq.~(\ref{MV}) to include sub-eikonal effects.
+ 
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=120mm]{./sec-smallx/figs/Smallx_Fig1.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{\label{Smallx_Fig1} a) Current-current correlator in an arbitrary background field; b) The same in the CGC shockwave background, where the spatial separation in $x^-$ shrinks to a point (represented by the orange vertical bar). }
+\end{figure}
+
+To illustrate this property, let us look at the leading diagram contributing to DIS at small~$x$ presented in Fig. \ref{Smallx_Fig1}a. At leading order, the interaction of the virtual photon with the target is realized through the photon splitting into a $q\bar{q}$ pair which subsequently interacts with a background field formed by partons of the target. Those partons are schematically depicted as vertical lines in Fig. \ref{Smallx_Fig1}a.
+The structure of the background is of course defined by the small-$x$ QCD dynamics of the target and can be characterized by a typical momentum $l$. The momentum scale $p$ of the $q\bar{q}$ is different and in general is defined by the virtuality of the incoming photon $Q^2$ (hard scale).  As a result, the condition of the strict ordering of longitudinal components of momenta at small $x$ can be formulated by the condition
+\begin{eqnarray}
+l^+ \gg p^+,\ \ \ \ l^- \ll p^-\,.
+\label{prop1}
+\end{eqnarray}
+This ordering of momenta can only be realized if the virtuality of the small-$x$ partons is dominated by the transverse momentum component:
+\begin{eqnarray}
+|l^+ l^-| \ll l^2_\perp\sim Q_s^2.
+\label{prop2}
+\end{eqnarray}
+
+There are three types of sub-eikonal corrections to the shockwave approximation, as can be seen in Eq.~(\ref{MV}). First, there could be a non-trivial dependence on $x^-$ in lieu of the $\delta$ function. There could also be nonzero components to $A_{\rm cl}$ besides $A^+_{\rm cl}$, and finally there could be a dependence on $x^+$ as well, which we will not discuss here since it was found to be subsubleading~\cite{Chirilli:2018kkw}. The first type of correction is taken into account in computations with finite longitudinal size for the background field and is the most straightforward extension of the shockwave picture in Fig.~\ref{Smallx_Fig1}b. Going beyond the shockwave approximation in this case means that the kinematic conditions in Eq.~(\ref{prop1}) are loosened and there is some transfer of longitudinal momenta from the small-$x$ background to the hard part of the scattering. Loosening these conditions allows for TMD distributions at small $x$ to be defined with nonzero longitudinal phases, contrary to expressions such as Eqs.~(\ref{GWW1},\ref{GD1}), and thus overcome the cancellation of spin and angular momentum terms observed at small $x$~\cite{Hatta:2016aoc}. More frequently, these types of non-eikonal corrections are studied in describing the  transition between dilute and dense regions, specifically, the connection between the standard large-$x$ TMD framework and its small-$x$ counterpart we discussed previously \cite{Balitsky:2015qba,Balitsky:2016dgz}.
+
+Spin effects are naturally described by the second type of non-eikonal corrections which correspond to taking nonzero transverse components of the background field $A_\perp$ into account. Strictly speaking, this type of non-eikonal correction can only arise in a background of the finite width as well. This makes computations with nonzero $A_\perp$ extremely difficult because of the competing non-eikonal effects of both first and second types, though there is considerable recent progress in this direction~\cite{Altinoluk:2014oxa,Altinoluk:2015gia,Chirilli:2018kkw,Agostini:2019avp,Cougoulic:2022gbk}.
+
+In small-$x$ spin physics, and in its TMD applications, both types of corrections are related to the missing longitudinal phase in
+Eqs.~(\ref{GWW1})-(\ref{GD1}), but for formal computations the second type of correction allows one to cast distributions in a form where the nonzero longitudinal width for the background field is not required. Then one can take the formal limit of the zero-width background field while  keeping nonzero $A_\perp$, thereby taking into account spin effects from the transfer of the polarization from the target in a more obvious way.
+
+These strategies have been applied recently to spin-dependent TMDs and there are two realizations available. The first method \cite{Kirschner:1983di,Kirschner:1994rq,Kirschner:1994vc,Blumlein:1995jp,Bartels:1995iu,Bartels:1996wc,Blumlein:1996hb,Boussarie:2019icw} involves imposing the kinematic constraint 
+at the level of Feynman diagrams.  In the second approach \cite{Kovchegov:2015pbl,Kovchegov:2016weo,Kovchegov:2018znm,Cougoulic:2022gbk}, the shockwave approximation is used. One can in the latter approach identify the structure of the operator describing the transfer of polarization from target to projectile at small $x$.
+
+The spin dependent interaction is a sub-eikonal effect which is suppressed at high energies. For this reason the dominant contribution at small x has to be described by an operator which contains the smallest number of spin dependent interactions. In particular, such {\it helicity-dependent} operators have been constructed in \cite{Kovchegov:2015pbl,Kovchegov:2016weo} by calculating the quark production cross section in SIDIS on a longitudinally polarized proton or a nucleus. Similar to the unpolarized case the latter can be defined as a forward scattering amplitude for a color singlet longitudinally polarized quark-antiquark pair propagating in a background of a polarized target, see Fig. \ref{Smallx_Fig1}b. However, now the quark propagation contains exactly one sub-eikonal interaction carrying spin information from the target. As a result a concept of a polarized dipole amplitude can be introduced. This amplitude can be related to the quark helicity TMD, see discussion in \cite{Kovchegov:2015pbl}.
+
+In the operator language this amplitude is defined by a correlator of a trace of a Wilson line which describes eikonal interactions with the target and a so-called polarized Wilson line operator. The latter is an extension of a regular light-cone Wilson line which contains a sub-eikonal helicity-dependent local operator insertion between two semi-infinite eikonal Wilson lines \cite{Kovchegov:2018znm}. In the case of gluon exchanges the sub-eikonal insertion is the $F_{12}$ component of the gluon field strength tensor. This form, which is counterintuitive in terms of TMD distributions since it resembles a very subleading twist distribution while actually appearing at leading twist, can be interpreted as arising from the scalar $\vec{\mu}\cdot \vec{B}=-\mu_z F^{12}$ for a quark with chromomagnetic moment $\vec{\mu}$ travelling through the chromomagnetic field $\vec{B}$. This operator structure was also obtained in \cite{Altinoluk:2014oxa,Jalilian-Marian:2017ttv,Chirilli:2018kkw,Tarasov:2019rfp}.
+
+A significant difference between polarized and unpolarized scattering at small $x$ is that in the former case contribution of quark exchanges should be included already at the leading order. The helicity-dependent quark exchanges are of the same order as the sub-eikonal spin dependent gluon exchanges. In the case of quark exchanges the corresponding sub-eikonal insertion is provided by the non-local quark ''axial current" $\bar{\psi}(x_2)\gamma^+\gamma_5\psi(x_1)$ operator. The resulting operator which takes into account both effects \cite{Kovchegov:2016weo,Kovchegov:2018znm} is the polarized Wilson line operator\index{polarized Wilson line operator}
+\begin{eqnarray}\label{VqG_decomp}
+U^{\textrm{pol} [1]}(v_\perp) = U^{\textrm{G} [1]}(v_\perp) + U^{\textrm{q} [1]}(v_\perp),
+\end{eqnarray}
+where
+\begin{eqnarray}
+& U^{\textrm{G} [1]}(v_\perp)  = \frac{i \, g \, P^+}{s} \int\limits_{-\infty}^{\infty} d{v}^-\, W_n (v_\perp, +\infty, v^-) \, G^{12} (v^-, v_\perp) \, \, W_n(v_\perp, v^-, -\infty) \label{VG1}
+\end{eqnarray}
+and
+\begin{eqnarray}
+&U^{\textrm{q} [1]}(v_\perp)  &= \frac{g^2 P^+}{2 \, s} \int\limits_{-\infty}^{\infty} \!\! d{v}_1^- \! \int\limits_{v_1^-}^\infty d v_2^- W_n(v_\perp, \infty, v_2^-) \, t^b \, \psi_{\beta} (v_2^-,v_\perp) \, {\cW}_n^{ba} (v_\perp, v_2^-, v_1^-)
+\nonumber\\
+&&\times\left[ \gamma^+ \gamma^5 \right]_{\alpha \beta} \, \bar{\psi}_\alpha (v_1^-,v_\perp) \, t^a \, W_n(v_\perp, v_1^-, -\infty) . \label{Vq1}
+\end{eqnarray}
+This operator gives rise to the flavor singlet polarized dipole amplitude
+\begin{eqnarray}\label{Q_def2}
+&Q(v_\perp, w_\perp, x) &= \frac{s}{8 N_c P^+ V^-} \, \textrm{Re} \, \sum_{S_L} S_L \, \langle P, S_L| {\rm T} \, {\rm Tr} \left[ U(w_\perp) \, U^{\textrm{pol} [1] \, \dagger}(v_\perp) \right] 
+\nonumber\\
+&&+ {\rm T} \, {\rm Tr} \left[ U^{\textrm{pol} [1]}(v_\perp) \, U^\dagger(w_\perp) \right] | P, S_L\rangle_x\, ,
+\end{eqnarray}
+with the volume factor $V^- = \int d x^- d^2 x$.
+
+Evolving this amplitude in the shockwave framework one can obtain the corresponding small-$x$ helicity evolution equations \cite{Kovchegov:2015pbl,Kovchegov:2016weo,Kovchegov:2018znm}. JIMWLK-type treatment of this evolution was constructed in~\cite{Cougoulic:2019aja}. The equations were obtained in both flavor singlet and non-singlet channels.\footnote{For the definition of the flavor non-singlet polarized dipole amplitude see \cite{Kovchegov:2016zex}.} The flavour singlet helicity evolution equations were solved numerically and analytically in large $N_c$ limit \cite{Kovchegov:2016weo,Kovchegov:2017jxc}. Flavor non-singlet equations at large $N_c$ were solved analytically in \cite{Kovchegov:2016zex}. A numerical solution of the large $N_c$ \& $N_f$ equations was obtained in~\cite{Kovchegov:2020hgb}.
+
+However, operators (\ref{VG1}) and (\ref{Vq1}) are not the only sub-eikonal operators which contribute to the helicity evolution. As was shown in \cite{Cougoulic:2022gbk}, there is another operator
+\begin{eqnarray}\label{Vi}
+U^{i \, \textrm{G} [2]}(v_\perp) = \frac{P^+}{2 s} \, \int\limits_{-\infty}^{\infty} d {v}^- \, W_n(v_\perp, \infty, v^-) \, \left[ {D}^i (v^-, v_\perp) - \overleftarrow{D}^i (v^-, v_\perp) \right] \, W_n(v_\perp, v^-, -\infty)
+\end{eqnarray}
+which mixes with operators (\ref{VG1}), (\ref{Vq1}) in the helicity evolution. With this operator one can construct the polarized dipole amplitude
+\begin{eqnarray}\label{Gj2}
+&G^i (v_\perp, w_\perp, x) &= \frac{s}{8 N_c P^+ V^-} \, \sum_{S_L} S_L \, \langle P, S_L|  {\rm T} \, {\rm Tr} \left[  U^\dagger(w_\perp) \, U^{i \, \textrm{G} [2]}(v_\perp)\right] 
+\nonumber\\
+&&+  {\rm T} \, {\rm Tr} \left [U^{i \, \textrm{G} [2]\dagger}(v_\perp)  U(w_\perp) \right] | P, S_L\rangle_x.
+\end{eqnarray}
+which is a counterpart of the amplitude (\ref{Q_def2}).
+
+Note that operator (\ref{Vi}) is {\it helicity-independent}. Indeed this operator arises naturally even in a scalar particle propagator in a shock-wave background of finite width when canonical momentum squared term $P^2_\perp$ is taken into account \cite{Hatta:2016aoc,Balitsky:2015qba,Chirilli:2018kkw,Altinoluk:2020oyd,Kovchegov:2021iyc}.
+
+Operator (\ref{Vi}) is related to the Jaffe-Manohar gluon helicity PDF and can be obtained from the latter in the small-x limit, see \cite{Cougoulic:2022gbk} for details. As a result, evolution of the corresponding dipole amplitude by itself satisfies the pure-glue small-x polarized DGLAP evolution.
+
+The small-x helicity evolution equations for amplitudes (\ref{Q_def2},\ref{Gj2}) which contain mixing between all three operators (\ref{VG1}, \ref{Vq1}, \ref{Vi}) were derived in \cite{Cougoulic:2022gbk}. In general, the evolution equations are not closed. They contain not only mixing between polarized quark and gluon exchanges but also include non-linear (saturation) terms with higher-order operators in the evolution kernel. Fortunately, the equations become closed in the large $N_c$ and large $N_c$ \& $N_f$ limits. 
+
+The helicity evolution equations contain leading logarithms in the longitudinal integral in their kernels and the exact transverse integrations. In the double-logarithmic approximation (DLA) the large logarithm which is resumed by the helicity evolution equations is $\alpha_s \ln^2\big(\frac{1}{x}\big)$, i.e., two logarithms of energy for each power of the coupling constant. This is very different from the unpolarized small-x evolution where at the leading order the powers of $\alpha_s \ln\big(\frac{1}{x}\big)$ are resummed. \footnote{Recently a single-logarithmic correction $\alpha_s \ln\big(\frac{1}{x}\big)$  to the double-logarithmic kernel of the helicity evolution equations has been calculated as well \cite{Kovchegov:2021lvz}.}
+
+The numerical solution of the large $N_c$ helicity evolution equations in the DLA approximation \cite{Cougoulic:2022gbk} gives the following asymptotic of the structure function
+\begin{eqnarray}
+&&g_1 (x, Q^2) \sim \left( \frac{1}{x} \right)^{3.66 \, \sqrt{\frac{\alpha_s \, N_c}{2 \pi}}} ,
+\label{eq:g1-KPS}
+\end{eqnarray}
+ which is in complete agreement with the asymptotic obtained in the infrared evolution equations (IREE) approach of \cite{Bartels:1995iu,Bartels:1996wc}.
+ 
+\index{transversity!small $x$}
+Meanwhile, the shockwave approximation approach of Refs.~\cite{Kovchegov:2015pbl,Kovchegov:2016weo,Kovchegov:2018znm} has been extended to other spin-dependent distributions at small $x$, including the quark/gluon orbital angular momentum distribution~\cite{Kovchegov:2019rrz} and the quark transversity distribution~\cite{Kovchegov:2018zeq}. 
+There has already been some progress on the phenomenology front, where a recent analysis of polarized inclusive DIS data incorporated the small-$x$ helicity evolution of the shockwave approach~\cite{Adamiak:2021ppq}.  More developments in this direction will be important to resolve the spin crisis with data from the EIC.
+
+On the other hand, for a transversely polarized nucleon, the spin effects are not sub-eikonal and one finds that the naive-time-reversal-odd dipole gluon distributions can be described by a universal function~\cite{Boer:2015pni},
+\begin{eqnarray}
+xf_{1T}^{\perp g}=xh_{1T}^{ g}=x h_{1T}^{\perp g}=
+\frac{-k_\perp^2 N_c}{4 \pi^2 \alpha_s } O_{1T}^\perp(x,k_\perp^2) \,,
+ \end{eqnarray}
+which is related to the so-called spin-dependent odderon $O_{1T}^\perp(x,k_\perp^2)$\index{odderon!spin-dependent}. The latter is defined through the dipole odderon operator of ${\rm Tr} \left [ U^{[\Box]}(0_T, y_T)
+- U^{[\Box] \dag}(0_T,y_T) \right ]$~\cite{Hatta:2005as}. The spin-dependent odderon has been
+considered in this way in~\cite{Zhou:2013gsa} and in many studies of
+elastic scattering~\cite{Ryskin:1987ya,Buttimore:1998rj,Leader:1999ua}. Based on these developments, Ref.~\cite{Boussarie:2019vmk} has proposed to measure the small-$x$ gluon Sivers function through exclusive pion production in unpolarized electron-proton scattering in the forward region due to its connection to the QCD odderon\index{odderon}.
+
+An important caveat to the above discussion is the possible role of topological effects due to the chiral anomaly, which has provoked considerable debate in the literature~\cite{Altarelli:1988nr,Carlitz:1988ab,Jaffe:1989jz}. The role of the chiral anomaly can be deduced from the first moment of $g_1$, which is equal to the quark helicity $\Delta \Sigma (Q^2)$ (plus a nearly constant term arising from a linear combination of iso-triplet and iso-octet axial charges). This quantity is given by the matrix element of the iso-singlet axial vector current $J_\mu^5$, which is not conserved, and in fact satisfies the famous anomaly equation 
+\begin{equation}
+    \partial^\mu J_\mu^5 = \frac{n_f \alpha_s}{2\pi} {\rm Tr}\left( G_{\mu\nu} {\tilde G}^{\mu\nu}\right)\,,
+\end{equation}
+with $n_f$ the number of light flavors, $G_{\mu\nu}$ the field strength tensor, and ${\tilde G_{\mu\nu}} = \frac{1}{2}\epsilon^{\mu\nu\rho\sigma} G_{\rho\sigma}$ is its dual. This is a statement of the explicit breaking of the $U_A(1)$ axial symmetry of QCD by quantum/topological effects. It was first argued by Veneziano that the problem of understanding the quark helicity of the proton is deeply tied to the $U_A(1)$ problem~\cite{Veneziano:1989ei}. Specifically, using anomalous chiral Ward identities, Shore and Veneziano~\cite{Shore:1990zu,Shore:1991dv} showed that 
+\begin{equation}
+    \Delta\Sigma(Q^2) \propto \sqrt{\chi^\prime(0)}\,,
+    \label{eq:Shore-Veneziano}
+\end{equation}
+where $\chi^\prime (0)$ is the slope of the QCD topological susceptibility in the forward limit. Phenomenological estimates in this approach using QCD sum rules give estimates for $\Delta \Sigma$ that are in good agreement with HERMES and COMPASS data~\cite{Narison:1998aq,Narison:2021kny}. The computation of $\chi^\prime$ on the lattice has been discussed previously~\cite{Giusti:2001xh}; for a recent summary of computations of the topological susceptibility on the lattice, see \cite{Bali:2021qem}.
+
+This ``topological screening" picture (specifically Eq.~(\ref{eq:Shore-Veneziano})) was recovered recently in a QFT worldline formalism~\cite{Tarasov:2020cwl,Tarasov:2021yll}. A remarkable result is that the chiral anomaly dominates $g_1$ not only in the Bjorken limit (which is consistent with an OPE analysis) but also in the Regge limit of $x_B\rightarrow 0$. In this framework, since the anomaly also dominates at small $x_B$, it is argued that its coupling to zero modes of the Dirac operator causes a breakdown of the eikonal expansion; instead, the cross-talk between the axial vector and pseudoscalar sectors in the form of a Goldberger-Treiman relation~\cite{Veneziano:1989ei,Shore:1990zu}, leads to spin diffusion through emergent axion-like dynamics. Here the axion is a primordial ${\bar \eta}$ meson which, through its coupling to the topological charge density, acquires mass and becomes the physical $\eta^\prime$ meson. Its dynamics concretely illustrates the connection between the $U_A(1)$ problem and the spin puzzle. 
+
+Saturation at small $x_B$ introduces a novel twist to this picture. In 't Hooft's~\cite{tHooft:1976snw} formulation of the $U_A(1)$ problem, instanton-anti-instanton configurations saturate the topological charge density and thereby generate the mass of the $\eta^\prime$. However at small $x_B$, the topological susceptibility couples to the large density $\rho$ of color charges. These can cause ``over-the-barrier" sphaleron 
+transitions~\cite{Klinkhamer:1984di}, previously suggested as a mechanism for electroweak baryogenesis~\cite{Kuzmin:1985mm}. 
+While sphaleron-like transitions do not affect the $\eta^\prime$ mass, they introduce a drag effect~\cite{McLerran:1990de} that suppresses spin diffusion mediated by the ${\bar \eta}$. The sphaleron transition rate is governed by $Q_S$~\cite{Mace:2016svc}, and the corresponding drag on spin diffusion leads to a strong suppression of the isosinglet contribution to $g_1$ at small $x_B$ with an exponential dependence on the saturation scale. 
+
+This suppression is qualitatively different from Eq.~(\ref{eq:g1-KPS}), which does not presume the existence of topological effects due to the chiral anomaly. Thus in principle, it 
+should be possible to distinguish the two mechanisms at the EIC. 
+If such a suppression is observed at the 
+EIC, and confirmed by other non-inclusive measurements sensitive to the anomaly, it could provide first evidence for the existence of sphaleron transitions in QCD~\cite{Tarasov:2021yll}. 
+
+
+
+
+\subsection{Saturation and Multiple Scattering Effects for TMDs}
+\label{sec:satMS}
+
+Recent investigations~\cite{Altinoluk:2019fui, Altinoluk:2019wyu} have further extended the correspondence between small-$x$ observables and TMD physics by showing that any dilute-dense low-$x$ observable involving at most two colored particles in the final state can be rewritten entirely in terms of gluon TMD distributions. For example, the inclusive production of a forward dijet in $pA$ collisions is given as the convolution in transverse momentum transfer $k_\perp$ of hard scattering amplitudes with 2, 3 or 4 physical gluons with the corresponding 2, 3 and 4 gluon TMD distributions with the appropriate gauge link structures. 
+This correspondence was extended using more fundamental gauge invariance arguments~\cite{Boussarie:2020vzf} in a way that can be systematically generalized. It relies on rewriting Wilson line operators into transverse strings built from so-called twisted field strength tensors $WG^{\mu\nu}(x)W^{\dagger}$,
+where $W$ is a Wilson line of which $x$ is an end. In the Regge
+limit, transverse gluon fields are pure gauges and they are the integrals
+of twisted $WGW^{\dagger}$ tensors:
+\begin{equation}
+	A_{\perp}^{\mu}(z_{\perp})\equiv\frac{i}{g}U(z_{\perp})\partial_{\perp}^{\mu}U^{\dagger}(z_{\perp})=\int{\rm d}z^{-}[z^-,\infty]_{z_\perp} G^{\mu+}(z^{-},z_{\perp})[z^-,-\infty]_{z_\perp}.\label{eq:Aperp}
+\end{equation}
+As the reader can infer from Eq.~\ref{eq:derivativelink},  
+these quantities are the fundamental building blocks which construct TMD
+distributions at small longitudinal momentum transfer: for example,
+the WW gluon distribution is none other than the Fourier transform
+of $A_{\perp}^{\mu}(x_{\perp})A_{\perp}^{\nu}(y_{\perp})$. Pairs
+of Wilson line operators can take the form of transverse strings built
+from these pure gauge gluons. In the simplest case of a fundamental
+dipole operator, one has:
+\begin{equation}
+	U(x_{\perp})U^{\dagger}(y_{\perp})={\cal P}\exp\left[ig\int_{y_{\perp}}^{x_{\perp}}{\rm d}z_{\perp}\cdot A_{\perp}(z_{\perp})\right],\label{eq:dip-cor}
+\end{equation}
+which defines the transverse string $\left[x_{\perp},y_{\perp}\right]$
+built from pure gauge gluons. This relation is the small-$x$ limit
+of a particular case of the non-Abelian Stokes formula,
+\begin{equation}
+	{\cal P}\exp\left[\oint_{{\cal C}}{\rm d}x_{\mu}A^{\mu}(x)\right]={\cal P}\exp\left[\int_{{\cal S}}{\rm d}\sigma_{\mu\nu}WF^{\mu\nu}W^{\dagger}\right],\label{eq:Stokes}
+\end{equation}
+where ${\cal C}$ is the square loop which links the points $(\infty^{+},x_{\perp})$, $(-\infty^{+},x_{\perp})$, $(\infty^{+},y_{\perp})$ and $(-\infty^{+},y_{\perp})$, and ${\cal S}$ is an appropriately chosen surface enclosed in ${\cal C}$\footnote{See~\cite{Boussarie:2020vzf} for details.}. Once we have the transverse
+strings, we can use simple formulae such as
+\begin{equation}
+	\left[x_{\perp},y_{\perp}\right]=1+ig\int_{y_{\perp}}^{x_{\perp}}dz_{\perp}\cdot A_{\perp}(z_{\perp})[z_{\perp},y_{\perp}],\label{eq:left-inser}
+\end{equation}
+in order to perform an expansion in the powers of $gA_{\perp}$. A
+remarkable recursive formula for the dipole operator can be deduced
+from the results of~\cite{Boussarie:2020vzf}:
+\begin{align}
+	U(b_{\perp}+r_{\perp})U^{\dagger}(b_{\perp}) & =1+\int d^{2}v_{1\perp}\int\frac{d^{2}k_{1\perp}}{(2\pi)^{2}}e^{ik_{1\perp}\cdot(v_{1\perp}-b_{\perp})}ig(r_{\perp}\cdot A_{\perp})(v_{1\perp}){\cal H}_{1}(k_{1\perp},r_{\perp})\nonumber \\
+	& +\int d^{2}v_{1\perp}d^{2}v_{2\perp}\int\frac{d^{2}k_{1\perp}}{(2\pi)^{2}}\frac{d^{2}k_{2\perp}}{(2\pi)^{2}}{\rm e}^{ik_{1\perp}\cdot(v_{1\perp}-b_{\perp})+ik_{2\perp}\cdot(v_{2\perp}-b_{\perp})}\label{eq:recursive-expansion}\\
+	& \times ig(r_{\perp}\cdot A_{\perp})(v_{1\perp})U(v_{1\perp})U^{\dagger}(v_{2\perp})ig(r_{\perp}\cdot A_{\perp})(v_{2\perp}){\cal H}_{2}(k_{1\perp},k_{2\perp},r_{\perp}),\nonumber 
+\end{align}
+with
+\begin{align}
+ \label{eq:H1-int-form}
+	{\cal H}_{1}(k_{1\perp},r_{\perp}) &=\int_{0}^{1}d\alpha e^{-i\alpha(k_{1\perp}\cdot r_{\perp})}
+  , \\
+\label{eq:H2-int-form}
+	{\cal H}_{2}(k_{1\perp},k_{2\perp},r_{\perp}) & =\int_{0}^{1}d\alpha e^{-i\alpha(k_{1\perp}\cdot r_{\perp})}\int_{0}^{\alpha}d\beta e^{-i\beta(k_{2\perp}\cdot r_{\perp})}
+.
+\end{align}
+This recursive relation allows for a straightforward expansion in
+powers of $gA_{\perp}$. Once squared, it yields the complete rewriting
+of the quadrupole operator into TMD distributions with infinite power
+accuracy and takes into account all powers of the transverse momenta
+and all twist corrections that are not suppressed by a power of the
+center-of-mass energy. 
+
+When discussing power expansions, it is customary to distinguish kinematic
+effects from genuine higher twist effects. Eq.~(\ref{eq:recursive-expansion})
+readily distinguishes both kinds of effects: genuine higher twists
+come from $gA_{\perp}$ corrections, whereas kinematic power corrections
+come from the expansion in the transverse momenta of the gluons $k_{1\perp},k_{2\perp}$...
+which are intrinsic transverse momenta in the target hadron. In dense
+targets, the CGC requires to resum all powers of $gA_{\perp}\sim1$,
+while when dealing with dilute targets it is usually assumed to be
+safe to neglect such powers. In that sense, all dilute frameworks
+neglect the genuine higher twist corrections which are resummed by
+the CGC EFT. There are, however, some interesting subtleties when comparing
+dilute frameworks. Once higher powers of $gA_{\perp}$ in the CGC
+formulas have been neglected, one recovers the so-called small-$x$
+improved TMD framework which was constructed in \cite{Kotko:2015ura}.
+The more standard dilute framework known as BFKL can be obtained from the improved TMD (iTMD) 
+limit\index{improved TMD (iTMD) at small-$x$} by switching off all multiple scatterings from the gauge links that define the TMD distributions. 
+
+It is actually expected that at large $k_\perp$, the gauge link structure of the distributions can be neglected as observed numerically in~\cite{Marquet:2016cgx, Marquet:2017xwy} and proven in~\cite{Altinoluk:2019wyu}, hence cancelling the first kind of multiple scatterings. As can be observed from the definition of the distributions~(\ref{GWW}) and~(\ref{GD}), the large $k_\perp$ regime corresponds to the regime of small transverse separation $r_\perp\sim 1/k_\perp$ between the physical gluons, while the small (semi-hard) $k_\perp$ corresponds to the regime of large transverse separation $r_\perp$, where the transverse distance will be filled by multiple gluons in the form of a gauge link. 
+
+In this sense, the saturation scale $Q_s$  can be understood as the scale at which the separation $|r_\perp| \sim 1/|k_\perp|$ starts to be large enough for gauge links to matter in the distributions. Furthermore, the proof in~\cite{Altinoluk:2019wyu} leads to a subtle addition to the notion of the dilute limit articulated in \cite{Gelis:2010nm}: low-$x$ observables are only dilute at large $k_\perp$ when one applies the Wandzura-Wilczek approximation~\cite{Wandzura:1977qf}. This approximation amounts to neglecting higher genuine twist corrections and thus assuming $g_s A^\mu \ll 1$ in the projectile/target; this is the essence of the hybrid formalism developed in the context of the phenomenology of $p+A$ collisions~\cite{Dumitru:2005gt,Chirilli:2011km,Chirilli:2012jd}. Within the Wandzura-Wilczek approximation, and at small $k_\perp$, one should still expect multiple scatterings from the TMD in a dilute target, although the emergence of the gauge link structure would be postponed to lower values of $k_\perp$. In the CGC approach, this can be understood as the transition between dilute-dense and dilute-dilute regimes.
+
+The dense-dense regime in the CGC does not have a $k_\perp$ factorized form~\cite{Gelis:2008rw}; however, results for single inclusive gluon distributions can be obtained numerically from solutions of the Yang-Mills equations with appropriate boundary conditions~\cite{Krasnitz:1998ns}. A similar transition in the context of quark pair production from dilute-dilute~\cite{Gelis:2003vh} to dilute-dense~\cite{Blaizot:2004wv,Fujii:2006ab} to dense-dense~\cite{Gelis:2005mn,Gelis:2015eua} have been worked out explicitly. 
+
+The discussion above gives us an example of how powerful small-$x$ twist resummation tools are, and how much insight it gives for TMD physics. 
+The non-universality of distributions can be fully understood as an effect due to multiple scatterings at small momentum transfer, which are very naturally taken into account in the small-$x$ effective theories. The decomposition of small-$x$ physics into different types of twists, which is uniquely written in a QCD gauge invariant way, leads to very interesting reinterpretations of well understood saturation effects, now in terms of TMD distributions. In the CGC, these distributions can correspond to dipoles but also quadrupoles, sextupoles and higher point Wilson line correlators that appear in semi-inclusive processes~\cite{JalilianMarian:2004da,Blaizot:2004wv,Dominguez:2011wm}; to leading logs in $x$, their evolution in $x$ can be computed by reformulating the JIMWLK equation as a Langevin equation~\cite{Blaizot:2002np,Dumitru:2011vk}. 
+
+
+\subsection{Outlook}
+\label{sec:smallxOutlook}
+
+In summary, there has been great progress in the last few years on TMDs at small-$x$, mainly on the connection between the TMD factorization and the small-$x$ CGC formalism. The ultimate goal is to extend the theoretical and phenomenological investigations of the two frameworks with the aim of obtaining a unified picture of parton distributions in the high parton density regime. A number of challenging issues need further investigations:
+\begin{enumerate}
+
+\item {\it Proton spin at small-$x$.} 
+Recent progress has generated strong interest in the community to understand the proton spin structure at small-$x$ from the associated small-$x$ evolution equations. More theoretical efforts are needed to resolve the issues raised in these derivations which do not take into account topological effects~\cite{Kovchegov:2015pbl,Kovchegov:2016weo,Kovchegov:2018znm,Boussarie:2019icw,Cougoulic:2019aja} or instead take these into account~\cite{Tarasov:2020cwl,Tarasov:2021yll}. The final answer to these questions will provide important guidance for novel physics at the future EIC, where proton spin rum rule is a major focus.  
+
+\item {\it Small-$x$ evolution of the TMD gluon distributions~\cite{Dumitru:2011vk}.} The theoretical framework exists to solve the small-$x$ evolution equations for the dipole and WW gluon distributions. One needs to develop an efficient program to numerically solve these equations and gain insight into the TMD gluon distributions at different $x$. The combination of theory developments and phenomenological applications to the experimental data will help clarify the role of parton dynamics relative to those of ``dipoles" and ``quadrupole" effective degrees of freedom in the high parton density regime. 
+
+\item {\it Systematic study of gluon distributions at small $x$ to reach a quantitative level.} There has been tremendous progress in small-$x$ phenomenology in the last decade. It is important to continue these studies, but focus on the relevant TMD gluon distributions. In particular, one needs to investigate the role played by the polarization (of the gluon or the target nucleon) in the small-$x$ gluon TMDs. It has been shown that WW distribution of linearly polarized gluons is suppressed at small $k_\perp$ as compared to the dipole gluon distribution~\cite{Metz:2011wb}. It was also shown in~\cite{Boer:2017xpy, Altinoluk:2019wyu} that at large $k_\perp$ linearly polarized gluons are extremely important since the unpolarized and Boer-Mulders TMD become equal in that limit regardless of their gauge link structure\footnote{Note that Ref.~\cite{Boer:2017xpy}, however, shows a suppression from Sudakov resummations in the TMD evolution.}. Similarly, the target polarization may also affect the gluon distribution, such as the gluon Sivers function at small $x$~\cite{Kovchegov:2013cva,Kovchegov:2020kxg}.
+\index{Sivers function $f_{1T}^{\perp}$!gluon}
+There is much to explore along these directions, in particular, in light of future experiments at the EIC. 
+
+\item {\it Further exploration of  probes for the TMD quark/gluon distributions in the small-$x$ region.} With the EIC on the horizon, one needs to address critical questions concerning  direct probes for the TMD gluon distributions at small $x$.  In particular, one of the key issues is the universality of distributions in the CGC formalism, as well as the matching of computations in the small-$x$ formalism to those in the TMD formalism at large transverse momenta. Next-to-leading order computations are now available for diffractive dijet~\cite{Boussarie:2016bkq} as well as inclusive photon+dijet production~\cite{Roy:2019hwr,Roy:2019cux} in $e+A$ collisions:~these results will be useful in extending the matching of the two formalisms to higher orders in perturbation theory. A specific example where such matching studies has led to significant phenomenological progress is in quarkonium production at collider energies~\cite{Kang:2013hta,Ma:2014mri,Ma:2015sia,Qiu:2013qka}. Such studies can be extended to DIS where quantitative predictions and comparisons with data will also provide crucial tests of the universality of QCD dynamics in the saturation regime of the theory. 
+\end{enumerate}
+
+
+

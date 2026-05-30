@@ -1,0 +1,391 @@
+% Put Macros here.  Make sure they do not conflict.
+\usepackage{mathtools}
+\usepackage{hhline}
+% type-setting macros and abbreviations
+\DeclareRobustCommand{\eq}[1]{Eq.~\eqref{eq:#1}}
+\DeclareRobustCommand{\eqs}[2]{Eqs.~\eqref{eq:#1} and \eqref{eq:#2}}
+\DeclareRobustCommand{\fig}[1]{Fig.~\ref{fig:#1}}
+\DeclareRobustCommand{\figs}[2]{Figs.~\ref{fig:#1} and \ref{fig:#2}}
+\DeclareRobustCommand{\app}[1]{appendix~\ref{app:#1}}
+\DeclareRobustCommand{\sec}[1]{Sec.~\ref{sec:#1}}
+\DeclareRobustCommand{\secs}[2]{Secs.~\ref{sec:#1} and \ref{sec:#2}}
+\DeclareRobustCommand{\chap}[1]{Chapter~\ref{sec:#1}}
+\DeclareRobustCommand{\chaps}[2]{Chapters~\ref{sec:#1} and \ref{sec:#2}}
+
+%LG shortcuts
+
+\newcommand{\nslash}{\kern 0.2 em n\kern -0.50em /}
+\newcommand{\kslash}{\kern 0.2 em k\kern -0.45em /}
+\newcommand{\pslash}{\kern 0.2 em p\kern -0.50em /}
+\newcommand{\Sslash}{\kern 0.2 em S\kern -0.50em /}
+\newcommand{\Pslash}{\kern 0.2 em P\kern -0.50em /}
+\newcommand{\Dslash}{\kern 0.2 em D\kern -0.65em /\kern 0.15em}
+\newcommand{\lf}{\left}
+\newcommand{\rg}{\right}
+\newcommand{\slim}{\mskip 1.5mu}              % small space in math
+\newcommand{\Tr}{\operatorname*{Tr}\nolimits} % Trace operator
+\newcommand{\half}{ {\textstyle\frac{1}{2}} }
+%%%%%%%%%
+
+% Draft Editing Macros
+\newcommand{\TODO}[1]{\marginpar{\raggedright\scriptsize\textbf{TODO:} #1} (\textbf{TODO})}
+\newcommand{\NOTE}[1]{\marginpar{\footnotesize\textbf{NOTE}} (\textbf{#1})}
+\newcommand{\README}{\marginpar{\footnotesize\textbf{READ}}}
+
+% Latex shortcuts
+\newcommand{\nn}{\nonumber}
+\newcommand{\eps}{\epsilon}
+\newcommand{\eg}{\emph{e.g.}~}
+
+% For (sub)sections that should not appear in the table of contents
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+% Physics shortcuts
+\newcommand{\MSbar}{\overline{\mathrm{MS}}}
+\newcommand{\LQCD}{\Lambda_\mathrm{QCD}}
+\newcommand{\lqcd}{\Lambda_\mathrm{QCD}}
+\newcommand{\df}{\mathrm{d}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bn}{{\bar{n}}}
+\newcommand{\GammaC}{\Gamma_{\rm cusp}}
+\newcommand{\as}{\alpha_s}
+\newcommand{\unsub}{{\rm (u)}}
+\newcommand{\subt}{{\rm subt}}
+\newcommand{\img}{i}
+\newcommand{\diff}[1]{\mathrm{d}#1}
+
+% TMD shortcuts
+\newcommand\TMD{\mathrm{TMD}}
+\newcommand{\bt}{\mathbf{b}_T}
+\newcommand{\bts}{\mathbf{b}_{*}}
+\newcommand{\kt}{\mathbf{k}_T}
+\newcommand{\lt}{\mathbf{l}_T}
+\newcommand{\pt}{\mathbf{p}_T}
+\newcommand{\Pth}{\mathbf{P}_{T\,h}}
+\newcommand{\pTh}{\mathbf{p}_{T\,h}}
+\newcommand{\qt}{\mathbf{q}_T}
+\newcommand{\rt}{\mathbf{r}_T}
+\newcommand{\deltat}{\mathbf{\Delta}_T}
+
+%% Sec 3 (Evolution) shortcuts
+
+%%%Leonard jan 2021%%%%%%
+%\newcommand{\cs}[2]{ \Gamma^{#2}(\Tsc{q},Q_{#1}) }
+%\newcommand{\csb}[2]{ \tilde{\Gamma}^{#2}(\Tsc{b},Q_{#1}) }
+\newcommand{\ays}[2]{{\rm AY}^{#2}(\Tsc{q},Q_{#1})}
+%\newcommand{\asnew}[2]{{\rm AY}_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+%\newcommand{\fixo}[2]{{\rm FO}^{#2}(\Tsc{q},Q_{#1})}
+%\newcommand{\TT}[2]{W^{#2}(\Tsc{q},Q_{#1})}
+%\newcommand{\TTnew}[2]{W_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+%\newcommand{\TTa}[2]{W_{\rm a}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+%\newcommand{\TTb}[2]{\tilde{W}^{#2}(\Tsc{b},Q_{#1})}
+%\newcommand{\YY}[2]{Y^{#2}(\Tsc{q},Q_{#1})}
+%\newcommand{\YYnew}[2]{Y_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+%%%Leonard jan 2021%%%%%%
+
+%% Ch 9 (Jet Frag) macros
+\newcommand{\bef}{\begin{figure}[htb]\centering}
+\newcommand{\eef}{\end{figure}}
+\newcommand{\vc}[1]{\boldsymbol{#1}}
+\newcommand{\mcdot}{\!\cdot\!}
+
+
+
+
+%% Ch 10 (Subl. power) shortcuts
+%\newcommand{\img}{\mathrm{i}}
+\newcommand{\Ma}{M}
+\newcommand{\Mb}{M_h}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\Pa}{P_N}            % Incoming hadron
+\newcommand{\Pb}{P_h}            % Outgoing hadron
+\newcommand{\gtilde}[1]{\tilde{\widetilde{#1}}}
+\newcommand{\w}{\omega}
+% Define a superimposed int/sum
+\DeclareMathOperator*{\SumInt}{%
+\mathchoice%
+  {\ooalign{$\displaystyle\sum$\cr\hidewidth$\displaystyle\int$\hidewidth\cr}}
+  {\ooalign{\raisebox{.14\height}{\scalebox{.7}{$\textstyle\sum$}}\cr\hidewidth$\textstyle\int$\hidewidth\cr}}
+  {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+  {\ooalign{\raisebox{.2\height}{\scalebox{.6}{$\scriptstyle\sum$}}\cr$\scriptstyle\int$\cr}}
+}
+\newcommand{\na}{n_a}
+\newcommand{\nb}{n_b}
+
+
+\newcommand{\T}[1]{\boldsymbol{#1}_{\text{T}}}
+\newcommand{\Tsc}[1]{#1_{\text{T}}}
+\def\asy{\mathop{\text{asy}}}
+\newcommand\BIBjour[1]{\emph{#1}}
+\newcommand\BIBvol[1]{\textbf{#1}}
+\newcommand{\crd}{\color{red}}
+\definecolor{dpmagenta}{rgb}{0.8, 0.0, 0.8}
+\newcommand{\cdm}{\textcolor{dpmagenta}}
+\newcommand{\lgc}{\textcolor{blue}}
+\newcommand{\lgcc}{\textcolor{green}}
+\newcommand{\lgco}{\textcolor{orange}}
+\newcommand{\no}{\nonumber \\}
+\newcommand{\bmax}{b_{\rm max}}
+\newcommand{\bmin}{b_{\rm min}}
+\newcommand{\bi}{\begin{itemize}}
+\newcommand{\ei}{\end{itemize}}
+\newcommand{\ii}{\item}
+\newcommand{\gp}{\Gamma_{\uparrow/\, A}}
+\newcommand{\gm}{\Gamma_{\downarrow/\, A}}
+\newcommand{\tf}{\tilde{f}}
+\newcommand{\tF}{\tilde{F}}
+\newcommand{\tD}{\tilde{D}}
+\newcommand{\td}{\tilde{d}}
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\bss}{\odot}
+\newcommand{\bsc}{b_T}
+\newcommand\bstar{b_*}
+\newcommand\bstarsc{b_*}
+\newcommand\qstar{\Tsc{q}^*}
+\newcommand\bone{b_c}
+\newcommand\mubstar{\mu_{\bstarsc}}
+\newcommand\muQ{\mu_Q}
+\newcommand{\Qin}{Q_{\rm init}}
+\newcommand{\appor}[1]{{\rm T}_{\rm #1}}
+\newcommand\bstarstar{{b}_{**}}
+\newcommand\mub{\mu_b}
+\newcommand{\bT}{{{b}_T}}
+\newcommand{\cs}[2]{ \Gamma_{#2}(\Tsc{q},Q_{#1}) }
+\newcommand{\csb}[2]{ \tilde{\Gamma}^{#2}(\Tsc{b},Q_{#1}) }
+\newcommand{\asnew}[2]{{\rm AY}_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+\newcommand{\fixo}[2]{{\rm FO}^{#2}(\Tsc{q},Q_{#1})}
+\renewcommand{\T}[1]{\boldsymbol{#1}_{\text{T}}}
+\newcommand{\TT}[2]{W^{#2}(\Tsc{q},Q_{#1})}
+\newcommand{\TTnew}[2]{W_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+\newcommand{\TTa}[2]{W_{\rm a}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+\newcommand{\TTb}[2]{\tilde{W}^{#2}(\Tsc{b},Q_{#1})}
+\newcommand{\YY}[2]{Y^{#2}(\Tsc{q},Q_{#1})}
+\newcommand{\YYnew}[2]{Y_{\rm New}^{#2}(\Tsc{q},Q_{#1};\eta,C_5)}
+\newcommand{\mucirc}{\bar{\mu}}
+\newcommand{\mucircm}{\mu_c}
+\newcommand{\TTbst}[2]{\tilde{W}^{#2}(\bstar(\T{b}{}),Q_{#1},S)}
+\newcommand{\jbar}{\bar{\jmath}}
+\newcommand{\TTbtemp}[2]{\tilde{W}^{#2}(\T{b}{},Q_{#1},S)}
+\newcommand{\TTbsttemp}[2]{\tilde{W}^{#2}(\bstar(\T{b}{}),Q_{#1},S)}
+\newcommand{\TTbstmod}[2]{\tilde{W}^{#2}(\bstar^{\rm mod}(\T{b}{}),Q_{#1},S)}
+\newcommand{\TTbc}[2]{\tilde{W}^{#2}({\bm b}_{\rm c}(\T{b}{}),Q_{#1},S)}
+\newcommand{\TTbcns}[2]{\tilde{W}^{#2}({b}_{\rm c}(\Tsc{b}{}),Q_{#1})}
+\newcommand{\TTbcnsB}[2]{\tilde{W}^{#2}({b}_{\rm c}(\Tsc{B}{}),Q_{#1})}
+\newcommand{\TTbcnsmin}[2]{\tilde{W}^{#2}(\bmin',Q_{#1})}
+\newcommand{\TTbstc}[2]{\tilde{W}^{#2}(\bstar({\bm b}_{\rm c}(\T{b}{})),Q_{#1},S_A,S_B)}
+\newcommand{\arrowcom}[1]{\textcolor{red}{\textbf{$\Longrightarrow$ #1}} \\}
+\newcommand{\arrowcomtwo}[1]{\textcolor{blue}{ \textbf{$\Longrightarrow$ #1}} \\}
+\newcommand{\arrowcomthree}[1]{\textcolor{magenta}{ \textbf{$\Longrightarrow$ #1}} \\}
+\def\??#1{\mbox{}\\\arrowcom{#1}}
+\long\def\JC#1{{\color{brown} #1}}
+\long\def\TR#1{{\color{blue} #1}}
+\def\cc#1{\mbox{}\\\arrowcomthree{#1}}
+
+\newcommand{\zed}{\mathbb{Z}}
+\newcommand{\Del}{\bm{\nabla}}
+\newcommand{\plus}{\!+\!}
+\newcommand{\minus}{\!-\!}
+\DeclareMathOperator{\Imag}{Im}
+
+\def\T{_{_T}}
+\def\C{_{_C}}
+
+% Color commands currently used in twist-3 sections
+% \newcommand{\red}[1]{{\color{red}#1}}
+% \newcommand{\blue}[1]{{\color{blue}#1}}
+% Replaced by empty commands:
+\newcommand{\red}[1]{#1}
+\newcommand{\blue}[1]{#1}
+
+%\newcommand{\AP}[1]{\red{#1}}
+%\newcommand{\ak}[1]{\orange{#1}}
+%\newcommand{\ps}[1]{\blue{#1}}
+%\newcommand{\gs}[1]{{\color[rgb]{0.65,0,0.65}#1}}
+%\newcommand{\bp}[1]{{\color[rgb]{0,0.65,0.35}#1}}
+%\newcommand{\ms}[1]{\darkgreen{#1}}
+%\newcommand{\kt}[1]{{\color[rgb]{0.1,0.5,0}#1}}
+
+\newcommand{\ot}{\leftarrow}
+%\newcommand{\SB}[1]{{\bf SB:} {\color{magenta} #1}}
+
+\newcommand{\asym}[2]{{A_{#1}^{#2}}}
+\newcommand{\asympre}[2]{{A_{#1,\langle y\rangle}^{#2}}}
+
+\newcommand{\WWtype}{\ensuremath{\stackrel{\text{\scriptsize WW--type}}{\approx}}}
+
+\newcommand{\nnu}{\nonumber\\}
+\newcommand{\bea}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+%\newcommand{\td}{\tilde}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\ba}{\begin{eqnarray}}
+\newcommand{\ea}{\end{eqnarray}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\di}{ {\rm d} }
+\newcommand{\vmod}{ {v} }
+\newcommand{\with}[3]{{\Biggl|{\renewcommand*{\arraystretch}{0.8}
+	\begin{array}{l} 
+	\phantom{X}\\
+	\mbox{\scriptsize ${#1}$}\\
+	\mbox{\scriptsize ${#2}$}\\
+	\mbox{\scriptsize #3}\end{array}}}}
+
+
+\newcommand{\uncomment}[1]{{}}
+
+
+ %INT conventions:
+\newcommand{\vect}[1]{\ensuremath{{\bm{#1}}}}
+\def\bfbT{{\bm b}_T}
+\def\bfkperp{{\bm k}_T}
+\def\bfpperp{{\bm p}_T}
+\def\bfhp{\hat{\bm h}}
+\def\bfPhperp{{\bm P}_{hT}}
+\def\Phperp{P_{hT}}
+
+\def\kperp{k_T}
+\def\pperp{p_T}
+\def\avkperp{\la \kperp^2 \ra}
+\def\avpperp{\la \pperp^2 \ra}
+
+
+
+\newcommand{\mh}{M_h }
+
+% We reserve \hat\zeta for the Lorentz Invariant Lattice approach. 
+% Therefore the JMY \hat\zeta notation is given by:
+\newcommand{\hzeta}{{\tilde\zeta}}
+ 
+
+
+\def\bflperp{{\bm \ell}_\perp} 
+
+ % STANDARD DEFINITIONS
+ %INT conventions:
+\def\kTa{\bm k_{Ta}} 
+\def\kTb{\bm k_{Tb}}
+\def\kTh{\bm k_{Th}} 
+\def\vkTpi{\kTpi}
+\def\vkTN{\kTN}
+\def\vkTh{{\bm p}_{Th}}
+\def\kTpi{{\bm p}_{T\pi}}
+\def\kTN{{\bm p}_{Tp}}
+\def\qT{\bm q_T^{ } } 
+
+\def\hhat{\hat{\bm h}} 
+
+\def\avkTa{\la k_{Ta}^2 \ra}
+\def\avkTb{\la k_{Tb}^2 \ra}
+\def\avkTh{\la k_{Th}^2 \ra}
+\def\avkTpi{\la k_{T \pi}^2 \ra}
+\def\avkTN{\la k_{Tp}^2 \ra}
+\def\avqT{\la q_T^2 \ra}
+
+%\newcommand*{\FigPathLattice}{sec-latticeQCD/figs/}% 
+
+%\newcommand*{\FigPath}{./sec-phenomenology/figs}% 
+%\newcommand*{\jetFig}{./sec-jets/figs}
+
+\newcommand{\xbj}{\ensuremath{x}}%{\ensuremath{x_{\rm B}}}
+\newcommand{\zh}{\ensuremath{z_{h}}}%{\ensuremath{z_{\rm h}}}
+
+\def\bea#1\eea{\begin{align}#1\end{align}} 
+
+\def\avk{\langle k_\perp ^2\rangle}
+\def\avp{\langle p_\perp ^2\rangle}
+\def\avPT{\langle P_T^2\rangle}
+
+% shortcuts for matrix elements
+\newcommand{\mae}[3]{\langle#1\rvert#2\rvert#3\rangle}
+\newcommand{\Mae}[3]{\bigl\langle#1\bigr\rvert#2\bigr\rvert#3\bigr\rangle}
+\newcommand{\MAe}[3]{\Bigl\langle#1\Bigr\rvert#2\Bigr\rvert#3\Bigr\rangle}
+
+% Collinear Wilson line for FF (half staple)
+% - [first argument]: overall rescaling factor, defaults to 1
+% - second argument:  +1 or -1 to choose orientation of staple
+\newcommand\newhalfstaple[2][1]
+{
+ \begin{tikzpicture}[scale=#1]
+  \draw [line width=0.25mm] (0,0) -- (0.2,0) -- (0.2,#2*0.2);
+%  \draw [line width=0.25mm] (0.2,0) -- (0,0) -- (0,#2*0.2);
+ \end{tikzpicture}
+}
+
+% Shortcuts for standard geometries
+\newcommand\halfstaple[1][1] { \newhalfstaple[#1]{-1} }     % |_
+\newcommand\halfstapleu[1][1]{ \newhalfstaple[#1]{+1} }     % ;-
+
+% Soft function Wilson line
+% - [first argument]: overall rescaling factor, defaults to 1
+% - second argument:  +1 or -1 to choose orientation of staple
+\newcommand\newsoftstaple[2][1]
+{
+ \begin{tikzpicture}[scale=#1]
+  \coordinate (dx) at (#2*0.15, 0);
+  \coordinate (dy) at (0   , 0.1);
+  \coordinate (bT) at (0.  , 0.05);
+  \draw [line width=0.15mm] (0,0) -- ($(dx) + (dy)$) -- ($2*(dy)$) -- ($2*(dy)+(bT)$) -- ($(dx) + (dy) + (bT)$) -- ($(bT)$) -- (0,0);
+  \draw [line width=0.12mm] (0,0) -- (0, -0.0055);
+ \end{tikzpicture}
+}
+
+% Shortcuts for standard geometries
+\newcommand\leftsoftstaple[1][1] { \newsoftstaple[#1]{-1} }     % Soft staple point to the left
+\newcommand\rightsoftstaple[1][1]{ \newsoftstaple[#1]{+1} }     % Soft staple point to the right
+\newcommand\softstaple[1][1]     { \rightsoftstaple[#1]   }     % Old definition of \softstaple, still in used
+
+% Adjoint Wilson line in a nice font
+\newcommand{\cS}{\mathscr{S}}
+\newcommand{\cW}{\mathscr{W}}
+
+% More Editing Macros [Please pick a new color when adding yourself here]
+
+% commands for pure additions:
+% eg. of use:  \iain{text I want to add}
+
+%\newcommand{\will}[1]{{\color{red}\textbf{WD:} #1}} 
+%\newcommand{\iain}[1]{{\color{magenta}\textbf{IS:} #1}}
+%\newcommand{\alexei}[1]{{\color{cyan}\textbf{AP:} #1}}
+%\newcommand{\leonard}[1]{{\color{red}\textbf{LG:} #1}}
+%\newcommand{\leonardb}[1]{{\color{black}\textbf{LG:} #1}}
+%\newcommand{\tom}[1]{{\color{blue}\textbf{TM:} #1}}
+%\newcommand{\clee}[1]{{\color{Salmon}\textbf{CL:} #1}}
+%\newcommand{\markus}[1]{{\color{ForestGreen}\textbf{ME:} #1}}
+%\newcommand{\peterNO}[1]{{\color[rgb]{0.66,0.33,0.11} #1}}
+%\newcommand{\peterPS}[1]{{\color[rgb]{0.66,0.33,0.11}\textbf{PS:} #1}}
+%\newcommand{\john}[1]{{\color{purple}\textbf{JN:} #1}} 
+%\newcommand{\pitonyak}[1]{{\color{cyan}\textbf{DP:} #1}}
+%\newcommand{\ivan}[1]{{\color{blue}\textbf{IV:} #1}}
+%\newcommand{\jq}[1]{{\color{blue}\textbf{JQ:} #1}}
+%\newcommand{\andreas}[1]{\textcolor{ForestGreen}{\textbf{AM:} #1}}
+%\newcommand{\yong}[1]{{\color{Magenta}\textbf{YZ: #1}}}
+
+% commands for striking out old text and replacing it
+%eg. of use:  \iains{text to remove}{text to add}
+% also can be used for pure deletions in form \iains{text to be removed}{}
+
+%\newcommand{\wills}[2]{\textcolor{red}{\sout{#1}\textbf{WD:} #2}}
+%\newcommand{\iains}[2]{\textcolor{magenta}{\sout{#1}\textbf{IS:} #2}}
+%\newcommand{\toms}[2]{\textcolor{blue}{\sout{#1}\textbf{TM:} #2}}
+%\newcommand{\johns}[2]{\textcolor{purple}{\sout{#1}\textbf{JN:} #2}}
+%\newcommand{\leonards}[2]{\textcolor{red}{\sout{#1}\textbf{LG:} #2}}
+%\newcommand{\ivans}[2]{\textcolor{blue}{\sout{#1}\textbf{IV:} #2}}
+%\newcommand{\mc}[1]{{\color{magenta}\textbf{MC: #1}}} 
+%\newcommand{\andreass}[2]{\textcolor{ForestGreen}{\sout{#1}\textbf{AM:} #2}}
+%\newcommand{\pitonyaks}[2]{\textcolor{cyan}{\sout{#1}\textbf{DP:} #2}}
+%\newcommand{\spf}[1]{{\color{orange}\textbf{SF:} #1}}
+%\newcommand{\at}[1]{{\color{MidnightBlue}\textbf{AT: #1}}}
+%\newcommand{\ats}[2]{\textcolor{MidnightBlue}{\sout{#1}\textbf{AT:} #2}}
+%\newcommand{\jqs}[2]{\textcolor{blue}{\sout{#1}\textbf{JQ:} #2}}
+%\newcommand{\peters}[2]{{{\color[rgb]{0.4,0.15,0.1} \textbf{ PS:} \sout{#1}}{\color[rgb]{0.66,0.33,0.11} #2}}}
+
+\newcommand{\sub}[1]{ \begin{subequations} #1 \end{subequations} }

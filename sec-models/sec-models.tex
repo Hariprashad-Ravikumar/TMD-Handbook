@@ -1,0 +1,2086 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\section{Models}
+\label{sec:models}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Why Models?}
+\label{Sec:models-why}
+
+In order to describe the structure of hadrons, it is
+necessary to solve QCD in the nonperturbative regime.
+The state-of-the-art
+first-principle tool for that is LQCD where impressive 
+progress has been made, see Sec.~\ref{sec:lattice}.
+Models are not in competition with lattice studies but provide 
+important complementary tools,
+and are used in two conceptually different ways. 
+
+(i) The first is expository. If there is a point that needs to 
+be made that is independent of the details of the theory, then using a 
+"toy model" can be effective to circumvent technical details of the full
+theory, and elucidate the underlying physics. Here one often is happy
+with a "proof-of-principle demonstration" and is not concerned how
+realistic the used model is, as long as the model shares with QCD 
+the essential features for the considered aspect.
+
+(ii) The second is descriptive. Here the goal is to "approximate QCD" 
+and determine, e.g., the nonperturbative properties of TMD functions 
+as reliably as possible, e.g, in order to produce estimates for cross
+sections. For that it is important to understand the range of 
+applicability and the limitations of the used models. % which can be in practice a difficult task.
+
+Regarding (i), it is worth recalling that model calculations 
+have made a number of important contributions to the understanding of 
+TMD physics. To name a few examples, let us mention the one-loop model 
+calculation in a spectator model with an abelian gauge field 
+\cite{Brodsky:2002cx} which paved the way towards the understanding 
+of T-odd TMDs in QCD \cite{Collins:2002kn} and is reviewed in 
+Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt}. 
+Similarly, model studies of the fragmentation process
+\cite{Metz:2002iz} provided a basis for the understanding of the
+universality of TMD fragmentation functions \cite{Collins:2004nx}
+which is reviewed in Sec.~\ref{Sec:model-universality-FFs}.
+As a last example, let us mention that calculations in quark-target 
+models \cite{Kundu:2001pk} helped to establish that in QCD no 
+relations exist between different TMD functions
+\cite{Goeke:2003az,Meissner:2009ww} which will be 
+reviewed in Sec.~\ref{Sec:models-qLIRs}.
+
+Regarding (ii), 
+let us highlight the many important
+practical applications of models which range from  
+predictions of new observables, to projections for future 
+experiments, to guiding educated Ans\"atze for TMD fits, 
+to building Monte Carlo event generators \cite{Avakian:2015vha}.
+When phenomenological extractions of TMD functions are available, 
+models allow us to train our physical intuition and interpret the 
+results. If it is possible to explain a certain observation in a
+model, this can shed valuable light on the underlying physics
+because in models one can focus on specific aspects of hadronic 
+physics and determine in simplified theoretical frameworks the 
+roles these aspects play for a given process or partonic property.
+
+Progress in TMD physics arises from combined efforts in experiment,
+perturbative QCD, lattice QCD and phenomenology, and the work in
+models contributes its share to this.
+
+
+\subsection{The Brodsky-Hwang-Schmidt Calculation of a Transverse SSA}
+\label{Subsec-models:review-Brodsky-Hwang-Schmidt}
+\index{model!spectator model}
+\index{Sivers function $f_{1T}^{\perp}$!model calculations}
+
+In this section, we present a brief discussion of the model calculation by Brodsky, Hwang and Schmidt (BHS)~\cite{Brodsky:2002cx} of a transverse SSA, which played an
+essential role in our understanding of T-odd TMD PDFs and as such had a significant influence on the TMD field. 
+(See also the related discussions in Sec.~\ref{sec:beyondparton} and Sec.~\ref{sec:universality}.)
+Specifically, the process
+\begin{equation} 
+\gamma^{\ast}(q) + p(P,S_T) \to q(p) + s(p_s)
+\label{e:BHS_process}
+\end{equation}
+was considered, that is, a virtual photon hits a proton producing a quark ($q$) and a spectator ($s$).
+This reaction was studied in a simple scalar diquark spectator model which, in particular, is characterized by a point-like proton-quark-diquark interaction.
+The lowest-order diagram of the process is displayed in Fig.~\ref{f:BHS}(a).
+The process in~(\ref{e:BHS_process}) can be viewed as a subprocess of SIDIS.
+Of course, in the real world, the final-state quark will hadronize, where one may consider either semi-inclusive hadron or jet production.
+However, extending the model to include the hadronization of the quark would not affect the main conclusion of the calculation in Ref.~\cite{Brodsky:2002cx}, namely, that for the reaction in~(\ref{e:BHS_process}) there is a nonzero SSA for a transversely polarized proton.
+While it had been known since the 1960s that for processes like the one in~(\ref{e:BHS_process}) one can have nonzero transverse SSAs~\cite{Barut:1960zz}, the significance of this result for semi-inclusive reactions had not been realized before the BHS paper and a follow-up work by Collins~\cite{Collins:2002kn}.
+
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=12.0cm]{sec-models/figs/fig_BHS_model.pdf} 
+\end{center}
+\vspace{-0.4cm}
+\caption{Tree-level (left panel) and specific one-loop contribution (right panel) to the process in~(\ref{e:BHS_process}). 
+The spectator is indicated by a dashed line. 
+The red line in diagram (b) is the possible on-shell cut, which is essential for generating a transverse SSA. 
+The interaction between the struck quark and the spectator is modeled through the exchange of a single (Abelian) gauge boson.
+In the model of Ref.~\cite{Brodsky:2002cx} the proton carries no electric charge, while the quark charge is $e_1$ and the spectator charge $-e_1$.
+} 
+\label{f:BHS}
+\end{figure}
+
+
+For definiteness, we consider the Breit frame of the virtual photon, with the photon moving along the negative $z$-direction.
+The proton has the large plus momentum $Q / \sqrt{2} x$, where $x = x_{\rm Bj} + {\cal O}(1/Q^2)$.
+The quark carries the large minus momentum $p^- \approx q^-$ and a small transverse momentum $\pt$.
+These requirements specify the kinematics according to 
+\begin{eqnarray} 
+& & q = \bigg( - \frac{Q}{\sqrt{2}}, \, \frac{Q}{\sqrt{2}}, \, \mathbf{0}_T \bigg) , \qquad
+    P = \bigg( \frac{Q}{\sqrt{2} \, x}, \, \frac{xM^2}{\sqrt{2} \, Q}, \, \mathbf{0}_T \bigg) ,
+\label{e:BHS_kin} \\
+& & p = \bigg( \frac{p_T^2 + m_q^2}{\sqrt{2} \, Q}, \, \frac{Q}{\sqrt{2}}, \ \pt \bigg) , \qquad
+    p_s = \bigg( \frac{Q (1-x)}{\sqrt{2} \, x}, \, 
+                 \frac{x (p_T^2 + m_s^2)}{\sqrt{2} \, Q (1-x)}, \, - \pt \bigg) .
+\nonumber
+\end{eqnarray}
+The expressions for $q$ and $P$ are exact, while for $p$ and $p_s$ just the leading terms are listed. 
+The lowest-order diagram in Fig.~\ref{f:BHS}(a) alone leads to a vanishing transverse SSA, since this diagram does not have an imaginary part which is a necessary condition for such a spin observable.
+However, a nonzero transverse SSA can be obtained through the interference of the diagrams in Fig.~\ref{f:BHS}(a) and Fig.~\ref{f:BHS}(b), with the latter providing the required imaginary part.
+Averaging over the transverse photon polarizations, summing over the polarizations of the final-state quark and taking a transverse target SSA (with polarization of the proton in the $y$-direction) one finds~\cite{Brodsky:2002cx} 
+\begin{equation} 
+A_{UT,y} = \frac{(e_1)^2}{8 \pi} \, 
+            \frac{2 (Mx + m_q) \, p_T^{x}}
+            {(Mx + m_q)^2 + p_T^2} \,
+            \frac{p_T^2 + \tilde{M}^2}{p_T^2} \,
+            \ln \frac{p_T^2 + \tilde{M}^2}{\tilde{M}^2} \,,
+\label{e:BHS_SSA}
+\end{equation}
+with $\tilde{M}^2 = x (1 - x) \big( - M^2 + m_q^2 / x + m_s^2 / (1 - x) \big).$\footnote{The overall sign of the transverse SSA reported in Ref.~\cite{Brodsky:2002cx} was incorrect as pointed out in Ref.~\cite{Burkardt:2003je}.}
+The asymmetry vanishes if the transverse momentum of the quark vanishes.
+We emphasize that $A_{UT}$ would be zero if there was no interaction between the struck quark and the spectator particle.
+Initially, $A_{UT}$ in~(\ref{e:BHS_SSA}) was considered a new leading-twist effect which shows up in the TMD regime of semi-inclusive DIS and which may not even be factorizable~\cite{Brodsky:2002cx}.
+Soon afterwards, however, the non-vanishing asymmetry was shown to be neither a new effect nor in contradiction with QCD factorization~\cite{Collins:2002kn}.
+It rather can be understood as a model calculation for the T-odd Sivers function~\cite{Sivers:1989cc, Sivers:1990fh}, if the gauge link is included in its definition~\cite{Collins:2002kn}.
+Therefore, in Ref.~\cite{Brodsky:2002cx} it was actually demonstrated for the first time explicitly that T-odd parton distributions can be nonzero.
+A calculation of the Drell-Yan counterpart of 
+the transverse SSA in Eq.~(\ref{e:BHS_SSA}) 
+showed that this quantity reverses its sign~\cite{Brodsky:2013oya},\footnote{The same conclusion 
+    was reached in an earlier work~\cite{Brodsky:2002rv},
+    but the way the result was obtained could not be
+    justified~\cite{Brodsky:2013oya}.}
+in full agreement with the interpretation of the SSA as 
+a model for the Sivers function and the model-independent
+prediction of the relative sign of the Sivers function
+between SIDIS and Drell-Yan~\cite{Collins:2002kn}.
+For more discussion of the sign reversal of T-odd TMD PDFs we refer to Secs.~\ref{sec:beyondparton}, \ref{sec:universality} and \ref{sec:leadingTMDPDF}.
+
+
+
+
+
+\subsection{Limits in QCD}
+\label{Sec:models-limits-in-QCD}
+
+This section discusses limits in QCD which can be
+understood as specific models providing guidelines for 
+the understanding of the nonperturbative properties of 
+TMD PDFs. 
+
+\index{parton model}
+\subsubsection{The parton model}
+\label{Sec:parton-model-general}
+
+Based on Feynman's intuitive ideas \cite{Feynman:1969ej}, 
+the parton model played an important role in establishing 
+QCD as the theory of strong interactions
+\cite{Gross:1973id,Politzer:1973fx}.
+The formal connection of the parton model to QCD was
+elucidated in \cite{Ellis:1978ty}. In many situations,
+the parton model can be considered the "zeroth order
+approximation" to QCD although this can not be understood as a rigorous limit. Nevertheless, 
+owing to the asymptotic freedom of QCD, it is not 
+surprising to obtain in this way useful (zeroth order) 
+descriptions of cross sections
+of many high-energy processes. The calculations of TMD
+processes in such parton model frameworks are often a 
+good first starting point for phenomenology, see the 
+historical remarks in Secs.~\ref{sec:naivedef} and
+\ref{sec:phenoTMDs_intro}. 
+
+One such approach is the generalized parton model of
+Refs.~\cite{Anselmino:2005sh,Anselmino:2011ch}, where, 
+assuming factorization, various processes were studied 
+at tree-level taking into account the 
+transverse motions of partons in the initial hadrons
+and/or of hadrons originating from a fragmenting parton. 
+Making use of the helicity formalism, the cross sections
+for the partonic subprocesses were computed at LO with 
+exact (non-collinear) kinematics. This introduces phases 
+in the expressions of the helicity amplitudes describing
+a process which may lead to cancellations not present
+when the kinematics in the partonic subprocess is 
+strictly collinear. The purpose of the generalized parton model was not to compute or predict TMD PDFs
+which were determined by fits to the data.
+Rather the approach was of value for the phenomenological
+exploration of TMD processes at early stages when, e.g., 
+the exact TMD PDF definitions were not yet known. 
+A systematic development of parton model concepts is 
+the covariant parton model, Sec.~\ref{Sec:parton-model}.
+
+\FloatBarrier
+\subsubsection[  
+The large-\texorpdfstring{$N_c$}{Nc} limit]{\boldmath The large-$N_c$ limit}
+\FloatBarrier
+\label{subsubsec:largeNc}
+\index{large-$N_c$ limit}
+
+
+\begin{table}[b!]
+\renewcommand{\arraystretch}{1.4}
+\begin{center}
+\begin{tabular}{c|cccccccc}
+TMD PDF & $f_1^q$ & $g_1^q$ & $h_1^q$ & $f_{1T}^{q\perp}$ & $g_{1T}^{\perp q}$ & 
+          $h_{1L}^{\perp q}$ & $h_{1}^{\perp q}$ & $h_{1T}^{\perp q}$ \cr 
+          \hline
+$u+d$ & $N_c^2$ & $N_c$ & $N_c$ & $N_c^2$ & $N_c^2$ & $N_c^2$ & $N_c^3$ & $N_c^3$
+        \cr
+$u-d$ & $N_c$ & $N_c^2$ & $N_c^2$ & $N_c^3$ & $N_c^3$ & $N_c^3$ & $N_c^2$ & $N_c^4$
+\end{tabular}
+\vspace{-4mm}
+\end{center}
+\caption{\label{Tab:large-Nc} The large-$N_c$ behavior of the $u\pm d$ 
+  flavor combinations of the nucleon TMD PDFs \cite{Pobylitsa:2003ty}.}
+\end{table}
+
+
+The limit $N_c\to\infty$ is a powerful theoretical tool \cite{tHooft:1973alw}.
+In this limit, baryons are described as classical solitons of 
+mesonic fields \cite{Witten:1979kh,Witten:1983tx} and their masses grow 
+as $M\sim N_c$. While its exact solution in QCD is unknown in 3D, 
+the symmetries of this large-$N_c$ soliton field are known.  
+This information is sufficient \cite{Pobylitsa:2000tt} to derive 
+relations for the flavor dependence of TMDs \cite{Pobylitsa:2003ty}.  
+In the situation that $xN_c$ and $k_T$ are kept fixed as $N_c$ grows,
+the results are summarized in Table~\ref{Tab:large-Nc}.
+Analogous relations hold for antiquarks. 
+
+In unpolarized (polarized) TMD PDFs, the $u+d$ ($u-d$) flavor combinations 
+are leading in the large-$N_c$ expansion. Notice that TMD PDFs with a
+$\perp$-label appear with 1 or 2 powers of $k_T/M$ in the quark 
+correlator, see Eq.~(\ref{eq:tmd_decomposition}).
+Due to $M\sim N_c$ this enhances the large-$N_c$ counting 
+of the corresponding TMD PDFs in Table~\ref{Tab:large-Nc}. 
+Observables defined as ratios, 
+like spin or azimuthal asymmetries, are generically of order $N_c^0$. 
+This is in particular the case for all proton or neutron asymmetries. 
+In the case of the isoscalar deuteron target, however, all spin asymmetries 
+are of order $1/N_c$. Even though in nature the number of colors is $N_c=3$,
+this suppression is seen in experiment, where deuteron spin asymmetries are
+observed to be systematically smaller than proton (or neutron)
+spin asymmetries, see Chapter~\ref{sec:phenoTMDs}.
+
+Let us discuss the prediction  
+$|(f_{1T}^{\perp u}-f_{1T}^{\perp d})(x,k_T)| \sim N_c^3 \gg
+|(f_{1T}^{\perp u}+f_{1T}^{\perp d})(x,k_T)| \sim N_c^2$
+from Table~\ref{Tab:large-Nc} as an example. Remarkably,
+in the first extraction of the Sivers function from SIDIS data, where
+the Sivers effect was clearly seen but the error bars still sizable,
+this prediction was implemented as a theoretical constraint 
+$f_{1T}^{\perp u}(x,k_T) = -f_{1T}^{\perp d}(x,k_T)$
+\index{Sivers function $f_{1T}^{\perp}$!model calculations}
+neglecting
+$1/N_c$-corrections and gave a very good description of 
+the data \cite{Efremov:2004tp}. 
+The latest extractions of the Sivers function based on the more 
+precise data support this prediction from \cite{Pobylitsa:2003ty},
+see Sec.~\ref{sec:Sivers_SIDIS}. 
+
+The large-$N_c$ scaling of gluon distribution functions was also
+discussed in Ref.~\cite{Efremov:2000ar}. For instance, it was shown that 
+$f_{1T}^{\perp g}(x,k_T)\sim N_c^2$ is suppressed with respect 
+to quark Sivers functions \cite{Efremov:2004tp}, as 
+independently concluded in \cite{Brodsky:2006ha} and  
+supported by phenomenology \cite{Anselmino:2006yq}.
+
+
+\subsubsection{Non-relativistic limit}
+\index{model!non-relativistic quark model}
+
+Heisenberg's uncertainty principle implies that the constituents 
+of a quantum system move. In systems of the size 
+of ${\cal O}(1\,\mbox{\AA})$ the motion is non-relativistic
+to a good approximation.
+It is instructive to compute the "velocity" and "radius" of a 
+"classical circular orbit" of an electron in Bohr's semi-classical 
+model of hydrogen atom: 
+the "radius" and "velocity" in the $n^{\rm th}$ orbit are 
+$r_n = \frac1\alpha\,\lambda_e\,n^2$ and $v_n = \alpha\,c\,\frac1n$
+where $\lambda_e = \hbar/(m_e c)$ is the Compton wavelength of the
+electron ($m_e$ is strictly speaking the reduced mass). 
+While not valid in a quantum treatment, such "semi-classical"
+considerations correctly explain why atoms are relatively large 
+and why they can be treated in non-relativistic quantum mechanics: 
+namely because the electromagnetic interaction 
+is relatively weak with $\alpha \simeq \frac1{137}$. 
+In QCD, for hadrons made of light quarks, like nucleons, 
+one deals with $\alpha_s(1\,{\rm GeV})={\cal O}(1)$
+and a non-relativistic treatment is unjustified.
+
+\index{transversity!models}
+One may nevertheless ask the question: how would parton
+distributions look like in a nucleon if the system could be
+treated in a non-relativistic way? Investigating such questions
+can give us valuable intuition. For instance, one
+non-relativistic prediction which gained a lot of popularity,
+is that transversity and helicity PDFs become equal in the
+non-relativistic limit, 
+\be\label{Eq:g1-h1-non-rel-limit}
+    \lim\limits_{\rm non\!-\!rel} h_1^q(x)=
+    \lim\limits_{\rm non\!-\!rel} g_1^q(x)\,.
+\ee
+This conclusion was derived in Ref.~\cite{Jaffe:1991ra}
+within the bag model (to be discussed below) and has
+been used to predict observables involving $h_1^q(x)$
+until the first data on this PDF became available, see, e.g., 
+the review article \cite{Barone:2001sp} and references therein.
+
+One can introduce a non-relativistic limit for TMD PDFs by 
+working in the constituent quark model limit where quark momenta
+$|\mathbf{k}|\ll m_q$ become small, the nucleon size grows, 
+and the constituent quark mass determines the nucleon 
+mass as $M\to N_c m_q$ in the limit.
+Introducing the SU(4) spin-flavor symmetry factors
+$N_u=\frac12(N_c+1)$, $N_d=\frac12(N_c-1)$, 
+$P_u=\frac16(N_c+5)$, $P_d=\frac16(1-N_c)$ for general 
+$N_c$ \cite{Karl:1984cz}, the non-relativistic limit for
+the T-even proton TMD PDFs is given by \cite{Efremov:2009ze}
+\begin{align}
+    \lim\limits_{\rm non\!-\!rel} f_1^q(x,k_T)&=
+    N_q\,\delta\biggl(x-\frac{1}{N_c}\biggr)\,\delta{ }^{(2)}(\kt), 
+    &\quad
+    \lim\limits_{\rm non\!-\!rel}g_{1T}^{\perp q}(x,k_T)&=
+    P_q\,N_c\delta\biggl(x-\frac{1}{N_c}\biggr)\,\delta{ }^{(2)}(\kt),
+    \nonumber\\
+    \lim\limits_{\rm non\!-\!rel} g_1^q(x,k_T)&=
+    P_q\,\delta\biggl(x-\frac{1}{N_c}\biggr)\,\delta{ }^{(2)}(\kt), 
+    &\quad
+    \lim\limits_{\rm non\!-\!rel}h_{1L}^{\perp q}(x,k_T)&=
+    -\,P_q\,N_c\delta\biggl(x-\frac{1}{N_c}\biggr)\,\delta{ }^{(2)}(\kt),
+    \nonumber\\
+    \lim\limits_{\rm non\!-\!rel} h_1^q(x,k_T)&=
+    P_q\,\delta\biggl(x-\frac{1}{N_c}\biggr)\,\delta{ }^{(2)}(\kt), 
+    &\quad
+    \lim\limits_{\rm non\!-\!rel}h_{1T}^{\perp q}(x,k_T)&=
+    -\,P_q\,\frac{N_c^2}{2}\delta\biggl(x-\frac{1}{N_c}\biggr)\,
+    \delta{ }^{(2)}(\kt)
+    \label{Eq:non-rel-lim}
+\end{align}
+If the system is not strictly non-relativistic, the motion 
+of the quarks "smears out" the $\delta$-functions. 
+Imagining the transverse motion of quarks to be due to random 
+motion in the transverse plane, one might be tempted to 
+"smear out" the $\delta{ }^{(2)}(\kt)$ in terms of Gaussians. 
+While this does not prove anything, it makes the success 
+of the Gaussian Ansatz to some extent plausible.
+In practical calculations in non-relativistic models  
+the "smearing" of the $\delta$-functions in $x$ and $\kt$ 
+is considerable, and we will comment on this below in 
+Sec.~\ref{Sec:models-T-odd-1-gluon-exchange}.
+
+
+\subsection{Modelling of T-even TMD PDFs}
+\label{Sec:models-T-even-quark-TMDs}
+
+T-even TMD PDFs do not require explicit gauge field degrees
+of freedom in order to be modelled. In this section we will 
+review several such models. 
+
+\subsubsection{Covariant parton model}
+\label{Sec:parton-model}
+\index{model!covariant parton model}
+
+A consequent exploration of the parton model approach 
+discussed in Sec.~\ref{Sec:parton-model-general} leads to the
+covariant parton model. In this model, one assumes that
+the QCD coupling constant $g(\mu)=0$ at any scale $\mu$. 
+As a consequence, the partons are non-interacting and 
+on-shell making the parton picture, within this model, 
+valid not only in the infinite-momentum frame but in 
+any frame. 
+This is the essence of the covariant 
+parton model~\cite{Zavada:1996kp,Efremov:2009ze,Zavada:2009ska,Efremov:2010mt,Efremov:2010cy,Bastami:2020rxn,Aslan:2022wqc,Aslan:2022kmd}. 
+
+In this model, due to the absence of explicit gauge degrees of freedom, the Wilson-lines are replaced by unit matrices in color space, and T-odd TMD PDFs vanish. 
+The quark correlator entering the definition of TMDs is largely simplified and given, in momentum space, by \cite{Bastami:2020rxn}
+\be\label{eq:CPM2}
+        \Phi^q(k,P,S) =
+        M \, \Theta(k^0)\,\delta(k^2 - m^2)\;
+        (\slashed{k}+m)\,
+        \bigl(\mathcal{G}^q(P\cdot k)
+        +\mathcal{H}^q(P\cdot k)\,\gamma^5\slashed{\omega}\bigr) \,. \;
+\ee
+Here the notation for the unintegrated quark correlator follows
+Refs.~\cite{Tangerman:1994eh,Boer:1997nt} and is such that from
+$\frac12\,\iint dk^+ dk^- \delta(k^+-xP^+)\,
+{\rm tr}\,\Gamma\Phi^q(k,P,S)$ with
+$\Gamma= \gamma^+,\,\gamma^+\gamma_5,\,i\sigma^{\alpha+}\gamma_5$, 
+one recovers the expressions on the right-hand sides of
+Eq.~(\ref{eq:tmd_decomposition}). 
+In Eq.~(\ref{eq:CPM2}), $P$ and $S$ denote the nucleon
+momentum and polarization vector,  
+$k$ is the quark momentum with the onshellness of the quarks 
+implemented by $\Theta(k^0) \delta(k^2-m^2)$, and 
+$\slashed{\omega}=\gamma^\mu\omega_\mu$
+with the quark polarization vector
+$\omega^\mu$ satisfying $\omega\cdot k = 0$, $\omega^2=-1$ and given by
+\be\label{eq:omega}
+	\omega^\mu = S^\mu- \frac{M}{m} \, \frac{k \cdot S}{k \cdot P + m M} 
+        \, k^\mu - \frac{k \cdot S}{k \cdot P + m M} \, P^\mu \,.
+\ee
+The nucleon structure is described in terms of two covariant 
+functions of $P\cdot k$:~$\mathcal{G}^q(P\cdot k)$ describes the momentum distribution 
+of unpolarized quarks of flavor $q=u,\,d,\,\dots$ inside the nucleon, and
+$\mathcal{H}^q(P\cdot k)$ describes the distribution of polarized
+quarks.
+As a result all TMD PDFs are determined in terms of these two functions
+\cite{Efremov:2009ze,Efremov:2010mt,Bastami:2020rxn,Aslan:2022wqc,Aslan:2022kmd}.
+
+In the nucleon rest frame, $P\cdot k = M\,(\mathbf{k}^2+m^2)^{1/2}$ and the 
+3D spherical symmetry becomes apparent which connects longitudinal and 
+transverse quark momenta. As a consequence, in this model it is possible
+to unambiguously predict TMD PDFs from collinear PDFs \cite{Efremov:2010mt}
+which gives predictive power to the approach. The model automatically satisfies 
+the Callan-Gross relation between the unpolarized DIS structure functions,
+and the Wandzura-Wilczek approximation for the twist-3 collinear PDF
+$g_T^a(x)$ becomes exact, namely $g_T^a(x) = \int_x^1 \frac{dy}{y}\,g_1^a(y)$ 
+(more on subleading twist in Ch.~\ref{sec:twist3}).
+The Wandzura-Wilczek approximation for $g_T^a(x)$ is supported by 
+data with a good accuracy, see e.g.\ Ref.~\cite{Accardi:2009au} 
+for a brief review.
+This provides phenomenological support for the covariant parton 
+model. The model can also describe qualitatively the Cahn effect
+\cite{Zavada:2009ska}, although one of its limitations is that the
+restriction to onshellness implies unrealistically small transverse
+parton momenta \cite{Zavada:2009ska}. 
+
+\index{worm-gear functions!models|(}
+The covariant parton model relates the transverse moments of the 
+Kotzinian-Mulders worm-gear functions to the helicity and 
+transversity PDFs as follows \cite{Efremov:2009ze}
+\begin{subequations}\ba
+   	g_{1T}^{\perp(1)a}(x) &=& 
+        \phantom{-} x\,\int_x^1\frac{d y}{y\;}\,g_1^a(y) \;,
+	\label{Eq:WW-approx-g1T}\\
+    	h_{1L}^{\perp(1)a}(x)&=& -
+	x^2\!\int_x^1\frac{d y}{y^2\;}\,h_1^a(y)\;,
+	\label{Eq:WW-approx-h1L}
+\ea\end{subequations}
+where current quark mass terms are neglected. In QCD these relations 
+are spoiled by the appearance of matrix elements of quark-gluon operators.
+\index{Wandzura-Wilczek (type) approximation}
+Assuming these contributions to be small constitutes the WW-type 
+approximation for TMD PDFs. (It is called WW-type approximation to be
+distinguished from the WW approximation for collinear PDFs because 
+different quark-gluon operators are neglected in both cases.) 
+Based on the positive experience with WW approximation for $g_T^a(x)$, 
+one may hope that the approximations 
+(\ref{Eq:WW-approx-g1T},~\ref{Eq:WW-approx-h1L}) are useful
+for the Kotzinian-Mulders worm-gear functions, 
+though this remains to be tested by data.
+Presently, little is known about these functions and the WW-type
+approximations (\ref{Eq:WW-approx-g1T},~\ref{Eq:WW-approx-h1L}) 
+have been explored for phenomenological applications
+\cite{Kotzinian:2006dw,Avakian:2007mv,Bastami:2018xqd},
+cf.\ Sec.~\ref{sec:phenomelology-other}. 
+We stress that in the covariant parton model, the WW-type 
+approximations are exact.\index{worm-gear functions!models|)}
+
+For other studies of transverse parton momentum effects 
+in similar parton model frameworks we refer to Refs.~\cite{Jackson:1989ph,Roberts:1996ub,
+Bourrely:2005tp,Bourrely:2010ng,DAlesio:2009cps,Mirjalili:2022cal}.
+Parton model applications addressing target mass
+corrections or gluon polarization effects were reported in 
+Refs.~\cite{Blumlein:1996tp,Blumlein:1996vs,Soffer:1997zy,Blumlein:1998nv}.
+The free-quark ensemble model of Ref.~\cite{Tangerman:1994eh}
+is another implementation of the parton model concept. 
+
+
+
+\subsubsection{Bag model}
+
+\index{model!bag model}
+
+This model was introduced in the early 1970s and continues to be useful. 
+In its simplest version, 
+non-interacting quarks are confined inside a spherical cavity with radius 
+$R$ due to boundary conditions which ``simulate'' confinement. 
+The nucleon is modelled by placing $N_c$ quarks in the ground state wave 
+function which has positive parity and is given for massless quarks in 
+momentum space by
+\begin{equation}
+    \Phi_{m}(\mathbf{k})=i\sqrt{4\pi}N R^3
+    \left(\begin{array}{r} t_0(k)\chi_m\\
+    { }\bm{\sigma}\cdot\hat{\mathbf{k}} \;t_1(k)\chi_m
+    \end{array} \right ) \ , 
+    \quad N=\frac{\omega^{3/2}}{(2R^3(\omega-1)\sin^2\omega)^{1/2}},
+    \quad \hat{\mathbf{k}} = \mathbf{k}/k, \quad
+    \quad k=|\mathbf{k}|.
+    \label{Eq:wf-bag-model}
+    \end{equation}
+The $t_i(k)$ are defined as 
+$t_i(k)=\int_0^1 u^2 du j_i(ukR)j_i(u\omega)$
+in terms of spherical Bessel functions, 
+$\bm{\sigma}$ denotes the Pauli matrices, $\chi_m$ the Pauli spinor,
+$\omega\approx 2.04$ is the lowest solution of the transcendental
+bag equation $\omega_i = (1-\omega_i) \tan\omega_i$.
+The bag model wave function in Eq.~(\ref{Eq:wf-bag-model}) contains an 
+$S$-wave (upper) component with orbital angular momentum $L=0$ 
+accompanied by $t_0$, and a 
+$P$-wave (lower) component with orbital angular momentum $L=1$, 
+accompanied by $t_1$.
+The results for the T-even leading TMD PDFs are given by
+\cite{Avakian:2008dz,Avakian:2010br}
+\begin{align}
+   f_1^q(x,k_T) &= N_q  A[t_0^2+2\widehat{k}_z\,t_0t_1+t_1^2],             
+               &\quad
+   g_{1T}^{\perp q}(x,k_T) &= P_q\,A[\phantom{-}2\widehat{M}
+    (t_0t_1+\widehat{k}_z\,t_1^2)] \nonumber\\
+   g_1^q(x,k_T) &= P_q\,A[t_0^2+2\widehat{k}_z\,t_0t_1
+                    +(2\widehat{k}_z^2-1)\,t_1^2],
+               &\quad
+      h_{1L}^{\perp q}(x,k_T) &= P_q\,A[-2\widehat{M}_N
+    (t_0t_1+\widehat{k}_z\,t_1^2)] \nonumber\\
+   h_1^q(x,k_T) &= P_q\,A[t_0^2+2\widehat{k}_z\,t_0t_1+\widehat{k}_z^2\,t_1^2],
+               &\quad
+   h_{1T}^{\perp q}(x,k_T) &= P_q\,A[-2\widehat{M}_N^{\,2} \,t_1^2]
+    \label{Eq:h1Tperp}
+\end{align}
+with the SU(4) spin-flavor symmetry factors as defined below 
+Eq.~(\ref{Eq:non-rel-lim}) and
+\ba
+    A=\frac{16\omega^4}{\pi^2(\omega -1)j_0^2(\omega)\,M^2}\,,\;\;\;
+    k=\sqrt{k_z^2+k_T^2}\;,\;\;\;
+    k_z=xM-\omega/R\;,\;\;\;\widehat{k}_z=\frac{k_z}{k}\;,\;\;\;
+    \widehat{M}=\frac{M}{k}\;, \nonumber
+\ea
+where $M$ is the proton mass, and the bag radius is fixed such that 
+$R M=4\omega$. All leading and subleading T-even TMD PDFs were studied 
+in this model, and a complete set of linear and non-linear relations
+among 
+TMD PDFs was derived \cite{Avakian:2008dz,Avakian:2010br}. The bag model
+supports the phenomenologically observed Gaussian $k_T$-dependence 
+of TMD PDFs \cite{Schweitzer:2010tt}. 
+
+One drawback of this model is that the bag boundary condition
+violates chiral symmetry, a feature that can be improved using the 
+so-called cloudy bag model \cite{Thomas:1982kv}. Another drawback 
+is that it generates unphysical antiquark distributions and the 
+TMD PDFs receive very small but nonzero support for $x>1$. The 
+latter problem can be fixed by employing Peierls-Yoccoz projection
+techniques, see Ref.~\cite{Signal:2021aum} for a recent study.
+
+\subsubsection{Lightfront constituent quark models}
+
+\index{model!lightfront constituent models}
+
+In these models, the nucleon structure is modelled in terms 
+of 3-quark light-cone wave functions (LCWFs) which contain
+information on the bound state properties of the nucleon 
+in terms of process- and frame-independent amplitudes 
+which are eigenstates of the total quark orbital-angular momentum $L_z^q$ \cite{Brodsky:2000ii,Ji:2002xn}.
+The TMD PDFs exhibit multipole patterns \cite{Pasquini:2008ax,Pasquini:2009bv}: 
+for instance,
+$f_1^q,$ $g_1^q$, $h_1^q$ are "monopole structures" associated with 
+$\Delta L_z^q=0$ (i.e.\ diagonal in the quark angular momentum
+components).
+In contrast, $g_{1T}^{\perp q}$ and $h_{1L}^{\perp q}$ 
+correspond to "dipole structures" arising from the interference of
+S- and P-waves with $\Delta L_z^q=1$, and $h_{1T}^{\perp q}$ is 
+a "quadrupole structure" associated with $\Delta L_z^q=2$ due
+to the interference of two P-waves or one S-wave and one D-wave
+\cite{Miller:2007ae,Burkardt:2007rv,Pasquini:2008ax,Pasquini:2009bv}.
+Often used approaches for LCWFs include the lightfront constituent quark 
+\cite{Pasquini:2008ax} and chiral quark-soliton \cite{Lorce:2011dv}
+models.
+The lightfront constituent quark model was applied to 
+nucleon and pion TMD PDFs with phenomenological success 
+\cite{Boffi:2009sh,Pasquini:2011tk,Pasquini:2014ppa}.
+Many observables in SIDIS or Drell-Yan were described
+typically within an accuracy of 10--40$\,\%$ in the 
+region of $x \gtrsim 0.1$ where quark models can be
+expected to work. The approach was extended to 
+subleading functions~\cite{Lorce:2014hxa,Lorce:2016ugb}.
+
+A light cone quark model was applied to the structure of pions and kaons in Ref.~\cite{Kaur:2020vkq}. Another model formulated in lightfront quantization is the basis light-front quantization approach \cite{Hu:2022ctr}. 
+
+
+\subsubsection{Spectator models}
+
+\index{model!spectator model}
+
+The first quark model applied to 
+TMD PDFs 
+was the quark-diquark spectator model~\cite{Jakob:1997wg}. 
+Here the correlator defining TMDs is evaluated
+by replacing the sum over all intermediate states with a single 
+on-shell spectator thought to be an effective degree of freedom 
+with the nonperturbative effects due to sea quarks and gluons 
+effectively resummed. In models of the nucleon, the spectator 
+can be a spin-0 isoscalar or spin-1 isovector diquark 
+(when modelling pion TMD PDFs, the spectator is another quark or antiquark).
+The effective nucleon-quark-diquark vertex may be modeled 
+in terms of form factors. Various vertex functions and different 
+choices for diquark masses and axial-vector polarization states 
+have been used in literature 
+\cite{Gamberg:2003ey,Bacchetta:2008af,She:2009jq,Lu:2010dt,Zhu:2011zza,Muller:2014tqa,Liu:2021ype}. 
+The results can be interpreted in terms of the overlap of light-cone 
+wave functions (LCWFs) for the diquark~\cite{Brodsky:2000ii}. 
+Several versions of light-cone quark-diquark models were
+discussed \cite{She:2009jq,Lu:2010dt,Zhu:2011zza,Muller:2014tqa}.
+In these models it is in general not possible to satisfy simultaneously 
+the quark-number and momentum sum rules, a limitation which can be 
+remedied by resolving the internal diquark structure in a dynamical
+framework \cite{Cloet:2007em}. 
+For a review of the diquark concept in hadronic physics, we refer to \cite{Barabanov:2020jvn}.
+
+\subsubsection{Nambu--Jona-Lasinio framework}
+
+\index{model!Nambu--Jona-Lasinio model}
+
+The Nambu--Jona-Lasinio model is based on an effective, 
+non-renormalizable 4-quark interaction. The model incorporates 
+one important low-energy aspect of QCD, namely chiral  symmetry 
+and its  dynamical  breaking. Hadronic correlators are evaluated
+by solving the Faddeev equation in a quark-diquark approximation, 
+including both dynamical scalar and axial vector diquarks. The Nambu--Jona-Lasinio
+framework can be used to model diquark correlations more realistically. 
+The framework was used to study the transversity parton distribution
+function \cite{Cloet:2007em}, and TMD PDFs of $\rho$-mesons 
+\cite{Ninomiya:2017ggn} and pions \cite{Shi:2018zqd}.\index{transversity!models}
+
+
+\subsubsection{AdS/QCD inspired models}
+
+\index{model!AdS/QCD model}
+
+The correspondence between 10-dimensional string theories 
+in AdS$_5\times\,$S$^5$ space and conformal $N=4$ supersymmetric Yang-Mills
+theories in $3+1$ spacetime has opened new ways to model 
+QCD in the strong-coupling regime \cite{Brodsky:2006uqa}. 
+A light-cone scalar diquark model exploring predictions from 
+a soft-wall AdS/QCD model for the LCWF of the valence quark 
+and the diquark was used to describe TMDs of the pion and 
+nucleon in Refs.~\cite{Maji:2015vsa,Maji:2017bcz,Bacchetta:2017vzh}.
+The results from this approach met phenomenology with 
+success in Refs.~\cite{Maji:2017zbx,Maji:2017wwd}. A soft-wall AdS/QCD-motivated light-front quark-diquark model was explored in Ref.~\cite{Gurjar:2021dyv}.
+
+
+\subsubsection{Chiral quark soliton model}
+
+\index{model!chiral quark soliton model}
+
+This model is based on a low-energy chiral theory describing 
+the interaction of effective quark and antiquark degrees of 
+freedom with Goldstone bosons of the 
+spontaneous chiral symmetry breaking. The Lagrangian is given by
+${\cal L}=\overline{\Psi} [i\slashed{\partial} + M\,\exp(i\gamma_5\tau^a\pi^a/f_\pi)]\Psi$
+in the SU(2) version of the model where $\pi^a$ denote the 
+pion fields, 
+$M$ is the dynamically generated quark constituent mass, and 
+$f_\pi=93\,{\rm MeV}$ the pion decay constant. The UV cutoff
+of the theory $\mu_0 \sim \rho^{-1} \sim 600\,{\rm MeV}$ 
+is associated with the nonperturbative short-distance scale $\rho$
+at which chiral symmetry breaking occurs. Two distinct 
+nonperturbative scales play important roles for the description
+of the nucleon structure, namely the scale $\rho\sim 0.3\,{\rm fm}$
+associated with chiral symmetry breaking and the scale 
+$R_{\rm had}\sim 1\,{\rm fm}$ associated with the nucleon size. 
+The interplay of these two distinct nonperturbative scales and their
+hierarchy, $\rho\sim 0.3\,{\rm fm} \ll R_{\rm had}\sim1\,{\rm fm}$,
+have profound consequences on TMDs: at a low scale $\mu_0$ and
+small $k_T\lesssim R_{\rm had}^{-1}$, valence quarks dominate
+the $k_T$-behavior of TMD PDFs.
+But in the region $R_{\rm had}^{-1} < k_T < \mu_0$ the $k_T$-behavior
+of the TMD PDFs $f_1^a(x,k_T)$, $g_1^a(x,k_T)$ is dominated by sea 
+quarks, which exhibit slow power-like decays and overwhelm the 
+contribution of valence quarks which decay exponentially in this
+region~\cite{Schweitzer:2012hh,Wakamatsu:2009fn}.
+In contrast, the transversity TMD PDF exhibits valence-quark type 
+$k_T$-behavior in the entire $k_T$-region \cite{Schweitzer:2012hh}.\index{transversity!models}
+
+
+
+
+\subsubsection{Predictions from quark models for T-even TMD PDFs}
+
+In this section, we discuss results for T-even TMD PDFs from
+several representative quark models. Let us begin with the
+$k_T$-dependence of the unpolarized TMD PDF. In Chapter~\ref{sec:phenoTMDs}
+we have seen that a lot of phenomenology related to $k_T$-effects 
+has been successfully done assuming the Gaussian Ansatz. 
+While there is general consensus that it is merely an approximation, 
+it is a good question to ask why this Gaussian approximation 
+works so well. While we do not know the answer to this question, 
+it is interesting to see what models can teach us. 
+
+Let us first stress that no model studied so far exhibits 
+exact Gaussian $k_T$-dependence. However, in several models 
+the Gaussian Ansatz appears to be a useful 
+approximation for the exact $k_T$-dependence. The 
+Figs.~\ref{fig:models-TMD-PDFs-Gauss}a and
+\ref{fig:models-TMD-PDFs-Gauss}b
+show the results from the bag model \cite{Avakian:2010br}
+for $f_1^u(x,k_T)$ as function of $k_T$ at selected values 
+of $0.1 \le x \le 0.6$. The colored lines show exact model results
+super-imposed on the respective Gaussian approximations. At the
+low scale of the bag model, the exact numerical results are very well
+approximated by the Gaussian Ansatz up to $k_T\lesssim 0.4\,{\rm GeV}$
+($k_T$ larger than that can not be reliably studied in a low energy 
+model with an initial scale of the order of 
+$\mu_0\lesssim 0.4 \,{\rm GeV}$).
+
+The Gaussian widths used in 
+Figs.~\ref{fig:models-TMD-PDFs-Gauss}a and
+\ref{fig:models-TMD-PDFs-Gauss}b to depict the Gauss model
+approximations exhibit a moderate dependence on $x$ 
+shown in Fig.~\ref{fig:models-TMD-PDFs-Gauss}c. These widths
+are defined such that the Gaussian approximations of the true
+model results is exact in the vicinity of $k_T=0$.
+One could define the Gaussian widths also as 
+$\la k_T^2(x)\ra = \int d^2 k_T\,k_T^2\,f_1^q(x,k_T)/\int d^2 k_T\,f_1^q(x,k_T)$.
+If the $k_T$-dependence in the model was exactly Gaussian,
+the two definitions would give numerically the same results. 
+The Fig.~\ref{fig:models-TMD-PDFs-Gauss}c shows that the two
+definitions of $\la k_T^2(x)\ra$ do not give the same results,
+but the approximation is very good in the region of
+$0.1\lesssim x\lesssim 0.6$.
+ 
+\begin{figure}[tp]
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig00-TMD-handbook-models-f1-Gauss-part-1.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig00-TMD-handbook-models-f1-Gauss-part-2.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig00-TMD-handbook-models-f1-Gauss-part-3.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{The $k_T$-dependence of $f_1^u(x,k_T)$ at 
+(a) $x=0.1$, $0.2$, $0.3$, and 
+(b) $x=0.4$, $0.5$, $0.6$ in the bag model at a low scale 
+from Ref.~\cite{Avakian:2010br}.
+The colored lines are the exact model results. The thin 
+black-dotted lines are the respective Gaussian approximations. 
+(c) The $x$-dependence of the exact model results 
+for $\la k_T^2\ra$ (colored line) vs the Gaussian
+widths (thin dotted lines) used in parts (a) 
+and (b) of the figure.
+\label{fig:models-TMD-PDFs-Gauss}}
+\end{figure}
+
+ 
+The Gaussian widths of $f_1^u(x,k_T)$ 
+in Fig.~\ref{fig:models-TMD-PDFs-Gauss}c are
+$\la k_T^2\ra \sim 0.1\,{\rm GeV}^2$, i.e.\ about factor 
+2--3 smaller than what is needed in phenomenology of typical 
+SIDIS experiments \cite{Schweitzer:2010tt}. This is to be
+expected since the model results refer to a low initial scale
+and evolution broadens the $k_T$-dependence.
+Attempts to implement (approximate or exact) $k_T$-evolution
+starting at low initial scales can be found, e.g., in 
+Refs.~\cite{Boffi:2009sh,Pasquini:2011tk,Pasquini:2014ppa,
+Ceccopieri:2018nop,Bastami:2020rxn}.
+
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig01-TMD-handbook-models-f1u.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig02-TMD-handbook-models-g1u.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig03-TMD-handbook-models-h1u.pdf} \\
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig04-TMD-handbook-models-g1Tperp1u.pdf} 
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig05-TMD-handbook-models-h1Lperp1u.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig06-TMD-handbook-models-h1Tperp1u.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{T-even TMD PDFs or their (1)-moments for 
+$u$-quarks in proton from representative quark models:
+light-front constituent quark model (LFCQM) \cite{Pasquini:2008ax},
+spectator model \cite{Jakob:1997wg}, and
+bag model \cite{Avakian:2010br}. 
+The results refer to the low initial scales of the models.
+\label{fig:models-TMD-PDFs-T-even-u}}
+\end{figure}
+
+
+In the bag model study of \cite{Avakian:2010br}, due to SU(4) 
+spin-flavor symmetry, $f_1^d(x,k_T)$ is exactly one half of 
+$f_1^u(x,k_T)$, and exhibits the same $k_T$-dependence. 
+The other T-even TMDs 
+$g_1^q(x,k_T)$, $h_1^q(x,k_T)$, 
+$g_{1T}^{\perp q}(x,k_T)$, $h_{1L}^{\perp q}(x,k_T)$, 
+$h_{1T}^{\perp q}(x,k_T)$ similarly exhibit approximate Gaussian 
+$k_T$-behaviors \cite{Avakian:2010br}. In conclusion, the relativistic 
+description of the nucleon as a 3-quark bound state in the bag model 
+naturally supports the Gaussian approximation. In other models, the 
+Gaussian $k_T$-dependence is also supported to a good approximation,
+see e.g.\ \cite{Lorce:2016ugb,Maji:2017bcz}.
+
+
+
+Let us discuss next the $x$-dependence of TMD functions. 
+In Figs.~\ref{fig:models-TMD-PDFs-T-even-u} and 
+\ref{fig:models-TMD-PDFs-T-even-d} we show results from 
+3 different models of the nucleon for 
+$f_1^q(x)$, $g_1^q(x)$, $h_1^q(x)$, 
+$g_{1T}^{\perp(1)q}(x)$, $h_{1L}^{\perp(1)q}(x)$, 
+$h_{1T}^{\perp(1)q}(x)$. 
+In models, the integrals over $k_T$ are convergent or 
+can be simply regularized and, e.g., it is literally 
+$f_1^q(x)=\int d^2k_T\,f_1^q(x,k_T)$. In QCD, there is no 
+such simple connection between TMD PDFs and collinear PDFs,
+see Sec.~\ref{Sec:formal-constraints}.
+Notice that $f_1^q(x)$, $g_1^q(x)$, $h_1^q(x)$ are collinear 
+PDFs and, especially in the case of $f_1^q(x)$ and $g_1^q(x)$,
+well known from parametrizations. It is nevertheless interesting
+to include them in the comparison. As explained in 
+Chapter~\ref{sec:phenoTMDs}, the usage of transverse moments is
+convenient in phenomenology (for pretzelosity actually the
+(2)-transverse moment is more convenient, see
+Sec.~\ref{sec:phenomelology-other},
+but here we prefer to show also the (1)-moment because of
+its relation to orbital angular momentum in models to be
+discussed below in 
+Sec.~\ref{subsec:pretzel-and-orbital-angular-momentum}).
+
+The Fig.~\ref{fig:models-TMD-PDFs-T-even-u} shows the 
+corresponding distributions of $u$-quarks in the proton,
+while in Fig.~\ref{fig:models-TMD-PDFs-T-even-d} we show the 
+results for $d$-quark distributions. 
+The 3 models are the light-cone constituent quark model 
+of Ref.~\cite{Pasquini:2008ax}, the bag model study of
+Ref.~\cite{Avakian:2010br}, and the spectator model of 
+Ref.~\cite{Jakob:1997wg}. All results refer to the low 
+initial scales of the models estimated to be around 
+$\mu_0\sim (0.3$--$0.5)\,{\rm GeV}$. In order to 
+facilitate the comparison of the flavor dependence,
+we have chosen the same scales for respectively the same 
+TMD PDFs in Figs.~\ref{fig:models-TMD-PDFs-T-even-u} and 
+\ref{fig:models-TMD-PDFs-T-even-d}. 
+
+It should be stressed that these models have limitations.
+For instance, they can be expected to be applicable in the 
+valence-$x$ region $0.1\lesssim x \lesssim 0.6$ but, e.g., 
+not at small $x$ where different principles govern the 
+modelling of $x$- and $k_T$-effects, see Chapter~\ref{sec:smallx}.
+
+Clearly, the different models give different results for the
+TMD distributions in Figs.~\ref{fig:models-TMD-PDFs-T-even-u} 
+and \ref{fig:models-TMD-PDFs-T-even-d}. This is to be expected. 
+The models are not precision tools, and each of them has its 
+own limitations.  
+Considering how different these models are, it is remarkable 
+that they agree on many features. E.g., the models agree on 
+the magnitudes and signs of the TMD functions. 
+(We stress that these models are representative.
+Many other models give results similar to those 
+shown in Figs.~\ref{fig:models-TMD-PDFs-T-even-u}
+and \ref{fig:models-TMD-PDFs-T-even-d}.)
+
+The common features include that transversity $h_1^q(x)$ 
+is as large as the helicity PDF $g_1^q(x)$. This is compatible 
+with information from phenomenology, see Chapter~\ref{sec:phenoTMDs}, 
+and lattice QCD, see Chapter~\ref{sec:lattice}.\index{transversity!models}\index{worm-gear functions!models}
+The Kotzinian-Mulders worm-gear functions $g_{1T}^{\perp q}$ 
+and $h_{1L}^{\perp q}$ have the same magnitudes but opposite 
+signs, an interesting observation to which we will come back 
+in more detail in Sec.~\ref{Sec:relations-in-models}.
+Also, in all 3 models, the pretzelosity function $h_{1T}^{\perp q}$ is  
+larger than the Kotzinian-Mulders worm-gear function and has 
+opposite sign with respect to transversity. 
+It will be interesting to test these predictions in 
+phenomenology.
+
+
+
+
+\begin{figure}[tp]
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig01-TMD-handbook-models-f1d.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig02-TMD-handbook-models-g1d.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig03-TMD-handbook-models-h1d.pdf} \\
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig04-TMD-handbook-models-g1Tperp1d.pdf} 
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig05-TMD-handbook-models-h1Lperp1d.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig06-TMD-handbook-models-h1Tperp1d.pdf}
+\end{center}
+\vspace{-4mm}
+\caption{T-even TMD PDFs or their (1)-moments for 
+$d$-quarks in proton from the same representative quark models
+as in Fig.~\ref{fig:models-TMD-PDFs-T-even-u}. To facilitate the 
+comparison, the same scales are chosen in both figures.
+\label{fig:models-TMD-PDFs-T-even-d}}
+\vspace{-4mm}
+\end{figure}
+
+
+
+
+The models discussed so far describe quark TMD PDFs. 
+In fact, in some of these models, it is more appropriate 
+to speak about distributions of valence quarks. 
+The chiral quark soliton model is one of the few models 
+where TMD PDFs of quarks and antiquarks can be defined 
+and consistently evaluated \cite{Schweitzer:2012hh,Wakamatsu:2009fn}.
+The remarkable prediction of the chiral quark soliton model 
+are the distinctly different valence- and sea-quark
+$k_T$-dependencies. 
+
+The Fig.~\ref{fig:models-TMD-f1-val-sea-CQSM} shows results 
+on $f_1^q(x,k_T)$ and $g_1^q(x,k_T)$ at $x=0.1$ from the 
+leading order of the large-$N_c$ expansion at the low 
+scale $\mu_0\sim\rho_{\rm av}^{-1}\sim 0.6\,{\rm GeV}$
+set by the average instanton size $\rho_{\rm av}$
+\cite{Schweitzer:2012hh}.
+In Fig.~\ref{fig:models-TMD-f1-val-sea-CQSM}, the $q$ and $\bar q$
+stand for the respective leading large-$N_c$ flavor combinations.
+In the case of $f_1^q(x,k_T)$ in Fig.~\ref{fig:models-TMD-f1-val-sea-CQSM}a
+it is $q=u+d$ and $\bar q=\bar u+\bar d$.
+In the case of $g_1^q(x,k_T)$ in Fig.~\ref{fig:models-TMD-f1-val-sea-CQSM}b
+it is $q=u-d$ and $\bar q=\bar u-\bar d$.
+The large-$N_c$ behavior of TMDS PDFs in the chiral
+quark soliton model is in agreement with general 
+prediction in QCD, see Sec.~\ref{subsubsec:largeNc}.
+
+Remarkably, the valence quark distribution, $q-\bar q$,
+falls of with $k_T$ steeply, while the sea quark distribution,
+$\bar q$, has an extended power-like tail which in this model
+is approximately described as
+$f_1^{\bar q}(x,k_T) \sim f_1^{\bar q}(x)\,/\,k_T^2$
+in the region $M^2\ll k_T^2 < \mu_0^2$ where $M=350\,{\rm MeV}$
+is the constituent quark mass. The picture for $g_1^{\bar q}(x,k_T)$
+is analogous. This is not accidental but, given the relation of
+the unpolarized and helicity distributions to vector (V)
+and axial-vector (A) currents, a consequence of the spontaneous
+breaking of chiral symmetry. For instance, in the case of  transversity --- which is not related to the V- or A-currents
+--- the sea quarks exhibit the same $k_T$-behavior as valence
+quarks \cite{Schweitzer:2012hh}.
+
+The distinct behavior of valence- vs sea-quark distributions
+at a low scale $\mu_0$ is an interesting signature of chiral 
+symmetry breaking for the nucleon structure. 
+The $k_T$-dependence of valence-quark distributions is governed
+by the hadronic scale $R_{\rm had}\sim M^{-1}$ which sets the size 
+of light hadrons $R_{\rm had}\sim 1\,{\rm fm}$. The valence-quark
+distributions in the chiral quark soliton model are qualitatively
+similar to those in the other quark models discussed above.
+In contrast to this, the $k_T$-dependence of sea quarks in the 
+unpolarized and helicity distributions is governed by the much 
+shorter length scale $\rho_{\rm av}\sim 0.3\,{\rm fm}$ which set 
+the scale at which chiral symmetry is spontaneously  broken. The 
+sea quarks experience short-range correlations at the length 
+scale  $\rho_{\rm av}$ which cause this characteristic behavior
+\cite{Schweitzer:2012hh}. There is a certain analogy to the 
+short-range nucleon-nucleon correlations observed in nuclear 
+physics \cite{Arrington:2011xs}. 
+It is interesting to observe in Fig.~\ref{fig:models-TMD-f1-val-sea-CQSM}
+that the $k_T$ of sea quarks is of more relative importance in
+the case of polarized 
+as compared to unpolarized sea quarks. It will be interesting to 
+explore the phenomenological consequences from these predictions.
+
+
+\begin{figure}[tp]
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig09-TMD-handbook-models-f1-val-sea-pT-CQSM.pdf} \ 
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig09-TMD-handbook-models-g1-val-sea-pT-CQSM.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{$f_1^q(x,k_T)$ and $g_1^q(x,k_T)$ at $x=0.1$
+as functions of $k_T$ from the chiral quark
+soliton model ($\chi$QSM) at low scale 
+$\mu_0=0.6\,{\rm GeV}$ in leading order of 
+large $N_c$.
+Dashed lines: valence quarks.
+Solid lines: sea quarks. 
+The extended tails of sea quark distributions are due
+short-range correlations between $q\bar q$-pairs caused
+by chiral symmetry breaking. From Ref.~\cite{Schweitzer:2012hh}.
+\label{fig:models-TMD-f1-val-sea-CQSM}}
+\end{figure}
+
+
+
+
+\subsection{Modelling of T-odd TMDs PDFs}
+\label{Sec:models-T-odd-quark-TMDs}
+
+This section is devoted to the modelling of T-odd TMD PDFs 
+where the challenge lies in a consistent inclusion of the
+final/initial state interactions encoded in the Wilson line.
+
+\subsubsection{A no-go theorem}
+
+In QCD the T-odd character of the Sivers and Boer-Mulders function 
+is ultimately rooted in the process-dependent Wilson line encoding 
+the initial or final state interactions. This means that in order 
+to obtain nonzero results for T-odd TMD PDFs, a model must contain 
+gauge field degrees of freedom. Let us consider a generic quark model,
+which we define as a model with no explicit gauge field degrees of 
+freedom. Any such realistic model will respect the basic symmetries 
+of QCD, and most notably C, P, and T. Unless one deals with an exotic 
+situation where time-reversal invariance is spontaneously broken
+(which would be an unrealistic model as this is not the case in QCD),
+the T-odd TMDs PDFs vanish. A corresponding no-go theorem was explicitly 
+proven in the chiral sigma model in Ref.~\cite{Pobylitsa:2002fr}, and
+it is straightforward to extend this proof to other models with no 
+gauge field degrees of freedom. 
+
+\subsubsection{Including gauge field degrees of freedom}
+\label{Sec:models-T-odd-1-gluon-exchange}
+
+
+In order to model T-odd TMD PDFs, it is necessary to include gauge field
+degrees of freedom which can be done in various ways. One way of
+modelling 
+T-odd TMD PDFs is to consider the one gluon-exchange
+mechanism which can be an ``abelian gluon'' or a ``QCD-type gluon.''
+In such model calculations, one takes into account only the 
+contribution from expanding the Wilson line to leading order in the
+strong coupling and neglects higher orders. As a result, the obtained
+T-odd TMD PDFs are proportional to the strong coupling constant 
+$\alpha_s(\mu)$ where $\mu$ is the low initial scale of the 
+considered model. 
+After the first pioneering calculation of this type within a 
+simple scalar-diquark model framework \cite{Brodsky:2002cx}, 
+see Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt} 
+for a review, the Sivers and Boer-Mulders functions of the 
+nucleon have been studied in more elaborate versions of spectator
+\cite{Goldstein:2002vv, Gamberg:2003ey, Lu:2006kt, Gamberg:2007wm, Meissner:2007rx, Ellis:2008in, Bacchetta:2008af},
+bag models \cite{Yuan:2003wk,Courtoy:2008dn,Courtoy:2009pc}, 
+and lightfront constituent quark models
+\cite{Pasquini:2010af,Pasquini:2011tk}.
+The Boer-Mulders function of the pion was studied in
+\cite{Lu:2004hu, Meissner:2008ay, Gamberg:2009uk}.
+T-odd TMDs were also studied in non-relativistic 
+models \cite{Courtoy:2008vi} (notice that in practical 
+non-relativistic quark model calculations \cite{Courtoy:2008vi} 
+the $\delta$-functions of the strict non-relativistic limit in Eq.~(\ref{Eq:non-rel-lim}) are considerably smeared out).
+
+In these studies, different models are employed for the nucleon
+structure, but conceptually the same 1-gluon exchange mechanism
+is invoked to take into account the initial/final state
+interactions.
+Common to all these approaches is that the Sivers and 
+Boer-Mulders functions require orbital angular momentum in 
+the nucleon wave function: the matrix elements of these TMD 
+PDFs involve a transitions between quark wave functions with 
+orbital angular momentum components which differ by 
+$\Delta L_z=\pm 1$.
+
+\subsubsection{Quark-target model}
+
+\index{model!quark-target model}
+
+The Lagrangian of the quark target model 
+is basically the QCD Lagrangian except that it is considered for 
+one single flavor, and the model is solved in perturbative QCD. 
+It is not intended to be a realistic model for a hadron, as the 
+S-matrix contains colored states and the current quark mass
+terms, which are negligible in QCD, have $100\,\%$ strength 
+since the proton state is replaced by a quark. Nevertheless, 
+it is an interesting testing ground, e.g., for relations
+among TMD PDFs obtained from quark models with no gluonic
+degrees of freedom. Such relations can be investigated in this
+model under more realistic conditions thanks to the QCD-like 
+color structure which includes quark-gluon-quark and 
+three-gluon vertices \cite{Meissner:2007rx}.
+
+
+\subsubsection{Lensing function}
+\label{subsec:models-lensing-function}
+
+\index{lensing function}
+
+An attractive modelling approach is based on the observation 
+that in some models, the same LCWF components enter in the
+description of T-odd TMD PDFs and certain generalized parton
+distribution functions
+\cite{Burkardt:2002ks,Burkardt:2003uw,Burkardt:2003je,Meissner:2007rx}.
+The difference is, of course, that T-odd TMD PDFs contain the effects 
+of initial/final state interactions which, in simple models, can be
+expressed in terms of so-called "chromodynamic lensing functions."
+More precisely, this allows one to effectively express the leading 
+T-odd TMD PDFs in terms of convolutions of the lensing functions with
+generalized parton distribution functions in the impact parameter
+representation which are introduced in Chapter \ref{sec:gtmd}.
+This connection is rooted in the relations of TMD PDFs and 
+generalized parton distribution functions to the overarching 
+Wigner functions and generalized TMD functions
+\cite{Diehl:2005jf,Burkardt:2005hp}, see Chapter \ref{sec:gtmd} 
+for more discussion on these topics.
+
+The generalized parton distribution function needed in this
+picture to model the Sivers function is not known, but it is 
+related to the known quark contributions to the anomalous magnetic
+moment of proton and neutron. In this way one can conclude the overall
+signs of the Sivers function for $u$- and $d$-flavors. This is possible
+because the final state interactions, while in detail complicated to
+describe, can be expected to be attractive on average. The signs of 
+the Sivers function for $u$-quarks and $d$-quarks concluded in 
+this way are in agreement with phenomenology \cite{Burkardt:2015qoa}.
+In the case of the Boer-Mulders function certain chiral-odd
+generalized parton distributions enter which are also not known.
+But on the basis of information from models and lattice QCD, and
+under the assumption that the final state interactions are on average
+attractive, one finds also in this case the signs of the $u$- and
+$d$-quark Boer-Mulders functions in agreement with phenomenologyical
+information \cite{Burkardt:2015qoa}.
+
+The lensing mechanism is realized to lowest order in spectator or
+quark-target models \cite{Burkardt:2003je,Meissner:2007rx} but it
+is not model-independent
+\cite{Meissner:2008ay, Meissner:2009ww, Pasquini:2019evu}.
+Two general conditions needed for the lensing function concept 
+to be applicable are (i) that the coupling between the gauge 
+boson and the spectator system conserves helicity, and (ii) 
+that the model describes the considered hadron as a 2-body
+system \cite{Pasquini:2019evu}.
+For instance, the lensing function concept works in conceptually
+similar models for the Boer-Mulders function of the pion
+described as a 2-body system in terms of the minimal $\bar{q}q$ 
+Fock state component, but it does not work for the nucleon 
+whose minimal $qqq$ Fock-state component constitutes a
+3-body system \cite{Pasquini:2019evu}.
+The relation of TMD PDFs to GTMDs (the latter are discussed in detail in \chap{gtmd}) was studied in Ref.~\cite{Gurjar:2021dyv} in a soft-wall AdS/QCD-motivated light-front quark-diquark model. This model 
+supports the lensing function approach \cite{Gurjar:2021dyv}.
+
+
+
+\subsubsection{Augmented LCWFs, eikonal methods, instantons and other approaches}
+
+An interesting approach consists in introducing augmented LFWFs 
+which incorporate the initial/final state interaction effects in 
+imaginary process-dependent phases. This approach was worked out in 
+light-front time-ordered perturbation theory in Ref.~\cite{Brodsky:2010vs}.
+
+The so far discussed approaches were largely based on the 1-gluon
+rescattering mechanism for initial/final state interactions, i.e.,\
+the expansion of the Wilson link to the lowest non-trivial order.
+Attempts to go beyond that were undertaken in
+Refs.~\cite{Gamberg:2007wm,Gamberg:2009ma,Gamberg:2009uk} using
+nonperturbative eikonal methods to evaluate the Wilson line to all
+orders in U(1), SU(2), SU(3) gauge groups. The results were used
+to study T-odd TMDs in the lensing function approach. 
+
+Further nonperturbative approaches to T-odd single-spin effects
+based on the nonperturbative interactions induced by instantons
+\index{model!instanton model} were explored in
+Ref.~\cite{Ostrovsky:2004pd,Cherednikov:2006zn,Qian:2011ya}.
+A potentially related soft rescattering mechanism was considered 
+in \cite{Hoyer:2005ev} due to the possibility of an anomalous 
+chromomagnetic moment of quarks. Such a Pauli coupling at the
+vertex between the struck quark and exchanged gluon can be 
+potentially generated by instanton effects \cite{Hoyer:2005ev}.
+
+For completeness we remark that a way to circumvent the no-go
+theorem concerning modelling of T-odd functions in chiral quark
+models \cite{Pobylitsa:2002fr} was discussed in
+\cite{Drago:2005gz} where the role of gluons was played by 
+a ``hidden vector-meson gauge symmetry.'' An attempt
+to implement this in a practical calculation was
+presented in \cite{He:2019fzn}.
+
+
+\subsubsection{Predictions from quark models for T-odd TMD PDFs}
+
+The aim of this section is to present model results for the leading 
+T-odd TMD PDFs of the nucleon from several representative models.
+In Fig.~\ref{fig:models-TMD-PDFs-T-odd-u} and 
+\ref{fig:models-TMD-PDFs-T-odd-d} we show results from the
+light-front constituent quark model (LFCQM) \cite{Pasquini:2010af},
+spectator model \cite{Gamberg:2007wm}, and bag model
+\cite{Courtoy:2008dn,Courtoy:2009pc}. The signs of the T-odd 
+functions refer to DIS. All model results refer to  the low 
+initial scales of the models which are below $0.5\,{\rm GeV}$
+in all cases.
+
+
+The results from the different models show a significant spread. 
+At the same time, the models also agree on several features. 
+The models predict the same signs and similar flavor dependencies.
+For instance, the Sivers functions for $u$-quarks and $d$-quarks 
+have opposite signs and comparable magnitudes. 
+The Boer-Mulders functions for $u$-quarks and $d$-quarks have
+the same signs and comparable magnitudes. The sign patterns 
+are compatible with predictions from the large-$N_c$ limit
+\cite{Pobylitsa:2003ty} discussed in Sec.~\ref{subsubsec:largeNc}. 
+
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig07-TMD-handbook-models-f1Tperp1u.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig08-TMD-handbook-models-h1perp1u.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{Results for (1)-moments of the T-odd  
+Sivers and Boer-Mulders functions for $u$-quarks 
+in a proton from representative quark models:
+light-front constituent quark model (LFCQM) \cite{Pasquini:2010af},
+spectator model \cite{Gamberg:2007wm}, and
+bag model \cite{Courtoy:2008dn,Courtoy:2009pc}. 
+The results refer to the low initial scales of the models.
+\label{fig:models-TMD-PDFs-T-odd-u}}
+
+
+\begin{center}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig07-TMD-handbook-models-f1Tperp1d.pdf}
+\includegraphics[width=0.32\textwidth]{sec-models/figs/fig08-TMD-handbook-models-h1perp1d.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{Results for (1)-moments of the T-odd  
+Sivers and Boer-Mulders functions for $d$-quarks 
+in the same models as in Fig.~\ref{fig:models-TMD-PDFs-T-odd-u}. 
+To facilitate the  comparison, the same scales are chosen in both
+figures.
+\label{fig:models-TMD-PDFs-T-odd-d}}
+
+\end{figure}
+
+
+
+There is also agreement that, within a given model, 
+the Boer-Mulders function is comparable to the Sivers function or 
+even larger. 
+\index{Sivers function $f_{1T}^{\perp}$!model calculations}
+However, the results on the magnitudes of the functions
+computed in different models span a wide range: 
+for $f_{1T}^{\perp u}$, $f_{1T}^{\perp d}$, $h_{1}^{\perp d}$,  
+the light-front constituent quark model gives the largest results
+\cite{Pasquini:2010af}, 
+bag model the smallest results \cite{Courtoy:2008dn,Courtoy:2009pc},
+while the spectator model results lie in between --- being sometimes 
+closer to one or the other of the above-mentioned models 
+\cite{Gamberg:2007wm}.
+For $h_{1}^{\perp u}$, 
+the spectator model gives the largest results, and 
+the light-front constituent quark model gives results in-between
+\cite{Pasquini:2010af}, while the bag model gives consistently
+the smallest results also in this case \cite{Courtoy:2009pc}.
+
+The results from the models have been compared with
+phenomenology showing good qualitative agreement. For the 
+Sivers function, the tendency of the light-front constituent 
+quark model results is to be at the upper edge of the uncertainty 
+band of the extractions 
+\cite{Pasquini:2010af}, while the bag model results tend
+to underestimate the lower bounds of the parametrizations 
+\cite{Courtoy:2009pc} (the extractions are discussed in
+Secs.~\ref{sec:Sivers_SIDIS} and 
+\ref{sec:phenomelology-Boer-Mulders-and-beyond}). 
+
+The comparison to phenomenological extractions for TMD PDFs is 
+not straightforward, because it is necessary to evolve the
+model results from the low initial scales to the scales of 
+the parametrizations. While there is significant experience 
+with applying DGLAP evolution down to initial scales as low 
+as $\mu_0\sim 0.4\,{\rm GeV}^2$ (the effective expansion
+parameter $\frac{\alpha_s(\mu_0)}{4\pi} \sim 0.1$ may be 
+considered small enough to warrant LO or NLO evolution)
+\cite{Gluck:1994uf,Gluck:1998xa,Gluck:1995yr,Gluck:2000dy,Gluck:2007ck},
+much less is known about the application of TMD evolution
+down to such low scales. 
+The comparisons to extractions and phenomenological applications of
+model results relied on estimates of TMD evolution effects
+\cite{Boffi:2009sh,Pasquini:2011tk,Pasquini:2014ppa,Courtoy:2009pc}
+until recently \cite{Ceccopieri:2018nop,Bastami:2020rxn}.
+
+
+
+\subsection{Gluon TMDs}
+\label{Sec:models-gluon-TMDs}
+
+Gluon TMDs can in principle be studied through a variety of processes and at different facilities, see Sec.~\ref{sec:gluonTMD_obs}.
+Nevertheless, compared to quark TMDs, very little is presently known about gluon TMDs for moderate parton momentum fractions.
+The situation is different in the small-$x$ region for which a number of (theoretical) studies exist.
+Here we will not discuss this regime of gluon saturation but refer to Ch.~\ref{sec:smallx} for more details.
+
+At the present stage, it is important to gather as much information as possible about gluon TMDs through models and also LQCD which could help to guide the experiments.
+Here we give a very brief account of available model calculations in this field, all of which are concerned with leading-power gluon TMD PDFs. 
+In Ref.~\cite{Goeke:2006ef} a one-loop calculation of the gluon Sivers function in the 
+quark-target model was presented.
+The result was used to check the Burkardt sum rule~\cite{Burkardt:2004ur} for the Sivers function in that model. (The Burkardt sum rule is discussed
+in Sec.~\ref{Sec:Burkardt-sum-rule}.) 
+Furthermore, in Ref.~\cite{Meissner:2007rx} all gluon TMDs were then computed in the 
+quark-target model.
+Six out of the eight TMDs are nonzero, while two T-odd gluon TMDs vanish in the one-loop approximation.
+This result does of course not imply that, in general, those two gluon TMDs vanish or are small.
+Interestingly, the Burkardt sum rule, in combination with results from a large-$N_c$ analysis, according to which the up-quark and down-quark Sivers functions are almost equal in magnitude but opposite in sign, leads to the prediction that the gluon Sivers function is suppressed relative to the quark Sivers function~\cite{Efremov:2004tp}.
+Current phenomenology is compatible with this prediction, see also the discussion in Sec.~\ref{subsubsec:largeNc}.
+
+A spectator model calculation of the gluon Sivers function of the proton was performed in Ref.~\cite{Lu:2016vqu}, 
+\index{Sivers function $f_{1T}^{\perp}$!model calculations}
+leading to results in reasonable agreement with information from experiment.
+Another spectator model calculation of gluon TMDs can be found in Ref.~\cite{Rodrigues:2001PhD} and, in particular, in the recent work in Ref.~\cite{Bacchetta:2020vty}.
+The latter study addresses the four T-even gluon TMDs, where the model parameters are fixed, to the extent possible, by information on the integrated unpolarized and helicity gluon PDFs.
+Very recently, the same spectator-model approach was extended to the T-odd sector, and results for the gluon Sivers function were reported~\cite{Bacchetta:2021lvw}.
+The T-even gluon TMDs were also explored in an AdS/QCD approach~\cite{Lyubovitskij:2020xqj}, where the results satisfy the positivity bounds on the gluon TMDs derived previously~\cite{Mulders:2000sh}.
+In a follow-up study, the same authors addressed the T-odd gluon TMDs, for which they derived a parameterization in terms of light-front wave functions~\cite{Lyubovitskij:2021qza}.
+It is important and encouraging to see those works on models for gluon TMD PDFs in the region of moderate $x$.
+Further developments in this area can be expected for the future.
+
+
+
+\subsection{Quark TMD Fragmentation Functions}
+\label{Sec:models-fragmentation}
+
+Generally, it is difficult to compute (collinear and transverse-momentum-dependent) FFs for light hadrons in nonperturbative approaches. 
+So far it has not been possible to address FFs in lattice QCD because of the state $| P_h, S_h; X \rangle$ that shows up in their definition.  
+Also, obtaining realistic estimates of FFs in models is more challenging than for PDFs.  
+Nevertheless, a number of model calculations for TMDFFs exist where mostly two classes of models have been explored --- spectator models in which a parton fragments into a hadron and a spectator in a single step, and models for multiple-hadron emission.  
+In some recent works the two approaches have been combined.  
+A brief account of those models is given here, with some emphasis on the frequently-used spectator models.  
+At the end of this section we also discuss the universality of (T-odd) TMDFFs in a spectator model.
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=7.0cm]{sec-models/figs/fig_frag_spectator.pdf} 
+\end{center}
+\vspace{-0.4cm}
+\caption{Representation of quark fragmentation into a hadron (which is characterized by the four-momentum $P_h$ and, potentially, the covariant spin vector $S_h$) in a spectator model to leading order in the quark-hadron-spectator coupling.
+The inclusive system $X$ is given by a single spectator particle. 
+The red line in the diagram is the on-shell cut. 
+} 
+\label{f:spectator}
+\end{figure}
+
+ 
+\subsubsection{Spectator models for TMDFFs} 
+
+\index{model!spectator model}
+
+An early application of a spectator model for quark fragmentation has been discussed in Ref.~\cite{Jakob:1997wg}. 
+The main idea of spectator models for FFs is illustrated in Fig.$\,$\ref{f:spectator}: 
+a (time-like off-shell) quark fragments into a hadron and a single (on-shell) spectator particle. 
+One finds that the squared four-momentum $p^2$ of the fragmenting quark is given by the transverse quark momentum $p_T$ (or, equivalently, the transverse hadron momentum) and $z$ according to
+\begin{equation}
+p^2 = p_T^{\,2}\frac{z}{1-z} + \frac{m_s^2}{1-z} + \frac{M_h^2}{z} \,,
+\label{e:parton_virtuality}
+\end{equation}
+with $m_s$ denoting the spectator mass.
+The fragmentation process determines the spectator type.
+For instance, the spectator is a down quark in the case of fragmentation of an up quark into a $\pi^+$.
+Or the spectator is a $\bar{u}\bar{d}$ anti-diquark if an up quark fragments into a proton.
+Let us, as an example, consider the fragmentation of light quarks into pions.
+For a pseudoscalar interaction between quarks and pions, one finds for the favored $u \to \pi^+$ fragmentation~\cite{Collins:1992kk,Bacchetta:2001di}
+\begin{equation} 
+D_1^{\pi^+/u}(z,z p_T) = \frac{1}{z} \, \frac{g_{\pi q}^2}{8 \pi^3} \, \frac{p_T^2 + m_q^2}{\Big(p_T^2 + m_q^2 + \frac{1-z}{z^2}m_{\pi}^2 \Big)^2} \,,
+\label{e:ps_D1_kT}
+\end{equation}
+where $g_{\pi q}$ is the quark-pion coupling constant and $m_q$ the quark mass.
+In this model, the fragmenting quark and the spectator have the same mass.
+Nonzero disfavored FFs can be obtained by considering higher-order diagrams.
+(For completeness, we remark that the unpolarized TMDFF for a quark into a sigma meson was calculated in the linear sigma model in Ref.~\cite{Collins:1994ax}.)
+
+Integrating the result in Eq.~(\ref{e:ps_D1_kT}) upon $k_T$ provides $D_1^{\pi^+/u}(z)$, a function that is rather well known from fits to data.
+This integral leads to a logarithmic divergence which, according to Eq.~\eqref{e:parton_virtuality}, may be avoided by putting a cut-off on the virtuality of the fragmenting quark.
+The numerical result shows the right qualitative feature in that it decreases with increasing $z$, but there is no quantitative agreement with FF parametrizations based on data~\cite{Bacchetta:2002tk}.
+In an attempt to improve the phenomenology also the pseudo-vector quark-pion coupling, as used in the chiral-invariant Georgi-Manohar model~\cite{Manohar:1983md}, was explored in Ref.~\cite{Bacchetta:2002tk}.
+While a good description of the $z$ behavior of the FF is obtained, the magnitude is just about half of typical fit results~\cite{Bacchetta:2002tk}. 
+Also the Nambu-Jona-Lasinio model~\cite{Ito:2009zc, Matevosyan:2010hh, Matevosyan:2011ey} and a lonlocal chiral quark model~\cite{Nam:2011hg, Nam:2012af, Yang:2013cza} were used to compute FFs in a spectator approach. \index{model!Nambu--Jona-Lasinio model}
+Overall one again finds just qualitative agreement with existing fits, which implies that also results for the TMDFFs in such models are qualitative only, even though the results for the transverse momentum dependence may be reasonable. 
+A better phenomenology of spectator models for FFs can be obtained by introducing more free parameters, where often two types of modifications are considered; see, for instance, Refs.~\cite{Jakob:1997wg, Bacchetta:2007wc}.
+First, a form factor is used for the quark-hadron-spectator vertex.
+Second, the spectator mass is allowed to vary.
+Of course such approaches are no longer related to an underlying Lagrange density.
+In Ref.~\cite{Bacchetta:2007wc} good results were obtained for integrated pion and kaon FFs in a spectator model with five parameters.
+Once the parameters are fixed, other (TMD) FFs can be computed.
+We note in passing that the momentum sum rule for the unpolarized FF has been discussed in Refs.~\cite{Ito:2009zc,Meissner:2010cc,Collins:2011zzd} in spectator models.
+
+Spectator models were also used to compute the Collins function, with a first calculation already presented in the original paper by Collins~\cite{Collins:1992kk}.
+In that study, a nonzero $H_1^\perp$ was found by taking into consideration the imaginary part of the propagator of the fragmenting quark.
+Despite this result, it was speculated whether the Collins function might actually vanish due to a cancellation between different contributions to the fragmentation process, see, for instance, Ref.~\cite{Jaffe:1997hf}.
+Therefore, in Ref.~\cite{Bacchetta:2001di} the aforementioned pseudoscalar quark-pion coupling was used for a complete field-theoretic model calculation.
+The lowest-order diagrams in Fig.~\ref{f:ps_Collins} provide~\cite{Bacchetta:2001di}
+\begin{equation} \label{e:ps_Collins}
+H_1^{\perp \, \pi^+/q}(z, z p_T) = - \, \frac{g_{\pi q}^2}{4\pi^3} \frac{m_{\pi}}{1-z} 
+\bigg( \frac{m_q \, {\rm Im} \, \tilde{\Sigma}(p^2)}{(p^2 - m_q^2)^2} 
++ \frac{{\rm Im} \, \tilde{\Gamma}(p^2)}{p^2 - m_q^2}\bigg) \bigg|_{p^2 = p_T^2 \frac{z}{1-z} + \frac{m_q^2}{1-z} + \frac{m_{\pi}^2}{z}} \,,
+\end{equation}
+with ${\rm Im} \, \tilde{\Sigma}$ and ${\rm Im} \, \tilde{\Gamma}$ indicating the imaginary part of the quark self-energy and the vertex correction, respectively.
+The final result for the Collins function in Eq.~(\ref{e:ps_Collins}) is nonzero, which gave support to its existence from the theoretical point of view~\cite{Bacchetta:2001di}.
+In the meantime, there exists compelling experimental evidence for a non-vanishing Collins function, see Sec.~\ref{subsubsec:Collins_pheno}.
+In Ref.~\cite{Bacchetta:2002tk} the Georgi-Manohar model~\cite{Manohar:1983md} with pion loops was used to calculate the Collins function, while
+later also gluon loops were considered in different spectator models~\cite{Bacchetta:2003xn, Amrath:2005gv, Bacchetta:2007wc, Matevosyan:2012ga}.
+In such approaches, even predicting the sign of the Collins function is difficult because the individual diagrams can contribute with different signs~\cite{Amrath:2005gv}.
+In the latest phenomenological papers just gluon loops have been used~\cite{Bacchetta:2007wc, Matevosyan:2012ga}.
+In Ref.~\cite{Bacchetta:2007wc}, for instance, the Collins function for pions and kaons was computed, with the model parameters fixed by means of
+the integrated unpolarized FFs.
+In the case of pions, reasonable agreement with information from experimental data was obtained.
+A spectator model was even used to compute the Collins function for $\Lambda$ hyperons~\cite {Wang:2018wqo}.
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=12.0cm]{sec-models/figs/fig_ps_Collins.pdf} 
+\end{center}
+\vspace{-0.4cm}
+\caption{One-loop corrections to the fragmentation of a quark into a pion for a pseudoscalar quark-pion coupling.
+Shown are all the graphs contributing to the Collins function: quark self-energy (left) and vertex correction (right).
+(Hermitean conjugate diagrams are not shown.)}
+\label{f:ps_Collins}
+\end{figure}
+
+\subsubsection{Models for multi-step fragmentation process}
+
+\index{multi-step fragmentation}
+
+The second general class of models for FFs considers hadron production as a multi-step process, with the Feynman-Field model being an important representative~\cite{Field:1977fa}.
+The underlying principle of that approach is shown in Fig.$\,$\ref{f:Feynman_Field}, namely, a high-energetic quark combines with an antiquark of a $q\bar{q}$ pair from the vacuum, where the combination process repeats until the remaining energy falls below some cut-off.
+In the Feynman-Field model, multiple-hadron emission originating from a single parton is given by just one function, $f(\eta)$, characterizing a single emission, where $f(\eta)$ describes the probability that the first hierarchy (rank 1) meson leaves fractional momentum $\eta$ to the remaining cascade.
+This model was quite successful in describing data from early $e^+ e^-$ annihilation experiments with a very limited set of parameters~\cite{Hoyer:1979ta,Ali:1979em}.
+Nowadays the Feynman-Field model can still provide guidance when trying to parametrize FFs at an initial scale.
+
+A similar approach is the string fragmentation model~\cite{Artru:1974hr,Bowler:1981sb,Andersson:1983jt,Andersson:1983ia}, where hadrons are also produced in a hierarchy as indicated in Fig.$\,$\ref{f:Feynman_Field}, but the treatment of the kinematics differs for the two models.
+Moreover, in the string model, applied to $e^+ e^-$ annihilation for instance, one considers hadronization of the $q\bar{q}$ pair as opposed to independent fragmentation of the quark and antiquark employed in the Feynman-Field model.
+The quark and antiquark lose energy to the color field between them, which is treated as a string-like configuration.
+Once that energy exceeds a certain threshold, the string breaks up into hadrons.
+
+A string fragmentation model was also used in an attempt to capture the main features of the Collins function~\cite{Artru:1995bh}.
+Here we briefly repeat the main idea of that work.
+Let's consider fragmentation of a transversely polarized quark into a spin-0 particle like a pion.
+In the string model, it is assumed that a $q\bar{q}$ pair originating from string breaking has the quantum numbers of the vacuum, that is, $J^{P} = 0^+$~\cite{Artru:1995bh}. 
+This situation is possible if the pair has spin $S = 1$ and orbital angular momentum $L = 1$, where the spin and orbital angular momentum point in opposite directions. 
+Therefore, a correlation exists between the spin of the antiquark of the $q \bar{q}$ pair and its orbital angular momentum.
+Because the antiquark and the original quark form a spin-0 meson, there is also a correlation between the orbital angular momentum of the antiquark, which gets transferred to the meson, and the transverse polarization of the fragmenting quark.
+This leads to a nonzero Collins effect, namely, that the meson has a preferred direction relative to the plane which is given by the momentum and the spin of the fragmenting quark.
+Originally, the model was confronted with data for the transverse SSA in processes like $p^{\uparrow} p \to h X$ where it provides the correct sign for the asymmetry~\cite{Artru:1995bh}.
+The model also agrees in sign with the Collins function extracted from data in SIDIS and $e^+e^-$ annihilation.
+Disfavored fragmentation requires rank 2 (and higher-rank) mesons which, in particular, leads to opposite signs for the favored and disfavored Collins functions~\cite{Artru:1995bh}, in accordance with phenomenology.
+Further developments of the string fragmentation model for the Collins effect have been discussed in Refs.~\cite{Czyzewski:1996ih, Artru:2010st, Kerbizi:2018qpp, Kerbizi:2019ubp}.
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=9.0cm]{sec-models/figs/fig_Feynman_Field.pdf} 
+\end{center}
+\vspace{-0.4cm}
+\caption{Hierarchy of mesons that emerges when an initial quark combines with an antiquark from a produced $q\bar{q}$ pair to form the meson of rank 1.  The leftover quark then combines with an antiquark from another $q\bar{q}$ pair to form the meson of rank 2 and so on.}
+\label{f:Feynman_Field}
+\end{figure}
+
+
+\subsubsection{Combining models for FFs}
+
+Another line of research in this area combines spectator models with the main idea underlying the Feynman-Field model.
+Specifically, single-hadron emission is computed in a spectator model defined through a Lagrange density, and then iterated according to the Feynman-Field approach.
+Such calculations for $D_1 (z)$ were carried out in the Nambu-–Jona-Lasinio model \cite{Ito:2009zc,Matevosyan:2010hh,Matevosyan:2011ey} and in a non-local chiral-quark model \cite{Nam:2011hg,Nam:2012af,Yang:2013cza}, while results for TMDFFs were reported in \cite{Matevosyan:2012ga,Matevosyan:2011vj,Bentz:2016rav} along with discussion about how model-independent constraints such as the Sch\"afer-Teryaev sum rule \cite{Schafer:1999kn,Meissner:2010cc} can be satisfied in such a model. 
+A major goal of those works is to obtain quantitative results for FFs with as few parameters as possible. 
+Presently, it is not fully clear if this goal can be met or if more flexible parametrizations for the single-hadron production are needed.
+
+
+
+\subsubsection{Universality of TMD fragmentation functions}
+\label{Sec:model-universality-FFs}
+
+\index{universality of TMDs}
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=6.0cm]{sec-models/figs/fig_frag_universality.pdf} 
+\end{center}
+\vspace{-0.4cm}
+\caption{Specific contribution to fragmentation correlator for the fragmentation of a quark into a hadron and a spectator particle.}
+%in model of Ref.~\cite{Brodsky:2002cx}}
+ \label{f:FF_universality}
+\end{figure}
+
+Here we would like to add some discussion about the universality of TMDFFs.
+We remind the reader that TMD PDFs defined with future-pointing and past-pointing Wilson lines can be related through the parity and time-reversal operations.
+This led to the crucial finding that T-even TMD PDFs do not depend on the direction of the Wilson line, while T-odd TMD PDFs have reversed signs in the two cases~\cite{Collins:2002kn}.
+The question about universality also arises for TMDFFs as for those objects in the SIDIS process, {\it a priori}, one obtains past-pointing Wilson lines when eikonalizing the relevant propagators, while future-pointing Wilson lines emerge in $e^+e^-$ annihilation.
+Since those two definitions can not be related via parity and time reversal, it remained at first unclear whether TMDFFs are universal or not.
+
+To explore this situation, in Ref.~\cite{Metz:2002iz} a transverse SSA for fragmentation in both SIDIS and $e^+e^-$ annihilation was computed in a spectator model, including one-loop gluon exchange which is associated with the Wilson line of TMDFFs.
+The factorized description of the SSA is proportional to the TMDFF $D_{1T}^\perp$.
+The calculation of Ref.~\cite{Metz:2002iz} can be considered the counterpart of the Brodsky-Hwang-Schmidt calculation of the Sivers SSA for the fragmentation process~\cite{Brodsky:2002cx, Brodsky:2002rv, Brodsky:2013oya}.
+It was found that the SSAs in the two processes are identical, suggesting universality of $D_{1T}^\perp$.
+
+A more general investigation of the universality of TMDFFs was carried out in Ref.~\cite{Collins:2004nx}.
+There it was argued that, when deriving TMD factorization, in the case of the fragmentation process one is actually not sensitive to the direction of the Wilson line.
+This led to the conclusion that TMDFFs in both aforementioned processes can be defined through, for instance, future-pointing Wilson lines~\cite{Collins:2004nx} and, hence, they are universal.
+
+To make the argument explicit in a simple example, we consider again a spectator model calculation and evaluate the diagram Fig.~\ref{f:FF_universality}~\cite{Collins_Metz_unpublished}.
+Specifically, we just focus on the calculation for the difference between a future-pointing and a past-pointing Wilson line, where the essential part of the computation is given by 
+\begin{eqnarray}
+I_{\rm future} - I_{\rm past} & \sim & \int d^4l \, \frac{N(l^+,\lt)}{[(p-l)^2 - m_q^2 + i0][(p - P_h - l)^2 - m_s^2 + i0][l^2 + i0]} 
+\nonumber \\
+&& \times \; \bigg( \frac{1}{l^+ + i0} - \frac{1}{l^+ - i0}\bigg) 
+\nonumber \\
+& = & 0 \,.
+\end{eqnarray}
+To arrive at this result, we first carried out the $l^+$ integral by using $1/(l^+ + i0) - 1/(l^+ -i0) = -2 \pi i \delta(l^+)$.
+Then the $l^-$ integral can be evaluated via contour integration.
+However, since all the $l^-$ poles are on the same side of the real axis, the integral vanishes.
+The calculation shows that, for this example, the direction of the Wilson line is irrelevant.
+Note that the numerator of the integrand, $N(l^+,\lt)$, depends on the TMDFF under consideration.
+However, for all leading-power TMDFFs this numerator does not depend on $l^-$, which is all what matters for the argument to hold.
+Generally, the fact that TMDFFs are not sensitive to the direction of the Wilson line can be traced back to the specific kinematics of the fragmentation process.
+
+The universality of TMDFFs has also been studied by considering transverse-momentum moments of the TMD correlator.
+It was found that a potential non-universality of moments of TMDFFs can be related to certain higher-twist collinear (soft-gluon-pole) matrix elements.
+But, through model-dependent and model-independent analyses, it was concluded that such matrix elements vanish~\cite{Gamberg:2008yt, Meissner:2008yf, Gamberg:2010uw, Kanazawa:2015ajw}; see also Ref.~\cite{Belitsky:1997ay}.
+While those findings further corroborated the universality of TMDFFs, it must be pointed out that the moments were not taken for properly renormalized TMDFFs.
+As already explained in Sec.~\ref{sec:integratedTMDs}, renormalization and taking transverse-momentum moments generally do not commute.
+The potential implications of this feature on the results discussed in this paragraph remain to be studied.
+
+
+\subsection{Formal Constraints on TMD Functions}
+\label{Sec:formal-constraints}
+
+In this section we discuss several general results which
+hold formally for bare TMD functions. While they are  
+generally not considered to be model-dependent, 
+presently it is not known how to prove these relations
+in terms of renormalized TMD functions. These general
+constraints are, however, expected to be valid in models
+and can be used to test model results. In addition,
+some of these general constraints have been used 
+in phenomenology.
+
+\subsubsection{Positivity constraints}
+\label{Sec:positivity-constraints}
+
+\index{positivity of TMDs}
+
+Cross sections of physical processes must be positive ---
+no matter which spin configurations or azimuthal asymmetries
+one considers. In order to guarantee this, one can introduce
+a spin density matrix for the nucleon which is formally related 
+to TMD PDFs and which obeys certain conditions. 
+For a spin-$\frac12$ particle like the nucleon, this yields 
+the following inequalities for the leading quark and antiquark
+TMD PDFs \cite{Bacchetta:1999kz}
+\begin{subequations}\ba
+    f_1^a(x,k_T)  \ge 0 \;,\;\;\;
+    |g_1^a(x,k_T)|\le f_1^a(x,k_T)  \;,\;\;\; 
+    |h_1^a(x,k_T)|\le f_1^a(x,k_T)  \;,\;\;\;\label{Ineq:f1-g1-h1}&&
+    \phantom{\biggl|}\\
+    |h_1^a(x,k_T)|\le\frac12\biggl(f_1^a(x,k_T)+g_1^a(x,k_T)\biggr)\;,
+    \;\;\; \label{Ineq:Soffer}&&\\
+    |h_{1T}^{\perp(1) a}(x,k_T)|
+    \le\frac12\biggl(f_1^a(x,k_T)-g_1^a(x,k_T)\biggr)\;,
+    \;\;\; \label{Ineq:pretzel}&&\\
+    g_{1T}^{\perp(1)a}(x,k_T)^2+f_{1T}^{\perp(1)a}(x,k_T)^2 \le
+    \frac{k_T^2}{4M_N^2}\,\biggl(f_1^a(x,k_T)^2-g_1^a(x,k_T)^2\biggr)
+    \;,\;\; \label{Ineq:g1Tperp}&&\\
+    h_{1L}^{\perp(1)a}(x,k_T)^2+h_1^{\perp(1)a}(x,k_T)^2 \le
+    \frac{k_T^2}{4M_N^2}\,\biggl(f_1^a(x,k_T)^2-g_1^a(x,k_T)^2\biggr)
+    \;.\;\; \label{Ineq:h1Lperp}&&
+\ea\end{subequations}
+The meaning of the inequalities in (\ref{Ineq:f1-g1-h1}) is
+obvious from the partonic interpretation, e.g., 
+$f_1^a(x,k_T)\ge 0$ expresses the expectation that 
+a probability (to find a parton carrying fraction $x$ of 
+nucleon's $P^+$-momentum component and $k_T$) can not be
+negative.
+Similarly, the difference of probability densities of 
+partons with positive helicities and negative helicities 
+can not exceed their sum which implies 
+$|g_1^a(x,k_T)|\le f_1^a(x,k_T)$, and analogously
+for transversely polarized quarks.
+The analog of Eq.~(\ref{Ineq:Soffer}) for PDFs is known as  the Soffer
+inequality \cite{Soffer:1994ww} 
+\index{Soffer bound}
+and was generalized to TMD PDFs
+in \cite{Bacchetta:1999kz} where also the inequalities 
+(\ref{Ineq:pretzel}-\ref{Ineq:h1Lperp}) were derived.
+For fragmentation functions analogous inequalities can be 
+derived \cite{Bacchetta:1999kz}, as well as those for 
+gluon TMD PDFs \cite{Mulders:2000sh}.
+
+Despite being intuitive, the status of such inequalities 
+remains unclear for renormalized TMD functions. 
+It is natural to expect that some positivity constraints 
+should hold also for renormalized TMD functions in order to 
+guarantee the positivity of cross sections. But it is not
+straightforward to prove this rigorously, see for instance
+the recent attempt to prove the positivity of $f_1^a(x,k_T)$ 
+in $\overline{\rm MS}$ scheme in \cite{Candido:2020yat}, 
+and the critical review of this attempt in \cite{Collins:2021vke}.
+
+In most model studies one typically does not face many of the
+subtleties occurring in QCD in the definition of TMD PDFs,
+and the inequalities (\ref{Ineq:f1-g1-h1}-\ref{Ineq:h1Lperp})
+are routinely used to double check the internal consistency of 
+the model calculations. The positivity inequalities have been 
+also implemented in many phenomenological studies, see 
+Chapter~\ref{sec:phenoTMDs}. For a discussion of the importance 
+of the Soffer bound for the extraction of transversity, we
+refer to Ref.~\cite{DAlesio:2020vtw}.
+
+
+\subsubsection{Burkardt sum rule}
+\label{Sec:Burkardt-sum-rule}
+
+\index{Burkardt sum rule}
+
+A non-trivial constraint in modelling (or fitting) 
+of the Sivers function is given by the Burkardt sum
+rule~\cite{Burkardt:2004ur}. This sum rule states that
+the average transverse momentum induced in the
+Sivers effect vanishes after summing over all partons
+(cf.~Eq.~(\ref{eq:define-(1)-mom-in-kT-space}) for the notation for $k_T$ moments of TMDs),
+\be
+    \sum_a
+    \int dx \int d^2k_T\,f_{1T}^{\perp(1)a}(x,k_T)
+    = 0\,.
+\ee
+Due to its relation to the conservation of
+(transverse) momentum, the sum rule can also
+be proven formally through studies of the
+energy-momentum tensor \cite{Lorce:2015lna}.
+
+Also in the case of this sum rule, it is not obvious
+how to formulate a rigorous proof in terms of renormalized
+TMDs. Despite its formal character in QCD, the sum rule
+was shown to be valid, e.g.,\ in one-loop calculations
+in the quark-target model and a scalar diquark 
+model of the nucleon \cite{Goeke:2006ef} as well as in 
+light-cone constituent quark models~\cite{Pasquini:2010af}.
+In the bag model the sum rule was found violated by a few
+percent~\cite{Yuan:2003wk,Courtoy:2008dn,Courtoy:2009pc}
+which has been attributed to the fact that the bag states 
+are not good momentum eigenstates.
+Also in non-relativistic calculations in constituent 
+quark models a small violation of the sum rule was observed
+due to similar reasons \cite{Courtoy:2008dn,Courtoy:2009pc}.
+
+In the leading order of the large-$N_c$ limit, the 
+Burkardt sum rule is saturated by the Sivers functions
+of $u$- and $d$-flavors having the same magnitude but
+opposite signs with the contributions from gluons and
+other quark flavors appearing only at subleading order of 
+the large $N_c$ expansion, see Sec.~\ref{subsubsec:largeNc}.
+
+For completeness let us mention here also the formal connection of
+the transverse moment of the Sivers function to the
+collinear twist-3 Qiu-Sterman function \cite{Qiu:1991pp},
+see Sec.~\ref{sec:largeqT}, 
+which could allow one to study (formally) the scale 
+dependence of the Burkardt sum rule 
+\cite{Zhou:2015lxa}.
+
+\subsubsection{Sch\"afer-Teryaev sum rule}
+\label{Sec:Schafer-Teryaev-sum-rule}
+
+\index{Sch\"afer-Teryaev sum rule}
+
+The Sch\"afer-Teryaev sum rule is based on the conservation 
+of the transverse momentum acquired by the hadrons during the
+fragmentation process of a transversely polarized quark,
+\be
+    \sum_h (2S_h+1)
+    \int dz \,z \int d^2K_T\,H_{1}^{\perp(1)q/h}(z,K_T)
+    = 0\,.
+\ee
+The sum rule was proven in \cite{Schafer:1999kn} on the
+basis of intuitive momentum conservation arguments. A 
+more rigorous formal proof was given in \cite{Meissner:2010cc},
+see also the review article \cite{Metz:2016swz} and 
+Ref.~\cite{Accardi:2019luo}. 
+
+It is difficult to test this sum rule in model calculations.
+Strictly speaking, it requires the consideration of "all"
+possible hadrons a quark can fragment into. Nevertheless,
+the Sch\"afer-Teryaev sum rule was shown to hold in a
+Manohar-Georgi type-model study \cite{Meissner:2010cc}, and 
+the quark-jet model of Ref.~\cite{Bentz:2016rav}.
+
+
+\subsection{Relations in Models}
+\label{Sec:relations-in-models}
+
+After reviewing model-independent formal constraints, 
+here we discuss relations among TMD PDFs in models. 
+While model-dependent, these relations are nevertheless 
+of interest because they are observed in a wide class of 
+models based on much different dynamics.
+
+\subsubsection{Independence of TMD PDFs in QCD}
+\label{Sec:no-TMD-relations-QCD}
+
+In QCD no relations exist among different TMD functions
+which are independent functions, each of which describing
+different characteristics of the nucleon structure. 
+This can be established by considering the fully unintegrated
+quark correlator $\Phi^q$ for which we will use the definition
+of Refs.~\cite{Tangerman:1994eh,Boer:1997nt} (see the text 
+below Eq.~(\ref{eq:CPM2}) for an explanation of the notation). 
+
+For a Lorentz-decomposition of the quark correlator, one 
+can make use of four linearly independent 4-vectors:
+quark momentum $k^\mu$, nucleon momentum $P^\mu$, nucleon
+polarization vector $S^\mu$, and the gauge-link vector
+$\vmod^\mu$, i.e.\ $\Phi^q=\Phi^q(k,P,S,v)$  
+where we do not indicate that the renormalized correlator 
+would depend also on renormalization and other scales.
+These four linearly independent vectors allow one to carry out a
+Lorentz-decomposition of the quark correlator in terms of 
+32 Lorentz-scalar valued amplitudes: 12 $A^q_i$-amplitudes 
+and 20 $B^q_i$-amplitudes. This naming scheme has historical
+reasons, and will be clarified shortly.
+The amplitudes depend on the scalars $P\cdot k$ and $k^2$
+which will not be indicated for brevity in the following.
+The fully unintegrated quark-quark correlator can be
+decomposed according to
+\cite{Goeke:2005hb,Goeke:2003az,Meissner:2009ww} 
+\begin{eqnarray}
+\label{eq:models-correlator-decompose}
+&& \hspace{-8mm}
+\Phi^q(k,P,S,\vmod) \; = \; 
+  MA^q_1 
++ \slashed{P} A^q_2 
++ \slashed{k}A^q_3 
++ \frac{i}{2M} \; [\slashed{P},\slashed{k}] \; A^q_4 
++ i  (k \cdot S) \gamma_5 \; A^q_5 
++ M\slashed{S} \gamma_5 \; A^q_6 
++ \frac{k \cdot S}{M} \slashed{P} \gamma_5 \; A^q_7
+\nonumber\\
+&& \quad
++ \frac{k \cdot S}{M} \slashed{k} \gamma_5 \; A^q_8 
++ \frac{[\slashed{P},\slashed{S}]}{2} \gamma_5 \; A^q_9 
++ \frac{[\slashed{k},\slashed{S}]}{2} \gamma_5 \; A^q_{10} + \frac{k \cdot S}{2M^2} [\slashed{P},\slashed{k}] \gamma_5 \; A^q_{11} 
++ \frac{1}{M} \varepsilon^{\mu\nu\rho\sigma} 
+  \gamma_{\mu} P_{\nu} k_{\rho} S_{\sigma} \; A^q_{12} 
+  \nonumber \\
+&& \quad
++ \frac{M^2}{P\cdot\vmod} \slashed{\vmod} \; B^q_1 
++ \frac{ i  M}{2 P \cdot   \vmod} [\slashed{P},\slashed{\vmod}] \; B^q_2 
++ \frac{ i  M}{2 P \cdot   \vmod} [\slashed{k},\slashed{\vmod}] \; B^q_3 
++ \frac{1}{P \cdot   \vmod} \varepsilon^{\mu\nu\rho\sigma} \gamma_{\mu} \gamma_5 P_{\nu} p_{\rho} \vmod_{\sigma} \; B^q_4 \nonumber \\
+&& \quad
++ \frac{1}{P \cdot   \vmod} \varepsilon^{\mu\nu\rho\sigma} P_{\mu} k_{\nu} \vmod_{\rho} S_{\sigma} \; B^q_5 
++ \frac{i M^2}{P \cdot   \vmod} (  \vmod \cdot S) \gamma_5 \; B^q_6 
++ \frac{M}{P \cdot   \vmod} \varepsilon^{\mu\nu\rho\sigma} \gamma_{\mu} P_{\nu} \vmod_{\rho} S_{\sigma} \; B^q_7 
+\nonumber \\
+&& \quad
++ \frac{M}{P \cdot   \vmod} \varepsilon^{\mu\nu\rho\sigma} \gamma_{\mu} k_{\nu} \vmod_{\rho} S_{\sigma} \; B^q_8 
++ \frac{p \cdot S}{M(P \cdot   \vmod)} \varepsilon^{\mu\nu\rho\sigma} \gamma_{\mu} P_{\nu} k_{\rho} \vmod_{\sigma} \; B^q_9 
++ \frac{M(  \vmod \cdot S)}{(P \cdot   \vmod)^2} \varepsilon^{\mu\nu\rho\sigma} \gamma_{\mu} P_{\nu} k_{\rho} \vmod_{\sigma} \; B^q_{10} \nonumber \\
+&& \quad+ \frac{M}{P \cdot   \vmod} (  \vmod \cdot S) \slashed{P} \gamma_5 \; B^q_{11} + \frac{M}{P \cdot   \vmod} (  \vmod \cdot S) \slashed{k} \gamma_5 \; B^q_{12} 
++ \frac{M}{P \cdot   \vmod} (p \cdot S) \slashed{\vmod} \gamma_5 \; B^q_{13} 
++ \frac{M^3}{(P \cdot   \vmod)^2} (  \vmod \cdot S) \slashed{\vmod} \gamma_5 \; B^q_{14} \nonumber \\
+&& \quad
++ \frac{M^2}{2P \cdot   \vmod} [\slashed{\vmod},\slashed{S}] \gamma_5 \; B^q_{15} 
++ \frac{p \cdot S}{2P \cdot   \vmod} [\slashed{P},\slashed{\vmod}] \gamma_5 \; B^q_{16} 
++ \frac{p \cdot S}{2P \cdot   \vmod} [\slashed{k},\slashed{\vmod}] \gamma_5 \; B^q_{17} 
++ \frac{  \vmod \cdot S}{2P \cdot   \vmod} [\slashed{P},\slashed{k}] \gamma_5 B^q_{18} 
+\nonumber \\
+&& \quad
++ \frac{M^2(  \vmod \cdot S)}{2(P \cdot   \vmod)^2} [\slashed{P},\slashed{\vmod}] \gamma_5 B^q_{19} 
++ \frac{M^2(  \vmod \cdot S)}{2(P \cdot   \vmod)^2} [\slashed{k},\slashed{\vmod}] \gamma_5 B^q_{20} \,, 
+\end{eqnarray}
+where $\varepsilon^{0123} = 1$ is used. 
+The naming scheme for the amplitudes is such that the 
+$A^q_i$-amplitudes in (\ref{eq:models-correlator-decompose})
+are accompanied by Dirac-structures contracted with the
+4-vectors $k^\mu$, $P^\mu$, $S^\mu$, while the $B^q_i$-amplitudes
+are associated in addition to that with the gauge-link 
+vector $\vmod^\mu$.
+
+The 32 amplitudes are independent structures, as 
+there is no model-independent way to relate 
+them to each other. At the same time,
+there are 32 quark TMD PDFs: 8 at leading, 
+16 at subleading, and 8 at subsubleading order.
+The subleading functions will be discussed in 
+Sec.~\ref{sec:twist3}. The subsubleading functions 
+(associated with the Dirac structures $\gamma^-$,
+$\gamma^-\gamma_5$, $i\sigma^{\alpha -}\gamma_5$)
+are of rather academical character \cite{Goeke:2005hb}.
+The crucial point is: there are as many 
+independent amplitudes as there are overall (leading, 
+subleading, subsubleading) TMD PDFs which implies
+that no relations among TMD functions exist in
+QCD. 
+
+
+\subsubsection{Quark-model Lorentz-invariance relations}
+\label{Sec:models-qLIRs}
+
+\index{Quark-model Lorentz-invariance relations (qLIRs)}
+
+In the early works, the role of the gauge-link
+vector $\vmod^\mu$ was not recognized, and the correlator
+(\ref{eq:models-correlator-decompose}) was decomposed with the
+$B^q_i$ amplitudes missing
+\cite{Tangerman:1994eh,Tangerman:1994bb,Mulders:1995dh,Boer:1997nt}.
+As mentioned in Sec.~\ref{Sec:models-why}, calculations in a
+quark-target model \cite{Kundu:2001pk} helped to realize and
+fix this oversight in \cite{Goeke:2003az,Meissner:2009ww}.
+(As reviewed in Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt}, 
+the importance of the gauge link for the understanding of T-odd TMD
+PDFs was also recognized thanks to a model calculation
+\cite{Brodsky:2002cx}.)
+
+What is an oversight in QCD, however, becomes strictly correct 
+in quark models with no explicit gauge field degrees of freedom.
+In these models, no gauge link is present in the model expressions
+and the Lorentz decomposition rightly contains no $B^q_i$ amplitudes.
+In quark models without explicit gluons, also T-odd structures are
+absent, i.e.,\ in addition to $B^q_i$ amplitudes also the T-odd
+$A_i^q$ amplitudes (namely $A^q_4$, $A_5^q$, $A^q_{12}$) are 
+absent. One therefore ends up with more TMD functions than
+amplitudes, and this implies the so-called "quark model 
+Lorentz Invariance Relations" (qLIRs). The qLIRs in general
+connect leading and subleading TMD functions. 
+The subleading TMD functions will be discussed in detail 
+in Chapter~\ref{sec:twist3}, but it is convenient to
+include these model relations here for completeness.
+
+More precisely, one has overall 6 leading and 8 subleading 
+TMD PDFs, i.e.,\ 14 functions. At the same time, one has
+9 T-even $A^q_i$ amplitudes in quark models without 
+explicit gauge field degrees of freedom. 
+This implies 5 qLIRs which are given by
+\sub{\label{eq:qLIRs}
+\ba \label{eq:LIR1}
+g_T^q(x) \; &\stackrel{\text{qLIR}}{=}& \; 
+  g_1^q(x) + \frac{d}{d x} g^{\perp(1)q}_{1T}(x) \, , \\
+\label{eq:LIR2}
+h_L^q(x) \; &\stackrel{\text{qLIR}}{=}& \; 
+  h_1(x) - \frac{d}{d x} h^{\perp(1)q}_{1L}(x) \, , \\
+\label{eq:LIR3}
+h_T^q(x) \; &\stackrel{\text{qLIR}}{=}& \; 
+  - \frac{d}{d x} h^{\perp(1)q}_{1T}(x) \, , \\
+\label{eq:LIR4}
+g_L^{\perp q}(x) + \frac{d}{d x} g^{\perp(1)q}_{T}(x)
+\; &\stackrel{\text{qLIR}}{=}& 0 \, , \\
+\label{eq:LIR5}
+h_T^q(x,k_T) - 
+h_T^{\perp q}(x,k_T)
+\; &\stackrel{\text{qLIR}}{=}& 
+h^{\perp q}_{1L}(x,k_T).
+\ea}
+The subleading functions 
+$g_T^q$, $g_L^{\perp q}$, $h_L^q$, $h_T^q$, $h_T^{\perp q}$ will 
+be defined and discussed in Sec.~\ref{sec:twist3}.
+
+Being based on Lorentz invariance, the relations (\ref{eq:qLIRs}) 
+must be obeyed in relativistic models without gluons which 
+provides a powerful cross check for the numerics. Care may 
+be in order in models where UV-divergences could spoil the
+qLIRs. It may \cite{Avakian:2010br} or may not 
+\cite{Aslan:2022zkz} be possible to find regularization
+schemes in a given model which preserve qLIRs.
+It will be interesting to see whether the qLIRs are
+supported approximately in phenomenology, and learn 
+about the size of the $B^q_i$-amplitudes.
+
+
+\subsubsection{Relations among TMDs in quark models}
+
+\index{transversity!models}In some quark models with wave functions obeying
+SU(4) spin-flavor symmetry, the following relation can hold
+between the unpolarized, helicity, and transversity TMD PDFs
+\be
+ \frac{f_1^q(x,k_T)}{N_q} + 
+ \frac{g_1^q(x,k_T)}{P_q} = 2 \:
+ \frac{h_1^q(x,k_T)}{P_q}\,, \label{Eq:rel-I} 
+ \ee
+where the SU(4) spin-flavor factors are given by 
+$N_u=2$, $N_d=1$, $P_u=\frac43$, $P_d=-\frac13$
+for $N_c=3$
+(below Eq.~(\ref{Eq:non-rel-lim}) these spin-flavor
+factors are given for general $N_c$). The model relation 
+(\ref{Eq:rel-I}) holds in bag and light-cone constituent models
+\cite{Pasquini:2008ax,Avakian:2010br}. Its $k_T$-integrated 
+analog was discussed in the bag model even earlier in
+\cite{Jaffe:1991ra,Signal:1996ct,Barone:2001sp}.
+
+\index{worm-gear functions!models}
+The following model relation connects the two Kotzinian-Mulders 
+worm-gear functions,
+\be
+ g_{1T}^{\perp q}(x,k_T) = -\, h_{1L}^{\perp q}(x,k_T)\;.
+ \label{Eq:rel-IV}
+ \ee
+First observed in the spectator model \cite{Jakob:1997wg}, 
+it holds also in light-cone constituent quark model
+\cite{Pasquini:2008ax}, covariant parton model \cite{Efremov:2009ze}, 
+bag model \cite{Avakian:2010br}, light-cone quark-diquark model
+\cite{Zhu:2011zza}, and the light-cone version of the chiral 
+quark-soliton model \cite{Lorce:2011dv}. The partonic interpretation of 
+(\ref{Eq:rel-IV}) is that the distributions of longitudinally polarized
+quarks in a transversely polarized nucleon ($g_{1T}^{\perp a}$) are 
+exactly opposite to the distributions of transversely polarized quarks 
+in a longitudinally polarized nucleon ($h_{1L}^{\perp q}$).
+
+\index{transversity!models}
+Next, we discuss the interesting model relation which connects
+helicity, transversity and pretzelosity, namely
+\be
+g_1^q(x,k_T) - h_1^q(x,k_T) = h_{1T}^{\perp(1)q}(x,k_T)\,.
+\label{Eq:measure-of-relativity}
+\ee
+The relation (\ref{Eq:measure-of-relativity}) was first observed 
+in the bag model \cite{Avakian:2008dz}. It is valid also in 
+spectator model \cite{Jakob:1997wg}, different light-cone models 
+\cite{Pasquini:2008ax,She:2009jq,Lorce:2011dv} and 
+covariant parton model \cite{Efremov:2009ze}.
+Recalling the non-relativistic model prediction
+(\ref{Eq:g1-h1-non-rel-limit}), the relation 
+(\ref{Eq:measure-of-relativity}) implies that in these 
+quark models the transverse moment of pretzelosity can be
+considered as a "measure" of relativistic effects.
+
+Finally, let us mention the following non-linear relation 
+which connects all three T-even chiral-odd TMD PDFs and is given by
+\ba\label{Eq:non-lin-2}
+      h_1^q(x,k_T)\,h_{1T}^{\perp q}(x,k_T) &=& -
+      \frac{1}{2}\,\biggl[h_{1L}^{\perp q}(x,k_T)\biggr]^2.
+\ea
+This non-linear relation was derived in the covariant parton 
+model \cite{Efremov:2009ze} and holds also in bag model 
+\cite{Avakian:2008dz}, light-cone constituent quark model
+\cite{Pasquini:2008ax} or the light-cone version of the chiral 
+quark-soliton model \cite{Lorce:2011dv}.
+Interestingly, it holds in the light-cone quark-diquark model
+\cite{Zhu:2011zza} for $d$- but not for $u$-quarks.
+More linear and non-linear model relations are known 
+when subleading functions are included 
+\cite{Avakian:2008dz,Bastami:2020rxn,Lorce:2014hxa,Lorce:2016ugb}.
+
+The deeper reasons underlying the emergence of these model
+relations in such a variety of conceptually very different 
+models have been elucidated in  Ref.~\cite{Lorce:2011zta}. 
+The common features of these models are that the quarks can
+basically be considered bound in a mean field, and the
+nucleon wave functions exhibit spherical symmetry. 
+When these conditions are fulfilled, the relations 
+(\ref{Eq:rel-IV}-\ref{Eq:non-lin-2}) hold. If one imposes
+in addition to that SU(4) spin-flavor symmetry of the nucleon
+wave function, then also the relation (\ref{Eq:rel-I}) holds.
+
+Notice that SU(4) spin-flavor symmetry is necessary but not 
+sufficient for Eq.~(\ref{Eq:rel-I}) to hold, which is valid 
+only in models with nucleon wave-functions constructed from
+'flavor-blind' quark wave-functions multiplied by the spin-flavor 
+factors $N_q$ or $P_q$. 
+The SU(4) spin-flavor symmetry can, however, be realized in 
+more sophisticated ways, e.g., in the spectator model of Ref.~\cite{Jakob:1997wg} the SU(4) symmetry is implemented, but
+(\ref{Eq:rel-I}) is spoiled by the different masses of the 
+(scalar, axial-vector) diquarks. In this model, it is possible 
+to restore (\ref{Eq:rel-I}) in the large-$N_c$ limit (where the 
+scalar- and axial-vector diquark masses become equal; notice that 
+in general large $N_c$ does not imply SU(4) spin-flavor symmetry).
+In nature, SU(4) spin-flavor symmetry is supported only roughly
+and one should not expect more from (\ref{Eq:rel-I}).
+
+Relations connecting only polarized TMDs, like
+(\ref{Eq:rel-IV}--\ref{Eq:non-lin-2}), do not require SU(4) 
+spin-flavor symmetry, are supported by a larger class of models,
+and may be more reliable.
+The quark-target model \cite{Meissner:2007rx}, though, 
+does not support (\ref{Eq:rel-IV}-\ref{Eq:non-lin-2})
+which is not surprising: including gluonic fields brings us 
+a step closer to QCD where one can not expect such relations
+to hold. (Notice that even if such relations were valid in QCD 
+at some scale, they would not be valid at other scales because 
+the different functions obey different evolution equations.)
+
+Two relatively robust conclusions concern the signs of the TMD PDFs:~the Kotzinian-Mulders worm-gear functions can be expected to have
+opposite signs based on Eq.~(\ref{Eq:rel-IV}). One can conclude 
+the same about pretzelosity and transversity from (\ref{Eq:non-lin-2}).
+
+It remains to be seen, whether the model relations
+(\ref{Eq:rel-IV}--\ref{Eq:non-lin-2}) will turn out to hold
+at least approximately within some reasonable accuracy in some 
+region of valence-like $x$. Future data, phenomenological work 
+and lattice QCD studies will give insights in that respect.
+
+
+
+
+
+\subsubsection{Connection of pretzelosity to orbital angular
+momentum}
+\label{subsec:pretzel-and-orbital-angular-momentum}
+
+\index{orbital angular momentum (OAM)}
+
+Since EMC measurements of polarized structure functions
+triggered the "proton spin crisis", see Sec.~\ref{decom_spin} and 
+Ref.~\cite{Leader:2013jra}, one important motivation to go beyond 
+the collinear approximation and study TMD physics was to learn 
+about the quark orbital motion and the role of orbital angular 
+momentum in the spin structure of the nucleon.
+But how are TMD PDFs related to quark orbital angular momentum? 
+
+In QCD, there is no connection between orbital angular momentum 
+and TMD PDFs (though there is one involving generalized transverse
+momentum dependent parton distribution functions and Wigner functions, see Sec.~\ref{sec:gtmd}). In quark models the situation is different. 
+In a wide class of
+quark models incorporating different model dynamics, the 
+following relation of the pretzelosity function $h_{1T}^{\perp q}$ 
+to quark orbital angular momentum was found
+\begin{align}
+L_{z}^q = -\int d x \,  d^2 k_{T} \, \frac{k_T^2}{2M_N^2} h_{1T}^{\perp q}(x, k_T 
+^2) = -\int d x  \; h_{1T}^{\perp (1) q}(x)
+\qquad \mbox{(in quark models)}.
+\label{oam}
+\end{align}
+This relation is supported in the spectator model,
+bag model, light-front constituent quark model, and
+the light-front version of the chiral quark soliton
+model restricted to the 3-quark Fock-state sector,
+or the covariant parton model 
+ \cite{She:2009jq,Avakian:2008dz,Avakian:2010br,Efremov:2009ze,Efremov:2010cy,Lorce:2011kd}.
+Despite being supported by many models, the 
+connection of pretzelosity to orbital angular momentum
+is, for instance, spoiled by the contributions of axial
+diquarks in the model of \cite{Liu:2014zla} and is not 
+valid in the AdS/QCD-based light-front quark-diquark model 
+of Ref.~\cite{Gurjar:2021dyv}. 
+
+In the models where it is supported, Eq.~\eqref{oam} holds for 
+the expectation values of operators and not on operator level. 
+None of the supporting models has explicit gluonic degrees of 
+freedom. In these models, the spin contribution of a quark of 
+flavor $q$ to the nucleon spin is given by
+$2S_z^q = \int dx\,g_1^q(x)$ 
+and the nucleon spin budget 
+takes the simple form
+\be
+      \sum_q S_z^q  + \sum_q L_z^q = \frac12\,
+      \quad \mbox{(in quark models)}.
+\ee
+In Ref.~\cite{Lorce:2011kn} the origins of the relation \eqref{oam} 
+were elucidated. For the connection between quark orbital 
+angular momentum and the pretzelosity to be valid in a model,
+a key ingredient is a certain spherical symmetry of the quark
+wave functions in the nucleon rest frame. It was furthermore 
+shown that the quark orbital angular momentum defined by 
+Eq.~\eqref{oam} contains contributions from the transverse 
+center of momentum which cancel out in the total quark 
+orbital angular momentum, i.e.,\ after summing over all 
+quark flavours present in a model.
+
+In QCD, orbital angular momentum can be described 
+in terms of Wigner functions, see \sec{gtmd}. 
+It is an open question whether the model relation of orbital angular 
+momentum and pretzelosity, Eq.~(\ref{oam}), has
+a connection to the expression for angular momentum defined in 
+terms of Wigner functions in Eq.~(\ref{eq:F14OAM}) in \sec{gtmd}.
+In QCD, no such relation can be expected. But it will be
+interesting to address this question in models.
+
+While model-dependent, the relation Eq.~\eqref{oam} remains the
+closest connection of TMD PDFs to quark orbital angular momentum
+uncovered thus far. 
+
+\subsection{Summary and Outlook}
+
+Model studies are needed and well motivated, as argued in
+Sec.~\ref{Sec:models-why}, and had important impact on 
+the progress in TMD physics. For instance, as reviewed in 
+Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt},
+a model calculation paved the way towards clarifying the 
+QCD foundations of T-odd TMD PDFs.
+After discussing limits in QCD 
+in Sec.~\ref{Sec:models-limits-in-QCD} 
+(parton model, large-$N_c$, non-relativistic limit),
+we reviewed models of 
+T-even (in Sec.~\ref{Sec:models-T-even-quark-TMDs}) and
+T-odd (in Sec.~\ref{Sec:models-T-odd-quark-TMDs}) TMD PDFs
+of quarks. The Sec.~\ref{Sec:models-gluon-TMDs} was devoted 
+to gluon TMD PDFs. Model studies of TMD fragmentation 
+functions were discussed in Sec.~\ref{Sec:models-fragmentation}.
+The Sec.~\ref{Sec:formal-constraints} addressed formal
+inequalities and sum rules among TMD functions which, 
+while not model-dependent, have not yet been proven 
+rigorously in terms of renormalized TMD functions.
+Finally, in Sec.~\ref{Sec:relations-in-models} we have 
+reviewed relations among TMD PDFs valid and supported 
+in a wide class of quark models without explicit gauge 
+field degrees of freedom. 
+
+Many model predictions remain to be tested in
+experiment or lattice QCD. While there
+are no reasons to believe that, e.g.,\ the model
+relations among TMD functions are exact, it may well
+turn out that some of them hold approximately
+within a good accuracy. In such cases, it will be 
+interesting to understand the exact reasons for that in QCD. 
+At such instances, the understanding of TMDs and nucleon
+structure is likely to make significant progress. 
+Models are likely to yield  future surprises 
+and new, unexpected and unanticipated insights and 
+will continue to contribute their share to the 
+progress in the field.
+
+Before concluding, let us stress that this chapter was not intended to present a detailed and complete review of all model studies in the literature which would require far more space. Our goal was to highlight the important lessons learned from model studies and their applications. As stressed at the beginning of this chapter, progress in TMD physics arises from combined efforts in experiment, perturbative QCD, lattice QCD, phenomenology,  {\it and} models.

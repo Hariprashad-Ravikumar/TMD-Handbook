@@ -1,0 +1,193 @@
+\contentsline {section}{\numberline {1}Introduction}{8}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Hadrons, Partons and QCD}{9}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Structure of the Nucleon}{13}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Matching Cross Section to the Structure}{16}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Calculation of Hadron Structure in Lattice QCD}{20}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Guide to Reading the Handbook}{21}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Definition of TMDs}{25}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Basic Ideas from the Parton Model}{25}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}TMD Factorization Theorem for Drell-Yan}{33}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Basic Definition of TMD PDFs}{37}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Definitions with Rapidity Regulators}{41}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Overview of rapidity regulators}{42}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Illustration at one loop}{45}{subsubsection.2.4.2}%
+\contentsline {paragraph}{Unsubtracted TMD PDF.}{46}{subsubsection.2.4.2}%
+\contentsline {paragraph}{Soft function.}{50}{equation.2.72}%
+\contentsline {paragraph}{TMD PDF.}{51}{equation.2.77}%
+\contentsline {subsection}{\numberline {2.5}Additional TMD PDF definitions}{53}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}TMD Fragmentation Functions}{56}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Quark and Gluon Spin Dependent TMDs and FFs}{59}{subsection.2.7}%
+\contentsline {subsubsection}{\numberline {2.7.1}Universality of TMD PDFs and TMD FFs}{61}{subsubsection.2.7.1}%
+\contentsline {subsubsection}{\numberline {2.7.2}Leading Quark TMD PDFs}{63}{subsubsection.2.7.2}%
+\contentsline {subsubsection}{\numberline {2.7.3}Leading Quark TMD FFs}{67}{subsubsection.2.7.3}%
+\contentsline {subsubsection}{\numberline {2.7.4}Leading Gluon TMD PDFs}{70}{subsubsection.2.7.4}%
+\contentsline {subsubsection}{\numberline {2.7.5}Leading Gluon TMD FFs}{73}{subsubsection.2.7.5}%
+\contentsline {subsection}{\numberline {2.8}TMD PDFs and TMD FFs at small $b_T$}{75}{subsection.2.8}%
+\contentsline {paragraph}{Matching of spin-dependent TMD PDFs and TMD FFs.}{76}{equation.2.152}%
+\contentsline {subsection}{\numberline {2.9}Relating Integrated TMDs to Collinear Functions}{79}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}Connection to Lattice QCD}{82}{subsection.2.10}%
+\contentsline {subsubsection}{\numberline {2.10.1}Lorentz-invariant approach}{83}{subsubsection.2.10.1}%
+\contentsline {subsubsection}{\numberline {2.10.2}Large-momentum effective theory}{85}{subsubsection.2.10.2}%
+\contentsline {subsubsection}{\numberline {2.10.3}Relations between lattice and continuum TMDs}{87}{subsubsection.2.10.3}%
+\contentsline {subsection}{\numberline {2.11}Complete TMD Factorization for DY, SIDIS, and $e^+e^-$}{88}{subsection.2.11}%
+\contentsline {subsubsection}{\numberline {2.11.1}Polarized Drell-Yan cross section}{88}{subsubsection.2.11.1}%
+\contentsline {subsubsection}{\numberline {2.11.2}Higgs production in gluon fusion}{91}{subsubsection.2.11.2}%
+\contentsline {subsubsection}{\numberline {2.11.3}Polarized SIDIS cross section}{93}{subsubsection.2.11.3}%
+\contentsline {subsubsection}{\numberline {2.11.4}Back-to-back hadron production in $e^+ e^-$}{96}{subsubsection.2.11.4}%
+\contentsline {subsubsection}{\numberline {2.11.5}TMD cross sections for other processes}{98}{subsubsection.2.11.5}%
+\contentsline {section}{\numberline {3}Factorization Theorems}{99}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Factorization Basics}{99}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Elements of Factorization}{99}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Region analysis}{100}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Approximations}{101}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}The Glauber region}{102}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Inclusivity of processes}{103}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Last steps}{103}{subsubsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.3}Process Dependence}{103}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Factorization Violations}{104}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Factorization in SCET}{105}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Evolution and Resummation}{109}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Introduction}{109}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Historical overview}{110}{subsubsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.2}TMD Evolution and Resummation}{111}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}The goal of resummation}{111}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}A first glance at resummation from evolution}{113}{subsubsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.3}TMD Evolution}{114}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}One-loop examples}{118}{subsubsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.4}CSS Formalism}{120}{subsection.4.4}%
+\contentsline {subsubsection}{\numberline {4.4.1}The CSS Solution}{120}{subsubsection.4.4.1}%
+\contentsline {subsubsection}{\numberline {4.4.2}Ji-Ma-Yuan scheme}{123}{subsubsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.5}Evolution in SCET}{124}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}RG and RRG}{125}{subsubsection.4.5.1}%
+\contentsline {subsubsection}{\numberline {4.5.2}Combined TMD PDF evolution}{127}{subsubsection.4.5.2}%
+\contentsline {subsubsection}{\numberline {4.5.3}RG and RRG solutions}{128}{subsubsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.6}Two-Dimensional Evolution}{130}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Connecting Resummation to Fixed Order}{132}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}Resummation in Momentum Space}{139}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}Summary and Outlook}{146}{subsection.4.9}%
+\contentsline {section}{\numberline {5}Phenomenology and Extraction of TMDs}{149}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Introduction: Historical Perspective}{149}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Unpolarized Observables}{151}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}SIDIS multiplicities}{151}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Drell-Yan and weak gauge boson production}{159}{subsubsection.5.2.2}%
+\contentsline {subsection}{\numberline {5.3}Polarized Observables}{161}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Sivers effect in SIDIS and DY }{161}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Collins effect in SIDIS and $e^+e^-$ annihilation}{167}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3} $A_N$ in proton-proton collision}{171}{subsubsection.5.3.3}%
+\contentsline {subsection}{\numberline {5.4}Boer-Mulders Effect}{175}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5} Worm-gear $g_{1T}^\perp $ and $h_{1L}^\perp $ and Pretzelosity $h_{1T}^{\perp }$ TMD PDFs}{177}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Observables for Gluon TMDs}{179}{subsection.5.6}%
+\contentsline {subsubsection}{\numberline {5.6.1}Gluon TMDs from proton-proton collisions}{181}{subsubsection.5.6.1}%
+\contentsline {subsubsection}{\numberline {5.6.2}Gluon TMDs in lepton-nucleon collisions}{184}{subsubsection.5.6.2}%
+\contentsline {subsection}{\numberline {5.7}TMDs in Nuclei}{185}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Importance of QED Corrections to SIDIS for Extracting TMDs}{187}{subsection.5.8}%
+\contentsline {subsection}{\numberline {5.9}Outlook and Future Work}{189}{subsection.5.9}%
+\contentsline {section}{\numberline {6}Lattice QCD calculations of TMDs and related aspects of hadron structure}{190}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Lattice QCD}{190}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Lattice Hadron Structure}{193}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Static structure of hadrons}{193}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Decomposition of the proton momentum and spin}{195}{subsubsection.6.2.2}%
+\contentsline {subsection}{\numberline {6.3}Structure Functions and PDFs}{199}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Hadronic tensor}{199}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Quasi-PDFs in large-momentum effective theory approach}{203}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.3.3}Pseudo-distributions}{212}{subsubsection.6.3.3}%
+\contentsline {subsubsection}{\numberline {6.3.4}Current-current correlator}{214}{subsubsection.6.3.4}%
+\contentsline {subsubsection}{\numberline {6.3.5}Good lattice cross-sections}{215}{subsubsection.6.3.5}%
+\contentsline {subsubsection}{\numberline {6.3.6}Comparison of methods}{215}{subsubsection.6.3.6}%
+\contentsline {subsection}{\numberline {6.4}Lattice QCD Calculations of TMD Observables}{216}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Lorentz-invariant approach}{216}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}Calculation of soft function and TMDs}{226}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}Lattice QCD input to TMD evolution}{229}{subsubsection.6.4.3}%
+\contentsline {subsubsection}{\numberline {6.4.4}Summary}{232}{subsubsection.6.4.4}%
+\contentsline {section}{\numberline {7}Models}{233}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Why Models?}{233}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}The Brodsky-Hwang-Schmidt Calculation of a Transverse SSA}{233}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Limits in QCD}{235}{subsection.7.3}%
+\contentsline {subsubsection}{\numberline {7.3.1}The parton model}{235}{subsubsection.7.3.1}%
+\contentsline {subsubsection}{\numberline {7.3.2} The large-$N_c$ limit}{236}{subsubsection.7.3.2}%
+\contentsline {subsubsection}{\numberline {7.3.3}Non-relativistic limit}{236}{subsubsection.7.3.3}%
+\contentsline {subsection}{\numberline {7.4}Modelling of T-even TMD PDFs}{237}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Covariant parton model}{237}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Bag model}{239}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.4.3}Lightfront constituent quark models}{240}{subsubsection.7.4.3}%
+\contentsline {subsubsection}{\numberline {7.4.4}Spectator models}{240}{subsubsection.7.4.4}%
+\contentsline {subsubsection}{\numberline {7.4.5}Nambu--Jona-Lasinio framework}{240}{subsubsection.7.4.5}%
+\contentsline {subsubsection}{\numberline {7.4.6}AdS/QCD inspired models}{241}{subsubsection.7.4.6}%
+\contentsline {subsubsection}{\numberline {7.4.7}Chiral quark soliton model}{241}{subsubsection.7.4.7}%
+\contentsline {subsubsection}{\numberline {7.4.8}Predictions from quark models for T-even TMD PDFs}{241}{subsubsection.7.4.8}%
+\contentsline {subsection}{\numberline {7.5}Modelling of T-odd TMDs PDFs}{245}{subsection.7.5}%
+\contentsline {subsubsection}{\numberline {7.5.1}A no-go theorem}{245}{subsubsection.7.5.1}%
+\contentsline {subsubsection}{\numberline {7.5.2}Including gauge field degrees of freedom}{246}{subsubsection.7.5.2}%
+\contentsline {subsubsection}{\numberline {7.5.3}Quark-target model}{246}{subsubsection.7.5.3}%
+\contentsline {subsubsection}{\numberline {7.5.4}Lensing function}{246}{subsubsection.7.5.4}%
+\contentsline {subsubsection}{\numberline {7.5.5}Augmented LCWFs, eikonal methods, instantons and other approaches}{247}{subsubsection.7.5.5}%
+\contentsline {subsubsection}{\numberline {7.5.6}Predictions from quark models for T-odd TMD PDFs}{247}{subsubsection.7.5.6}%
+\contentsline {subsection}{\numberline {7.6}Gluon TMDs}{249}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Quark TMD Fragmentation Functions}{250}{subsection.7.7}%
+\contentsline {subsubsection}{\numberline {7.7.1}Spectator models for TMDFFs}{250}{subsubsection.7.7.1}%
+\contentsline {subsubsection}{\numberline {7.7.2}Models for multi-step fragmentation process}{252}{subsubsection.7.7.2}%
+\contentsline {subsubsection}{\numberline {7.7.3}Combining models for FFs}{253}{subsubsection.7.7.3}%
+\contentsline {subsubsection}{\numberline {7.7.4}Universality of TMD fragmentation functions}{253}{subsubsection.7.7.4}%
+\contentsline {subsection}{\numberline {7.8}Formal Constraints on TMD Functions}{255}{subsection.7.8}%
+\contentsline {subsubsection}{\numberline {7.8.1}Positivity constraints}{255}{subsubsection.7.8.1}%
+\contentsline {subsubsection}{\numberline {7.8.2}Burkardt sum rule}{256}{subsubsection.7.8.2}%
+\contentsline {subsubsection}{\numberline {7.8.3}Sch\"afer-Teryaev sum rule}{256}{subsubsection.7.8.3}%
+\contentsline {subsection}{\numberline {7.9}Relations in Models}{257}{subsection.7.9}%
+\contentsline {subsubsection}{\numberline {7.9.1}Independence of TMD PDFs in QCD}{257}{subsubsection.7.9.1}%
+\contentsline {subsubsection}{\numberline {7.9.2}Quark-model Lorentz-invariance relations}{258}{subsubsection.7.9.2}%
+\contentsline {subsubsection}{\numberline {7.9.3}Relations among TMDs in quark models}{259}{subsubsection.7.9.3}%
+\contentsline {subsubsection}{\numberline {7.9.4}Connection of pretzelosity to orbital angular momentum}{260}{subsubsection.7.9.4}%
+\contentsline {subsection}{\numberline {7.10}Summary and Outlook}{261}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Small-x TMDs}{262}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Gluon Saturation and TMDs at Small x}{262}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Weizs\"acker-Williams and Dipole Gluon Distributions}{267}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}TMD Evolution and Resummation}{269}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Spin-dependent TMDs}{271}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Saturation and Multiple Scattering Effects for TMDs}{276}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Outlook}{279}{subsection.8.6}%
+\contentsline {section}{\numberline {9}Jet Fragmentation}{281}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Jets as Probes of TMD PDFs}{282}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Jet Substructure and Jet Fragmentation}{286}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Hadron longitudinal distribution inside jets: $z_h$ dependence}{287}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Hadron transverse momentum distribution inside jets: $j_\perp $-dependence}{289}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}Polarized jet fragmentation functions}{290}{subsubsection.9.4.1}%
+\contentsline {subsection}{\numberline {9.5}Jets with Heavy Quarkonium}{291}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Transverse Energy-Energy Correlations}{293}{subsection.9.6}%
+\contentsline {subsection}{\numberline {9.7}Medium Modification of Jets}{297}{subsection.9.7}%
+\contentsline {subsubsection}{\numberline {9.7.1}Jet cross sections }{300}{subsubsection.9.7.1}%
+\contentsline {subsubsection}{\numberline {9.7.2}Jet substructure }{302}{subsubsection.9.7.2}%
+\contentsline {subsection}{\numberline {9.8}Outlook}{306}{subsection.9.8}%
+\contentsline {section}{\numberline {10}Subleading TMDs}{308}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Introduction}{308}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Observables for Subleading TMDs}{309}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Subleading TMD Distribution Functions}{310}{subsection.10.3}%
+\contentsline {subsubsection}{\numberline {10.3.1}Quark-gluon-quark correlators}{310}{subsubsection.10.3.1}%
+\contentsline {subsubsection}{\numberline {10.3.2}Subleading quark-quark correlators and equations of motion}{314}{subsubsection.10.3.2}%
+\contentsline {subsection}{\numberline {10.4}Factorization for SIDIS with Subleading Power TMDs}{318}{subsection.10.4}%
+\contentsline {subsubsection}{\numberline {10.4.1}Status of SIDIS factorization at next-to-leading power}{318}{subsubsection.10.4.1}%
+\contentsline {subsubsection}{\numberline {10.4.2}SIDIS structure functions in terms of next-to-leading power TMDs}{320}{subsubsection.10.4.2}%
+\contentsline {subsection}{\numberline {10.5}Experimental Results for Subleading-Power TMD Observables}{324}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Estimating Subleading TMDs and Related Observables}{326}{subsection.10.6}%
+\contentsline {subsubsection}{\numberline {10.6.1}Generalized scalar charge from Lattice QCD}{326}{subsubsection.10.6.1}%
+\contentsline {subsubsection}{\numberline {10.6.2}Model calculations of subleading TMDs}{327}{subsubsection.10.6.2}%
+\contentsline {subsubsection}{\numberline {10.6.3}Model calculations of subleading-power observables}{329}{subsubsection.10.6.3}%
+\contentsline {subsection}{\numberline {10.7}Summary and Outlook}{331}{subsection.10.7}%
+\contentsline {section}{\numberline {11}Generalized TMDs and Wigner Phase Space Distributions}{332}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Wigner Distributions}{334}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Momentum Space Definition -- Generalized TMDs (GTMDs)}{336}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Observables for GTMDs}{338}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Connection with Orbital Angular Momentum of Partons}{341}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}GTMD observables from LQCD: Quark orbital angular momentum in the proton}{346}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Model results and their interpretation}{348}{subsection.11.6}%
+\contentsline {section}{\numberline {12}Summary and Outlook}{351}{section.12}%
+\contentsline {section}{\numberline {13}Acknowledgement}{356}{section.13}%
+\contentsline {section}{\numberline {A}Conventions}{357}{appendix.A}%
+\contentsline {section}{\numberline {B}Feynman rules}{357}{appendix.B}%
+\contentsline {section}{\numberline {C}Fourier transforms}{358}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Conventions for the TMD PDF}{358}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Conventions for the TMD FF}{361}{subsection.C.2}%
+\contentsline {section}{\numberline {D}Explicit definitions of TMD PDFs}{361}{appendix.D}%
+\contentsline {section}{\numberline {E}Expansions for evolution kernels}{366}{appendix.E}%
+\contentsline {section}{List of acronyms}{370}{equation.E.16c}%
+\contentsline {section}{Erratum and Chapter Contact Emails}{372}{table.E.1}%
+\contentsline {section}{Index}{373}{section*.142}%

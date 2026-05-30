@@ -1,0 +1,987 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Subleading TMDs}
+\label{sec:twist3}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Introduction} 
+\label{sec:subTMDintro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\index{subleading power TMDs}
+
+In this chapter we consider the subleading-power TMDs (which for brevity we will also refer to as subleading TMDs). 
+Unless stated otherwise, by these quantities we mean functions which appear in semi-inclusive reactions suppressed by one inverse power of the hard scale $Q$ of the process. 
+Generally, we indicate that subleading contributions are suppressed by powers of $\Lambda/Q$, where $\Lambda$ is a typical hadronic scale which could be the target mass $M$, the mass of a produced hadron $M_h$, a transverse momentum $P_T$, or $\Lambda_{\textrm QCD}$. (Note that quark mass effects can always be eliminated through the QCD equation of motion.) 
+In the literature these subleading TMDs are often referred to as twist-3 TMDs, but we will not do so here in order to avoid confusion with the expansion of TMDs for perturbative $p_T$ in terms of longitudinal distributions that are categorized by their twist.
+
+Subleading TMDs are important for a number of reasons.
+First, their understanding is required for a complete description of SIDIS and similar semi-inclusive reactions.
+Second, they may be relevant for a proper extraction of the leading-power effects from data. 
+Third, subleading TMDs can be as sizeable as leading-power TMDs in some situations, particularly when $Q$ is not that large.   
+Fourth, those functions are of interest in their own right as they, for instance, offer a mechanism to probe the physics of quark-gluon-quark correlations, which provide novel information about the partonic structure of hadrons, and are largely unexplored.
+Such correlations may be considered quantum interference effects, and they could be related to average transverse forces acting on partons inside (polarized) hadrons~\cite{Burkardt:2008ps} as well as other phenomena.
+As we will review, experimental information from SIDIS on effects related to subleading TMDs is available already. In the future, the EIC with its large kinematical coverage will be ideal for making further groundbreaking progress in this area. 
+
+From a historical perspective it is very interesting that the subleading-power $\cos \phi_h$ azimuthal modulation of the unpolarized SIDIS cross section was important for the development of the TMD field, since one of the earliest discussions of transverse parton momenta in DIS is related to this observable~\cite{Ravndal:1973kt,Cahn:1978se,Cahn:1989yf}; see also Sec.~\ref{sec:phenoTMDs_intro} for more details.
+Generally, although suppressed by $\Lambda/Q$ with respect to leading-power observables, subleading TMD observables are typically not small, especially in the kinematics of fixed-target experiments.  
+In fact, the first-ever observed SSA in SIDIS was a sizeable power-suppressed longitudinal target SSA for pion production from the HERMES Collaboration~\cite{HERMES:1999ryv}. 
+Those measurements, which triggered many theoretical studies and preceded the first measurements of the (leading-power) Sivers and Collins SSAs, were critical for the growth of TMD-related research.
+
+The theory for subleading-power TMD observables is challenging and still in the early stage of development in comparison to the current state-of-the-art of leading power observables.
+Treatments in the literature are mostly limited to a tree-level formalism~\cite{Tangerman:1994bb,Tangerman:1994eh,Mulders:1995dh,Boer:1997mf,Bacchetta:2006tn,Lu:2011pt}; however, early studies beyond tree level can be found in Refs.~\cite{Bacchetta:2008xw,Chen:2016hgw,Bacchetta:2019qkv}.
+More recently
+results beyond tree level based on the background field method~\cite{Vladimirov:2021hdn,Rodini:2022wki}, SCET~\cite{Ebert:2021jhy},  and the CSS factorization formalisms~\cite{Gamberg:2022lju} have appeared.
+In \sec{subTMDobs} we discuss observables in SIDIS which are directly sensitive to subleading TMDs, defining them in terms of general QCD structure functions. 
+In \sec{subTMDdistns} we provide definitions for subleading power TMD distributions, including those arising from quark-gluon-quark correlators (referred to as $qgq$ correlators), subleading quark distributions, and corrections associated to simple kinematic expansions. 
+In \sec{subTMDfact} we present the current status for factorization formulas that relate the structure functions to leading and subleading TMDs, and then in \sec{subTMDexpt} we give a review of experimental measurements of subleading power TMD observables. 
+Lattice QCD and model based determinations of subleading TMDs are taken up in 
+\sec{subTMDcalc}. Finally, \sec{subTMDoutlook} gives a summary and outlook. 
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Observables for Subleading TMDs}
+\label{sec:subTMDobs}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\index{SIDIS}
+\index{subleading power structure functions}
+
+Since the earliest treatments of transverse motion of partons in the nucleon emerged from studies of power-suppressed contributions in SIDIS~\cite{Ravndal:1973kt,Cahn:1978se,Cahn:1989yf}, we will focus our discussion on the general structure of the subleading-power SIDIS cross section. 
+In so doing, we consider both unpolarized and polarized targets. 
+When the transverse hadron momentum $P_{hT}$
+of the final-state hadron is much smaller than $Q$, 
+a treatment in a TMD framework is appropriate.\footnote{In a frame in which both the target particle and the final-state hadron have no transverse momentum, one requires $q_T \ll Q$ for TMD factorization to work, where $\qt$ is the transverse momentum of the virtual photon. Since $q_T = P_{hT}/z$, from the point of view of power counting the conditions $q_T \ll Q$ and $P_{hT} \ll Q$ are equivalent.  However, depending on the numerical value for $z$, data which satisfy $P_{hT} \ll Q$ may not satisfy $q_T \ll Q$ and therefore be difficult to describe in a TMD approach.}
+
+The fully differential SIDIS cross section --- assuming a one-photon exchange between the lepton and the nucleon, and unpolarized produced hadrons in the final state --- can be decomposed into 18 structure functions~\cite{Diehl:2005pc, Bacchetta:2006tn}. 
+For low transverse momenta of the final-state hadron, eight of those structure functions are leading in a $\Lambda/Q$ expansion; see Eq.~\eqref{eq:SIDIS-leading}. 
+Another eight are suppressed by a factor $\Lambda/Q$, while the remaining two are suppressed by a factor $\Lambda^2/Q^2$. 
+Focusing on the ten subleading contributions we have, in the notation of Refs.~\cite{Bacchetta:2006tn, Bastami:2018xqd},
+\begin{align} \label{e:SIDIS_subleading}
+\frac{\df^6\sigma_{\rm subleading}}{\df\xbj \, \df y \, \df \zh \, \df \phi_S \, \df\phi_h \, \df\Phperp^2}
+   & =
+   	\frac{\alpha_{em}^2}{x\,y\,Q^2}\biggl(1-y+\frac12y^2\biggr)
+        \biggl\{p_1 F_{UU,L}+
+          \cos(\phi_h)\,p_3 \, F_{UU}^{\cos(\phi_h)}
+	\nonumber\\
+   & + \lambda\sin(\phi_h) \, p_4 \, F_{LU}^{\sin(\phi_h)}
+	+ S_L\sin(\phi_h) \, p_3 \, F_{UL}^{\sin(\phi_h)}
+	+ \lambda\, S_L \cos(\phi_h) \, p_4 \, F_{LL}^{\cos(\phi_h)}\phantom{\frac11}
+	\nonumber\\
+   & + S_T\sin(2\phi_h-\phi_S)\,p_3\,F_{UT}^{\sin(2\phi_h-\phi_S)}
+        + S_T\sin(\phi_S)\,p_3\,F_{UT}^{\sin(\phi_S)} 
+        \nonumber\\
+   & + S_T \sin( \phi_h-\phi_S) \,p_1\, F_{UT,L}^{\sin( \phi_h-\phi_S)} \phantom{\frac11}\nonumber\\
+   &  	+ \lambda\,S_T\cos(\phi_S)\,p_4\,F_{LT}^{\cos(\phi_S)}
+        + \lambda\,S_T\cos(2\phi_h-\phi_S)\,p_4\,F_{LT}^{\cos(2\phi_h-\phi_S)}
+	\biggr\} \,,
+\end{align}
+where the kinematic prefactors $p_i$ in Eq.~\eqref{e:SIDIS_subleading} are given in Eq.~\eqref{eq:y-prefactors}.  
+We refer the reader to Sec.~\ref{sec:TMDSIDIS} for more details about the notation. The structure functions $F_{UU,L}$ and $F_{UT,L}^{\sin( \phi_h-\phi_S)}$ are of ${\cal O}(\Lambda^2/Q^2)$ for small transverse momenta of the final-state hadron. In this chapter we will focus on the remaining eight which are ${\cal O}(\Lambda/Q)$.
+
+Although we use some structure functions from Eq.~\eqref{e:SIDIS_subleading} as benchmark observables for subleading-power TMDs, we would like to mention that there are several other observables of this kind.
+For example, Ref.~\cite{Yang:2016qsf} addresses the production of polarized hadrons, e.g., lambda baryons, in SIDIS within the TMD formalism through $\mathcal{O}(\Lambda/Q)$. 
+Ref.~\cite{Wei:2016far} even discusses $\mathcal{O}(\Lambda^2/Q^2)$ effects in SIDIS within the TMD formalism.
+Observables sensitive to subleading TMDs may also be found in other processes such as the Drell-Yan dilepton production~\cite{Lu:2011th} and electron-positron annihilation into two almost back-to-back hadrons~\cite{Boer:1997mf, Boer:2008fr, Wei:2014pma, Chen:2016moq}.
+
+In the parton-model approximation, the structure functions in Eq.~\eqref{e:SIDIS_subleading} can be expressed through subleading quark TMDs.
+These subleading TMDs are defined in \sec{subTMDdistns}, while the corresponding factorization-based cross section formulas can be found in \sec{subTMDfact}.
+The very fact that we have a considerable amount of data 
+for the structure functions in Eq.~\eqref{e:SIDIS_subleading} alone gives a strong justification to study subleading TMDs in detail.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Subleading TMD Distribution Functions} 
+\label{sec:subTMDdistns}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Various sources for power suppressed terms have been identified and discussed in the literature. This includes corrections associated to kinematic prefactors involving contractions between the leptonic and hadronic tensors, which are sometimes referred to as kinematic power corrections.  Another type of contribution involve subleading terms in quark-quark correlators involving Dirac structures that differ from the leading power ones in \eq{Gamma_LP}, which are sometimes called intrinsic power corrections~\cite{Kanazawa:2015ajw}.
+Finally there are contributions from hadronic matrix elements of (interaction dependent) quark-gluon-quark operators~\cite{Mulders:1995dh}, referred to as  quark-gluon-quark correlators, or $qgq$ correlators for short. These  are sometimes also referred to as dynamic power corrections.
+Below we will explain that only the $qgq$ correlators actually introduce new independent subleading power TMDs, while all other $\Lambda/Q$ suppressed power corrections can be expressed in terms of leading power TMDs~\cite{Bacchetta:2006tn,Ebert:2021jhy,Gamberg:2022lju}. For this reason we start our discussion with the $qgq$ correlators.
+
+\subsubsection{Quark-gluon-quark correlators}
+\label{sec:qgqcorrelators}
+
+\index{quark-gluon-quark correlators}
+\index{dynamic power corrections}
+
+Beyond leading power we begin to probe the structure of partons inside hadrons in greater depth. For observables that involve quark TMDs at leading power, the most important new operators have a gluon field strength in addition to the two quark fields present at leading power.  Matrix elements of these operators give rise to subleading power TMDs, called $qgq$ correlators, which will be defined in this section.  Since to-date the most complete discussion of factorization in subleading power SIDIS has been carried out using SCET in Ref.~\cite{Ebert:2021jhy}, we will introduce a bit of SCET formalism in our 
+presentation.\footnote{We continue to follow our conventions, such as for the  normalization of the lightlike basis vectors, so some of the expressions here will differ slightly from Ref.~\cite{Ebert:2021jhy}.}
+Where appropriate we also provide a translation to the notation for the $qgq$ correlators used in earlier literature~\cite{Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn}.
+The general structure of these generalized $qgq$ correlators has also been studied in Refs.~\cite{Vladimirov:2021hdn,Rodini:2022wki,Gamberg:2022lju}.
+
+The most general TMD $qgq$ correlators for PDFs and FFs are defined by the following matrix elements~\cite{Ebert:2021jhy}
+\begin{align} \label{eq:def_Bb_hat}
+ \hat B_{\cB\,i/p_S}^{\rho \beta \beta'}(x, \xi, \bt,\omega_a) &
+ = \theta(\w_a)
+   \MAe{p(P,S)}{ \big[ \bar\chi_{\na}^{\beta'i}(b_\perp) T_{n_a}(b_\perp,0)\, g{\cB}_{\na\perp,\,-\xi\w_a}^{\rho}(0)
+            \,\chi_{\na,\,(1-\xi)\w_a}^{\beta i}(0)\big]_\tau }{p(P,S)}
+\,,\nn\\
+ \hat \cG_{\cB \, h/i}^{\rho\,\alpha'\alpha}(z,\xi,\bt,\omega_b) &
+ = \frac{1}{2z N_c} \theta(\w_b) 
+   \SumInt_{X_\bn} {\rm tr} \MAe{0}{ 
+   \big[ Z_{\nb}^\dagger(b_\perp)\chi_{\nb}^{\alpha'i}(b_\perp) \big]_\tau }
+   {h,X_\bn}
+   \nn\\&\qquad\times
+   \MAe{h,X_\bn}{ \big[ \bar\chi_{\nb,\,-(1-\xi)\w_b}^{\alpha i}(0)\,g{\cB}_{\nb\perp,\,\xi\w_b}^{\rho}(0)Z_{\nb}(0_\perp)\big]_\tau }{0}
+\,,\end{align}
+where $x=\omega_a/(\nb\cdot P)$ and $z=(\na\cdot P_h)/\omega_b$, and we recall that the superscripts $i$ are flavor indices. 
+Here we make use of the SCET building block field for quarks, $\chi_n$, which involves the good components of the quark field attached to a Wilson line that extends off to infinity. Likewise, for gluons we have the building block field $\cB_{n\perp}^\rho$, which involves a gluon field strength attached to an adjoint Wilson line, where the index $\rho$ is transverse. They are defined by 
+\begin{align} \label{eq:chiandB}
+  \chi_{\na}^i(x) &= 
+   W_{\nb}(\infty,x)\, \frac{\slashed{n}_a\slashed{n}_b}{2} \psi^i(x)  
+  \,,\qquad\quad
+  \chi_{\na,\w}^i(x) 
+    = \bigl[\delta(\w - i\nb\cdot\partial)\,\chi_{\na}^i(x)\bigr]
+\,,\\
+	\cB_{\na\perp}^\rho(x)
+	&
+     = \frac{\img}{g} \,\frac{1}{i\nb\cdot\partial} {\nb}_\nu G^{B\nu\rho_\perp}(x) \cW_{\nb}^{BA}(\infty,x) T^A
+  \,,\qquad
+  \cB_{\na\perp,\w}^\rho(x)
+    = \bigl[ \delta(\w + i\nb\cdot\partial)\cB_{\na\perp}^\rho(x) \bigr] 
+	\,.\nn
+\end{align}
+All fields here should be considered to be bare even though we have not indicated this explicitly with an extra superscript $(0)$. Expanded in the gluon field, ${\cal B}_{n_a\perp}^\rho = A_\perp^\rho - (i\partial_\perp^\rho/i\nb\cdot\partial) \nb\cdot A + \ldots$.
+The presence of the extra subscripts $\w$ in \eq{chiandB} indicates that the total $\nb\cdot p$ momentum component of the product of fields is fixed to $\w$, as shown. In \eq{def_Bb_hat} the momentum $\w_a$ gives the overall momentum of the fields at position $0$ (and at $b_\perp$), while $\xi$ determines how this momentum is shared between the quark and gluon fields that are at the same transverse position. The presence of $\xi$ corresponds in position space to allowing the quark and gluon fields that are at the same transverse position to be at different positions along the light-cone. 
+The results in \eq{def_Bb_hat} are referred to as ``quark'' correlators since the lowest order term in the field without a momentum subscript would create or annihilate a quark.  Analogous formulas also exist for the ``anti-quark'' case where $\omega_a<0$ or $\omega_b<0$. 
+ In \eq{def_Bb_hat} the $\alpha$, $\alpha'$, $\beta$, $\beta'$ are spinor indices, $i$ is a flavor index, and all color indices are traced over. 
+Just like at leading power, the $[\cdots]_\tau$ notation indicates the presence of additional rapidity regulators. 
+Finally, we have transverse Wilson line gauge links $T_{\na}(b_\perp,0)=W[\infty n_a+ 0_\perp \to \infty n_a + b_\perp]$, $Z_{\nb}(0_\perp)=W[\infty n_b + \infty a_\perp\to \infty n_b + 0_\perp]$ and $Z_{\nb}^\dagger(b_\perp)=W[\infty n_b + 0_\perp\to \infty n_b + \infty a_\perp]$.
+
+The configuration space geometry of the $qgq$ correlators is actually quite similar to that of the TMDs at leading power. For the PDF, comparing to the staple shaped Wilson line path with two quarks on each end shown in \fig{wilsonlines}, the additional ingredient for the $qgq$ correlators is essentially that we add an extra gluon field strength at a new position on one of the light-cone paths. Similarly for the FF, a field strength is also added on one of the light-cone paths.
+
+Contributions to the factorized hadronic tensor that involve the $qgq$ correlators also contain the same soft function as at leading power~\cite{Ebert:2021jhy}. This occurs because the soft gluons probe the $qg$ pair at the same transverse position, and only see the corresponding product of operators in its combined color triplet state. 
+Therefore the bare soft function can be absorbed into these correlators just like at leading power, motivating the bare redefinitions
+\begin{align}\label{eq:def_BB}
+ \tilde B_{\cB \, i/p_S}^{\rho\,\alpha'\alpha}(x,\xi,\bt,\ldots) &
+ = 
+ \hat{B}_{\cB \, i/p_S}^{\rho\,\alpha'\alpha}(x,\xi,\bt,\ldots)
+  \frac{\sqrt{\tilde S_{\na\nb}^0(b_T,\ldots)}}
+   {\tilde S^{0\subt}_{\na\nb}(b_T,\ldots)}
+\,,\nn\\ 
+ \tilde \cG_{\cB \, h/i}^{\rho\,\beta'\beta}(z,\xi,\bt,\ldots) &
+ = 
+ \hat{\cG}_{\cB \, h/i}^{\rho\,\beta'\beta}(z,\xi,\bt,\ldots) 
+  \frac{\sqrt{\tilde S_{\na\nb}^0(b_T,\ldots)}}
+  {\tilde S^{0\subt}_{\na\nb}(b_T,\ldots)}
+\,,
+\end{align}
+where $\tilde S^0_{\na\nb}$ is the leading power soft function given in \eq{softfunc} and $\tilde S^{0\subt}_{\na\nb}$ are the soft subtractions. The ellipses in various arguments indicate dependence on the UV regulator $\epsilon$, rapidity regulator $\tau$, etc.  We will not go into detail here on how to define the renormalized $qgq$ functions, which is significantly more complicated than at leading power.  Renormalized versions of these functions will depend on additional arguments like $\mu$ and $\zeta$.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.45\textwidth]{sec-twist3/figs/TMDPDFs_Subleading.pdf}
+\hspace{0.5cm}
+\includegraphics[width=0.45\textwidth]{sec-twist3/figs/TMDFFs_Subleading.pdf}
+\caption{
+Table of the subleading quark-gluon-quark ($qgq$) TMDPDFs for the nucleon, which are suppressed in observables by the factor $\Lambda/Q$. 
+The columns indicate the quark chirality, and rows the nucleon polarization~\cite{Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn}. 
+\label{fig:TMDPDFs_qgq}}
+\end{figure}
+
+
+The general Lorentz decomposition of the $qgq$ TMD PDF with a polarized spin-$1/2$ hadron $H$ was first studied in~\cite{Mulders:1995dh}, the T-odd case was investigated in~\cite{Boer:2003cm}, and the complete decomposition was given in Ref.~\cite{Bacchetta:2006tn}.
+In these papers the analysis was carried out for the correlator integrated over $\xi$, but the same Lorentz decomposition holds equally well for the generalized case discussed here. The result is
+{\allowdisplaybreaks
+\begin{align}\label{eq:qgqdecomp}
+ \tilde B_{\cB\,i/H}^\rho(x,\xi,\bt) &
+ = \frac{\Ma}{4 \Pa^+} \biggl\{
+    \biggl[ -\img\Ma \bigl(\gtilde{f}{}^{\perp(1)}
+        +\img\kappa \gtilde{g}{}^{\perp(1)}\bigr) b_{\perp \sigma}
+            + \bigl(\kappa\gtilde{f}_T - \img \gtilde{g}_T \bigr) \eps_{\perp \sigma\delta} S_\perp^{\delta}
+            \nn\\&\hspace{2cm}
+            -\img\Ma S_L\bigl(\kappa\gtilde{f}{}_L^{\perp(1)}-\img\,\gtilde{g}{}_L^{\perp(1)}\bigr) \eps_{\perp \sigma \delta} b_{\perp}^{\delta}
+            \nn\\&\hspace{2cm}
+            - \frac12 \Ma^2\bigl(\kappa\gtilde{f}{}_T^{\perp(2)}-\img\,\gtilde{g}{}_T^{\perp(2)}\bigr) \eps_{\perp\sigma\delta}
+              \Bigl(\frac12 b_\perp^2 S_\perp^\delta -b_\perp\cdot S_\perp b_\perp^\delta \Bigr)
+    \biggr] \bigl(g_\perp^{\rho \sigma} - \img \eps_\perp^{\rho\sigma} \gamma_5\bigr)
+   \nn\\&\hspace{1.8cm}
+   -
+\left[S_L\bigl(\gtilde{h}_L - \img\kappa\,\gtilde{e}_L\bigr)
+  +\img\Ma \,b_\perp\cdot S_\perp \bigl(\gtilde{h}{}_T^{(1)} 
+  - \img\kappa\,\gtilde{e}{}_T^{(1)}\bigr) \right]
+           \gamma_\perp^{\rho}\,\gamma_5
+   \nn\\&\hspace{1.8cm}
+   +
+\Bigl[\bigl(-\kappa \gtilde{h} + \img\,\gtilde{e}\,\bigr)
+     -\img\Ma\bigl( \gtilde{h}{}_T^{\perp(1)}
+           + \img\kappa\,\gtilde{e}{}_T^{\perp(1)}\bigr)\,
+      \eps_\perp^{\sigma \delta} b_{\perp\sigma}\, S_{\perp\delta}
+    \,\Bigr]
+     \img \gamma_\perp^{\rho}
+   \nn\\&\hspace{1.8cm}
+   + \ldots \bigl(g_\perp^{\rho \sigma}
+                  + \img \eps_\perp^{\rho\sigma} \gamma_5\bigr)
+   \biggr\} \frac{\slashed \na}{2}
+  \,.
+\end{align}
+}
+For brevity, we suppress the arguments on the right-hand side. 
+Our notation here uses two tildes to indicate the scalar $qgq$ correlators in $b_T$ space, while we reserve the notation with a single wide tilde for the $qgq$ correlators in $k_T$ space, such as $\widetilde f^\perp \equiv \widetilde f^\perp_{i/H}(x, \xi, k_T)$.
+Only the displayed terms in \eq{qgqdecomp} contribute in the subleading power factorization formula for SIDIS. These sixteen $qgq$ TMD PDFs can be organized by which hadron polarization channel they contribute to, and by the quark chirality of the spinor indices, as shown in \fig{TMDPDFs_qgq}.  In \eq{qgqdecomp} the $\kappa=\mp 1$ according to \eq{kappaDYSIDIS}, and indicate the terms that are odd under time-reversal. These terms flip sign when considering contributions to the SIDIS versus Drell-Yan processes at subleading power. For SIDIS we can simply set $\kappa=-1$.
+
+For the $qgq$ TMD FF with an unpolarized hadron $h$ we have 
+\begin{align} \label{eq:qgqdecompFF}
+ \tilde \cG_{\cB\, h/i}^{\rho}(z, \xi, \bt) &
+ = \frac{M_h}{4 \Pb^-} \Bigl\{
+   \img\Mb\bigl(\gtilde{D}^{\perp(1)} + \img\, \gtilde{G}^{\perp(1)} \bigr)
+   b_{\perp \sigma} \bigl(g_\perp^{\rho \sigma} - \img \eps_\perp^{\rho\sigma} \gamma_5\bigr)
+  + \bigl(\gtilde{H} - \img\,\gtilde{E}\bigr)\, \img \gamma_\perp^{\rho}
+ \nn\\&\hspace{1.5cm}
+  + \ldots
+    \bigl(g_\perp^{\rho \sigma} + \img \eps_\perp^{\alpha\sigma} \gamma_5\bigr)
+  \Bigr\} \frac{\slashed \nb}{2}
+\,.\end{align}
+Again, for brevity we suppress the arguments on the right-hand side,
+so for example
+$\gtilde D^\perp\equiv \gtilde D^\perp_{h/i}(z,\xi,b_T,\mu,\zeta_b)$,
+and likewise for the all other TMDs. Here only the TMD FFs for a spin-$0$ or unpolarized final state hadron are shown~\cite{Mulders:1995dh}.  A more extensive enumeration of subleading power $qgq$ TMD FFs is shown in \fig{TMDPDFs_qgq}, and the decomposition that includes the hadron spin-dependent terms can be found in Ref.~\cite{Wei:2014pma,Chen:2016moq}. 
+
+ 
+
+It is useful to relate the above definitions of $qgq$ correlators to those in earlier literature, for which the most complete discussion was given in 
+Ref.~\cite{Bacchetta:2006tn}.  The starting point in this construction are matrix elements with a covariant derivative $D^\mu=\partial^\mu+igA^\mu$, 
+which are used to define a gauge-invariant "D-type" TMD correlator of the nucleon $\Phi_D^\rho (x,\bm k_T)$ as well as a fragmentation correlator $\Delta_D^\rho(z,\bm p_T)$ as follows (with spinor indices $\beta$, $\beta'$),
+\begin{align}
+\label{eq:PhiD}
+    (\Phi_D^\rho)^{\beta\beta'}(x,\bm k_T) &= \int \frac{db^-\,d^2 \bm b_T}{(2\pi)^3}\,\mathrm{e}^{ib\cdot k}\langle p(P,S) |\,\bar{\psi}^{\beta'}(0)\,W_{\sqsupset}\,iD^\rho (b)\,\psi^{\beta}(b)\,|p(P,S)\rangle \Big|_{b^+=0}
+   \,,\\
+\label{eq:DeltaD}
+    (\Delta_D^\rho)^{\beta\beta'}(z,\bm p_T)&=\frac{1}{2N_c z}\sum_X \int \frac{d b^+\,d^2 \bm b_T}{(2\pi)^3}\,\mathrm{e}^{ip\cdot b}\langle  0|\,W_{\halfstapleu}\,iD^\rho(b)\,\psi^{\beta}(b)\,|h(P);X\rangle\,\nonumber\\
+    &\hspace{5cm}\times \; \langle h(P);X |\,\bar{\psi}^{\beta'}(0)\,W_{\halfstaple}\,|0\rangle\Big|_{b^-=0}
+  \,.
+\end{align}
+The form of the Wilson lines here are the same as at leading power, in particular $W_{\sqsupset}$ is given in Eq.~(\ref{eq:stapleinout}) while $W_{\halfstaple}$, $W_{\halfstapleu}$ are defined in Eq.~(\ref{eq:half_staple_Wilson_line}). 
+The definitions are similar to the ordinary TMD objects $f_{i/p_s}^{[\Gamma]}(x,\kt)$ (spin-dependent TMDPDF in Eqs.~(\ref{eq:unsubTMDPDFspin}), (\ref{eq:tmd_decomposition})) and  $\Delta_{h/i}^{[\Gamma]}(z, \pt=- z \pt')$  (TMDFF in Eqs.~(\ref{eq:unsubTMDFFspin}), (\ref{eq:unsubTMDFFspin_pT})), except for an additional insertion of the covariant derivative. 
+Following Ref.~\cite{Bacchetta:2006tn} 
+one can obtain $qgq$ correlators by subtracting the $\partial^\mu$ part of the $D^\mu$ correlators in a gauge invariant manner, defining~\cite{Mulders:1995dh}
+\begin{align} \label{eq:PhiADeltaA}
+\Phi_A^\rho(x,\bm k_T) 
+&\equiv \Phi_D^\rho(x,\bm k_T)-\bm k_T^\rho\,f_{i/p_s}(x,\bm k_T) 
+  \,, \\
+ \Delta_A^\rho(z,\bm p_T)
+ &\equiv \Delta_D^\rho(z,\bm p_T)-\bm p_T^\rho\,\Delta_{h/i}(z,\bm p_T)
+  \,.\nn
+\end{align}
+The Lorentz decomposition for $\Phi_A^\rho$ and $\Delta_A^\rho$ in terms of scalar functions is identical to that already shown in \eq{qgqdecomp},
+for which we use the same notation, so in position space 
+\begin{align} \label{eq:QGQTMDPDFParam}
+\tilde \Phi_A^\rho(x,\bm b_T) 
+&= \frac{x\Ma}{4}\int\!\! \df\xi\, \Big[-i\Ma (\gtilde{f}^{\perp(1)}+i\kappa\gtilde{g}^{\perp(1)})
+ b_{T\alpha} (g_T^{\rho\alpha}-i \epsilon_T^{\rho \alpha}\gamma_5)+...\Big] {\slashed \na} \,,
+  \nn\\
+\tilde \Delta_A^\rho(z,\bm b_T) 
+& = \frac{m_h}{4z} \int\!\! \df \xi\, 
+ \Big[i\Mb (\gtilde{D}^\perp-i\gtilde{G}^\perp) b_{T\alpha}  (g_T^{\rho\alpha}+i\epsilon_T^{\rho \alpha}\gamma_5)+(\gtilde{H}+i\gtilde{E})i\gamma_T^\rho\!+\!...\Big]
+ {\slashed \nb} 
+  \,.
+\end{align}
+where the ellipses denote the remaining terms in \eqs{qgqdecomp}{qgqdecompFF}. 
+The key difference here is that in \eq{QGQTMDPDFParam} the $qgq$ correlators are integrated over $\xi$.  For example, for the PDF we have the relation
+\begin{align} \label{eq:BbhattoPhiA}
+ \int\!\df\xi\, \hat B_{\cB}^{\rho \beta \beta'}(x, \xi, \bt)
+ = \frac{(\slashed{n}_a \slashed{n}_b)^{\beta\alpha}}{2}
+   \frac{(\tilde\Phi_A^\rho)^{\alpha\alpha'}(x, \bt)}{2 x \Pa^+}
+   \frac{(\slashed{n}_b \slashed{n}_a)^{\alpha'\beta'}}{2}
+\,.\end{align}
+Here the matrices on the far left and far right project onto the good quark components, accounting for the fact that the unprojected fermion field is used in \eqs{PhiD}{DeltaD}. They do not have a practical effect once the Lorentz decomposition has been done, since only the displayed terms in \eqs{qgqdecomp}{qgqdecompFF} that are nonzero with good components are kept. Finally, the $x \Pa^+$ is a simple normalization factor.
+As we will discuss below, the $qgq$ correlators integrated over $\xi$ suffice at leading order in the perturbative hard coefficient, but not once $\alpha_s(Q)$ corrections are included.
+
+
+\subsubsection{Subleading quark-quark correlators and equations of motion}
+\label{sec:sublquarkquark}
+
+\index{intrinsic power corrections}
+ 
+When enumerating the hadronic functions that appear in power suppressed factorization formulas, an important concept is that of using a minimal operator basis, thus avoiding redundant operators and functions. An important tool for this reduction is the use of the field equations of motion, which goes back as far as the early analysis of inclusive DIS at leading power~\cite{Georgi:1976ve,Politzer:1980me}, and also play an important role in the enumeration of subleading power contributions in DIS, such as those at twist-4~\cite{Jaffe:1982pm,Ellis:1982cd}. In processes that are more complicated than inclusive DIS, such as those involving TMDs, the reduction of the operator basis may involve more sophisticated relations and be more subtle. 
+
+In SCET the general construction of minimal operator bases at leading and subleading power has a long history, going back to early papers such as~\cite{Beneke:2002ph,Manohar:2002fd,Pirjol:2002km,Beneke:2002ni,Bauer:2003mga}.  
+A dedicated effort to find the complete set of operator relations was carried out in~\cite{Marcantonini:2008qn}, resulting in the demonstration that at any power operators can be constructed from three collinear field building blocks $\{\chi_{\na}^i,\cB_{\na\perp}^\rho, \cP_\perp^\rho \}$, where $\cP_\perp$ is a transverse momentum operator, plus additional building blocks needed for a basis of soft field contributions. This reduction of operators is carried out at the bare level, after which renormalization is considered for the minimal basis.  Key ingredients in such constructions include the use of Wilson line unitarity, $W_{\nb}^\dagger W_{\nb}=1$, and the operator relation
+\begin{align} \label{eq:Drelation}
+ [W_{\nb}(\infty,x)]^\dagger i D_\perp^\rho W_{\nb}(\infty,x) = \cP_\perp^\rho + g \cB_{\na\perp}^\rho 
+  \,,
+\end{align}
+which converts transverse covariant derivatives into $\cP_\perp$ and $\cB_{\na\perp}$ operators. Another important ingredient is the use of only the good fermion field components $\chi_{\na}^i$ for the construction of the subleading power operator basis. In particular, a fermion equation of motion can be used to eliminate the so-called bad fermion components, $\varphi_{\na}$, which satisfy the opposite projection relation to the good components, $\frac12 \gamma^+\gamma^-\varphi^i = \varphi^i$.  This results in the replacement
+\begin{align}\label{eq:goodbad}
+  \psi^i \to \Big( 1 + \frac{1}{\nb\cdot P}  [W_{\nb}(\infty,x)]^\dagger i\slashed{D}_\perp W_{\nb}(\infty,x) \frac{\slashed n_b}{2} \Big) \chi_{n_a}^i 
+  \,.
+\end{align}
+Together with \eq{Drelation} this reduces operators involving bad fermion components to the $\{\chi_{\na}^i,\cB_{\na\perp}^\rho, \cP_\perp^\rho \}$\ basis. In TMD matrix elements, this same elimination of terms involving bad fermion components has been known since the earliest analyses of subleading power TMDs~\cite{Tangerman:1994bb,Bacchetta:2004zf,Bacchetta:2006tn}, and we discuss these relations in more detail below.
+Further advances in operator basis construction in SCET were made in Refs.~\cite{Moult:2015aoa,Kolodrubetz:2016uim,Feige:2017zci,Moult:2017rpl,Chang:2017atu} by showing that modern amplitude helicity techniques can be used to carry out the operator enumeration entirely in terms of scalar building blocks, without the need to enumerate independent contractions of Lorentz indices.
+
+For SIDIS at subleading power, a complete enumeration and analysis of the required operators has been carried out using SCET in Ref.~\cite{Ebert:2021jhy}, building on the above advances. To all orders in $\alpha_s$, the nonzero contributions include contributions involving the $qgq$ correlators discussed in \sec{qgqcorrelators}, 
+kinematic power corrections from subleading terms in projecting the hadronic tensor $W_{\mu\nu}$ onto scalar structure functions $W_i = P_i^{\mu\nu} W_{\mu\nu}$,  
+and contributions from $\bar\chi_{\na}^i \cP_\perp \chi_{\nb}^i$ type operators. Both of the latter two types of corrections can be entirely expressed in terms of the leading power TMDs discussed in \chap{TMDdefn}. For the kinematic power corrections this is immediately obvious, since they involve the same leading power hadronic matrix elements. For the operators with a $\cP_\perp$ this follows from   relations like~\cite{Ebert:2021jhy}
+\begin{align} \label{eq:def_BP_f_a}
+ & \theta(\w_a)
+  \biggl\{
+         \MAe{H}{\bar\chi_{\na}^{\beta' i}(b_\perp) \left[\slashed\cP_\perp{\slashed n}_b\, \chi_{\na,\w_a}^i(0)\right]^{\beta}}{H}
+         + \MAe{H}{\left[\bar\chi_{\na}^i(b_\perp)\,
+       {\slashed n}_b\,\slashed\cP_\perp^\dagger\right]^{\beta'} \,
+  \chi_{\na,\w_a}^{\beta i}(0)}{H}\biggr\}
+ \nn \\
+ &\quad  
+ = -\img \frac{\partial}{\partial b_\perp^\rho}
+   \left[ \gamma_\perp^\rho\, {\slashed n}_b\,,\,\hat B_{i/H_S}(x,\bt) \right]^{\beta\beta'}
+\,,
+\end{align}
+where $(P,S)$ labels in the $|H\rangle$ states have been suppressed and we have defined a leading power TMD quark correlator with open spinor indices $\beta, \beta'$
+\begin{align}
+ \hat B_{i/H_S}^{\beta\beta'}(x = \w_a/P_N^-, \bt) &
+ = \theta(\w_a) \, \langle H(P,S) | \bar\chi_{n}^{\beta' i}(b_\perp) \chi_{n,\w_a}^{\beta i}(0) | H(P,S) \rangle
+ \,.
+\end{align}
+The $\cP_\perp$ operators also come multiplied by the same soft Wilson line structures as the operators at leading power. 
+Furthermore, for subleading power factorization formula, the relation in \eq{def_BP_f_a} continues to hold when the resulting soft functions in  \eq{softfunc} are absorbed into the TMD PDF correlators on both the right- and left-hand sides, since the difference is of higher order in the power expansion~\cite{Ebert:2021jhy}. 
+Together with similar formulas for anti-quark contributions, and for the matrix elements yielding fragmentation functions, this enables all contributions from operators involving a $\cP_\perp$ to be written in terms of leading power TMDs.
+In part, this explains why the subleading power factorization formula for SIDIS can be entirely written in terms of leading power TMDs and $qgq$ correlators, as discussed further in \sec{subTMDfact}.
+
+At face value, the relation between the operators resulting in $qgq$ correlators and subleading power quark-quark correlators involving bad fermion components, leaves open the option of using the relation in either direction, for example to eliminate the $qgq$ correlators as opposed to the matrix elements with bad fermion components. Indeed, this is the case when working at tree level in the hard interactions, and the choice of expressing results in terms of the ``intrinsic TMDs'' defined from the subleading power quark-quark correlators has often been used in the literature~\cite{Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn,Gamberg:2022lju,Rodini:2022wki}. 
+For this reason we will give the general basis decomposition for these subleading quark-quark correlator TMDs, and discuss their relation to the $qgq$ correlators in more detail. As we will see below, these relations only involve the $qgq$ correlators integrated over the variable $\xi$ as in \eq{BbhattoPhiA}.  
+Thus, when working beyond tree level in the hard interactions, where the $\xi$ dependence becomes relevant, the freedom to choose which TMDs to work with is broken in favor of using the more general $qgq$ correlators~\cite{Ebert:2021jhy}. Nevertheless, results from phenomenology, lattice, or models for the subleading quark-quark correlators can always be expressed as constraints on the $\xi$ integrated $qgq$ correlators, and hence provide valuable information on these objects that is useful even beyond tree level.
+
+
+
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.45\textwidth]{sec-twist3/figs/TMDPDFs_Subleading_quark} 
+\hspace{0.45cm}
+\includegraphics[width=0.45\textwidth]{sec-twist3/figs/TMDFFs_Subleading_quark}
+\caption{
+Table of the subleading quark TMDPDFs and TMDFFs, which are suppressed in observables by the factor $\Lambda/Q$. 
+The columns indicate the quark chirality, and rows the hadron polarization~\cite{Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn}.}
+\label{fig:TMDPDFs_tw3}
+\end{figure}
+
+
+The subleading power quark-quark correlators, which involve bad fermion components, are obtained by projecting with the Dirac structures
+$\Gamma=\left\{ 1, i\gamma_5, \gamma^{\alpha},\gamma^{\alpha}\gamma_5, i\sigma^{\alpha\beta}\gamma_5,i\sigma^{+-}\gamma_5\right\}$.
+This yields a total of 16 quark intrinsic TMDPDFs~\cite{Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn}, which are shown in Fig.~\ref{fig:TMDPDFs_tw3}. Working now in $k_T$ space, and using the generic quark-quark correlator notation in \eq{unsubTMDPDFspin} they are defined by
+{\allowdisplaybreaks
+\begin{align} \label{eq:sub-TMD-pdfs}
+		 f_{i/p_S}^{[1]}(x,\kt)        &=
+    	\frac{M}{P^+}\biggl[
+	 e(x,k_T)
+	- \frac{\eps_T^{\rho\sigma} k_{T\rho} S_{T\sigma}}{M}
+	\, \kappa \, e_T^\perp(x,k_T)
+    	\biggr], 
+  \nn \\
+	f_{i/p_S}^{[i\gamma_5]}(x,\kt)       &=
+        \frac{M}{P^+}\biggl[
+    	S_L \, \kappa \, e_L(x,k_T) -\frac{\kperp \cdot S_T}{M}\, \kappa \, e_T(x,k_T)
+    	\biggr], 
+ \nn \\
+ f_{i/p_S}^{[\gamma^\alpha]} (x,\kt)      &=
+        \frac{M}{P^+}\biggl[
+    	\frac{\kperp^\alpha}{M} f^\perp(x,k_T) - \epsilon_T^{\alpha\rho}S_{T\rho} \, \kappa \,
+    	f_T(x,k_T)
+  \nonumber\\
+	&\hskip 1cm \!-\!S_L\frac{\epsilon_T^{\alpha\rho}k_{T\rho}}{M} \, \kappa \, f_L^\perp(x,k_T)
+	- \frac{\kt^2}{M^2} \biggl(\frac12 g_T^{\alpha\rho} + \frac{k_T^\alpha k_T^\rho}{\kt^2}\biggr) \epsilon_{T \rho \sigma} S_T^\sigma \, \kappa \, f_T^\perp(x,k_T)\!
+	\biggr], 
+  \nn \\
+ f_{i/p_S}^{[\gamma^\alpha\gamma_5]}(x,\kt)  &=
+    	\frac{M}{P^+}\biggl[
+    	S_T^\alpha \, g_T(x,k_T)
+	+ S_L\,\frac{k_T^\alpha}{M} g_L^\perp(x,k_T)
+   \nonumber \\ 
+		&\hskip 1cm \! - \frac{\kt^2}{M^2} \biggl(\frac12 g_T^{\alpha\rho} + \frac{k_T^\alpha k_T^\rho}{\kt^2}\biggr) S_{T\rho}
+    	\, g_T^\perp(x,k_T)
+	-\frac{\epsilon_T^{\alpha\rho}k_{T\rho}}{M}\, \kappa \, g^\perp(x,k_T)
+	\biggr], 
+  \nn\\
+	f_{i/p_S}^{[i\,\sigma^{\alpha\beta}\gamma_5]}(x,\kt) &=
+    	\frac{M}{P^+}\biggl[
+    	\frac{S_T^\alpha \kperp^\beta-S_T^\beta \kperp^\alpha}{M}\,h_T^\perp(x,k_T)
+    	-\epsilon_T^{\alpha\beta}\, \kappa \, h(x,k_T)
+	\biggr], 
+   \nn \\
+	f_{i/p_S}^{[i\,\sigma^{+-}\,\gamma_5]}(x,\kt)
+	&= \frac{M}{P^+}\biggl[
+    	S_L\,h_L(x,k_T) - \frac{k_T\cdot S_T}{M}\,h_T(x,k_T)
+    	\biggr]
+   \,. 
+\end{align}
+}
+For further details about the notation we refer to Sec.~\ref{sec:qgspinTMDFF}.  
+Among them, 8 are chiral-even and 8 are chiral-odd.
+Likewise, 8 subleading quark TMDPDFs are T-even and 8 are T-odd.
+Unlike in the case of leading TMDs, it is not possible to assign a parton polarization to subleading TMDs as they have no density interpretation. 
+Also, for a spin-$1/2$ hadron the same number of subleading TMDFFs exist, see Fig.~\ref{fig:TMDPDFs_tw3}. 
+Given that the structure of the equations which define TMDPDFs and TMDFFs is very similar --- compare Eq.~\eqref{eq:tmd_decomposition} and Eq.~\eqref{eq:tmdff_decomposition} for the leading-power functions --- we don't give a set of equations for the subleading TMDFFs but just mention that their definition can be obtained from
+\eq{sub-TMD-pdfs}
+by replacing on the l.h.s.~$f_{i/p_S}^{[\Gamma]}(x,\kt)$ by $\Delta_{h/i}^{[\Gamma]}(z, -z\pt')$, and on the r.h.s.~the target mass $M$ by the mass of the produced hadron $M_h$, as well as $k_T$ by $p_T'$.  
+Furthermore, the lower case letters for the TMDPDFs become upper case letters for the TMDFFs, with the exception of the projector $\Gamma = \gamma^\alpha$, where the symbol $D$ is used for the FFs (instead of $F$).
+Recall also that the TMDFFs are functions of $(z, -zp_T')$, and that $\kappa$, the indicator of a non-trivial universality behavior, is absent for TMDFFs.
+
+It was also found that 16 subleading gluon-gluon TMDPDFs and TMDFFs can be identified involving choices for the Lorentz indices on the field strengths $G^{\mu\nu}$ in \eq{fg} that lead to subleading power terms~\cite{Mulders:2000sh, Lorce:2013pza}.
+Presently, for these objects not much is known beyond their classification, 
+but based on the relations for this type of operator present in SCET~\cite{Marcantonini:2008qn}, we anticipate that they can also be related to a combination of leading power gluon-gluon TMDs, and subleading power TMD correlators involving 3-gluons (operators with 3 $\cB_\perp$s).
+Finally, for information on subleading quark-quark TMDs in the case of spin-1 particles we refer to Refs.~\cite{Chen:2015ora, Kumano:2020ijt}. 
+
+
+
+
+
+We remind the reader that
+relations exist between the correlators  at subleading power 
+which leaves open the option of
+expressing the structure functions in terms of various combinations of  kinematic, intrinsic, and dynamic contributions.
+As stated above, when  working at tree level in the hard interactions,
+where the $qgq$ correlators are trivially integrated over the variable $\xi$ as in \eq{BbhattoPhiA}
+the choice of expressing results in terms of the ``intrinsic TMDs'' defined from the subleading power quark-quark correlators
+has often been used in the literature~\cite{Tangerman:1994bb,Mulders:1995dh,Bacchetta:2004zf,Goeke:2005hb,Bacchetta:2006tn}.
+In this approximation, 
+a series of so called ``EOM relations''~\cite{Tangerman:1994bb,Mulders:1995dh,Bacchetta:2006tn} result from
+expressing the fermion fields in the correlation function in terms of 
+in terms of good and bad light-cone components~\cite{Jaffe:1996zw} as in~\eq{goodbad}.
+It is important to emphasize these relations only involve the $qgq$ correlators integrated over the variable $\xi$ as in \eq{BbhattoPhiA}.  
+Prominent relations include those that enter the structure function $F_{UU}^{\cos \phi_h}$ (see Sec.~\ref{sec:subSIDISsf})
+in the chiral even sector~\cite{Tangerman:1994bb, Mulders:1995dh, Bacchetta:2006tn} 
+\begin{align} \label{eq:EOMrltn}
+  x f^\perp(x,k_T) &= x \tilde{f}^\perp(x,k_T) + f_1(x,k_T) \,, \quad  x h(x,k_T) = x \tilde{h}(x,k_T) + \frac{k_T^2}{M^2}h_1^\perp(x,k_T),\\ \nn
+  \frac{D^\perp(z,p_T)}{z} &=  \frac{\tilde D^\perp(z,p_T)}{z} + D_1(z,p_T)
+  \,, \quad \frac{H(z,p_T)}{z}=
+  \frac{\tilde H(z,p_T)}{z} + \frac{p_T^2}{z^2M_h^2}H_1^\perp(z,p_T)
+  \,.
+\end{align} 
+It is important to emphasize that these constraints are bare operator relations, and beyond leading order, are subject to renormalization.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Factorization for SIDIS with Subleading Power TMDs} 
+\label{sec:subTMDfact}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsubsection{Status of SIDIS factorization at next-to-leading power}
+\label{sec:subpowerfact}
+
+
+Beyond leading order in the TMD power expansion $\Lambda/Q\ll 1$, the derivation of factorization theorems for SIDIS cross sections becomes much more complex.  
+The first predictions for the form of the factorization at next-to-leading power were derived at tree-level in perturbative QCD with a TMD parton model by Mulders and Tangerman in a classic paper~\cite{Mulders:1995dh}.  As is the case for all power-suppressed observables, the theoretical analysis, even at lowest order, is more involved compared to leading-power observables. 
+A particular complication within a pQCD description is that different subleading effects, for both PDFs and FFs, contribute to the same power-suppressed observable, see, for instance, Ref.~\cite{Kanazawa:2015ajw}.
+The work in Refs.~\cite{Boer:2003cm,Metz:2004je, Bacchetta:2004zf,Bacchetta:2006tn,Goeke:2005hb,Gamberg:2006ru}  provided further insight the nature of the subleading TMDs appearing in these results. 
+A discussion about subleading-power TMD factorization in Drell-Yan has been presented in Refs.~\cite{Chen:2016hgw,Balitsky:2017gis,Balitsky:2017flc}.
+Early on, model calculations for the SIDIS beam spin asymmetry $F_{LU}^{\sin\phi_h}$~\cite{Metz:2004je} and a corresponding T-odd twist-3 TMDPDF $g^\perp$ \cite{Gamberg:2006ru} indicated a problem with a light-cone divergence that did not cancel in tree-level formulas. 
+It has recently been observed that the removal of light-cone divergences in subleading power TMDs involves both additive and multiplicative terms~\cite{Rodini:2022wki,Gamberg:2022lju,AnjieREF}.
+An important cross-check on the form of subleading power TMD factorization can be obtained by considering the intermediate transverse momentum region $\Lambda_{\mathrm{QCD}}\ll |{\bm P}_{h\perp}|\ll Q$, where the TMDs can be matched onto collinear PDFs and FFs, see \sec{largeqT}, and cross section results must agree with those obtained directly from collinear factorization.
+In Ref.~\cite{Bacchetta:2008xw} it was reported that simplest tree level subleading TMDs failed to satisfy this cross-check for the $\cos \phi_h$ modulation of the unpolarized SIDIS cross section.  Later on, Ref.~\cite{Bacchetta:2019qkv} argued that this cross-check could be satisfied for subleading power TMD factorization by the inclusion of the same soft subtractions as for TMDs at leading power.
+A more detailed study of this matching has been carried out recently in Refs.~\cite{Rodini:2022wki,Gamberg:2022lju}, with a careful analysis of the issues with earlier literature, resulting in a demonstration that this cross-check is satisfied. 
+Currently the most in-depth studies of factorization in subleading power SIDIS can be found in Refs.~\cite{Vladimirov:2021hdn,Ebert:2021jhy,Rodini:2022wki,Gamberg:2022lju}.
+
+
+
+Here we provide a brief description of the all-orders in $\alpha_s$ analysis of next-to-leading power SIDIS factorization carried out with SCET in~\cite{Ebert:2021jhy}, which is the most advanced treatment on the issues associated to subleading power factorization to date. An introduction to factorization in SCET can be found in \sec{factSCET}. For the analysis that has been carried out so far it has been {\it assumed} that interactions involving the Glauber Lagrangian ${\cal L}_G^{(0)}$ do not spoil factorization at subleading power.  A proof of factorization would require a direct analysis demonstrating that this is indeed the case. Nevertheless, after making this assumption it is still possible to provide an all orders factorization of hard, collinear, and soft dynamics in subleading power SIDIS.
+
+In SCET the contributions to the structure functions $F_{XY}^Z$ in Eq.~(\ref{e:SIDIS_subleading}) that start at subleading power can be divided into three main categories:
+\begin{itemize}
+ \item kinematic power corrections associated to the fact that the structure functions are defined by using an angular decomposition in the Trento frame which differs from the frame where the hadrons travel in the same direction where factorization is simplest,
+ \item hard scattering power corrections which correct the short distance operator associated to the interactions localized by the virtual photon,
+ \item subleading power Lagrangian  corrections associated to interactions between soft and collinear particles beyond leading power.
+\end{itemize}
+The kinematic power corrections are trivial, arising from subleading terms in the contraction of the leptonic and hadronic tensors, and involve only leading power TMDs. In Ref.~\cite{Ebert:2021jhy} it was shown that the subleading power Lagrangian corrections vanish for SIDIS at this order. They all involve leading power hard scattering currents which are transverse and hence give vanishing contribution to structure functions that start at subleading power. In a generic process subleading power corrections corrections can occur from either soft or collinear regions, and correspondingly involve subleading soft functions or subleading unsubtracted collinear functions (TMD PDFs or beam functions).   At ${\cal O}(\Lambda/Q)$ next-to-leading power subleading soft function can be built from a soft analog of ${\cal B}_{n_a\perp}^\rho$ in \eq{chiandB} dressed with Wilson lines similar to those in the leading power soft function. However, it has been shown in~\cite{Ebert:2021jhy} that all direct contributions from subleading soft operators give vanishing contributions to  SIDIS structure functions at next-to-leading power. However, at one higher order in the power expansion, ${\cal O}(\Lambda^2/Q^2)$, both subleading soft and subleading collinear contributions are known to contribute~\cite{Ebert:2018gsn}.  
+
+The remaining nonzero contributions for next-to-leading power SIDIS are the kinematic power corrections, hard scattering operators involving a ${\cal P}_\perp$ which are related to those at leading power by \eq{def_BP_f_a}, and hard scattering operators involving a ${\cal B}_{n_a\perp}^\rho$ or ${\cal B}_{n_b\perp}^\rho$ which give $qgq$ correlators as in \eq{def_Bb_hat}. Of these the first two contributions involve the same short distance hard scattering coefficients as for leading power TMDs, while the $qgq$ correlators involve a single hard scattering coefficient~\cite{Vladimirov:2021hdn,Ebert:2021jhy}, which enters through a new hard function $H_{ii}^{(1)}(Q^2,\xi)$. For simplicity of the presentation we will assume that $H_{ii}^{(1)}(Q^2,\xi)$ is real here, an approximation that holds for leading-logarithmic resummation and for almost all contributions at next-to-leading order.  Results for these contributions are presented below, and it is trivial to add additional terms that result from imaginary parts in $H_{ii}^{(1)}(Q^2,\xi)$.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.35\textwidth]{sec-twist3/figs/TMDtw3kin.jpg}
+\\[0.2cm]
+\includegraphics[width=0.35\textwidth]{sec-twist3/figs/TMDtw3dyndistr.jpg}
+\,\,\,\,\,
+\includegraphics[width=0.35\textwidth]{sec-twist3/figs/TMDtw3dynfrag.jpg}
+\caption{Examples of SIDIS tree-level diagrams relevant for subleading-power observables. The upper diagram represent kinematical and ${\cal P}_\perp$ (or intrinsic) contributions, while the lower diagrams represent dynamical $qgq$ correlators contributions (mirror diagrams should also be included). }
+\label{fig:Tw3DiagramsSIDIS}
+\end{figure}
+
+
+\subsubsection{SIDIS structure functions in terms of next-to-leading power TMDs}
+\label{sec:subSIDISsf}
+
+Under the assumptions outlined in \sec{subpowerfact}, the form of the factorization formula including $\alpha_s$ corrections, are as follows~\cite{Ebert:2021jhy}.
+\noindent
+For the unpolarized structure functions we have
+\begin{align} \label{eq:FNLPunpolbT}
+ F_{UU}^{\cos\phi_h} &
+ = \cF\biggl\{ \frac{q_{T}}{Q}\, H_{ii}(Q^2) \left[- \tilde f_1 \tilde D_1
+  + \tilde h_1^{\perp(1)} \tilde H_1^{\perp(1)}\right]
+  \\
+  &\qquad
+  + H_{ii}(Q^2)\left[-\frac{\Ma}{Q} \tilde f_1^{(1)} \tilde D_1
+   -\frac{\Mb}{Q} \tilde f_1 \tilde D_1^{(1)}
+   +\frac{\Ma}{Q} \tilde h_1^{\perp (0')} \tilde H_1^{\perp (1)} +  \frac{\Mb}{Q} \tilde h_1^{\perp (1)} \tilde H_{1}^{\perp(0')}\right]
+  \nn\\
+  &\qquad 
+  - H^{(1)}_{ii}(Q^2,\xi)\left[\frac{2x\Ma}{Q}\left(\gtilde{f}{}^{\perp(1)} D_1+\gtilde{h}\,\tilde H_1^{\perp(1)}\right)
+  +\frac{2\Mb}{zQ}\left(\tilde f_1\gtilde{D}{}^{\perp(1)}
+  + \tilde h_1^{\perp(1)} \gtilde{H}\right)\right]\biggl\}
+\,,\nn\\
+ F_{LU}^{\sin\phi_h} &
+ = \cF\biggl\{
+    H^{(1)}_{ii}(Q^2,\xi)
+    \left[\frac{2x\Ma}{Q}\left(\gtilde{g}{}^{\perp(1)} \tilde D_1
+    - \gtilde{e}\,\tilde H_1^{\perp(1)}\right)
+    - \frac{2\Mb}{zQ}\left( \tilde f_1\gtilde{G}{}^{\perp(1)}
+    - \tilde h_1^{\perp(1)} \gtilde{E}\right)\right]\biggr\}
+\,.\nn
+\end{align}
+Here the terms with $qgq$ correlators, the functions with two tildes, are generated by diagrams like those shown on the last line of \fig{Tw3DiagramsSIDIS}, while the remaining terms are generated by the $\cP_\perp$ operators or kinematic power corrections, and can be represented by the diagram on the top line.
+In a similar fashion the factorization formula for the longitudinally polarized structure functions are
+\begin{align}
+ F_{UL}^{\sin\phi_h} &
+ = \cF\biggl\{ \frac{q_{T}}{Q}\,H_{ii}(Q^2)\,  \tilde h_{1L}^{\perp(1)} \tilde H_1^{\perp(1)}
+    +H_{ii}(Q^2) \left(\frac{\Ma}{Q} \tilde h_{1L}^{\perp (0')} \tilde H_1^{\perp (1)}
+   + \frac{\Mb}{Q} \tilde h_{1L}^{\perp (1)} \tilde H_{1}^{\perp(0')}\right)
+ \\&\qquad
+   +H_{ii}^{(1)}(Q^2,\xi)
+    \left[\frac{2x\Ma}{Q}\left(\gtilde{f}{}^{\perp(1)}_{L} \tilde D_1
+   - \gtilde{h}_{L}\tilde H_1^{\perp(1)}  \right)
+   -\frac{2\Mb}{zQ}\left( \tilde g_{1L}\gtilde{G}{}^{\perp(1)}
+   + \tilde h_{1L}^{\perp(1)} \gtilde{H}\right) \right] \biggr\}
+\,,\nn\\
+ F_{LL}^{\cos\phi_h}
+ &= \cF\biggl\{-\frac{q_T}{Q} H_{ii}(Q^2)\, \tilde g_{1L} \tilde D_1
+  -H_{ii}(Q^2)\left(\frac{\Ma}{Q}\, \tilde g_{1L}^{(1)} \tilde D_1 
+  + \frac{\Mb}{Q}\, \tilde g_{1L} \tilde D_1^{(1)}\right)
+  \nn\\ &\qquad 
+   +  H_{ii}^{(1)}(Q^2,\xi)
+    \left[-\frac{2x\Ma}{Q}\left(\gtilde{g}^{\perp(1)}_{L} \tilde D_1
+   -\gtilde{e}_L \tilde H_1^{\perp(1)}\right)
+   -\frac{2\Mb}{zQ}\left(\tilde g_{1L} \gtilde{D}^{\perp(1)}
+   + \tilde h_{1L}^{\perp(1)} \gtilde{E}\right)\right] \biggr\}
+\nn\,,
+\end{align}
+while for the transversely polarized structure functions
+\begin{align} \label{eq:FNLPtranvbT}
+ F_{UT}^{\sin\phi_S}
+ &= \cF\biggl\{  -\frac{q_T}{2Q}\, H_{ii}(Q^2)\left( 
+   \tilde f_{1T}^{\perp(1)} \tilde D_1 
+   - 2 \tilde h_1 \tilde H_1^{\perp(1)}\right)\biggr\}
+  \\&
+  +\cF' \biggl\{
+   H_{ii}(Q^2)\left(-\frac{\Ma}{2Q} \tilde f_{1T}^{\perp(0')}\tilde D_1
+   -\frac{\Mb}{2Q} \tilde f_{1T}^{\perp(1)} \tilde D_1^{(1)}  
+   +\frac{\Mb}{Q} \tilde h_{1} \tilde H_1^{\perp(0')}
+  +\frac{\Ma}{Q} \,\tilde h_{1}^{(1)} \tilde H_1^{\perp(1)}\right)
+  \nn\\&\qquad
+   +  H_{ii}^{(1)}(Q^2,\xi)\biggl[\frac{2x\Ma}{Q}\gtilde{f}_T \tilde D_1 
+    -\frac{2\Mb}{zQ} \tilde h_1 \gtilde{H}
+    - \frac{x\Ma}{Q} \Bigl(\gtilde{h}_T^{(1)} -\gtilde{h}_T^{\perp(1)}\Bigr) \tilde H_1^{\perp(1)} 
+  \nn\\&\hspace{2cm}
+   - \frac{\Mb}{zQ} \left(\tilde g_{1T}^{(1)} \gtilde{G}^{\perp(1)} + \tilde f_{1T}^{\perp(1)} \gtilde{D}^{\perp(1)}\right) \biggr]  \biggr\}
+ \,, \nn \\
+ \ldots & 
+  \,.\nn
+\end{align}
+The ellipses in \eq{FNLPtranvbT} denote analogous results for the transversely polarized structure functions 
+$F_{UT}^{\sin\left(2\phi_h -\phi_S\right)}$, $F_{LT}^{\cos\phi_S}$, and $F_{LT}^{\cos\left(2\phi_h -\phi_S\right)}$, 
+which also can be found in \cite{Ebert:2021jhy}.
+Here all TMDs are in $b_T$ space as indicated by the presence of a tilde, while functions with a double tilde are the $qgq$ correlators. The definition of these $b_T$ space correlators, and their relation to momentum space correlators, are given in \app{Fourier_transform}.
+
+Due to the presence of an additional convolution in $\xi$ we have a slightly modified definition of the convolution integral for the results at NLP in Eqs.~(\ref{eq:FNLPunpolbT}--\ref{eq:FNLPtranvbT}), which varies depending on whether or not it is acting on a function arising from a $qgq$ correlator:
+\begin{align} \label{eq:cF_NLP}
+ \cF[\cH\, \tilde g^{(n)} \tilde D^{(m)}] &
+ = x \sum_{i} H_{ii}(q^+ q^-)
+   \int_0^\infty \frac{\df b_T \, b_T}{2\pi} (\Ma b_T)^n (-\Mb b_T)^m J_{n+m}(b_T q_T) \,
+   \nn\\&\hspace{3.5cm}\times
+   \, g_i^{(n)}(x,b_T) \, D_i^{(m)}(z,b_T) + (i\to\bar i)
+\,,\nn\\
+ \cF[\cH\, \gtilde g^{(n)} \tilde D^{(m)}] &
+ = x \sum_{i} \int\!\df \xi \, H_{ii}^{(1)}(q^+ q^-, \xi)
+   \int_0^\infty \frac{\df b_T \, b_T}{2\pi} (\Ma b_T)^n (-\Mb b_T)^m J_{n+m}(b_T q_T) \,
+   \nn\\&\hspace{3.5cm}\times
+   \, \tilde g_i^{(n)}(x, \xi, b_T) \, D_i^{(m)}(z,b_T) + (i\to\bar i)
+\,,\nn\\
+ \cF[\cH\, \tilde g^{(n)} \gtilde D^{(m)}] &
+ = x \sum_{i} \int\!\df \xi \, H_{ii}^{(1)}(q^+ q^-, \xi)
+   \int_0^\infty \frac{\df b_T \, b_T}{2\pi} (\Ma b_T)^n (-\Mb b_T)^m J_{n+m}(b_T q_T) \,
+   \nn\\&\hspace{3.5cm}\times
+   \, g_{i}^{(n)}(x, b_T) \, \tilde D_{i}^{(m)}(z, \xi, b_T) + (i\to\bar i)
+\,.\end{align}
+At subleading power the powers of $b_T$ do not always come along with a $\cos\varphi =  -{\bf b_T}\cdot{\bf q_T}/(b_Tq_T)$ dependence on the azimuthal angle, so we also need to make use of the operator $\cF'[\cdots]$ that has the same definition as those in \eq{cF_NLP}, except for having the Bessel function $J_{n+m}(b_T q_T)$ replaced by $J_0(b_T q_T)$. 
+
+
+While the form of the all orders factorization results is theoretically simplest in $b_T$ space, experimentally we measure momentum space TMD structure functions, so it is natural to also consider the form that these factorization formulas take when written in terms of transverse momentum space TMDs. To keep this discussion contained we will focus on $F_{UU}^{\cos\phi_h}$, for which the equivalent result to that in \eq{FNLPunpolbT} is
+\begin{align} \label{eq:W_UU_cosphi_msp}
+ F_{UU}^{\cos\phi_h} &
+ = \tilde \cF\biggl\{
+   \cH^{(0)} \biggl[ - \frac{2 \bfhp\cdot\bfkperp}{Q} f_1 D_1
+                     + \frac{2 k_T^2 \bfhp\cdot\bfpperp' }{\Ma \Mb Q} h_1^{\perp} H_1^{\perp} \biggr]
+  \\ \nn
+  &\qquad {
+  - \cH^{(1)} \left[ \frac{2x\Ma}{Q} \left(\frac{\bfhp\cdot\bfkperp}{\Ma} \tilde{f}^{\perp} D_1 + \frac{\bfhp\cdot\bfpperp'}{\Mb} \tilde{h}\,H_1^{\perp}\right)
+                    +\frac{2\Mb}{zQ} \left(\frac{\bfhp\cdot\bfpperp'}{\Mb} f_1\tilde{D}^{\perp} + \frac{\bfhp\cdot\bfkperp}{\Ma} h_1^{\perp} \tilde{H}\right)\right]}\biggl\}
+\,.\end{align}
+Here all TMDs are in transverse momentum space and the vector $\bfhp\equiv{\bm P}_{h T}/|{\bm P}_{h T}|$ is a unit vector in the direction of the transverse momentum of the produced hadron in the Trento frame. 
+Analogous momentum space results for the other seven structure functions whose contributions start at subleading power can be found in Ref.~\cite{Ebert:2021jhy}.
+The operation $\tilde\cF$
+includes both the transverse momentum integral between PDFs and FFs, and the integral over $\xi$ between the hard function and $qgq$ TMDs, 
+{\allowdisplaybreaks
+\begin{align}\label{eq:cF_tilde_NLP}
+ \tilde\cF[\w\, \cH\, g\, D] &
+ = x \sum_i H_{ii}(q^+q^-) \int\!\df^2\kt\, \df^2\pt' \, \delta^{(2)}\bigl(\qt+\kt-\pt'\bigr)
+  \nn\\ &\qquad\quad
+  \times\w(\kt, \pt')\, g_i(x, k_T) \, D_i(z,z p_T')+ (i\to\bar i)
+\,,\nn\\
+ \tilde\cF[\w\, \cH\, \tilde g\, D] &
+ = x \sum_f \int\!\df\xi \, H_{ii}^{(1)}(q^+q^-, \xi) \int\!\df^2\kt\, \df^2\pt' \, \delta^{(2)}\bigl(\qt+\kt-\pt'\bigr)
+  \nn\\ &\qquad\quad
+  \times\w(\kt, \pt')\, \tilde g_i(x, \xi, k_T) \, D_i(z,z p_T')+ (i\to\bar i)
+\,,\nn\\
+ \tilde\cF[\w\, \cH\, g \, \tilde D] &
+ = x \sum_i \int\!\df\xi \, H_{ii}^{(1)}(q^+q^-, \xi) \int\!\df^2\kt\, \df^2\pt' \, \delta^{(2)}\bigl(\qt+\kt-\pt'\bigr)
+  \nn\\ &\qquad\quad
+  \times\w(\kt, \pt')\, g_i(x, k_T) \, \tilde D_i(z, \xi, z p_T')+ (i\to\bar i)
+\,,\end{align}
+}where the $\tilde g$ and $\tilde D$ are placeholders for the momentum space PDF and FF $qgq$ TMDs, respectively.
+
+Formulating the cross section in the factorization frame carried out in Ref.~\cite{Ebert:2021jhy} results in structure functions expressed in terms of the kinematic and dynamical distributions which form a complete basis as in~\eqref{eq:W_UU_cosphi_msp}, and the intrinsic subleading distributions only enter by employing the equations of motion. On the other hand, in  Ref.~\cite{Gamberg:2022lju}
+the cross section was formulated using the intrinsic and dynamical subleading basis.
+For example, calculating the structure function  $F_{UU}^{\cos\phi_{h}}$ 
+by contracting  the leptonic and hadronic tensors in the Breit frame in SIDIS,
+using the intrinsic and dynamic subleading basis yields, 
+\begin{align}\label{eq:FUUcosphi_tree}
+	F_{UU}^{\cos\phi_{h}}
+	&=
+	{\cal C}\biggl[
+   	 - \left(\frac{\bfhp\cdot \bfPhperp}{zQ}f_1D_1 +
+          \frac{\bfhp\cdot \bfPhperp}{zQ}\frac{2\bfkperp\cdot \bfpperp'}{MM_h}
+          h_{1}^{\perp }\,H_{1}^{\perp}\right)\\ \nn
+          & -  \frac{\bfhp\cdot\bfpperp'}{Q}\left(f_1\frac{D^\perp}{z}
+          +\frac{M}{M_h}xh H_1^\perp\right)
+          -\frac{\bfhp\cdot\bfkperp}{Q}\left(xf^\perp D_1
+        +\frac{M_h}{M} h_1^\perp \frac{H}{z}\right)\\ \nn
+        & -  \frac{\bfhp\cdot\bfpperp'}{Q}\left(f_1\frac{\tilde D^\perp}{z} 
+          +\frac{M}{M_h}x\tilde h H_1^\perp\right)
+          -\frac{\bfhp\cdot\bfkperp}{Q}\left(x\tilde f^\perp D_1
+        +\frac{M_h}{M} h_1^\perp \frac{\tilde H}{z}\right)\biggl]
+  \,.
+\end{align}
+Here for simplicity we have given the expression at tree level and
+the convolution integral $\cal C$ is given by~\eqref{eq:def-convolution-integral}.
+This result has been extended beyond
+leading order in Ref.~\cite{Gamberg:2022lju}.
+
+It is useful to consider the simplifications that occur at tree level for the full set of subleading power structure functions that will be relevant for our phenomenological discussion. 
+As stated above, at tree level the common hard function $H^{(1)}(Q^2,\xi)$ is independent of $\xi$, so we can freely integrate over this variable in the $qgq$ correlators. This enables us to make use of the integrated correlators $\tilde \Phi_Q^\rho(x,{\bf b_T})$ and $\tilde\Delta_A^\rho(z,{\bf b_T})$ in \eq{PhiADeltaA}, by using \eq{BbhattoPhiA} and the analog for the $qgq$ FF.
+As stated above in Sec.~\ref{sec:sublquarkquark} the use of the equations of motion relations~\eqref{eq:EOMrltn}
+  is also simpler at tree level. Then the results can be expressed so that only intrinsic subleading TMDPDFs and dynamical subleading TMDFFs appear.
+  This leads to results that are fully consistent with the pioneering expressions derived at tree level in the parton model in  Refs.~\cite{Mulders:1995dh,Bacchetta:2006tn},
+
+{\allowdisplaybreaks
+\begin{align}
+	F_{UU}^{\cos\phi_h}
+	&=
+	\frac{2M}{Q}\,{\cal C}\biggl[
+   	-\frac{\bfhp\cdot\bfpperp^{\prime}}{ M_h}
+	\biggl( x h\,H_{1}^{\perp }
+   	+ \frac{M_h}{M}\,\,f_1 \frac{\tilde{D}^{\perp }}{z}\biggr)
+	- \frac{\bfhp\cdot\bfkperp^{ }}{M} \biggl( x  f^{\perp } D_1
+   	+ \frac{M_h}{M}\,\,h_{1}^{\perp } \frac{\tilde{H}}{z}\biggr)\biggr] ,
+	\label{eq:FUUcosphi}\\
+ 	F_{UL}^{\sin\phi_h}
+ 	&=
+	\frac{2M}{Q}\,{\cal C}\biggl[ -
+   	\frac{\bfhp\cdot\bfpperp^{\prime}}{ M_h}
+    	\biggl( x   h_L  H_1^{\perp } \!
+   	+ \frac{M_h}{M}\,\,g_{1}\frac{\tilde{G}^{\perp } }{z}\biggr)
+   	+\frac{\bfhp\cdot\bfkperp^{ }}{M}
+    	\biggl( x  f_{L}^{\perp }  D_1 \!
+   	- \frac{M_h}{M}\,\, h_{1L}^{\perp }  \frac{\tilde{H}}{z}\biggr)\biggr] ,
+	\label{eq:FULsinphi}\\
+ F_{LU}^{\sin\phi_h}
+	&=
+	\frac{2M}{Q}\,{\cal C}\biggl[ -
+   	\frac{\bfhp\cdot\bfpperp^{\prime}}{ M_h}
+   	\biggl( x \, e \, H_1^{\perp }
+   	+ \frac{M_h}{M}\,\,f_1\frac{\tilde{G}^{\perp }}{z}\,\biggr)
+   	+\frac{\bfhp\cdot\bfkperp^{ }}{M}
+   	\biggl( x   g^{\perp }  D_1
+   	+ \frac{M_h}{M}\,\, h_1^{\perp } \,\frac{\tilde{E}}{z} \biggr)\biggr] ,
+	\label{eq:FLUsinphi}\;\;\;\;\;\\
+	F_{UT}^{\sin \phi_S }
+	&=
+	\frac{2M}{Q}\,{\cal C}\biggl[ x   f_T   D_1 \;
+   	- \frac{M_h}{M}\, \; h_{1} \, \frac{\tilde{H}}{z} \nonumber\\
+   	&\hspace{1.2cm}
+   	-\frac{\bfpperp^{\prime}\cdot\bfkperp^{ }}{2 M M_h}
+	\biggl( x   h_{T}  H_{1}^{\perp }
+   	+ \frac{M_h}{M}\, g_{1T}^\perp \,\frac{\tilde{G}^{\perp }}{z}
+   	- x   h_{T}^{\perp }  H_{1}^{\perp }
+	+ \frac{M_h}{M}\, f_{1T}^{\perp } \,\frac{\tilde{D}^{\perp }}{z}
+   	\biggr) \biggr]\, , \label{eq:FUTsinphiS}
+\end{align}
+}where the simpler convolution of transverse momenta ${\cal C}$ is defined in 
+\eq{def-convolution-integral} and used with the replacement $H_{ii}(Q^2,\mu) = e_i^2$.
+At tree level similar results are also found for the other four structure functions that have not been shown. 
+Here we have focused on four prominent subleading effects in SIDIS that have been measured at, for instance, HERMES, COMPASS, and Jefferson Lab: 
+the structure functions $F_{UU}^{\cos \phi_h}$ (Cahn effect), 
+$F_{UL}^{\sin \phi_h}$ (longitudinal target-spin asymmetry),
+$F_{LU}^{\sin \phi_h}$ (longitudinal beam-spin asymmetry),  and $F_{UT}^{\sin \phi_s}$ (transverse target asymmetry). 
+The phenomenological applications of subleading power factorization formulas for SIDIS have so far focused on results at tree-level, so we will make use of these expressions in our discussion of the analysis of experimental data in \sec{subTMDexpt}.
+
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{sec-twist3/figs/Cahn_COMPASS_NPB_886_2014_1046.pdf}
+\caption{COMPASS data, for a $^6$LiD target, of the Cahn asymmetry $A^{UU}_{\cos\phi_h} |_{\rm fig.} \propto F_{UU}^{\cos \phi_h}/F_{UU}$ for positively and negatively charged hadrons as a function of $x$, $z$ and 
+$P_{hT} = p_T^h |_{\rm fig.} $~\cite{COMPASS:2014kcy}.}
+\label{fig:Cahn_COMPASS}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Experimental Results for Subleading-Power TMD Observables}
+\label{sec:subTMDexpt}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Let us now discuss in a bit more detail the experimental significance of power-suppressed TMD observables in SIDIS, where we refer to a recent review ~\cite{Avakian:2019drf} as well as~\cite{Bastami:2018xqd} for more details.
+Here we concentrate on the four structure functions in Eqs.~(\ref{eq:FUUcosphi})--(\ref{eq:FUTsinphiS}) by beginning with the (Cahn effect) structure function $F_{UU}^{\cos\phi_h}$.
+This was first measured by the EMC Collaboration in muon-proton scattering for the production of charged hadrons~\cite{EuropeanMuon:1983tsy, EuropeanMuon:1986ulc}, and a nonzero effect of up to $~10\%$ was reported.
+Those results were followed by measurements from the E665 Collaboration at Fermilab~\cite{E665:1993pov} and from the ZEUS Collaboration at HERA~\cite{ZEUS:2000esx}.
+The latter are the only collider data on this fundamental SIDIS observable.
+Data also exist from the Hall-C Collaboration at Jefferson Lab for charged-pion production with both a proton and deuteron target~\cite{Mkrtchyan:2007sr}, and from the CLAS Collaboration for a proton target~\cite{CLAS:2008nzy}. 
+The HERMES Collaboration measured the Cahn effect for charged pions, kaons and unidentified hadrons~\cite{HERMES:2012kpt}, while the COMPASS Collaboration reported data for the production of charged hadrons off a deuteron ($^6$LiD) target~\cite{COMPASS:2014kcy}; see Fig.~\ref{fig:Cahn_COMPASS}.
+All the experimental results for the Cahn effect show that this observable can be as large as the leading-power effects in SIDIS such as the Sivers and Collins asymmetries.
+
+We now proceed to the longitudinal target-spin asymmetry $A_{UL}^{\sin\phi_h}$, the numerator of which at tree level is given by Eq.~\eqref{eq:FULsinphi}. 
+We repeat that this asymmetry was the first-ever measured SSA in SIDIS.
+Specifically, the HERMES Collaboration studied this observable for charged-pion production off a proton target, and reported effects of up to 5\% for the $\pi^+$ final state~\cite{HERMES:1999ryv}.
+Afterwards, HERMES measured this asymmetry also for neutral pions~\cite{HERMES:2001hbj}, where the results are shown on the left panel of Fig.~\ref{fig:AULLU}, along with the data for charged pions from Ref.~\cite{HERMES:1999ryv}.
+Additionally, HERMES published more precise data for a proton target~\cite{HERMES:2005mov} and results for a deuteron target~\cite{HERMES:2002buj}, including kaon final states.
+Also the CLAS Collaboration reported data for $A_{UL}^{\sin\phi_h}$ with a proton target and for all three charge states of the pion~\cite{CLAS:2010fns, CLAS:2017yrm}.
+Preliminary results obtained by the COMPASS experiment in single-hadron muon-production off protons are available as well~\cite{Parsamyan:2018ovx}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.50\textwidth]{sec-twist3/figs/hermes-pip-pim-pi0.pdf}
+ \hspace{1.0cm}
+\includegraphics[width=0.36\textwidth]{sec-twist3/figs/mher-alu.pdf}
+\caption{\textbf{Left:} HERMES data 
+for the longitudinal target-spin asymmetry $A_{UL}^{\sin\phi_h}\propto F_{UL}^{\sin\phi_h}/F_{UU}$ for pion production~\cite{HERMES:2001hbj}.
+Error bars include the statistical uncertainties only. The filled (blue) and open (white) bands at the bottom of the panels represent the systematic uncertainties for neutral and charged pions, respectively. The shaded (green) areas show a range of predictions of a model calculation~\cite{Oganessian:1998ma, DeSanctis:2000fh} applied to the case of $\pi^0$ production.
+\textbf{Right:} CLAS data for the beam-spin asymmetry $A_{LU}^{\sin\phi_h}\propto F_{LU}^{\sin\phi_h}/F_{UU}$ for $\pi^0$ and $\pi^+$ as a function of $x$ at an average $P_{hT}=0.38\,\mathrm{GeV}$ and for $0.4<z<0.7$~\cite{Aghasyan:2011ha}. 
+The error bars correspond to statistical uncertainties, and the red error band at the bottom of the plot corresponds to systematic uncertainties. 
+The red and blue hatched bands show model calculations involving only the term proportional to $e \otimes H_1^\perp$ in Eq.~\eqref{eq:FLUsinphi} for $\pi^0$ and $\pi^+$, respectively.}
+\label{fig:AULLU}
+\end{figure}
+
+
+The structure function in Eq.~\eqref{eq:FLUsinphi} is the numerator of the longitudinal beam-spin asymmetry $A_{LU}^{\sin\phi_h}$ in SIDIS, which also has been studied extensively in experiment. 
+The HERMES Collaboration carried out the pioneering measurement of this observable for charged-pion production using a proton target, finding results compatible with zero within errors~\cite{HERMES:1999ryv}.
+The first nonzero results (up to 5\%) for the beam-spin asymmetry were observed by the CLAS Collaboration for $\pi^+$ production~\cite{CLAS:2003qum}.
+For a proton target, nonzero effects for both $\pi^+$ and $\pi^0$ final states were (also) found in later measurements by HERMES~\cite{ HERMES:2006pof, HERMES:2019zll} and by the CLAS experiment~\cite{Aghasyan:2011ha, CLAS:2014dmz, CLAS:2021opg}, while the COMPASS Collaboration published data for charged-hadron production off a deuteron target~\cite{COMPASS:2014kcy}. 
+CLAS data for $A_{LU}^{\sin\phi_h}$ are shown on the right panel in Fig.~\ref{fig:AULLU}.
+One motivation for studying this asymmetry has been to obtain information on the subleading TMD $e(x,k_T)$ which, according to the tree-level formula~\eqref{eq:FLUsinphi} couples to the Collins function.
+However, the results in Fig.~\ref{fig:AULLU} show that other contributions to this asymmetry can be large and even dominating; see also the corresponding discussion in~\cite{CLAS:2021opg}.
+
+Finally, we briefly discuss the transverse target SSA $A_{UT}^{\sin \phi_S}$ for which COMPASS, using a proton target, reported nonzero results for negatively charged hadrons, while their results for positively charged hadrons are compatible with zero.
+Also the HERMES Collaboration measured this effect~\cite{HERMES:2020ifk}, with the results shown in Fig.~\ref{fig:AUTsinphiS}.
+In qualitative agreement with the COMPASS results, HERMES finds somewhat larger effects for $\pi^-$ production.
+
+We finish this section by emphasizing that the experimental results for the subleading effects discussed here are too large and too precise to simply ignore them. 
+On the contrary, their detailed understanding requires dedicated theoretical efforts and analyses.
+This is the main motivation for studying $\Lambda/Q$-suppressed observables within the TMD formalism, as this is the only rigorous QCD-based approach that can be applied to such observables.
+The significant recent progress in this area has been summarized above.
+
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{sec-twist3/figs/AUT_sinphiS_HERMES.pdf}
+\caption{HERMES data for charged pions of the $\sin \phi_S$ modulation of the SIDIS cross section for a proton target~\cite{HERMES:2020ifk}.
+The shown observable is directly proportional to the structure function $F_{UT}^{\sin \phi_S}$ in Eq.~\eqref{eq:FUTsinphiS}.
+Systematic uncertainties are given as bands.
+Data at large values of $z$, marked by open points in the $z$ projection, are not included in the other projections; see~\cite{HERMES:2020ifk} for more details.} 
+\label{fig:AUTsinphiS}
+\end{figure}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimating Subleading TMDs and Related Observables}
+\label{sec:subTMDcalc}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+We now turn our attention to calculations of subleading TMD effects.
+As is the case for integrated PDFs, we repeat that subleading TMDs are not necessarily smaller than leading TMDs.  
+While most calculations of TMDs address the leading sector (see Ch.~\ref{sec:lattice} and Ch.~\ref{sec:models} for an overview), quite a few estimates exist for subleading TMDs as well.
+The vast majority of those studies are based on model calculations. 
+Details about the main features of the relevant models can be found in Ch.~\ref{sec:models} and references therein.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Generalized scalar charge from Lattice QCD}
+\label{sec:latt_tmd_e}
+\index{lattice QCD calculations!twist-3 TMDs}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Preliminary information is available for the subleading intrinsic TMD $e(x,k_T )$ from LQCD.
+The LQCD methodology to evaluate selected TMD observables, described in detail in Sec.~\ref{sec:TMDratios}, can also be employed to access quantities involving subleading TMDs, in analogy to the leading TMD observables discussed there. 
+In the case of the scalar Dirac structure $\Gamma = 1$, the fundamental hadronic matrix element in Eq.~(\ref{eq:latt_corr_def_2}) can be decomposed
+into Lorentz-invariant amplitudes $\widetilde{A}_{i} $, $\widetilde{B}_{i}$ as follows (the complete decomposition is given in Ref.~\cite{Musch:2011er}),
+\begin{equation}
+\frac{1}{2 M}
+\widetilde{\Phi }^{[1]}
+= \widetilde{A}_{1}
++\frac{i M}{v\cdot P} \epsilon^{\mu \nu \rho \sigma} P_{\mu } b_{\nu }
+v_{\rho } S_{\sigma }
+\widetilde{B}_{5}\,.
+\end{equation}
+The Lorentz-invariant amplitudes are closely related to Fourier-transformed TMDs \cite{Musch:2011er}, and can thus be utilized to define the chiral-odd generalized scalar charge
+\begin{equation}
+\frac{\tilde{e}^{[1](0)} }{\tilde{f}_{1}^{[1](0)} } =
+\frac{\widetilde{A}_{1} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}{\widetilde{A}_{2B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } , \eta v\cdot P)}\,,
+\label{gscalcharge}
+\end{equation}
+in analogy to the generalized tensor charge in Eq.~(\ref{gtcharge}); the arguments $v$, $\hat{\zeta} $ and $\eta $ describing the geometry of the staple-shaped gauge link are defined in Sec.~\ref{sec:latt_def_lorentz}.
+The unpolarized amplitude $\widetilde{A}_{2B} $ in the denominator was introduced in Eq.~(\ref{adecomp1}). 
+The ratio in Eq.~(\ref{gscalcharge}) is interpreted as a generalized scalar charge because, in the formal $b_T \rightarrow 0$ limit, i.e., upon complete integration over quark momentum components, the numerator corresponds to the standard scalar charge. It is normalized to the corresponding number of valence quarks by the denominator. It should, however, be emphasized that additional divergences arise in the $b_T \rightarrow 0$ limit (which corresponds to unrestricted integration over transverse momentum $k_T $) that require further renormalization. As a consequence, the ratio of scalar to vector renormalization constants, $Z_S /Z_V $, has to be accounted for when connecting the generalized scalar charge to the standard scalar charge.
+
+In Fig.~\ref{fig:latt_tmd_e} we show results for the generalized scalar charge of the nucleon obtained using a clover fermion ensemble at the pion mass $m_{\pi } =317\, \mbox{MeV} $. No appreciable variation is seen as a function of the staple length $\eta $, indicating that the final-state interaction effects in the scalar and $\gamma^{+}$ nucleon matrix elements closely track one another. Also as a function of the quark operator separation $b_T$ in the SIDIS/DY limit, the variation of the generalized scalar charge appears to be weak. 
+This stands in contrast to the significant variations seen for the Sivers, Boer-Mulders and $g_{1T}^\perp $ worm-gear shifts exhibited in Sec.~\ref{sec:TMDratios}.
+\begin{figure}[t]
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_erat_lsqr-9_zetasqrlat4.pdf}
+\hspace{0.3cm}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_eRat_zetasqrlat4_bdepend.pdf}
+\caption{Isovector generalized scalar charge in the nucleon, obtained using a clover fermion ensemble at the pion mass $m_{\pi } = 317\, \mbox{MeV} $.
+Left: As a function of the staple length $\eta $ at fixed $b_T $ and $\hat{\zeta } $. Right: SIDIS/DY limit as a function of $b_T $ for fixed $\hat{\zeta } $, also presented previously in Ref.~\cite{Avakian:2019drf}. The shaded area indicates the region which may be subject to significant lattice artifacts.}
+\label{fig:latt_tmd_e}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Model calculations of subleading TMDs}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+Most model calculations of subleading TMDs have been performed in diquark spectator models, where many studies have included both scalar and vector diquarks in order to obtain results for up quarks and down quarks. \index{model!spectator model}
+Analytical results in such a model for all 8 T-even subleading  intrinsic TMDPDFs can be found in Ref.~\cite{Jakob:1997wg}. 
+In Ref.~\cite{Gamberg:2006ru}, the subleading T-odd PDF $g^\perp(x,k_T)$ was computed in the scalar diquark model, with an emphasis on scrutinizing the mere definition of subleading intrinsic TMDs.
+It was found that, to lowest non-trivial order in perturbation theory, one encounters a light-cone singularity, a feature which does not show up for the corresponding calculation of leading T-odd PDFs.
+Moreover, it was argued that actually all T-odd subleading intrinsic TMDs exhibit a light-cone singularity in the same model and in the quark-target model in QCD~\cite{Gamberg:2006ru}, with implications on QCD factorization involving renormalized subleading TMDs; see also Sec.~\ref{sec:subTMDfact}. \index{model!quark-target model} 
+
+The subleading beam SSA $A_{LU}^{\sin \phi_h}$ in SIDIS, which is related to $g^\perp(x,k_T)$ in a tree-level analysis (see Eq.~\eqref{eq:FLUsinphi}), was also computed in the scalar diquark model~\cite{Afanasev:2006gw}.
+By assuming factorization to be valid, from the finite result for the asymmetry, a finite expression for $g^\perp(x,k_T)$ was extracted.
+However, that study did not address the direct calculation of $g^\perp(x,k_T)$ based on its operator definition, which explains the qualitatively different finding compared to Ref.~\cite{Gamberg:2006ru}. For related work see also Refs.~\cite{Rodini:2022wki,Gamberg:2022lju,AnjieREF}.
+Another computation of $g^\perp(x,k_T)$ in a diquark spectator model for both up quarks and down quarks is discussed in Ref.~\cite{Mao:2012dk}, while further spectator model results for (T-even and T-odd) subleading TMDPDFs can be found in Refs.~\cite{Lu:2012gu, Mao:2014aoa, Mao:2014fma, Lu:2014fva, Mao:2016hdi, Yang:2018aue}. 
+In some papers, subleading FFs were also studied in spectator models.
+Specifically, calculations of the chiral-odd integrated FF $E(z)$ have been presented in Refs.~\cite{Ji:1993qx,Gamberg:2003pz}.
+Furthermore, (T-odd) subleading TMDFFs, some of which are relevant for the QCD description of transverse SSAs in processes like $p^{\uparrow} p \to h X$, have been addressed in Refs.~\cite{Lu:2015wja, Yang:2016mxl}. 
+
+All T-even subleading intrinsic TMDPDFs were also computed in the bag model~\cite{Avakian:2010br}.
+\index{model!bag model}
+Like in the case of leading TMDs, the results agree quite well with a Gaussian $k_T$-dependence.
+Another interesting approach for estimating (subleading) TMDs is the light-front constituent model (LFCM). \index{model!lightfront constituent models}
+In that framework, the TMDs are first represented through the overlap of light-front wave functions in a model-independent manner.
+In a second step, one can exploit different models for the wave functions to obtain numerical results for the TMDs. 
+The LFCM was applied to the T-even subleading intrinsic TMDPDFs for both the nucleon~\cite{Lorce:2014hxa} and the pion~\cite{Lorce:2016ugb}, with the treatment limited to the 3-quark ($3q$) sector.
+In this approach, the analysis becomes quite cumbersome when including higher Fock states.
+On the other hand, going beyond the $3q$ Fock state is expected to be very important in order to find realistic results for subleading TMDs.
+For $e(x, k_T)$, in Ref.~\cite{Pasquini:2018oyz} the $3q + g$ Fock state has actually been included in the analysis in the LFCM.
+We note that Ref.~\cite{Lorce:2014hxa} also contains a discussion of the T-even TMD $f^\perp(x,k_T)$ in the chiral quark soliton model, which presently is the only available result for a subleading TMD in this model.
+\index{model!chiral quark soliton model}
+(Studies of the collinear twist-3 PDFs $g_T(x)$, $h_L(x)$ and $e(x)$ in the chiral quark soliton model can be found in Refs.~\cite{Wakamatsu:2000ex, Schweitzer:2003uy, Wakamatsu:2003uu, Ohnishi:2003mf, Cebulla:2007ej}.) 
+According to Eq.~\eqref{eq:FUUcosphi}, this TMD plays a critical role for the understanding of the $\cos \phi_h$ modulation of the unpolarized SIDIS cross section.
+Furthermore, results for all T-even subleading TMDPDFs in the covariant parton model have been reported recently in Ref.~\cite{Bastami:2020rxn}.
+\index{model!covariant parton model}
+
+Calculations of TMDs (and related observables) in pQCD using the quark-target model are often used to study factorization and TMD evolution.
+They can also shed light on the status of relations/constraints for TMDs that appear in other models.
+A calculation of the subleading TMD $f^\perp(x,k_T)$ in the quark-target model was presented in Ref.~\cite{Mukherjee:2010iw}, whereas in Ref.~\cite{Chen:2016hgw} factorization for subleading TMDs for the Drell-Yan process was considered by focusing on the contribution related to $f^\perp(x,k_T)$, along with the evolution of that TMD.
+Related work dealing with the twist-3 functions $g_T(x)$, $e(x)$ and $h_L(x)$ in the quark-target model can be found in, for instance, Refs.~\cite{Kundu:2001pk, Burkardt:2001iy, Aslan:2018tff, Bhattacharya:2020xlt, Bhattacharya:2020jfj, Bhattacharya:2021boh}.
+We also want to briefly mention an interesting general feature for subleading parton distributions: 
+They can exibit singular zero-mode contributions, that is, terms which are proportional to $\delta(x)$.
+Such terms have been identified in model calculations but also in model-independent analyses, see~\cite{Burkardt:1995ts, Burkardt:2001iy, Efremov:2002qh, Schweitzer:2003uy, Wakamatsu:2003uu, Ohnishi:2003mf, Cebulla:2007ej, Pasquini:2018oyz, Aslan:2018tff, Bhattacharya:2021boh} and references therein for more details.
+
+Subleading TMDs obtained in models without gluonic degrees of freedom may satisfy a number of so-called quark-model Lorentz invariance relations (qLIRs)~\cite{Mulders:1995dh, Boer:1997nt, Metz:2008ib, Teckentrup:2009tk, Avakian:2009jt}.
+The qLIRs can provide a reasonable approximation for those TMDs and the corresponding subleading-power observables.
+From a practical point of view, they allow for important cross checks of the analytical and numerical model results.
+The qLIRs are discussed in more detail in Sec.~\ref{Sec:models-qLIRs} to which we refer the reader.
+They must be distinguished from the LIRs which hold in full QCD and typically involve {\it qgq} correlations~\cite{Bukhvostov:1984rns, Bukhvostov:1984zhx, Belitsky:1997ay, Belitsky:1997zw, Kanazawa:2015ajw}.
+
+A frequently-used approach for estimating subleading integrated PDFs is the Wandzura-Wilczek (WW) approximation, which was originally derived for $g_T(x)$~\cite{Wandzura:1977qf} but can also be applied to $h_L(x)$~\cite{Jaffe:1991ra}.
+\index{Wandzura-Wilczek (type) approximation}
+Here one makes use of the fact that, for instance, $g_T(x)$ can be decomposed into a term which is fixed by the twist-2 helicity distribution $g_1(x)$, plus a term that is given by a {\it qgq} correlator, where the WW approximation consists of neglecting the latter contribution.
+At present, we are lacking very robust information about the quality of the WW approximation.
+(More details about this point can be found in~\cite{Bastami:2018xqd} and references therein.)
+However, for the lowest non-trivial $x$-moment of $g_T$ and $h_L$ instanton-vacuum model calculations~\cite{Balla:1997hf, Dressler:1999hc}, 
+\index{model!instanton model} as well as a study in LQCD~\cite{Gockeler:2000ja}, suggest that the WW approximation works very well.
+It has also been argued that, based on experimental data, a violation of the WW approximation for $g_T(x)$ at the level of 15-40\% is possible~\cite{Accardi:2009au}.
+We also point out that the very first calculations of $g_T(x)$ and $h_L(x)$ in LQCD are compatible with this finding~\cite{Bhattacharya:2020cen, Bhattacharya:2021moj}; see Sec.~\ref{sec:lamet} for more details. 
+
+A very similar approximation, which is typically called WW-type approximation, can be made for subleading intrinsic TMDs~\cite{Mulders:1995dh, Bacchetta:2006tn}.
+We refer to~\cite{Bastami:2018xqd} for a comprehensive review of the WW-type approximation, where all parton model results for the subleading SIDIS structure functions at low transverse hadron momenta have been expressed in the WW-type approximation.
+To discuss just one example of this approximation we use the first EOM relation~\cite{Mulders:1995dh, Bacchetta:2006tn} in~\eqref{eq:EOMrltn},
+where  $\tilde{f}^\perp$ is  the  twist-3 term that is defined through the {\it qgq} correlator. 
+The integrated WW-type approximation for the TMD $f^\perp$ is then given by
+\begin{equation}
+x f^\perp(x) \big|_{\rm WW-type} =  f_1(x) \,.
+\label{e:f_perp_WWapp}
+\end{equation}  
+The curves in Fig.~\ref{fig:f_perp_WWapp} show bag model results for both the twist-3 function $x f^\perp(x)$ and the twist-2 function $f_1(x)$.
+Obviously, in this model the quality of the WW-type approximation (strongly) depends on $x$, with the approximation working best for intermediate to large values of $x$ which is the region where quark model results are expected to be more reliable.
+It also depends on the TMD under consideration, where we refer to~\cite{Avakian:2010br} for more numerical results.
+The same general features apply to all models~\cite{Bastami:2018xqd}. 
+We note in passing that, interestingly, the relation~\eqref{e:f_perp_WWapp} is exact in the chiral quark soliton model~\cite{Lorce:2014hxa}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.30\textwidth]{sec-twist3/figs/f_perp_WWapp.pdf}
+\caption{Bag model results for the functions $x f^\perp(x)$ and $f_1(x)$ for up quarks in the proton~\cite{Avakian:2009jt, Avakian:2010br}.
+These functions would be equal in the WW-type approximation in Eq.~(\ref{e:f_perp_WWapp}).}
+\label{fig:f_perp_WWapp}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Model calculations of subleading-power observables}
+%%%%%%%%%%%%%%%%%%%%%%%%%
+The calculation of the $\cos \phi_h$ dependence of the unpolarized SIDIS cross section by Cahn in the framework of a generalized parton model has similarities with applying the WW-type approximation to the tree level expression for $F_{UU}^{\cos \phi_h}$ in Eq.~\eqref{eq:FUUcosphi}~\cite{Cahn:1978se, Cahn:1989yf}.
+A very similar approach for this structure function was employed in Ref.~\cite{Anselmino:2005nn}.
+More specifically, the authors of that paper used a Gaussian ansatz for the TMDPDF $f_1(x, k_T)$ and the TMDFF $D_1(z,z p_T')$, and extracted (approximate) values for the respective average transverse momenta from data of the EMC Collaboration~\cite{Aubert:1983cz, Arneodo:1986cf} and the E665 Collaboration~\cite{Adams:1993hs}.
+(For a related discussion we refer to~\cite{Schweitzer:2010tt}.)
+They found the values $\langle k_T^2 \rangle = 0.25 \; \textrm{GeV}^2$ and $\langle p_T^2 \rangle = 0.20 \, \textrm{GeV}^2$~\cite{Anselmino:2005nn}, which compare reasonably well with the widths extracted from leading-power observables; see Sec.~\ref{sec:SIDISmult}.
+
+We repeat that further interest in subleading SIDIS structure functions arose with the first observation of a nonzero longitudinal target SSA by the HERMES Collaboration~\cite{HERMES:1999ryv}.
+As a consequence of that measurement, this SSA, as well as other subleading effects in SIDIS, were explored in a number of studies which made use of the WW-type approximation in one form or another~\cite{Oganessian:1998ma, Kotsinian:2000td, Boglione:2000jk, DeSanctis:2000fh, Ma:2000ip, Oganessian:2000um, Efremov:2001cz, Ma:2001ie, Efremov:2001ia, Oganessyan:2002pc, Efremov:2002ut, Oganessyan:2002er, Ma:2002ns, Efremov:2003tf, Efremov:2003eq, Yuan:2003gu, Schweitzer:2003yr}.
+The goals of those works included describing the experimental data, extracting information on PDFs and FFs from the data in the WW-type approximation, and making predictions for different kinematics and experiments and/or other structure functions.
+Recently, in Ref.~\cite{Bastami:2018xqd} a comprehensive numerical analysis of the SIDIS structure functions in the WW-type approximation was presented.
+
+Another series of papers made use of spectator models in order to estimate subleading effects in SIDIS~\cite{Gamberg:2003pz, Mao:2012dk, Mao:2014aoa, Mao:2014fma, Lu:2014fva, Mao:2016hdi, Yang:2018aue}. 
+Furthermore, in Ref.~\cite{Song:2010pf} the unpolarized SIDIS cross section was studied through $\Lambda^2/Q^2$ accuracy, with a particular focus on the $\cos 2\phi_h$ modulation.
+Using a generalized parton model in the spirit of the work by Cahn~\cite{Cahn:1978se, Cahn:1989yf} provides an (important) nonzero $\Lambda^2/Q^2$ contribution to this structure function which is related to the leading unpolarized TMDPDF $f_1(x,k_T)$ and TMDFF $D_1(z,zp_T')$.
+However, such a treatment does not lead to a full tree-level result in QCD which was aimed at in Ref.~\cite{Song:2010pf}.
+Another interesting aspect of that work is a comparison between scattering off a proton versus a nuclear target.
+Related studies, dealing with subleading-power observables for semi-inclusive reactions and nuclear targets, can be found in Refs.~\cite{Gao:2011mf, Song:2013sja, Chen:2013zpy}.
+
+Calculations of power-suppressed observables in SIDIS were also instrumental for obtaining a complete list of subleading TMDs.
+Specifically, Ref.~\cite{Afanasev:2003ze} addressed the structure function $F_{LU}^{\sin \phi_h}$ in Eq.~\eqref{eq:FLUsinphi} in a scalar diquark model.
+This work was revisited and also extended to the structure function $F_{UL}^{\sin \phi_h}$ in Eq.~\eqref{eq:FULsinphi} in Ref.~\cite{Metz:2004je}.
+Based on the results it was argued that the list of subleading intrinsic TMDs known at that time was incomplete~\cite{Metz:2004je}.
+This development indeed led to the discovery of a new T-odd subleading intrinsic TMD for an unpolarized target, namely $g^\perp(x,k_T)$, in Ref.~\cite{Bacchetta:2004zf}. 
+Later on, further studies uncovered two additional subleading TMDs for a spin-$\frac{1}{2}$ hadron~\cite{Goeke:2005hb}, completing the list of the 16 subleading intrinsic TMDPDFs in the table in Fig.~\ref{fig:TMDPDFs_tw3} above.
+  
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Summary and Outlook}
+\label{sec:subTMDoutlook}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+So far, the main focus of the TMD community has been on the leading-power TMDs.
+However, as we have emphasized in this chapter, subleading TMDs are important for the theoretical description of a variety of structure functions which only start at this order, and give access to novel TMD probes of PDFs and FFs.
+These subleading TMD probes are related to quark-gluon-quark correlations which allow for studies of the hadron structure that are complementary to the investigation of parton densities described by leading TMDs.
+While this alone provides a strong motivation for the field, it is important to try further reveal the physics encoded in the subleading TMDs.
+For a long time, the unclear status of factorization has been a serious impediment in the field of subleading TMDs, but as discussed above, 
+considerable progress in this area has recently been reported~\cite{Vladimirov:2021hdn,Ebert:2021jhy,Rodini:2022wki,Gamberg:2022lju}.
+At the time of writing, important areas of active research include demonstrating the cancellation of potential factorization violating contributions from the Glauber region at subleading power, and constructing definitions for renormalized subleading power TMDs that can be shown to be  valid beyond the one-loop order that has been considered so far.
+
+These recent developments hold promise to the put the studies of subleading TMDs on very safe ground.
+They will generate renewed interest in this field and can initiate additional calculations of those functions and related observables in various approaches, including LQCD.
+It is certainly worthwhile to take a fresh look at what information on subleading TMDs can be extracted from existing data and how future experiments, in particular the EIC, can move this field forward. 
+
+
+

@@ -1,0 +1,1738 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% section - evolution
+\newpage
+\section{Evolution and Resummation}
+\label{sec:evolution}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Introduction}
+\label{sec:evolutionintro}
+
+
+In this Handbook,
+in ~\chaps{TMDdefn}{Factorization},  we have introduced 
+the theoretical tools to investigate 
+hadrons as a dynamical system of quarks and gluons (partons) from QCD field theory in the context of TMD observables.
+In this chapter we continue this field theoretic treatment and cover
+the subject of TMD evolution. \index{evolution!TMD} We will  emphasize how 
+the QCD defintions of TMDs, coupled with TMD factorization theorems   
+ yield  the TMD evolution equations. 
+We will review two general classes of approaches to TMD evolution. One class of approaches formulated more directly in traditional QCD, and another in the language of Effective Field Theory, i.e. Soft Collinear Effective Theory (SCET). In both, evolution of TMDs follows from the methods to regulate and define them as reviewed in \chap{TMDdefn}.
+ 
+
+Having established the   QCD field theory definitions 
+of the TMD PDFs that arise from the modern proofs of factorization~\cite{Collins:2003fm,Collins:2008ht,Ji:2004wu,Ji:2004xq,Collins:2011zzd,GarciaEchevarria:2011rb,Echevarria:2012js,Collins:2017oxh} 
+we find that the TMDs depend on two auxiliary variables. One is the renormalization scale $\mu$,
+arising from renormalizing the UV divergence,
+ which separates high and low energy or mass scales from one another.
+The second is the rapidity evolution scale,  $\nu$ or $\zeta$, associated with regulating rapidity divergences, separating soft and collinear momentum regions from one another.  Thus, what is unique about TMD evolution is that it takes place in \emph{two} dimensions, as opposed to one for usual collinear DGLAP evolution. 
+
+As we saw in~\chap{TMDdefn} 
+the interplay of these scales makes it possible to use  QCD factorization to 
+express TMD observables  as a convolution of a hard scattering cross section and renormalized TMDs at leading power in the hard scale. We refer to this  as the $W$ term, \eq{sigma_new}.
+The requirement of independence of the $W$ term 
+on these regulator scales leads to renormalization group (RG) and \emph{rapidity renormalization group} (RRG) evolution equations---the Collins-Soper (CS) equations---relating TMD PDFs and other ingredients at different scales.~\footnote{We note that the RRG encompasses a more general class of evolution that includes not only TMD evolution but also other types of evolution such as BFKL evolution~\cite{Fleming:2014rea,Rothstein:2016bsq}.\index{BFKL evolution equation}} 
+
+
+
+
+
+The solutions of the TMD evolution equations will generically lead to solutions for transverse position space 
+(Fourier transform) TMD PDFs of the schematic form:
+ \begin{equation}\label{eq:tmd_sol_schematic}
+     \tilde f_{i/P}(x,\bt,\mu,\zeta) = \tilde f_{i/P}(x,\bt,\mu_0,\zeta_0) U_\text{RG}(\mu_0,\mu;\zeta_0)V_\text{RRG}(\zeta_0,\zeta;b_T,\mu)\,,
+ \end{equation}
+ where $U_\text{RG}$ evolves the TMD PDF from an energy/mass scale $\mu_0$ to another scale $\mu$, and $V_\text{RRG}$ evolves it from a rapidity scale $\zeta_0$ to another scale $\zeta$.  
+ (See \fig{regions}.) Explicit forms for these evolution kernels, and methods to obtain them, are the topic of the rest of this Chapter. Such evolution is essential to relate the TMD PDFs at a hadronic or low scale,  to cross sections measured at large collision energies $Q$.  In Chapter~\ref{sec:phenoTMDs} the  status of  predictions and tests of the TMD formalism from  phenomenological studies is covered. Central to the phenomenology of extracting TMDs from 
+SIDIS, Drell-Yan, weak gauge boson production, $e^+e^-$ annihilation into hadron pairs, including corresponding azimuthal and spin modulations of cross sections, is the implementation of TMD evolution. This technology provides much of the predictive power of TMD factorization.
+
+ 
+Another powerful consequence of evolution is the possibility to resum large logs of ratios of scales such as $q_T/Q$,  or $Qb_T$ that appear in the perturbative  expansion of  the $W$ term.
+  We review this connection here in this Chapter, in particular in \sec{EvolResum}. Before doing so,  we present a short historical overview.
+ 
+ 
+ \subsubsection{Historical overview}
+
+Much of the literature  on TMD factorization\index{TMD factorization!CSS} and evolution was pioneered by Collins, Soper, and Sterman (CSS)~\cite{Collins:1981uk,Collins:1981uw, Collins:1984kg} \index{evolution!CSS},  was expanded upon in recent years~\cite{Ji:2004wu,Ji:2005nu,Collins:2011zzd,Aybat:2011zv},  and further elaborated upon and extended
+in~\cite{Catani:2000vq,deFlorian:2001zd,Catani:2010pd,Collins:2011zzd}. It has also been cast in the framework of Soft Collinear Effective Theory (SCET)
+\cite{Bauer:2000ew, Bauer:2000yr, Bauer:2001ct, Bauer:2001yt} 
+by numerous authors \cite{Becher:2010tm, Becher:2011xn, Becher:2012yn, GarciaEchevarria:2011rb, Echevarria:2012js, Echevarria:2014rua, Chiu:2012ir}.\index{TMD factorization!SCET}
+For a relation of the different approaches to each other, see e.g.~\cite{Collins:2017oxh}, and for a historical review on TMD PDFs we refer the reader to~\cite{Collins:2011zzd}.
+
+
+The CSS based construction of TMD PDFs satisfy the property of maximum universality~\cite{Collins:2004nx,Collins:2011zzd,Aybat:2011ta}, meaning that the same correlation functions appear in a large number of processes.  This universality 
+provides  the predictive power of the TMD formalism. 
+Modern treatments in SCET~\cite{Becher:2010tm, Becher:2011xn, Becher:2012yn, GarciaEchevarria:2011rb, Echevarria:2012js, Echevarria:2014rua, Chiu:2012ir,Ebert:2019tvc} cast factorization and evolution in the framework of effective field theory and the matching and running of EFT operators and matrix elements, and have proven to be useful for obtaining higher order perturbative results for anomalous dimensions and resummed cross sections.
+The equivalence between various constructions which leads to a factorized cross section like \eq{sigma_new} has been reviewed  in Chapters~\ref{sec:TMDdefn} and \ref{sec:Factorization}.
+
+
+We remark that it is somewhat common to refer loosely to the  CSS formalism~\cite{Collins:2003fm,Belitsky:2002sm,Collins:2008ht,Collins:2011zzd} and its modern implementations~\cite{Ji:2004wu,Ji:2004xq,Collins:2011zzd,GarciaEchevarria:2011rb,Echevarria:2012js}
+as a $q_T$ resummation method. Resummation methods however, generally do not take into account the nonperturbative physics that becomes important in regimes where logarithms are so large that perturbative expansions break down and nonperturbative physics becomes relevant (see \sec{EvolResum}).  However, TMD factorization formalisms exploit the renormalization group and the CS equation to
+calculate the cross section such that point by point in $b_T$,   $\forall\,  b_T$ (and $q_T$ via the Fourier transform) asymptotic freedom is exploited to maintain a small $\alpha_s$ 
+and a valid perturbative expansion in the hard scattering cross section.
+These methods are more powerful than resummation methods since they constitute a true TMD factorization formalism using a pQCD perturbation expansion for all $b_T$, even well into the nonperturbative large $b_T$ region~\cite{Collins:1984kg} where details  
+ of hadron structure become important. We will review this approach and its correspondence to the SCET formulation in \sec{TMDEvol}. 
+
+
+
+Below, we will review the derivation of the TMD evolution equations both from the ``direct'' QCD approaches like CSS, and from the EFT framework of SCET. Both routes to the evolution equations are ultimately equivalent, but highlight complementary aspects of TMD evolution and inspire various methods to obtain their explicit solutions.
+
+Before delving into the details of TMD evolution equations and their solutions, we proceed next to an introductory discussion of resummation of large logarithms in perturbative expansions of TMD cross sections. 
+We will concentrate on the Drell-Yan process \eq{sigma} as the physical example connecting TMD PDFs to experiments, as the methods  illustrated here  easily carry over to other TMD processes.
+
+
+\subsection{TMD Evolution and Resummation}
+\label{sec:EvolResum}
+
+We emphasize, once again, evolution serves two primary purposes. The first is to relate the TMD PDFs themselves at nonperturbative scales to cross sections measured at large energies.  The second equally important, is to provide a route to the summation of large perturbative logs appearing in the fixed-order expansions of TMD cross sections in QCD.\index{resummation} The tools and approaches we review in this Chapter aim at achieving both purposes. The actual extraction, computation, or modeling of nonperturbative TMD PDFs are the focus of later Chapters, and we will dive into the technology of TMD evolution itself in the next Section. Before doing so, we take the opportunity in this Section to present a bit more general introduction to the connection between evolution and perturbative resummation, whose history of development and application in QCD is long and impressive. 
+
+
+  The relation of Sudakov resummation to factorization was emphasized in the early works of \cite{Mueller:1979ih,Collins:1980ih,Collins:1981uk,Sen:1981sd}. It  was further developed and given a unified treatment in the work of \cite{Contopanagos:1996nh}, which derived the resummation of Sudakov logarithms from factorization properties of QCD cross sections and renormalization group evolution of the factorized contributions. This approach ties very naturally to the framework of effective field theories like SCET, which soon emerged, with their built-in tools of matching and running between scales.  
+
+Early work on resumming large logs 
+ in the context of evolution and transverse momentum factorization was carried out by Collins, Soper, and Sterman (the CSS approach)~\cite{Collins:1981uk,Collins:1981va,Collins:1984kg}.\index{evolution!CSS}\index{factorization!CSS}
+ For early work on summation of large perturbative logs in the context the of the transverse momentum distribution of the Drell-Yan cross section  at moderate to high transverse momentum, see Refs.~\cite{Altarelli:1984pt,Davies:1984hs}, and for  a review of the topic, see  Refs.~\cite{Arnold:1990yk}.   
+
+
+
+
+ \subsubsection{The goal of resummation}
+\label{sec:TMDResum}
+\index{resummation!accuracy}
+
+Let us introduce now the relation between evolution of TMD PDFs, or more generally of elements of a factorized cross section in QCD, and the resummation of large logs that arise in perturbative QCD predictions of cross sections that depend on more than one physical scale, separated by a hierarchy.
+
+
+The large logs that appear in the perturbative expansion of the Drell-Yan cross section are in the ``$W$-term'' of \eq{sigma_new}, and are easiest to count in $\bsc$ space.\index{$W$ term} Expressing the cross section,
+\begin{equation} 
+\label{eq:DY_bspace}
+\frac{d\sigma^W}{dQ dY d^2\mathbf{q}_T} = \int d^2 \mathbf{b}_T \, e^{i\mathbf{b}_T\cdot\mathbf{q}_T} \widetilde \sigma^W (\mathbf{b}_T)\,,
+\end{equation}
+for perturbative values of $q_T \sim b_T^{-1} \gg \lqcd$, we can schematically express the perturbative expansion of $\widetilde\sigma$ as
+\begin{align}
+\label{eq:sigma_b_exp}
+    \widetilde\sigma^W(\vect{b}_T) = f_i(x_1)f_j(x_2)\biggl\{ 1 &+  \phantom{\Bigl(}\frac{\as}{4\pi}\phantom{\Bigr)}^{\phantom{1}}  \Bigl( c_{12} L_b^2 + c_{11} L_b + c_{10}\Bigr) \\
+     &+ \Bigl(\frac{\as}{4\pi}\Bigr)^2\Bigl( c_{24} L_b^4 + c_{23} L_b^3 + c_{22} L_b^2 + c_{21} L_b +  c_{20} \Bigr) \nn \\
+     &+ \Bigl(\frac{\as}{4\pi}\Bigr)^3\Bigl( c_{36} L_b^6 + c_{35} L_b^5 + c_{34} L_b^4 + c_{33} L_b^3 + c_{32} L_b^2 + c_{31} L_b +  c_{30}  \Bigr) \biggr\} + \cdots \,, \nn
+\end{align}
+where the ellipses  indicate terms of higher order in $\as$, and 
+ where we suppress for the moment the scale dependence of PDFs and $\as$ for our heuristic illustration here (but which are accounted for in the methods described below). At every order, powers of $\as^n$ are accompanied by logs of order up to $L_b^{2n}$, where $L_b = \ln(Q b_T/b_0)$, where $b_0 = 2e^{-\gamma_E}$. These logs become prohibitively large for $b_T\gg 1/Q$ (equivalently, $q_T\ll Q$). In this case  the standard perturbative expansion in small $\as \ll 1$ breaks down, thus requiring their resummation to all orders in $\as$, which requires predicting the coefficients $c_{nm}$ systematically. It turns out to be much more straightforward and systematic to predict logs in the \emph{logarithm} of the perturbative cross section \eq{sigma_b_exp}:
+\begin{align}
+\label{eq:log_orders}
+    \widetilde \sigma^W(\vect{b}_T) = f_q(x_1)f_{\bar q}(x_2) C[\as] \exp\biggl\{ \phantom{\Bigl(}\frac{\as}{4\pi}\phantom{\Bigr)}^{\phantom{1}}  \Bigl( d_{12} L_b^2 &+ d_{11} L_b\Bigr)\\
+    + \Bigl(\frac{\as}{4\pi}\Bigr)^2\Bigl( d_{23} L_b^3 &+ d_{22} L_b^2 + d_{21} L_b\Bigr) \nn \\
+     + \Bigl(\frac{\as}{4\pi}\Bigr)^3\Bigl( d_{34} L_b^4 &+ d_{33} L_b^3 + d_{32} L_b^2 + d_{31} L_b\Bigr)
+    \biggr\}+ \dots\,, \nonumber \\
+    \small \text{LL}\ & \small\qquad \text{NLL} \quad \text{NNLL} \quad \text{N$^3$LL} \nonumber
+\end{align}
+where $C[\as]$ collects the constant coefficients:
+\begin{equation}
+    C[\as] = 1 + \sum_{n=1}^\infty \Bigl(\frac{\as}{4\pi}\Bigr)^n C_n\,,
+\end{equation}
+and the logs in \eq{log_orders} now organize themselves into exponentiated towers beginning with the leading log (LL) tower of terms $\as^n L_b^{n+1}$, then next-to-leading log (NLL) $\as^n L_b^n$, then NNLL $\as^n L_b^{n-1}$, etc. Heuristically, if one counts a large log as $L_b \sim 1/\alpha_s$, these towers correspond to terms of order $1/\alpha_s$ (LL), order 1 (NLL), order $\alpha_s$ (NNLL), etc. The constant coefficients $C_n$ may be included according the same heuristic counting, or included to one higher order of accuracy, which is sometimes called ``primed'' counting~\cite{Abbate:2010xh,Almeida:2014uva}.
+It is the coefficients $d_{nm}$ that turn out to be most simply related to coefficients in the perturbative expansions of anomalous dimensions of objects in factorization theorems written in Chap.~\ref{sec:TMDdefn}. Achieving resummation of each tower of logs requires knowing these anomalous dimensions in TMD evolution to appropriate orders, shown later in Table~\ref{tbl:resum_orders}. 
+
+The logs in \eq{log_orders} arise from ratios of widely separated energy or rapidity scales that contribute to the Drell-Yan cross section. The power of factorization as reviewed in \chaps{TMDdefn}{Factorization} is to separate the logs $L_b$ into separate, single-scale contributions,  e.g.
+\begin{equation}
+\label{eq:separation_scales}
+    \ln^2 (Q b_T) = \ln^2\frac{\mu}{Q} + \Bigl[\ln^2(\mu b_T) +  2\ln(\mu b_T)\ln\frac{\nu}{\mu}\Bigr] - 2\ln(\mu b_T)\ln\frac{\nu}{Q}\,,
+\end{equation}
+where for illustration we have organized the logs into contributions to the double log that come from hard, soft, and beam functions in the factorized form of the cross section in \eq{sigma_new_b}. The factorized logs are now of ratios of the arbitrary scale or rapidity boundaries $\mu,\nu$ and physical scales $Q$ or $b_T$. Logs of $\mu/Q$ or $\mu b_T$ are associated with regulation of UV divergences in hard functions and the TMD PDFs, at high and low scales $Q$ and $1/b_T$. Logs of $\nu/\mu$ and $\nu/Q$ are associated with regulation of rapidity divegences and separation of collinear ($\nu\sim Q$) and soft ($\nu\sim \mu\sim 1/b_T$) degrees of freedom contributing to TMD PDFs. The evolution equations of TMD PDFs in these scales that we review in this Chapter admit solutions that take exponentiated forms that achieve the resummation of logs in \eq{log_orders}.  
+
+
+\subsubsection{A first glance at resummation from evolution}
+
+
+
+Before going into the full details of TMD evolution and resummation of all the logs in a TMD cross section in \sec{TMDEvol}
+ we begin with a simplified discussion of scale evolution, focusing only on the single-scale hard function describing physics above the hard scale $Q$, to illustrate the basic idea of resummation from evolution.
+First, recall \eq{sigma_new},
+\begin{align} \label{eq:sigma_W_reminder}
+ \frac{\df\sigma^{\rm W}}{\df Q \df Y \df^2\qt} &
+ = \sum_{{\rm flavors}~i}\!\! H_{i\bar i}(Q^2,\mu) \int\! \df^2\bt \, e^{i \bt \cdot \qt} \,
+   \tilde f_{i/p}(x_a, \bt, \mu, \zeta_a) \,
+   \tilde f_{\bar i/p}(x_b, \bt, \mu, \zeta_b)
+\,.\end{align}
+In the following, we will focus on the role of the UV renormalization scale $\mu$,
+while the evolution in the Collins-Soper scale $\zeta_{a,b}$ is discussed below.
+A priori, $\mu$ is completely arbitrary, and formally cancels exactly between the
+ingredients on the right-hand side.
+In practice, both the hard function and the TMD PDFs
+are known only at a certain (perturbative) order, and the choice of $\mu$ becomes important.
+To understand how one choses it in practice, let us inspect the first-order  perturbative
+result of the hard function, which is given by
+\begin{align} \label{eq:hard_nlo}
+ H_{i\bar{i}}(Q^2, \mu)&=\delta_{i\, \bar i}\, \sigma_0\,  H(Q^2,\mu)\\ 
+H(Q^2,\mu)& =  \left[ 1 + \frac{\as(\mu)}{4\pi} \left( - 2 \Gamma_0 \ln^2\frac{Q}{\mu} - \gamma_0 \ln\frac{Q}{\mu} + H_1 \right) \right] + \cO(\as^2) \nonumber
+\,.\end{align}
+Here, $\sigma_0$ is the Born cross section, $\Gamma_0$ and $\gamma_0$ are coefficients of the so-called cusp and noncusp anomalous
+dimensions, while $H_1$ is a process-dependent constant. Here, a precise definition of these quantities
+is not needed; we only need to know that they are fixed numeric constants.
+In order to truncate \eq{hard_nlo} at $\cO(\as)$, or more generally at some finite perturbative order
+$\cO(\as^n)$, we \emph{must} ensure that the coefficient in square brackets is small,
+such that an expansion in $\as \ll 1$ is justified. Clearly, this can not be fulfilled
+for  any arbitrary choice of $\mu$. When  $Q/\mu \sim 1$, the logarithmic terms in \eq{hard_nlo}
+are indeed small, and the expansion in $\as \ll 1$ is applicable. This suggests that
+in order for perturbation theory to be reliable, we must choose $\mu \sim Q$.
+
+We can repeat the same strategy for the TMD PDFs in \eq{sigma_W_reminder}.
+Since the expressions are rather cumbersome, we will not do so explicitly.
+However, it is quite intuitive that since the TMD PDFs are sensitive to the scale $b_T$,
+one needs to set $\mu \sim 1/b_T$ . Recalling that intuitively $q_T \sim 1/b_T$,
+this implies $\mu \sim q_T$. However, this choice leads to a problem for the hard function,
+since the expansion in \eq{hard_nlo} breaks down for $\mu \sim q_T$ in the region
+we are interested in, namely $q_T \ll Q$ for which $\ln(Q/q_T) \gg 1$.
+
+Fortunately, we can use evolution equations to solve this apparent conundrum.
+Anticipating later results in this chapter, 
+we note that the hard function
+obeys the simple renormalization group equation (RGE)
+\begin{align} \label{eq:hard_RGE}
+ \frac{\df}{\df \ln\mu} \ln H(Q, \mu)
+ = \gamma_\mu^H(Q, \mu)
+ = 4  \GammaC[\as(\mu)] \ln\frac{Q}{\mu} + \gamma_\mu^H[\as(\mu)]
+\,,\end{align}
+which follows from studying the factorization of the cross section \eq{sigma_W_reminder} as a function of the arbitrary separation scale $\mu$ between high- and low-scale physics. Here, $\GammaC$ and $\gamma_\mu^H$ are the cusp and noncusp anomalous dimensions, whose one-loop coefficients
+we already noted in \eq{hard_nlo}. \index{cusp anomalous dimension}
+$\GammaC$ appears universally in QCD as the coefficient of the log-enhanced piece of the anomalous dimension of operators built out of Wilson lines meeting at an angle, or, ``cusp'', as in the matrix elements defining TMD PDFs or soft functions, to which the hard function is related through invariance of the factorized cross section as a function of $\mu$.
+
+Now,
+\eq{hard_RGE} can be easily solved as
+\begin{align} \label{eq:hard_RGE_sol}
+ H(Q, \mu) = H(Q, \mu_0) \exp\left[ \int_{\mu_0}^\mu \frac{\df\mu'}{\mu'} \gamma_\mu^H(Q, \mu') \right]
+\,,\end{align}
+where $\mu_0$ is an \emph{arbitrary} reference scale.
+\eq{hard_RGE_sol} is the solution to our above problem: we can simply set
+$\mu_0 \sim Q$, such that $H(Q, \mu_0)$ is reliably calculable as discussed above,
+while choosing $\mu \sim q_T$ as required for the calculation of the TMD PDFs.
+To see how the apparent problem of large logarithms has disappeared,
+we can evaluate the integral in \eq{hard_RGE_sol}. For simplicity, we set $\mu_0 = Q$ and neglect
+the $\mu$ dependence of the running coupling $\as(\mu)$, which yields
+\begin{align} \label{eq:hard_RGE_sol_2}
+ H(Q, \mu) &
+ = H(Q, Q) \exp\left[ \int_{Q}^{\mu} \frac{\df\mu'}{\mu'} \gamma_\mu^H(Q, \mu') \right]
+ \nn\\&
+ \approx H(Q, Q) \exp\left[- 2 \GammaC(\as) \ln^2 \frac{Q}{\mu} - \gamma_\mu^H(\as) \ln\frac{Q}{\mu} \right]
+\,.\end{align}
+If we were to re-expand this exponential, we would recover the potentially large double logarithms
+$\as \ln^2(Q/\mu)$ in \eq{hard_nlo} we were worried about spoiling perturbation theory.
+However, as they now appear only in the exponential, they do not deteriorate our perturbative results,
+and we are free to set $\mu \sim q_T$ as desired.
+(Note the overall minus in the exponential, which guarantees exponential suppression as $q_T / Q \to 0$.)
+This is referred to as \emph{resummation}, as a whole class of logarithms $\as^n L^{2n}$
+have been summed to all orders in perturbation theory as anticipated in \eq{log_orders}. 
+
+In the following sections we will complete the discussion of evolution of the TMD PDF factors in \eq{sigma_W_reminder} and the summation of all logs of $q_T/Q$ or $Qb_T$ appearing in the perturbative expansions of the TMD cross section \eq{DY_bspace}.
+
+
+ 
+
+
+
+\subsection{TMD Evolution}
+\label{sec:TMDEvol}
+\index{evolution!TMD}
+In this section we will review the derivation of the TMD evolution equations both from the ``direct'' QCD approaches like CSS, and from the EFT framework of SCET. Both routes to the evolution equations are ultimately equivalent, but highlight complementary aspects of TMD evolution and inspire various methods to obtain their explicit solutions.
+
+In \chap{TMDdefn} the quantum field theory
+definitions of TMD PDFs as composite operators were established 
+with the unique role played by the soft factors which are  essential for the  consistency  of  TMD definitions and their validity in a factorization formula like \eq{sigma_new}.   Essential to these definitions are the subtraction of UV and rapidity divergences  resulting in the renormalized TMD PDFs. As a consequence (as stated earlier), the TMD PDFs depend on two auxiliary parameters, the rapidity and renormalization  scales, $\zeta$ and $\mu$ respectively.
+For removal of rapidity divergences, various schemes were summarized in \sec{tmd_defs} with  corresponding scheme dependent rapidity scales; mainly depending on the implementation of rapidity subtraction  through the soft factor.
+For a summary of the various rapidity regulator schemes, see Table \ref{tbl:overview_tmdpdfs} in \sec{tmd_defs_overview}, and  \app{TMDdefn}.
+The role of these regulators in separating UV/IR and soft/collinear momentum regions is illustrated schematically in \fig{regions}. The  invariance of factorized cross section ~$d\sigma^W$  with respect to these scales
+results in a system of differential equations that determines the scale dependence of the TMDs. These are the TMD evolution equations.
+
+
+\begin{figure}[t]
+\centering
+\vspace{-12pt}
+\includegraphics[width=.5\textwidth]{sec-evolution/figs/regions}
+\vspace{-6pt}
+\caption{Momentum regions for TMD factorization and evolution. UV regulators like $\MSbar$ separate hard momentum regions from IR collinear/soft regions. The variation of this arbitrary boundary leads to the $\mu$-RGEs. Rapidity regulators such as those reviewed in Chapter \ref{sec:TMDdefn} define schemes for separating collinear and soft regions from one another (e.g. $\nu,\zeta,y_{n,\bar n}$), and variation of these boundaries leads to rapidity RGEs, i.e., Collins-Soper equation. The rapidity evolution kernel has its own $\mu$-RGE, capturing variation of the scale $\mu$ where the rapidity factorization/evolution occurs. Solutions of the $\mu$ and rapidity RGEs sum large logs of ratios of mass and rapidity scales of these separated regions that appear in perturbative expansions of TMD cross sections.}\vspace{-1em}
+\label{fig:regions}
+\end{figure}
+
+
+
+\begin{table}[t]
+\small
+ \centering
+ \bgroup
+\def\arraystretch{1.5}
+\begin{tabular}{|c|c|c|c|}
+ \hline
+  \emph{Anomalous dimensions:}  &  TMD PDF $\mu$ RG \eqref{eq:RG.TMD.pdf} & CS kernel/RRG \eqref{eq:CSS.evol} & Cusp \eqref{eq:RG.K}
+ \\ \hhline{|=|=|=|=|}
+ CSS       & $\gamma_q[\as(\mu);\zeta/\mu^2]$  & $\tilde K(b_T;\mu)$   & $-\gamma_{K}[\as(\mu)]$ \\ \hline
+ SCET RRG \cite{Chiu:2011qc,Chiu:2012ir} &  $\gamma_\mu^q(\mu,\zeta)$ & $\gamma_\zeta^q(\mu,b_T) = -\gamma_\nu^q(b_T,\mu)$ &   $-2\GammaC^{q}[\as(\mu)]$ \\ \hline
+ EIS \cite{GarciaEchevarria:2011rb,Scimemi:2018xaf} &  $\gamma_F^q(\mu,\zeta)$ & $-2\mathcal{D}^q(\mu,b_T)$ &   $-2\GammaC^{q}(\mu)$ \\ \hline
+ BN \cite{Becher:2010tm} & $-\GammaC^q[\as]L_\perp +2\gamma^q[\as]$ & $-F_{q\bar q}(L_\perp,\as)$ &   $-2\GammaC^q[\as]$ \\ \hline
+ \hline
+\emph{Alternate organization:}  &  \eq{JMY.muRGE} & \eq{zetarg} & \eq{reno} \\ \hline
+ JMY \cite{Ji:2004wu}      & $2\gamma_F[\as(\mu)]-\gamma_S(\mu,\rho)$  & $2[K(\mu,b_T) + G(\mu,\zeta)]$   & $-\gamma_{K}[\as(\mu)]$ \\ \hline\hline
+ \end{tabular}
+ \egroup
+ \caption{Common notations for anomalous dimensions of quark TMD PDFs in TMD evolution,  \eq{TMD.evol}. The first column of anomalous dimensions are for $\mu$-RG from UV renormalization of the TMD PDFs in \eq{RG.TMD.pdf}. The second column is the Collins-Soper kernel or rapidity anomalous dimension of the TMD PDFs in \eq{CSS.evol}. The final column gives different names for the ``cusp'' anomalous dimension, which appears in \eq{RG.K} as the $\mu$-RG anomalous dimension of the CS kernel itself, i.e., the mixed $\mu,\sqrt{\zeta}$ derivative of the TMD PDF. For the BN row, $L_\perp = \ln(\bt^2 \mu^2/b_0^2)$,
+ and the $\zeta$ dependence in the evolution is not actually explicit, see comments below \eq{BNdef}. 
+  For the JMY row, note that the pieces of the evolution are organized slightly differently, as expressed in 
+ \eqs{JMY.muRGE}{zetarg}, and the results are given for the subtracted TMD PDF in \eq{tmdpdf_0}, which also has dependence on an extra scheme parameter $\rho$. The universal anomalous dimension $\gamma_K$ of the CS kernel is the same in \eqs{RG.K}{reno}. (A similar table can made for gluon TMDs, with $q\to g$ where appropriate and CS kernel for gluons.)
+ }
+ \label{tbl:anom_dim_notation}
+\end{table}
+
+
+
+Both the
+CSS~\cite{Collins:1981uk,Collins:1981uw,Collins:2011zzd,Aybat:2011zv}
+and SCET~\cite{Becher:2010tm, Becher:2011xn, Becher:2012yn, GarciaEchevarria:2011rb, Echevarria:2012js, Echevarria:2014rua, Chiu:2012ir,Ebert:2019tvc} 
+formalisms lead to a common set of evolution equations for the generic TMD PDF defined in \eq{tmdpdf_1}:
+\index{evolution!CSS}
+\index{evolution!SCET}
+\index{evolution!TMD}
+\begin{subequations}
+\label{eq:TMD.evol}
+\begin{align}
+\label{eq:RG.TMD.pdf}
+   \frac{ d \ln \tf_{i/p}(x,{\bt};\mu,\zeta) }{ d \ln \mu } &\quad\overset{\text{CSS}}{=} \quad \gamma_{q}[\alpha_s(\mu);\zeta/\mu^2] & \overset{\text{SCET}}{=} & \quad  \gamma_\mu^q(\mu,\zeta)\,, \hspace{2em} \\
+\label{eq:CSS.evol}
+  \frac{ \partial \ln \tf_{i/p}(x,{\bt}; \mu, \zeta) }
+       { \partial \ln \sqrt{\zeta} }
+  &\quad\overset{\text{\phantom{CSS}}}{=} \quad
+  \tilde{K}({b_T};\mu) & \overset{\text{\phantom{SCET}}}{=} & \quad \gamma_\zeta^q(\mu,b_T) \, , \hspace{2em}\\
+\label{eq:RG.K}
+   \frac{ d \tilde{K}({b_T};\mu) }{ d \ln \mu  }
+  &\quad\overset{\text{\phantom{CSS}}}{=} \quad -\gamma_{K}[\alpha_s(\mu)] & \overset{\text{\phantom{SCET}}}{=} & \quad -2 \GammaC^{q}[\as(\mu)]\, ,\hspace{2em}
+   \end{align}
+  \end{subequations}
+where we have shown typical names given to each anomalous dimension in much of the CSS- and SCET-based literature. These and some other common notations are summarized in Table~\ref{tbl:anom_dim_notation}. These equations are for quark TMD PDFs of flavor $q$; analogous equations, with appropriate anomalous dimensions, hold for gluon TMD PDFs.  
+
+The first equation \eqref{eq:RG.TMD.pdf} expresses the usual RG evolution in $\mu$ from UV renormalization. The second equation \eq{CSS.evol},  is the Collins-Soper equation, which  expresses the evolution in the Collins-Soper scale $\zeta$ resulting from regulating rapidity divergences.  $\tilde{K}$, or $\gamma_\zeta^q$, the rapidity anomalous dimension is the Collins-Soper kernel.  It is independent of $x$ and $\zeta$ and the flavor of the parton and the hadron in the PDF, however it does depend on the color representation for the parton; there is one for quarks and another for the gluon~\cite{Collins:2012ss}. Noting that the only dependence of $\tf_{i/p}(x,{\bt};\mu,\zeta)$ on $\zeta$   (or $y_n$) (see Eq.~\eqref{eq:zeta})  
+ is through the soft factor, from the
+ definition of $\tf_{i/p}(x,{\bt};\mu,\zeta)$ one obtains  by direct computation~\cite{Collins:2011zzd,Aybat:2011zv},
+ \begin{align}\label{eq:CSkern}
+ \tilde K(b_T;\mu) & =\lim_{\substack{y_A\to+\infty\\y_B\to-\infty}}\frac{1}{2}\frac{\partial}{\partial y_n}
+\ln\left(\frac{\tilde S^{0}_{n_A n_B}(b_T,\epsilon, y_n- y_B)}{\tilde S^{0}_{n_A n_B}(b_T,\epsilon, y_A-y_n)}\right) + {\rm UV~counterterm}\  .
+ \end{align}
+ In SCET these equations will arise similarly from RG and rapidity RG evolution of beam and soft functions. 
+The third equation expresses the $\mu$-RG evolution of the Collins-Soper kernel $\tilde K$ or rapidity anomalous dimension $\gamma_\zeta$.  Taking the derivative of  \eqref{eq:RG.TMD.pdf} with respect to $\ln\zeta$ 
+and   using  that the mixed $\mu,\zeta$ second derivatives of the TMD PDF are equal, we immediately find,
+\begin{align}
+\label{eq:mu_zeta_consistency}
+\frac{\partial \gamma_q[\as(\mu);\zeta/\mu^2]}{\partial \ln\sqrt{\zeta}}&=-\gamma_{K}[\as(\mu)].
+\end{align}
+This   imposes a consistency condition on the anomalous dimensions in \eqs{RG.TMD.pdf}{CSS.evol}. They imply a relation between $\gamma_q,\gamma_{K}$ (i.e., $\gamma_\mu^q,\gamma_\zeta^q$). Now one can easily integrate this equation with respect to $\zeta$, where we choose $\zeta_0\sim \mu^2$. As a result the anomalous dimension of the TMD PDF $\gamma_q$ has linear dependence on  $\ln\left(\zeta/\mu^2\right)$; expressing this in terms of the CSS and SCET  notation from Table \ref{tbl:anom_dim_notation} one obtains, 
+\begin{subequations}
+\label{eq:mu_anom_dim}
+\begin{align}
+    \gamma_{q}[\alpha_s(\mu);\zeta/\mu^2] & =-\frac{1}{2}\gamma_{K}[\alpha_s(\mu)]\ln\frac{\zeta}{\mu^2}
+    +
+    \gamma_{q}[\alpha_s(\mu);1] \, , \label{eq:SCET.mu.anomdima}\\
+    &\hspace{-6cm} \text{or}\nn \\  
+    \gamma_\mu^q(\mu,\zeta) &=-\Gamma_\text{cusp}^q[\as(\mu)] \ln \frac{\zeta}{\mu^2} + \gamma_\mu^q[\as(\mu)]\,, 
+    \label{eq:SCET.mu.anomdim}
+\end{align}
+\end{subequations}
+that is, the coefficient of the log in the UV anomalous dimension of the TMD PDF is the
+anomalous dimension $\gamma_{K}$ or $\GammaC^q$ of the Collins-Soper kernel in \eq{RG.K}. 
+\index{cusp anomalous dimension}
+
+Further, from  \eqref{eq:RG.K} we can straightforwardly integrate with respect to $\mu$ and thus, the Collins-Soper kernel or rapidity anomalous dimension itself  take the form,
+\index{Collins-Soper evolution kernel}
+\begin{subequations}
+\label{eq:CSkernel_form}
+\begin{align}
+\tilde K(b_T;\mu)&= -\int_{1/\bar b_T}^\mu \frac{d\mu'}{\mu'} \gamma_{K} [\as(\mu')] + \tilde K(b_T,1/\bar b_T) \,, \\
+&\hspace{-4.5cm} \text{or}\nn \\  
+ \gamma_\zeta^q(\mu,b_T) &= -2\int_{1/\bar b_T}^\mu \frac{d\mu'}{\mu'} \Gamma_\text{cusp}^q [\as(\mu')] + \gamma_\zeta^q[\as(1/\bar b_T)]\,.
+ \label{eq:gamma_zeta_SCET_form}
+\end{align}
+\end{subequations}
+where  $\bar b_T = b_T/b_0$, recalling $b_0= 2e^{-\gamma_E}$. 
+The first terms on the right-hand side of each expression in \eq{CSkernel_form} are predicted by the RGE \eq{RG.K} of the Collins-Soper kernel, while the latter term is a boundary condition, which is not predicted by the RGE itself. It can in principle be specified at any scale $\mu_0$ but it is conventional to choose it at $\mu_0=1/\bar b_T$ as in \eq{CSkernel_form}. With this choice, explicit logs of $\mu_0 \bar b_T$ in the perturbative expansion of the non-cusp anomalous dimension are eliminated, hence its sole dependence on $\as(1/\bar b_T)$ in the form \eq{gamma_zeta_SCET_form}.\footnote{There is an unfortunate historical convention in much of the SCET literature that the full anomalous dimension, as on the LHS of \eq{gamma_zeta_SCET_form}, and its non-cusp piece, as on the RHS of the same equation, are given the same symbolic name, e.g. $\gamma_\zeta^q$, but distinguished by the form of their arguments, i.e. the non-cusp piece being specified $\gamma_\zeta^q[\alpha_s]$ signifying that it is given by an expansion in $\as$ with pure numerical coefficients, \eq{cusp-non}.}
+For perturbative values of $1/\bar b_T$, it can be predicted in fixed-order perturbation theory. For nonperturbative $1/\bar b_T$, it should be obtained via a nonperturbative model 
+via ab initio calculations such as by lattice QCD, nonperturbative models, and global analyses of related experimental data.
+The latter program is the topic of Chap.~\ref{sec:phenoTMDs}.
+Identical relations to the above hold for gluon TMD PDF anomalous dimensions.
+
+The cusp anomalous dimension $\Gamma_\text{cusp}$ 
+\index{cusp anomalous dimension}
+in \eq{CSkernel_form}, to which $\gamma_K$ is equivalent, is a universal object appearing ubiquitously in QCD (see, e.g., \cite{Polyakov:1980ca,Korchemsky:1985xj,Korchemsky:1987wg,Collins:1989bt}). It appears due to divergences in matrix elements of operators built out of Wilson lines in different directions meeting at an angle, forming a ``cusp'', such as between two jets or hadronic beams. The angle may be $\pi$ for back-to-back configurations. The hard function, for example, in \eq{hard_RGE} is associated with Wilson lines in the fundamental representation of SU(3) in two lightlike directions, and has an anomalous dimension whose log-enhanced piece is known to have the coefficient $\Gamma_\text{cusp}$. It is known to two \cite{Korchemsky:1987wg}, three \cite{Moch:2004pa}, and recently even four-loop \cite{Henn:2019swt} order in QCD. The consistency relations between anomalous dimensions of hard and TMD PDF pieces of the cross section \eq{sigma_W_reminder}, as well as between UV and rapidity evolution of the TMD PDFs expressed in \eq{sigma_W_reminder}, guarantee the further universality between the cusp anomalous dimension and the rapidity anomalous dimension.
+
+
+Finally, we  
+obtain the generic solution for the evolved TMD PDF in \eq{tmd_sol_schematic}  by 
+performing  integration  on the rapidity parameter $\zeta$ in~\eq{CSS.evol},  
+and integration on the renormalization scale $\mu$ in \eq{RG.TMD.pdf},
+where we have evolved the TMD PDF from the pair of initial to final scales
+$\{\mu_0,\zeta_0\}\rightarrow \{\mu,\zeta\}$, 
+and illustrated by \fig{commute},
+\begin{align}\label{eq:solution_tmd_intro}
+\tf_{i/P}(x, \bt, \mu, \zeta)
+    &=\tf_{i/P}(x,\bt,\mu_0,\zeta_0)\  \exp\left\{\int_{\mu_0}^\mu\frac{d\mu'}{\mu'}\gamma_q\bigl[\alpha_s(\mu');\zeta_0/\mu'^2\bigr]\right\}
+    \exp\left\{\tilde{K}(b_T;\mu)\ln\sqrt{\frac{\zeta}{\zeta_0}}\right\}\, ,
+\end{align}
+which gives definitions to the RG and RRG evolution kernels $U$ and $V$ in \eq{tmd_sol_schematic}. The RG evolution between scales $\mu_0,\mu$ is governed by the anomalous dimension $\gamma_q$, and the rapidity evolution between the rapidity scales $\zeta_0,\zeta$ by the Collins-Soper kernel $\tilde K$.
+  
+Below we will review how the evolution equations \eq{TMD.evol}, and solutions \eqref{eq:solution_tmd_intro} are applied  to exploit  the universality properties of the nonperturbative content which emphasize the intrinsic properties associated with hadronic structure in \eqref{eq:solution_tmd_intro}, 
+as well as the 
+perturbative content which are optimized to have no large logarithms in their expansion in powers of $\alpha_s$.
+First we consider  the treatment in the CSS formalism, in which the Wilson lines in the definition of the TMD PDF are tilted away from the light-cone. Then we cover the treatment in the SCET framework, in which the TMD PDFs are factored into beam and soft functions, each with their own RG and rapidity RG evolution equations, which combine to give the same TMD evolution equations \eq{TMD.evol}. We will also review how explicit forms for the solutions of these equations can be written, first in $\bt$ space and then transformed to momentum space, and also directly in momentum space. The difference in various prescriptions or approaches to doing this amounts to alternative choices (implicit or explicit) for the low scales from which the TMD PDFs are evolved.
+
+
+\begin{table}[t!]
+\small
+ \centering
+ \bgroup
+\def\arraystretch{1.5}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+ \hline
+$\gamma_K\left(\as(\mu)\right) $ & $\beta[\as(\mu)]$  &  $\gamma_q\left(\as(\mu);1\right)$ & $\tilde K(\bar b_T; 1/\bar b_T)$  & $\tilde C_{j/j'}$ & accuracy & accuracy (SCET)
+ \\ \hhline{|=|=|=|=|=|=|=|}
+ ---      & ---  &  ---  & --- & 0 &  QPM  &      \\ \hline
+ 1      & 1 & --- &  --- & 0&   LO-LL & LL  \\ \hline
+ 2 &  2 & 1 &   1 &  0&   LO-NLL & NLL    \\ \hline
+ 3 & 3& 2&   2 & 0 &   LO-NNLL &   \\ \hline
+ 2 &  2& 1 & 1 & 1 &  NLO-NLL & NLL$'$   \\ \hline
+ 3    & 3  & 2  & 2 & 1    &  NLO-NNLL & NNLL  \\ \hline
+ 3    & 3  & 2  & 2 & 2 & NNLO-NNLL & NNLL$'$ \\ \hline
+4   & 4  & 3  & 3 & 2 & NNLO-N$^3$LL & N$^3$LL \\ \hline
+4   & 4  & 3  & 3 & 3 & N$^3$LO-N$^3$LL & N$^3$LL' \\ \hline
+ \end{tabular}
+ \egroup
+ \caption{Orders of accuracy needed for evolution of TMD PDFs and other ingredients entering  the transverse momentum dependent  $W$ term needed to achieve given orders of logarithmic accuracy (LL, NLL, NNLL, etc.). The numbers refer to the
+ loop order $k$ 
+  to which the quantity needs to be computed, e.g. $k=n+1$ in terms of the coefficients in the expansions \eqs{cusp-non}{beta_expansion} of the anomalous dimensions or beta function.
+ (A dash ``---'' indicates the quantity does not exist at $\as^0$.) The names of anomalous dimensions are those in the CSS row of Table~\ref{tbl:anom_dim_notation}, same counting applies to other rows. We also include the needed accuracies for coefficient functions $\tilde C$ that will appear in Eq.~\eqref{e:OPE_f1_old} (which corresponds to perturbative expansions of beam and soft functions in SCET in \eq{DYbspace}.) 
+``QPM'' refers to the \emph{quark parton model}, \index{parton model} i.e., Born-level.
+This table describes the accuracy of the resummed $W$ term; a full prediction for a TMD cross section will include matching to a fixed-order ``$Y$'' term whose accuracy is specified separately, see \sec{nonsingular}.
+ }
+ \label{tbl:resum_orders}
+\end{table}
+
+First, however in Table~\ref{tbl:resum_orders} we summarize the orders of accuracy to which the  anomalous dimensions and other relevant quantities (the beta function for running of $\as$ and fixed-order coefficient functions in, e.g., Eq.~\eqref{e:OPE_f1_old}), need to be known, in powers $k$ of $\as^k$, to achieve the orders of accuracy in resummed logs illustrated in \eq{log_orders}. In the next section we illustrate the calculations to leading order in $\alpha_s$.
+
+
+\subsubsection{One-loop examples}
+From the calculations of quark TMD PDFs in perturbation theory in \sec{tmd_defs_nlo}, we can illustrate how to obtain their UV and rapidity anomalous dimensions to one-loop order. For higher-order results, see \app{kernelexpansions}.
+
+We recall that the UV anomalous dimension is associated with the behavior of the TMD PDF as the arbitrary boundary between hard scales $Q$ and low scales $q_T$ or $1/b_T$ is varied, while the rapidity anomalous dimension is associated with its behavior as the (arbitrary) boundaries between forward/backward and central rapidities is varied. 
+At one-loop order, the variation with respect to these boundaries can be obtained from the soft and collinear divergences in the one-loop graphs shown in \fig{beam_nlo}. From the one-loop result for the bare TMD PDF in \eq{beam_nlo_5} using $\overline{\text{MS}}$ to regulate the UV divergences and the $\eta$ regulator for rapidity divergences, one obtains the UV renormalization factor \eq{Zq_factor}, from which the anomalous dimension of the renormalized TMD PDF in \eq{tmdpdf_nlo_renom} can be obtained by the condition of $\mu$-independence of the bare TMD PDF,
+\begin{equation}
+\label{eq:gammamuq_from_Z}
+\gamma_\mu^q(\mu,\zeta) = -(Z_\text{uv}^q)^{-1} \mu\frac{d}{d\mu}Z_\text{uv}^q\,,
+\end{equation}
+which to one loop gives
+\begin{equation}
+\gamma_\mu^q(\mu,\zeta) = \frac{\as(\mu)C_F}{\pi} \biggl(\frac{3}{2} + \ln\frac{\mu^2}{\zeta}\biggr)\,,
+\end{equation}
+where in evaluating the $\mu$ derivative in \eq{gammamuq_from_Z} it is important to remember the relation \eq{gbareinMSbar} between the bare and renormalized coupling constants. Equivalently one can just take the $d/d\ln\mu$ derivative of the renormalized TMD PDF itself, \eq{tmdpdf_nlo_renom}. 
+
+Meanwhile the Collins-Soper kernel, or equivalently the rapidity anomalous dimension, is obtained from the $\ln\sqrt{\zeta}$ derivative of the renormalized TMD PDF in \eq{tmdpdf_nlo_renom}, which gives to one loop
+\begin{equation}
+\gamma_\zeta^q(\mu,b_T) = -\frac{2\as(\mu)C_F}{\pi} \ln\frac{\mu b_T}{b_0}\,,
+\end{equation}
+so that at one loop in perturbation theory the non-cusp part of the Collins-Soper kernel is zero. (It begins at two loops.)  Alternatively, the anomalous dimension $\gamma_\zeta$ can be reconstructed from those of the beam and soft functions in \eq{B_renorm_eta_2} and \eq{soft_renorm_eta}. For these pieces, the anomalous dimensions can be obtained from the rapidity renormalization in the RRG, differentiating the $\tilde Z_{B,S}$ renormalization factors in \eq{beam_Z} and \eq{soft_renorm_eta} with respect to $\ln\nu$, keeping in mind the $\nu$ dependence of the bookkeeping parameter $w(\tau,\nu)$ appearing in \eq{R_eta_soft}. We leave the explicit formulae for the anomalous dimensions $\gamma_\nu^{B,S}$ for \sec{RGandRRG}.
+
+We see also at one loop the consistency relation \eq{RG.K} between mixed derivatives of the TMD PDFs, giving the RG evolution of the Collins-Soper kernel itself, is explicitly satisfied,
+\begin{equation}
+\sqrt{\zeta}\frac{d}{d\sqrt{\zeta}}\gamma_\mu^q = \mu\frac{d}{d\mu}\gamma_\zeta^q = - \frac{2\as(\mu)C_F}{\pi} = -2\Gamma_\text{cusp}[\as]\,.
+\end{equation}
+Results for anomalous dimensions to two loops and beyond are given in \app{kernelexpansions}.
+
+In the next subsections we review how to solve the TMD evolution equations in general, to arbitrary orders in the perturbative expansions of anomalous dimensions, in both CSS and SCET formalisms.
+
+
+
+\subsection{CSS Formalism}
+\label{sec:CoordEvol}
+\index{evolution!CSS}
+In this section we will consider rapidity regularization based on TMD factorization of Collins~\cite{Collins:2011zzd,Aybat:2011zv,Collins:2014jpa,Collins:2017oxh} and also the earlier scheme of Ji, Ma, and Yuan~\cite{Ji:2004wu,Ji:2004xq}.
+We take as a starting point the Drell-Yan cross section in terms of the TMD $d\sigma^{\rm W}$ term.   
+In Collins'  formulation~\cite{Collins:2011zzd}, TMD factorization is carried out in $\bt$ configuration space\footnote{See \sec{momentumspace} for some methods to perform resummation in momentum space.}, 
+where the cross section is expressed in terms of  Fourier transforms of the TMD PDFs, ~\eqref{eq:sigma_W_reminder}. 
+
+
+
+ 
+
+ 
+
+\subsubsection{The CSS Solution}
+
+Here we present the solution optimized for perturbative calculations~\cite{Collins:2011zzd,Aybat:2011zv,Collins:2014jpa}.
+  We begin with \eq{sigma_W_reminder}. 
+  Since the solution to the evolution equation is 
+   independent of the path traced out in the $\{\mu,\zeta\}$ phase space 
+  of rapidity and energy, other choices are also possible~\cite{Chiu:2012ir,Scimemi:2018xaf}; for a discussion, 
+  see section~\ref{sec:2dRRGE}.  
+  
+First, we point out that if we insert the solution \eqref{eq:solution_tmd_intro} into the $W$ term, Eq.~\eqref{eq:sigma_W_reminder} and perform the Fourier integral where $\bsc$
+extends from 
+$\bsc=[0,\infty)$,  one can not avoid using the parton densities and TMD evolution kernel in the nonperturbative large $\bsc$ region. Furthermore, a  fixed order perturbative expansion of $\tilde K(\bsc ,\mu)$ will    encounter large logarithmic contributions from higher order terms and thus, a perturbative treatment of $\bsc$ is not reliable. 
+  For these reasons, Collins,~et.~al.~\cite{Collins:1984kg,Collins:2011zzd,Collins:2014jpa} provided a prescription  that aims to maximize the use of perturbation theory for small $\bT$ and at the same time, combine nonperturbative information; that is to match  perturbative and nonperturbative properties of the TMD factorization formulation.
+A widely used scheme to  separate perturbative and nonperturbative contributions
+partitions the  large and small $\Tsc{b}$  via a function $\bstarsc$ that 
+freezes above some $\bmax$ and equals $\Tsc{b}$ for small $\Tsc{b}$:
+\begin{equation}
+\bstarsc(\Tsc{b}) \longrightarrow
+\begin{dcases}
+\Tsc{b} & \Tsc{b} \ll \bmax \\
+\bmax & \Tsc{b} \gg \bmax \, . \label{eq:bdef}
+\end{dcases}
+\end{equation}
+ Here we adopt the 
+$\bstarsc$ prescription~\cite{Collins:2014jpa} by replacing $\bt$ in the solution to the evolution equations  by the function
+\begin{align}
+\label{eq:bstardef}
+    \bts \equiv \bts(\bt) = \frac{\bt} {\sqrt{1+b_T^2/b_{max}^2}}.
+\end{align}
+ Note that $\bstarsc$ freezes at $b_{max}$ when $b_T$ is large so that $\bstarsc$ is always small (i.e., in the perturbative region).
+Other choices can be found in~\cite{Bacchetta:2015ora,Bacchetta:2017gcc}. This definition is constructed so that it equals $\bt$ for small values and smoothly approaches the upper cutoff $\bmax$ when $\bt$ becomes large. Typical values of $\bmax\sim 1 \, {\rm GeV^{-1}}$ and can be thought of as characterizing a boundary the perturbative and nonperturbative $\bt$-dependence~\cite{Collins:2011zzd,Aybat:2011zv}.
+We can now use this to  match the perturbative and nonperturbative pieces of the TMD PDF.
+ To do this, we partition the left-hand side of \eq{solution_tmd_intro}  into the part of $\tf$ at $\bts$
+ through the identity,
+\begin{align}
+\label{eq:np}
+\tf_{i/p}(x,\bt,\mu,\zeta)=\tf_{i/p}(x,\bts,\mu,\zeta)\frac{\tf_{i/p}(x,\bt,\mu,\zeta)}{\tf_{i/p}(x,\bts,\mu,\zeta)}
+\end{align}
+which we calculate perturbatively and a part that we deem "intrinsically nonperturbative". 
+
+
+At large $\bt$ the expression for the evolved TMD PDFs are defined by the deviation of $f_{j/p}(x,\bt,\mu,\zeta)$ and 
+$\tilde K(\bsc;\mu)$ between $\bt$ and $\bts$ in terms of the nonperturbative universal and scale independent functions  $g_{j/p}(x,\bsc,\bmax)$ and $g_k(\bsc;\bmax)$. They are defined through the ratio in Eq.~\eqref{eq:np},
+\begin{align}
+\label{eq:rat}
+\frac{\tf_{i/p}(x,\bt,\mu,\zeta)}{\tf_{i/p}(x,\bts,\mu,\zeta)}&
+=\frac{\tf_{i/p}(x,\bt,\mu_0,\zeta_0^\prime )}{\tf_{i/p}(x,\bts,\mu_0,\zeta_0^\prime)}
+\exp \left[\ln\sqrt{\frac{\zeta}{\zeta_0^\prime}}\left(\tilde K(\bsc,\mu)-\tilde K(\bstarsc,\mu)\right)\right]\nonumber\\
+&=\exp\left[-g_{i/p}(x,\bsc)\right]
+\exp \left[-\ln\sqrt{\frac{\zeta}{\zeta_0^\prime}} g_k(\bsc;\bmax)\right]\, ,
+\end{align}
+where 
+RRG and RG transformations are performed,  $\zeta\rightarrow \zeta_0^\prime$ and $\mu\rightarrow \mu_0$~\cite{Collins:2011zzd} 
+respectively ({\em n.b.} the effects of anomalous dimension, $\gamma_q$,  cancel), and  where  the nonperturbative part of the Collins Soper kernel $g_k(\bsc;\bmax)$ is, 
+\begin{align}
+\label{eq:gk}
+    g_k(\bsc;\bmax)&=\tilde K(\bstarsc, \mu_0)- \tilde K(\bsc, \mu_0)\, ,
+\end{align}
+and the intrinsic transverse momentum distribution (in Fourier space) is given  by the exponent of $g_{i/p}(x,\bsc)$. 
+ The arbitrary reference scale, $\zeta_0^\prime$  
+determines how much of the of the TMD density is in $g_{i/p}(x,\bsc)$ 
+and how much is put into the exponential of $g_k$ times the log in Eq.~\eqref{eq:np}~\cite{Collins:2014jpa}.
+From Eq.~\eqref{eq:rat} both $g_{i/p}$ and $g_k$ vanish as $\bsc\rightarrow 0$~\cite{Collins:1984kg,Collins:2014jpa}.  Also, both functions are independent of $\zeta$ and $\mu$ because there is an exact cancellation
+in terms obtained by applying $\mu$-RG and $\zeta$-RRG transformations  to Eqs.~\eqref{eq:gk} and~\eqref{eq:rat}. 
+Now substituting Eqs.~\eqref{eq:rat} and \eqref{eq:gk} and  using \eqref{eq:SCET.mu.anomdima} in \eqref{eq:np}, \eq{solution_tmd_intro} can be expressed as, 
+\begin{align}\label{eq:sol1}
+    \tf_{i/p}(x,\bt,\mu,\zeta)&=\tf_{i/p}(x,\bts,\mu_0,\zeta_0)\nonumber \\
+    &\times \exp \left[\ln\sqrt{\frac{\zeta}{\zeta_0}} \tilde K(\bstarsc,\mu_0)+\int_{\mu_{0}}^\mu\frac{d\mu'}{\mu'}\left(\gamma_{q}[\alpha_s(\mu');1] 
+    -\ln\frac{\sqrt{\zeta}}{\mu'} \gamma_{K}[\alpha_s(\mu')]\right)\right]\nonumber \\
+   & \times \exp\left[-g_{i/p}(x,\bsc)-\ln\left(\sqrt{\frac{\zeta}{\zeta_0^\prime}}\right) g_k(\bsc;\bmax)\right].
+\end{align}
+Finally to optimize the solution for perturbative calculations, 
+ RG and RRG  transformations are
+performed,  $\mu_0\rightarrow 1/\bstarsc $ and $\zeta_0\rightarrow 1/\bstarsc^2$ respectively, 
+permitting perturbative calculations of  $\tilde K$ and $\tilde f$~\cite{Collins:2011zzd},
+where now \eqref{eq:sol1} becomes
+\begin{align}\label{eq:sol2}
+    \tf_{i/p}(x,\bt,\mu,\zeta)&=
+    \tf_{i/p}(x,\bts,\mubstar,\mubstar^2)\nonumber \\
+    &\times \exp \left[\ln\frac{\sqrt{\zeta}}{\mubstar}\tilde K(\bstarsc,\mubstar)+
+    \int_{\mubstar}^\mu\frac{d\mu'}{\mu'}\left(\gamma_{q}[\alpha_s(\mu');1] 
+    -\ln\frac{\sqrt{\zeta}}{\mu'} \gamma_{K}[\alpha_s(\mu')]\right)\right]\nonumber \\
+   & \times \exp\left[-g_{i/p}(x,\bsc)-\ln\left(\sqrt{\frac{\zeta}{\zeta_0^\prime}}\right) g_k(\bsc;\bmax)\right]\, ,
+\end{align}
+with 
+\begin{equation}
+\mu_{b_*} \equiv \frac{C_1} {\bstarsc}\,,
+\end{equation}
+where $C_1/\bstarsc$ is the hard scale. It is chosen to allow perturbative calculations of $\bstarsc$-dependent quantities and where $C_1 $ is a constant 
+of order unity chosen to allow for perturbative calculations
+without large logarithms~\cite{Collins:2011zzd,Collins:2014jpa}.   
+
+
+Thus, 
+we can express the TMD parton densities at small $\bt$ in terms of the integrated PDFs using an operator product expansion as expressed in \sec{largeqT}, where now, Eq.~\eqref{eq:tmdpdf_matching} takes the form,
+\begin{align}
+\tf_{i/p}(x,\bts,\mubstar,\mubstar^2) &= \sum_{j}\int_x^1\!\frac{d\hat{x}} {\hat{x}}\,
+ \tilde{C}_{i/j}(x/\hat{x},\bsc;\mubstar,\mubstar^2,\alpha_s(\mubstar))\,f_{j/p}(\hat{x};\mubstar)
++ {O((m\,b_*(b_T))^p)}\, .\label{e:OPE_f1_old}
+\end{align}
+Thus,  the first line of \eqref{eq:sol2}
+is expressed in terms of the collinear pdfs using an OPE in terms of collinear PDFs~\cite{Collins:2011zzd,Aybat:2011zv,Collins:2014jpa},
+\begin{align}
+    \tf_{i/p}(x,\bt,\mu,\zeta)&= \sum_{j}\int_x^1\!\frac{d\hat{x}} {\hat{x}}\,\tilde{C}_{i/j}(x/\hat{x},\bsc;\mubstar,\mubstar^2,\alpha_s(\mubstar))\,f_{j/p}(\hat{x};\mubstar) \nonumber \\ \nonumber
+    &\times \exp \left[\ln\frac{\sqrt{\zeta}}{\mubstar}\tilde K(\bstarsc,\mubstar)+
+    \int_{\mubstar}^\mu\frac{d\mu'}{\mu'}\left(\gamma_{q}[\alpha_s(\mu');1] 
+    -\ln\frac{\sqrt{\zeta}}{\mu'} \gamma_{K}[\alpha_s(\mu')]\right)\right]\nonumber \\
+   & \times \exp\left[-g_{i/p}(x,\bsc)-\ln\left(\sqrt{\frac{\zeta}{\zeta_0^\prime}}\right) g_k(\bsc;\bmax)\right]\, .
+\end{align}
+The sum is over all flavors $j$ of partons: quarks, anti-quarks and gluons
+and $f_{j}(\hat{x};\mu_{b_*})$ is understood to be renormalized at the scale $\mubstar$.
+
+Finally, we mention that there are some alternatives in the literature to the $\bstarsc$-prescription. 
+Here, we sketch out the approach  propsed by Qiu and Zhang. In Refs.~\cite{Qiu:2000ga,Qiu:2000hf} the authors separate the perturbative and nonperturbative contribution through the parameter $b_{max}$ such that,  
+\begin{equation}
+    d\tilde{W}(b_T,Q)=d\tilde{W}(b_T,Q), \; {\rm for}\; b_T \leq b_{max}\, ,
+\end{equation}
+and 
+\begin{equation}
+d\tilde{W}(b_T,Q)=d\tilde{W}(b_{max},Q)\,d\tilde{W}^{\rm NP}_{QZ}(b_T,Q;b_{max}), \qquad{\rm for}\;b_T > b_{max}\, ,
+\end{equation}
+where $d\tilde{W}^{\rm NP}_{QZ}(b_T,Q;b_{max})$ includes power corrections to improve the matching between the perturbative and nonperturbative regions of $d\tilde{W}(b_T,Q)$.
+This approach  attempts to minimize
+the influence of the nonperturbative piece of $d\tilde{W}(b_T,Q)$, which contains several parameters and does not have a fixed functional form, at small $b_T$ where one should be driven by perturbatively calculable effects.  In the context of the ``resummation approach''~\cite{Laenen:2000de,Kulesza:2002rh}, 
+one avoids the  Landau pole encountered
+in  performing Fourier transforms ($b$-space integrations)
+by extending $\bsc$ to the complex plane
+and exploiting the analytic structure of the running coupling.  Phenomenological parameters then appear only as nonperturbative power corrections.
+
+
+\subsubsection{Ji-Ma-Yuan scheme}\label{sec:JMYevol}
+
+
+\index{evolution!JMY }
+The Ji-Ma-Yuan (JMY) scheme~\cite{Ji:2004wu} is similar to that proposed by Collins-Soper~\cite{Collins:1981uk}, i.e., off-light-front gauge link is applied to regulate the rapidity divergence. Instead of a space-like gauge link used in Collins-Soper~\cite{Collins:1981uk}, a time-like off-light-front gauge is adopted in JMY scheme.
+The rapidity regulator is defined as $\tilde\zeta^2=(v\cdot P)/v^2$, where $v$ is the direction of the Wilson line with $v^2$ a small parameter but positive. See \sec{other_tmd_defs} for a detailed review of the definition of TMD PDFs in this scheme.
+
+There is a UV evolution equation for TMD PDFs with respect to
+the factorization scale $\mu_F$. For example, for the un-subtracted momentum-space
+TMD quark distribution, the
+renormalization group equation becomes very simple,
+\begin{equation}
+\label{eq:JMY.muRGE}
+       \mu \frac{df_q^{(unsub.)}(x,\kt, \mu,\zeta)}{d\mu}
+        = 2\gamma_F[\as(\mu)] f_q^{(unsub.)}(x,\kt,\mu, \zeta) \ ,
+\end{equation}
+where $\gamma_F$ is the anomalous dimension of the quarks in the
+axial gauge and at one-loop order $\gamma_F = (3\alpha_s/4\pi)C_F$.
+The subtracted TMD distribution in \eq{tmdpdf_0}, then, satisfies
+\begin{equation}
+\label{eq:JMYsub.muRGE}
+       \mu \frac{df_q^{(sub.)}(x,\kt, \mu,\zeta,\rho)}{d\mu}
+        = \big\{2\gamma_F[\as(\mu)]-\gamma_S(\mu,\rho) \big\} 
+        f_q^{(sub.)}(x,\kt,\mu, \zeta,\rho) \ ,
+\end{equation}
+where $\gamma_S(\mu,\rho)$ is the anomalous dimension of the soft factor,
+\begin{equation}
+\label{eq:JMY.muRGE3}
+    \mu\frac{\partial S(b_T,\mu,\rho)}{\partial\mu} = \gamma_S(\mu,\rho) S(b_T,\mu,\rho)\,,
+\end{equation}
+where this $S$ is the renormalized version of \eq{JMYsoft}, see \cite{Ji:2004wu} for details. The $\rho$ dependence of $\gamma_S$ in \eq{JMY.muRGE3} cancels against $\rho$ dependence that appears in the hard function in the factorized hard-scattering cross sections in this formalism, see e.g.  \eqs{sigma_old}{JMYtoCS}.
+
+The evolution of the TMD PDF, now in $\bt$ space, with respect to $\zeta$ 
+takes the form,
+\begin{equation}
+    \tilde\zeta\frac{\partial}{\partial \tilde\zeta}\tilde{f}_q^{(sub.)}(x,\bt,\mu,x\tilde\zeta,\rho)
+      = \left(K(\mu, b_T)+G(\mu, x\tilde \zeta)\right)
+       \tilde{f}_q^{(sub.)}(x,\bt,\mu,x\tilde\zeta,\rho)
+\label{eq:zetarg}
+\end{equation}
+where $K$ depends on UV renormalization scale $\mu$ and infrared
+impact parameter $b_T$, and is nonperturbative when $b_T$ is large;
+$G$ is perturbative for large $\mu$ and $\zeta$; and both are free
+of gluon and quark mass singularity. The sum $K+G$, however, is
+independent of explicit dependence on the UV scale $\mu$ and hence,
+\begin{equation}
+         \mu\frac{d}{d\mu} K  = - \gamma_K[\as(\mu)] = -\mu\frac{d}{d\mu}G
+\label{eq:reno}
+\end{equation}
+where $\gamma_K$ is the cusp anomalous dimension
+and is a perturbation series in $\alpha_s(\mu)$ free of infrared
+singularities. 
+The one-loop anomalous dimension $\gamma_K$ is
+given by $ \gamma_K = \frac{\alpha_s}{\pi}2C_F$.
+Using the above renormalization group
+equation \eq{reno}, one can sum over large logarithms
+$\ln{\zeta^2b_T^2}$ in $K+G$ when $b$ is small (otherwise $K$ is
+nonperturbative). Substituting the result into \eq{zetarg}, one finds an expression that resums double-leading logarithms in
+$\tilde\zeta b_T$.
+
+
+Solving the evolution equations also resums the large logarithms
+in the TMDs. The procedure follows Collins-Soper 81~\cite{Collins:1981uk,Collins:1981uw}, and later
+Collins-Soper-Sterman 85~\cite{Collins:1984kg}.
+First of all, there are large logarithms in $K+G$ (which is
+independent of the renormalization scale). To sum it, we solve the
+renormalization group equation to get
+\begin{equation}
+     K(b_T,\mu) + G(x\zeta, \mu)
+      = K(b_T,\mu_L) + G(x\zeta, \mu_H) - \int^{\mu_H}_{\mu_L}
+      \frac{d \mu}{ \mu} \gamma_K(\alpha(\mu)) \
+      .
+\end{equation}
+To isolate the large logarithms, one has to choose $\mu_L$ to be
+on the order of $\Lambda_{\rm QCD}$ and $\mu_H$ to be on the order
+of $\zeta$. Therefore, we let
+\begin{equation}
+    \mu_L= C_1 M_p; ~~~\mu_H = C_2x\zeta =C_2 Q\sqrt{\rho}\ .
+\end{equation}
+
+
+Substituting the above into the Collins-Soper equation for $\tilde f_q^{(sub.)}$, the large logarithms in $\zeta$ can be
+factorized,
+\begin{eqnarray}
+     \tilde{f}_q^{(sub.)}(x,\bt,\mu,x\zeta,\rho) &=& \exp\left\{-\int^{C_2x\zeta}_{\mu_L} \frac{d\mu}{\mu}
+         \left[\ln\left(\frac{C_2x\zeta}{\mu}\right)\gamma_K(\alpha(\mu))
+          - K(b_T,\mu_L) - G(\mu/C_2, \mu)\right]\right\}
+     \nonumber \\
+    && \times \tilde{f}_q^{(sub.)}(x,
+          \bt,\mu,x\zeta_0=\mu_L/C_2, \rho) \ ,
+\end{eqnarray}
+where the exponential factor contains the entire dependence on
+$\zeta$, in particular, the large Sudakov double logarithms.
+However, the above expression contains much more than just the
+leading double logarithms; it contains all the subleading logs as
+well.
+
+
+
+\subsection{Evolution in SCET}
+\label{sec:evolution_SCET}
+\index{evolution!SCET}
+In this section we review the formulation and derivation of TMD PDF evolution equations, and their solutions, in the framework of Soft Collinear Effective Theory, using the tools of RG evolution and rapidity RG evolution of beam and soft functions describing the dynamics of collinear and soft modes in the EFT.
+
+\subsubsection{RG and RRG}
+\label{sec:RGandRRG}
+
+Let us take as a starting point the Drell-Yan cross section given in \eq{sigma_new_b}, in terms of separate beam and soft functions, with a clear separation of the rapidity evolution of the two pieces in $\nu$. 
+We work for now with the expression in $\mathbf{b}_T$ space, and for simplicity keep one flavor channel in this section, that is,
+\begin{equation} 
+\label{eq:DYbspace}
+\begin{split}
+\frac{d\sigma^W}{dQ dY d^2\mathbf{q}_T} &= \int d^2 \mathbf{b}_T \, e^{i\mathbf{b}_T\cdot\mathbf{q}_T} \widetilde \sigma (\mathbf{b}_T) \\
+\widetilde \sigma(\mathbf{b}_T) &= H(Q,\mu)\tilde B(x_a,\mathbf{b}_T,\mu,\zeta_a/\nu^2) \tilde B(x_b,\mathbf{b}_T,\mu,\zeta_b/\nu^2)\tilde S(b_T,\mu,\nu)\,,
+\end{split}
+\end{equation}
+which is related to the form \eq{sigma_new_a} 
+through the relation \eq{fBS_relation} between beam/soft functions and the TMD PDFs. In this section we are suppressing all flavor indices. 
+The UV and rapidity divergences in these functions are renormalized according to \eqs{B_renorm}{S_renorm}. Anomalous dimensions for $\mu$ and $\nu$ evolution of the beam and soft functions are defined by
+\begin{align}
+\gamma_\mu^{B}(\mu,\zeta/\nu^2) &= -(\tilde Z_B)^{-1} \mu\frac{d}{d\mu} \tilde Z_B (\mathbf{b}_T,\mu,\nu,xP) &\qquad \gamma_\mu^S (\mu,\mu/\nu)&= -(\tilde Z_S)^{-1} \mu\frac{d}{d\mu}\tilde Z_S(b_T,\mu,\nu) \nn \\
+\gamma_\nu^{B}(b_T,\mu) &= -(\tilde Z_B)^{-1}\nu\frac{d}{d\nu} \tilde Z_B(\mathbf{b}_T,\mu,\nu,xP) &\qquad \gamma_\nu^S(b_T,\mu) &= -(\tilde Z_S)^{-1} \nu\frac{d}{d\nu}\tilde Z_S(b_T,\mu,\nu)\,.
+\end{align}
+where $x=x_a$ or $x_b$ and $P=P_a^+$ or $P_b^-$ as appropriate for each beam function. The dependences on regulators $\epsilon,\tau$ and the limits $\epsilon,\tau\to 0$ that appear in \eqs{B_renorm}{S_renorm} are also implicit here. The exact relation of the Collins-Soper scale $\zeta$ to $xP$ depends on the regulator used, as explained in \sec{tmd_defs}.
+The hard function has only a $\mu$ anomalous dimension,
+\begin{align}
+\gamma_\mu^H = - (Z_H)^{-1} \mu\frac{d}{d\mu} Z^H(Q,\mu)\,,
+\end{align}
+where $Z_H$ is the UV renormalization counterterm for the hard function. We can define it here in terms of $Z_{B,S}$:
+\begin{equation}
+    Z_H(Q,\mu) = \bigl[\tilde Z_B(b_T,\mu,\nu,x_a P_a^+) \tilde Z_B(b_T,\mu,\nu,x_b P_b^-) \tilde  Z_S(b_T,\mu,\nu)\bigr]^{-1}\,,
+\end{equation}
+where the $b_T,\nu$ dependences on the right-hand side will cancel, and $Z_H$ will also depend only on the combination $2x_a P_a^+ x_b P_b^- = Q^2$ in \eq{zetaazetab}.
+
+The renormalized functions all then satisfy the RG and rapidity RG (RRG) equations,
+\begin{subequations}
+\begin{align}
+\label{eq:beamRGE}
+\mu\frac{d}{d\mu}\tilde B(x,\mathbf{b}_T,\mu,\zeta/\nu^2) &= \gamma_\mu^{B}(\mu,\zeta/\nu^2) \tilde B(x,\mathbf{b}_T,\mu,\zeta/\nu^2) \\
+\label{eq:beamRRGE}
+\nu\frac{d}{d\nu}\tilde B(x,\mathbf{b}_T,\mu,\zeta/\nu^2) &= \gamma_\nu^{B}(b_T,\mu) \tilde B(x,\mathbf{b}_T,\mu,\zeta/\nu^2)
+\end{align}
+\end{subequations}
+for the beam functions, and
+\begin{subequations}
+\begin{align}
+\label{eq:softRGE}
+\mu\frac{d}{d\mu}\tilde S(b_T,\mu,\nu) &= \gamma_\mu^S(\mu,\mu/\nu)\tilde S(b_T,\mu,\nu) \\
+\label{eq:softRRGE}
+\nu\frac{d}{d\nu}\tilde S(b_T,\mu,\nu) &= \gamma_\nu^{S}(b_T,\mu)\tilde S(b_T,\mu,\nu)
+\end{align}
+\end{subequations}
+for the soft function. The hard function just satisfies the RG equation
+\begin{equation}
+\mu\frac{d}{d\mu} H(Q,\mu) = \gamma_\mu^H(Q,\mu) H(Q,\mu)\,.
+\end{equation}
+
+The independence of the physical cross section \eq{sigma_new_b} on $\mu,\nu$ imposes constraints on the beam, soft, and hard anomalous dimensions:
+\begin{subequations}
+\begin{align}
+\label{eq:muconsistency}
+0 &= \gamma_\mu^H(Q,\mu)  + \gamma_\mu^S(\mu,\mu/\nu) + \gamma_\mu^{B}(\mu,\zeta_a/\nu^2) + \gamma_\mu^{B}(\mu,\zeta_b/\nu^2) \\
+\label{eq:nuconsistency}
+0 &= \gamma_\nu^{S}(b_T,\mu) + 2\gamma_\nu^{B}(b_T,\mu) \,.
+\end{align}
+\end{subequations}
+Since \eq{nuconsistency} requires $\gamma_\nu^B = -\gamma_\nu^S/2$, we will speak of a single ``rapidity anomalous dimension'' $\gamma_\nu = \gamma_\nu^B$.
+The commutativity of $\mu$ and $\nu$ derivatives also imposes a very powerful constraint on the beam and soft anomalous dimensions, namely,
+\begin{align}
+\label{eq:secondderivatives}
+\mu\frac{d}{d\mu} \gamma_\nu &= \nu\frac{d}{d\nu} \gamma_\mu^{B} = 2\GammaC 
+ \,, 
+\end{align}
+Here $\GammaC=\GammaC^{q,g}$ depending on the flavor channel. These equations \eq{secondderivatives} guarantee that RG evolution along the two paths shown in \fig{commute} is equivalent. In \sec{2dRRGE} we will review an interpretation of \eq{secondderivatives} as the evolution of a conservative vector field.
+\begin{figure}
+\centering
+\includegraphics[width=.45\textwidth]{sec-evolution/figs/commute}
+\caption{Two equivalent paths of RG and RRG evolution. The beam and soft functions in \eqs{Bevolved}{Sevolved} can be along either path, with \eq{secondderivatives} guaranteeing path independence of the combined evolution. Figure taken from \cite{Chiu:2012ir}.}
+\label{fig:commute}
+\end{figure}
+
+
+The appearance of $\Gamma_\text{cusp}$ on the RHS of \eq{secondderivatives} follows from the consistency condition \eq{muconsistency} with the hard anomalous dimension, which takes the form
+\begin{equation}
+\gamma_\mu^H(\mu) = -4 \GammaC[\as(\mu)] \ln\frac{\mu}{Q} + \gamma_\mu^H[\as(\mu)]\,,
+\end{equation}
+with the coefficient of the log being proportional to $\Gamma_\text{cusp}$ \cite{Chiu:2012ir}. 
+The $\mu$-anomalous dimensions of the beam and soft functions take similar forms:
+\begin{subequations}
+\begin{align}
+\label{eq:gammamuB}
+\gamma_\mu^{B}(\mu,\zeta/\nu^2) &=  \GammaC[\as(\mu)]\ln\frac{\nu^2}{\zeta} + \gamma_\mu^{B}[\as(\mu)] \\
+\label{eq:gammamuS}
+\gamma_\mu^S(\mu,\mu/\nu) &= 4 \GammaC[\as(\mu)]\ln\frac{\mu}{\nu} + \gamma_\mu^S[\as(\mu)]\,,
+\end{align}
+\end{subequations}
+which imply the form for $\gamma_\mu^i$ for the TMD PDF in \eq{SCET.mu.anomdim}.
+
+As for the rapidity anomalous dimensions, obtaining their all-orders form requires some care. At one loop, the (quark) beam and soft functions take the forms \eqs{B_renorm_eta_2}{soft_renorm_eta}, implying the one-loop values for the anomalous dimensions,
+\begin{align}
+\gamma_\nu(b_T,\mu) =  \frac{\as(\mu)}{4\pi}2\Gamma_0\ln \frac{\mu  b_T}{b_0}\, ,
+\end{align}
+recalling $b_0 = 2e^{-\gamma_E}$.
+The ``non-cusp'' parts are zero at one loop. Evaluated at a low scale $\mu\sim b_T^{-1}$, it is sufficient to evaluate the rapidity anomalous dimension at a fixed order. However, at a larger scale $\mu$, the $\gamma_\nu$'s themselves contain large logs that need to be resummed. The resummed form can be obtained by integrating the consistency conditions \eq{secondderivatives}:
+\begin{equation}
+\label{eq:gammanuBS}
+\gamma_\nu(b_T,\mu) =  2 \int_{b_0/b_T}^\mu \frac{d\mu'}{\mu'} \GammaC[\as(\mu')] + \gamma_\nu[\as(b_0/b_T)]\,,
+\end{equation}
+where $\gamma_\nu[\as(\mu)]$ is the ``non-cusp'' piece, and is the constant of integration at $\mu=b_0/b_T$, the scale where the log in the anomalous dimension vanishes, i.e.
+\begin{equation}
+    \gamma_\nu[\as(b_0/b_T)] \equiv \gamma_\nu(b_T,\mu=b_0/b_T)\,.
+\end{equation}
+Perturbatively this non-cusp piece is nonzero starting at two loops. 
+
+In the next subsection we proceed to derive evolution of the TMD PDF $\tilde f$ from the above evolution equations for beam and soft functions in SCET. 
+
+
+\subsubsection{Combined TMD PDF evolution} \label{combinedBandS}
+
+In SCET it is natural to keep track of the evolution of the separate beam and soft functions each associated with a separate mode in the effective Lagrangian. However their evolution equations, \eqs{beamRGE}{beamRRGE} for the beam function and \eqs{softRGE}{softRRGE} for the soft function  can also be recombined to give the evolution equations \eq{CSS.evol} for the combined TMD PDF \eq{fBS_relation},
+which we repeat here: 
+\begin{equation}
+ \tilde f_{j}(x,\bt,\mu,\zeta) = \tilde B_{j}(x,\bt,\mu,\zeta/\nu^2) \sqrt{\tilde S(b_T,\mu,\nu)}
+\,.\end{equation}
+It now obeys the evolution equations:
+\begin{subequations}
+\label{eq:TMDRGEs}
+\begin{align}
+\mu\frac{d}{d\mu}\tilde f_j(x,\mathbf{b}_T,\mu,\zeta) &= \gamma_\mu^j(\mu,\zeta) \tilde f_j(x,\mathbf{b}_T,\mu,\zeta) \\
+\zeta\frac{d}{d\zeta}\tilde f_j(x,\mathbf{b}_T,\mu,\zeta) &= \frac{1}{2}\gamma_\zeta^j(\mu,b_T) \tilde f_j(x,\mathbf{b}_T,\mu,\zeta)\,,
+\end{align}
+\end{subequations}
+where $j=q,g$ as appropriate. The TMD PDF anomalous dimensions are given in terms of the beam and soft anomalous dimensions \eqs{gammamuB}{gammamuS}, first for the $\mu$-anomalous dimension:
+\begin{equation}
+\begin{split}
+\gamma_\mu^j(\mu,\zeta) &= \gamma_\mu^{B_j}(\mu,\zeta/\nu^2) + \frac{1}{2}\gamma_\mu^S(\mu,\mu/\nu) \\
+&= \Gamma_\text{cusp}^i[\as(\mu)] \ln \frac{\mu^2}{\zeta} + \gamma_\mu^j[\as(\mu)]\,,
+\end{split}
+\end{equation}
+where the non-cusp part of the anomalous dimension is given by
+\begin{equation}
+\gamma_\mu^j[\as(\mu)] = \gamma_\mu^{B_j}[\as(\mu)] + \frac{1}{2}\gamma_\mu^S[\as(\mu)] = -\frac{1}{2}\gamma_\mu^H[\as(\mu)]\,.
+\end{equation}
+In the rapidity evolution, the $\nu$ evolution cancels between $B$ and $S$, but the $\zeta$ evolution of $f$ is inherited from the beam function in \eq{beamRRGE}, giving
+\begin{equation}
+\label{eq:gammazeta}
+\begin{split}
+\gamma_\zeta^j(\mu,b_T) &= -\gamma_\nu(b_T,\mu) \\
+&= -2\int_{1/\bar b_T}^\mu \frac{d\mu'}{\mu'} \Gamma_\text{cusp}^j [\as(\mu')] + \gamma_\zeta^j[\as(1/\bar b_T)]\,,
+\end{split}
+\end{equation}
+using the resummed form given in \eq{gammanuBS}, and where the non-cusp piece here is given by 
+\begin{equation}
+\gamma_\zeta^j[\as]
+ = \gamma_\nu^{B_j}[\as] + \frac12 \gamma_\nu^{S_j}[\as]
+ = -\gamma_\nu[\as]\,.
+\end{equation}
+The evolution equations \eq{TMDRGEs} coincide with the universal forms given at the beginning of the Chapter, \eq{TMD.evol}.
+
+
+\subsubsection{RG and RRG solutions}
+
+Now we turn to solving the above evolution equations.
+The solutions to the RG and RRG evolution equations \eqs{beamRGE}{beamRRGE} for the beam function and \eqs{softRGE}{softRRGE} for the soft function can  be obtained in straightforward manner. Evolution along the two equivalent paths illustrated in \fig{commute} allows us to write:
+\begin{subequations}
+\label{eq:Bevolved}
+\begin{align}
+\label{eq:Bevolved1}
+\tilde B(x,\mathbf{b}_T,\mu,\zeta/\nu^2) &= \tilde B(x,\mathbf{b}_T,\mu_L,\zeta/\nu_H^2) U_B(\mu_L,\mu;\nu)V_B(\nu_H,\nu;\mu_L) \\
+\label{eq:Bevolved2}
+&= \tilde B(x,\mathbf{b}_T,\mu_L,\zeta/\nu_H^2) V_B(\nu_H,\nu;\mu) U_B(\mu_L,\mu;\nu_H) \,,
+\end{align}
+\end{subequations}
+and
+\begin{subequations}
+\label{eq:Sevolved}
+\begin{align}
+\label{eq:Sevolved1}
+\tilde S(b_T,\mu,\nu) &= \tilde S(b_T,\mu_L,\nu_L) U_S(\mu_L,\mu;\nu)V_S(\nu_L,\nu;\mu_L) \\
+\label{eq:Sevolved2}
+&= \tilde S(b_T,\mu_L,\nu_L) V_S(\nu_L,\nu;\mu) U_S(\mu_L,\mu;\nu_L) \,,
+\end{align}
+\end{subequations}
+evolving both $B,S$ from their ``natural'' scales where fixed-order logs in their expansions are small. The RG evolution kernels are given by:
+\begin{align}
+U_B(\mu_L,\mu;\nu) = \exp\biggl[ \int_{\mu_L}^\mu \frac{d\mu'}{\mu'}\gamma_\mu^{B}(\mu',\zeta/\nu^2)\biggr] \,,\quad U_S(\mu_L,\mu;\nu) = \exp\biggl[ \int_{\mu_L}^\mu \frac{d\mu'}{\mu'}\gamma_\mu^{S}(\mu',\mu'/\nu)\biggr]
+\label{eq:UBS}
+.
+\end{align}
+In \app{kernelexpansions} we give formulae for evaluating the integral over the anomalous dimensions in an explicit form at given orders of perturbative accuracy, in particular accounting for integrating the functions $\as(\mu')$ that will appear in the expansions of the integrands.
+Meanwhile the RRG evolution kernels in \eqs{Bevolved}{Sevolved} are given by:
+\begin{align}
+\label{eq:VBVS}
+V_B(\nu_H,\nu;\mu) &= \exp\biggl[\int_{\nu_H}^\nu \frac{d\nu'}{\nu'} \gamma_\nu^B(b_T,\mu)\biggr] =  \exp\biggl\{ \Bigl[ 2 \eta_\Gamma(b_0/b_T,\mu) + \gamma_\nu^B[\as(b_0/b_T)] \Bigr] \ln\frac{\nu}{\nu_H}\biggr\} \\
+V_S(\nu_L,\nu;\mu) &= \exp\biggl[\int_{\nu_L}^\nu\frac{d\nu'}{\nu'} \gamma_\nu^S(b_T,\mu)\biggr] = \exp\biggl\{ \Bigl[ -4\eta_\Gamma(b_0/b_T,\mu) + \gamma_\nu^S[\as(b_0/b_T)] \Bigr] \ln\frac{\nu}{\nu_L}\biggr\} \,. \nn
+\end{align}
+The $\nu'$ integrals are actually trivial to evaluate since the anomalous dimensions $\gamma_\nu$ in \eq{gammanuBS} have no explicit $\nu$ dependence. We have expressed the integral over the cusp piece in a resummed form $\eta_\Gamma(b_0/\bar b_T,\mu)$, where
+\begin{equation}
+    \eta_\Gamma(\mu_L,\mu) = \int_{\mu_L}^\mu \frac{d\mu'}{\mu'} \GammaC[\as(\mu')]\,,
+\end{equation}
+whose explicit forms at specific orders of perturbative accuracy are also given in \app{kernelexpansions}. It is imperative to use its resummed form when $\mu b_T/b_0\gg 1$, e.g. when $\mu$ is taken near the hard scale. Near $\mu\sim b_0/b_T$ one could use a fixed-order truncation of $\eta_\Gamma$.
+
+The hard function, meanwhile, just undergoes $\mu$ evolution, with the solution
+\begin{equation}
+H(Q,\mu) = H(Q,\mu_H) U_H(\mu_H,\mu)\,,
+\end{equation}
+where
+\begin{equation}
+\label{eq:UH}
+U_H(\mu_H,\mu) = \exp\biggl\{\int_{\mu_H}^\mu \frac{d\mu'}{\mu'} \gamma_H[\as(\mu')]\biggr\}\,,
+\end{equation}
+again whose explicit form at given orders of perturbative accuracy is given in \app{kernelexpansions}.
+
+
+\begin{figure}
+\centering
+\includegraphics[width=.47\textwidth]{sec-evolution/figs/pathI}
+\qquad
+\includegraphics[width=.47\textwidth]{sec-evolution/figs/pathII}
+\caption{Two possible paths for RG and RRG evolution of ingredients of DY cross section for $b_T$ or $q_T$ resummation, from their ``natural'' scales to arbitrary scales $\mu,\nu$. The simplest path arises from choosing $\mu\sim\mu_L$ and $\nu\sim\nu_H$, the natural scales for the beam function. Then we only need to RG evolve the hard function to $\mu_L$ and RRG evolve the soft function to $\nu_H$.}
+\label{fig:paths}
+\end{figure}
+In total then, the resummed Drell-Yan cross section in $b_T$ space \eq{DYbspace} can be written
+\begin{align}
+\label{eq:resummedcs}
+\widetilde\sigma(\mathbf{b}_T,x_a,x_b,Q;\mu_{L,H},\nu_{L,H}) &= U_\text{tot}(\mu_{L,H},\nu_{L,H};\mu,\nu) H(Q^2,\mu_H)\tilde S(b_T,\mu_L,\mu_L/\nu_L) \\
+&\quad\times \tilde B(x_a,\mathbf{b}_T,\mu_L,\zeta_a/\nu_H^2) \tilde B(x_b,\mathbf{b}_T,\mu_L,\zeta_b/\nu_H^2) \,. \nn
+\end{align}
+Note on the LHS of \eq{resummedcs} we have indicated the cross section should be independent of $\mu,\nu$ that appear in the combination of all evolution kernels $U_\text{tot}$. In principle it is also independent of $\mu_{L,H},\nu_{L,H}$, but in practice this is only true if summed to all orders in $\as$; at a truncated resummed order, it retains subleading numerical dependence on these scale choices, which represents the freedom in choosing how to deal with the subleading terms at a given order of resummed accuracy. This variation is also a standard measure of the perturbative uncertainty at a given order of resummed accuracy, as varying the scales $\mu_{L,H},\nu_{L,H}$ probes the size of the missing subleading terms.
+
+We can express $U_\text{tot}$ in two ways, corresponding to the two equivalent paths in \fig{paths}:
+\begin{subequations}
+\label{eq:Utot}
+\begin{align}
+U_\text{tot}(\mu_{L,H},\nu_{L,H};\mu,\nu) &\overset{\text{I}}{=} U_H(\mu_H,\mu) U_S(\mu_L,\mu;\nu) V_S(\nu_L,\nu;\mu_L) U_B^2(\mu_L,\mu;\nu)V_B^2(\nu_H,\nu;\mu_L) \\
+&\overset{\text{II}}{=} U_H(\mu_H,\mu) V_S(\nu_L,\nu;\mu)U_S(\mu_L,\mu;\nu_L) V_B^2(\nu_H,\nu;\mu)U_B^2(\mu_L,\mu;\nu_H)
+\end{align}
+\end{subequations}
+Using our freedom to choose $\mu,\nu$, the simplest choices arise from choosing $\mu=\mu_L$ and $\nu=\nu_H$, requiring only the hard function to be RG evolved down to $\mu_L$ and the soft function RRG evolved to $\nu_H$:
+\begin{equation}
+U_\text{tot}(\mu_{L,H},\nu_{L,H}) = U_H(\mu_H,\mu_L) V_S(\nu_L,\nu_H;\mu_L) \,.
+\end{equation}
+Of course the total evolution should be independent of the path chosen in \eq{Utot}.
+
+
+At this point exactly where $\mu_{H,L}$ and $\nu_{H,L}$ are chosen is unspecified. The natural choices are that $\mu_H,\nu_H \sim Q$ and $\mu_L\sim\nu_L \sim b_0/b_T$ in $b_T$ space. Making exactly these choices and performing the inverse transform in \eq{sigma_new} to momentum space leads to correspondence with the more traditional picture presented in \sec{TMDEvol}. With these scale choices and the exponentiated forms of $U_H,V_S$ in \eqs{UH}{VBVS}, we recognize that the solution in \eq{resummedcs} achieves the resummation of the towers of fixed-order logs illustrated in \eq{log_orders}, tower by tower, determined by the order of anomalous dimensions included according to Table~\ref{tbl:resum_orders}. By using the forms of evolution kernels $K_{\Gamma,\gamma},\eta_\Gamma$ given in \app{kernelexpansions}, each tower is captured in a simple, closed form in terms of ratios of the running coupling at different scales.
+
+With such scale choices in $b_T$ space, the inverse transform over $b_T$ in \eq{sigma_new} requires a prescription (such as $b_*$ in \eq{bstardef}) to regulate the integral over large $b_T$. In the SCET picture, we are led to consider the scales of the hard, collinear, and soft modes to be freely variable to start with, and in particular $\mu_L,\nu_L$ do not need to be chosen as functions of $b_T$ prior to doing the integral. This leads to alternate methods to perform the resummation directly in momentum space (e.g. \cite{Monni:2016ktx,Ebert:2016gcn}) or to a hybrid scheme to choose the scales partially in $b_T$ and partially in $q_T$ space \cite{Kang:2017cjk}, see \sec{momentumspace}.
+
+
+
+\subsection{Two-Dimensional Evolution}
+\label{sec:2dRRGE}
+
+The two-dimensional nature of the TMD evolution equations \eq{TMDRGEs} allows for a nice intepretation with analogues to electromagnetism and other fields of physics, as first presented by \cite{Scimemi:2018xaf}, in which \eq{TMDRGEs} is expressed as a vector differential equation. First, we define the vectors of evolution variables and anomalous dimensions:
+\begin{equation}
+\bm{\nu} = \Bigl( \ln\mu,\ln\zeta\Bigr)\,,\qquad
+\label{eq:Efield}
+\mathbf{E}(\bm{\nu},b_T) = \Bigl( \gamma_\mu(\bm{\nu}), \frac{1}{2}\gamma_\zeta(\bm{\nu},b_T)\Bigr)\,.
+\end{equation}
+The RG and RRG equations in \eq{TMDRGEs} are then expressed as the single vector equation
+\begin{equation}
+\label{eq:vectorRGE}
+\Del f(x,\mathbf{b}_T,\bm{\nu}) = \mathbf{E}(\bm{\nu},b_T) f(x,\mathbf{b}_T,\bm{\nu}) \,,
+\end{equation}
+where $\Del= d/d\bm{\nu} = ({d}/{d\ln\mu} , {d}/{d\ln\zeta})$.
+The consistency relations in \eq{secondderivatives} are then equivalent to the property that $\mathbf{E}$ is a conservative vector field, which is the gradient of a potential:
+\begin{equation}
+\Del\times\mathbf{E} = 0 \quad\Rightarrow\quad
+\mathbf{E}(\bm{\nu},b_T) = \Del U(\bm{\nu},b_T)\,.
+\end{equation}
+In terms of $U$, the solution of the vector RGE \eq{vectorRGE} for the TMD $f$ can be expressed:
+\begin{equation}
+\label{eq:potentialdifference}
+\ln \frac{f(x,\mathbf{b}_T,\bm{\nu}_f)}{f(x,\mathbf{b}_T,\bm{\nu}_i)} = \int_{\bm{\nu}_i}^{\bm{\nu}_f} d\bm{\nu}\cdot \mathbf{E}(\bm{\nu},b_T) = \int_{\bm{\nu}_i}^{\bm{\nu}_f} d\bm{\nu}\cdot \Del U (\bm{\nu},b_T) = U(\bm{\nu}_f) - U(\bm{\nu}_i)\,.
+\end{equation}
+An explicit solution for $U$ takes the form:
+\begin{equation}
+U(\bm{\nu},b_T) = \frac{\ln\zeta}{2}\gamma_\zeta(\mu,b_T) + \int^\mu d\ln\mu' \Bigl\{ \GammaC[\as(\mu')]\ln{\mu'}^2 + \gamma_\mu[\as(\mu')]\Bigr\} + F(b_T)\,,
+\end{equation}
+where $F$ is a function of only $b_T$. Using the resummed form \eq{gammazeta} for $\gamma_\zeta$, and taking the difference of potentials in \eq{potentialdifference}, we obtain for the total TMD evolution between $\bm{\nu}_i$ and $\bm{\nu}_f$:
+\begin{align}
+\label{eq:UfUi}
+U(\bm{\nu}_f) - U(\bm{\nu}_i) &= \int_{\mu_i}^{\mu_f} d\ln\mu \, \Bigl\{\GammaC[\as(\mu)]\ln\frac{\mu^2}{\zeta_f}  + \gamma_\mu[\as(\mu)]\Bigr\} \\
+&\quad + \biggl\{ -\int_{1/\bar b_T}^{\mu_i} d\ln\mu \, \GammaC[\as(\mu)] + \frac{1}{2}\gamma_\zeta[\as(1/\bar b_T)]\biggr\}\ln\frac{\zeta_f}{\zeta_i} \nn \\
+&= \int_{\mu_i}^{\mu_f} d\ln\mu \, \Bigl\{\GammaC[\as(\mu)]\ln\frac{\mu^2}{\zeta_i}  + \gamma_\mu[\as(\mu)]\Bigr\} \nn \\
+&\quad + \biggl\{ -\int_{1/\bar b_T}^{\mu_f} d\ln\mu \, \GammaC[\as(\mu)] + \frac{1}{2}\gamma_\zeta[\as(1/\bar b_T)]\biggr\}\ln\frac{\zeta_f}{\zeta_i} \,, \nn 
+\end{align}
+in which we recognize the two forms that come from the one-dimensional evolution along the two equivalent straight-line paths in \fig{equipotential} or \eq{Utot}.
+
+
+\begin{figure}
+\centering
+\vspace{-12pt}
+\includegraphics[width=.47\textwidth]{sec-evolution/figs/EvPlane1}
+\qquad\raisebox{1em}{
+\includegraphics[width=.45\textwidth]{sec-evolution/figs/Equipotential}
+}
+\vspace{-6pt}
+\caption{2-D evolution field for TMD evolution. \emph{Left:} Field lines for 2-D anomalous dimensions \eq{Efield} and equipotential lines in grey. The two red lines pass through the saddle point. \emph{Right:} TMD evolution along the straight line paths similar to \fig{paths} in red, and along a path incorporating an equipotential line in green. Figures taken/modified from \cite{Scimemi:2018xaf}.}
+\label{fig:equipotential}
+\end{figure}
+The 2-D picture affords another cute way to illustrate this evolution. We can consider the \emph{equipotential} lines, which are always orthogonal to the evolution field $\mathbf{E}$, along which there is \emph{zero} evolution. Parameterizing such a line in $\bm{\nu}$ space by
+\begin{equation}
+\bm{\omega}(t;\bm{\nu}_0) = \bigl(t,\ln\zeta_\text{equi}(t)\bigr)\rvert_{\bm{\nu}_0} \,,
+\end{equation}
+with the equipotential line passing through a specified point $\bm{\nu}_0 = (\ln\mu_0,\ln\zeta_0)$ and $t=\ln\mu$, we solve the equation for an equipotential line,
+\begin{equation}
+\frac{d\bm{\omega}}{d\ln\mu} \cdot \Del U(\bm{\nu},b_T) = 0 \quad \Rightarrow \quad \frac{\partial U}{\partial{\ln\mu}} + \frac{d\ln\zeta_\text{equi}}{d\ln\mu} \frac{\partial{U}}{d\ln\zeta} = 0\,.
+\end{equation}
+whose solution is,
+\begin{equation}
+\label{eq:equipotential}
+\ln \zeta_\text{equi}(\mu;\mu_0,\zeta_0) = \frac{-2\int_{\mu_0}^\mu d\ln\mu' \Bigl\{ \GammaC[\as(\mu')] \ln {\mu'}^2 + \gamma_\mu[\as(\mu')] \Bigr\} + \gamma_\zeta(\mu_0) \ln \zeta_0}{\gamma_\zeta(\mu,b_T)} \,.
+ \end{equation}
+Along the line $\bigl(\mu,\zeta_\text{equi}(\mu;\mu_0,\zeta_0)\bigr)$, the total evolution from $(\mu_0,\zeta_0)$ is \emph{zero}, and $f(x,\mathbf{b}_T,\bm{\nu})$ is the same everywhere on this line. This lets us envision evolution along the green path shown in \fig{equipotential}, so the nonzero evolution is only along the vertical segment from $\zeta_f$ to $\zeta_\text{equi}$ at $\mu_f$:
+\begin{equation}
+U(\bm{\nu}_f) - U(\bm{\nu}_i) = \frac{1}{2} \gamma_\zeta(\mu_f,b_T) \ln\frac{\zeta_f}{\zeta_\text{equi}(\mu_f;\mu_0,\zeta_0)}\,,
+\end{equation}
+which is a nice, compact expression. Plugging in \eq{equipotential}, however, we see it is perfectly equivalent to the expressions \eq{UfUi}, encoding the evolution in the horizontal $\mu$ direction instead in the exact location of $\zeta_\text{equi}$ as a function of the initial $\mu_0,\zeta_0$. At any finite order of resummed accuracy, these scales (or at least the final location of $\zeta_\text{equi}(\mu_f;\bm{\nu}_0)$) should still be varied to probe the residual theoretical uncertainty.
+
+
+
+
+\subsection{Connecting Resummation to Fixed Order} \label{sec:nonsingular}
+
+\index{resummation!matching}
+
+A primary goal of transverse-momentum-dependent (TMD) factorization theorems~\cite{Collins:1981uk,Collins:1981uw, Collins:1984kg,Idilbi:2004vb,Collins:2004nx,Ji:2004wu,Ji:2004xq,Collins:2011zzd,GarciaEchevarria:2011rb,Echevarria:2015usa},
+is to describe the cross section as a function of the
+transverse momentum $\qt$ 
+point-by-point, from small $q_T\sim m$ (where $m$ is a typical hadronic mass scale), to large $q_T \sim Q$, where $Q$ is a large momentum or mass in the reaction and sets the hard scale~\cite{Arnold:1990yk,Bozzi:2005wk,Qiu:2000hf,Qiu:2000ga}. 
+In order to achieve this, Collins, Soper and Sterman  organized the cross section in the additive form $W+Y$~\cite{Collins:1981uk,Collins:1981uw,Collins:2011zzd,Aybat:2011zv} (see \eq{sigma}).
+ As detailed in Section~\ref{sec:TMDforDY} the $W$-term is valid for $q_T\ll Q$ and involves the TMD PDFs. 
+They depend on intrinsic transverse momentum as well as the usual momentum fraction variables and since TMD factorization is necessary to describe processes that are sensitive to transverse momentum, that is  small compared to the hard scale. They are the natural quantities that describe the partonic content of target and produced hadrons in deep inelastic (DIS) processes. 
+The $Y$-term, which involves collinear PDFs  serves as a correction for larger $q_T$ values and is the difference between the collinear cross section for $q_T\sim Q$ beginning at a fixed order  in the strong coupling,  
+and its small transverse momentum asymptotic limit for $m\ll q_T\ll Q$~\cite{Collins:1984kg,Arnold:1990yk,Nadolsky:1999kb,Koike:2006fn,Collins:1984kg,Collins:2011zzd,Collins:2016hqq}.  The latter is called the asymptotic term (AY)~\cite{Collins:1984kg,Collins:2011zzd,Collins:2016hqq}. 
+
+
+
+Various methods are in use to ensure the two terms match or interpolate smoothly~\cite{Collins:1984kg,Arnold:1990yk,Qiu:2000ga,Qiu:2000hf,Berger:2004cc,Bacchetta:2008xw,Boglione:2014oea,Collins:2016hqq,Collins:2017ybb,Echevarria:2018qyi,Grewal:2020hoc}.  For large $\vect{q}_T$, the resummed $W$ term is re-expanded in fixed-order, yielding the singular log terms at a given order $\alpha_s^n$, the AY term, and the $Y$ term matches it onto the  correct full QCD result at this fixed order. The latter is the fixed order term (FO). 
+To do this properly, two things need to be done, for both of which there are multiple valid approaches. First, the resummation in the $W$ term should be ``turned off'' for large $q_T$ so it gets truncated at a fixed order in $\as$; in this region, logs and non-logs are of similar size and the former no longer should be resummed to all orders in $\as$.  Second, since the fixed-order expansion of $W$ will be missing the non-logs at the desired fixed order in $\as$, the missing terms must be added back in the $Y$ term. The transition between resummation and fixed-order regions and the matching onto the full fixed-order QCD result should be achieved in a smooth, well-defined manner. In the first two subsections below we review methods to implement this transition smoothly within the CSS formalism, and in the third, we briefly highlight how this transition is straightforward to implement in the SCET formalism, using the technique of ``profile scales'' \cite{Ligeti:2008ac,Abbate:2010xh,Berger:2010xi,Neill:2015roa,Kang:2017cjk,Lustermans:2019plv,Ebert:2020dfc} to automatically turn off resummation as $\vect{q}_T$ grows from small to large and transition into the correct, truncated fixed-order expansion.
+
+
+
+\tocless\subsubsection{Matching in the CSS formalism}
+\label{s:CSSrev}
+
+We begin with a synopsis of the $W+Y$ construction 
+$q_{T}$-differential cross section, \eq{sigma} which we abbreviate as, 
+\begin{align}\label{eq:DY_WY}
+\Gamma (\qt,Q,S)
+\equiv
+ \frac{\df\sigma}{\df Q \df Y \df^2\qt} &=
+W(\qt,Q,S)+Y(
+\qt,Q,S)+ O((m/Q)^{c}) \,,
+\end{align}
+where $\qt$ and $Q^{\!2}$ are the transverse momentum
+and virtuality, respectively, of the virtual photon.
+In \eq{DY_WY}, the
+$W$-term factorizes into TMD PDFs (and FFs in SIDIS and SIA)  and is valid for $q_{T}\ll Q$,
+while the $Y$-term serves as a correction for larger $q_{T}$ values and uses
+collinear PDFs and FFs. 
+
+
+
+The construction of the cross section in~\eq{DY_WY}
+as the
+sum of $W(\qt,Q,S)$ and $Y(\qt,Q,S)$ results from applying so-called ``approximators'' in the context of factorization,  to
+$\Gamma (\qt,Q,S)$~\cite{Collins:1989gx,Collins:2011zzd,Collins:2016hqq,Collins:2017ybb}
+that are designed to be valid for the corresponding momentum  regions of $q_{T}$.
+
+
+The $W$ term is defined from the TMD approximator, $\mathrm{T}_{\mathrm{TMD}}$
+\begin{equation}
+\label{eq:wterm}
+\TT{}{} \equiv \appor{TMD} \cs{}{}  \, ,
+\end{equation}
+where for the purposes of this discussion, we   consider the $W$ term for the unpolarized case. 
+The $\appor{TMD}$ ``approximator'' is an instruction to replace the object
+to its right by an approximation that is designed to be good in the
+$\Tsc{q} \ll Q$ momentum region where the approximation has
+ fractional errors of the order 
+$(\Tsc{q}/Q)^a$ or $(m/Q)^{a'}$.   That is, it replaces the exact $\cs{}{}$ by the
+approximate $\TT{}{}$:
+\begin{align}
+\appor{TMD} \cs{}{}=  \cs{}{} + 
+          O \left( \frac{\Tsc{q}}{Q} \right)^a \cs{}{}
+        + O \left( \frac{m}{Q} \right)^{a'} \cs{}{}
+\, ,
+\label{eq:TMDapdef}
+\end{align}
+with 
+where $a, a' >0$.
+
+Another approximator, $\appor{coll}$, handles the
+large $\Tsc{q} \sim Q$ region. It replaces $\cs{}{}$ with an
+approximation that is good when $\Tsc{q} \sim Q$ with a fractional error of
+$(m/\Tsc{q})^b$. That is, 
+\begin{align}
+ \appor{coll} \cs{}{} = \cs{}{} 
+      & + O \left( \frac{m}{\Tsc{q}} \right)^b \cs{}{}
+ \, , \label{eq:collapdef}
+\end{align} 
+where $b>0$.
+Since $\appor{coll}$ is to be applied to the
+$\Tsc{q} \sim Q$ region, one only needs collinear factorization
+at a fixed order~\cite{Collins:1984kg,Altarelli:1984pt} and with a hard scale $\mu \sim Q$.
+
+If $ m \lesssim \Tsc{q} $ and $\Tsc{q} \sim Q$ were the only regions of
+interest, then the $\appor{TMD}$ and $\appor{coll}$ approximators would be sufficient. One could
+simply calculate using fixed order collinear factorization for the
+large $\Tsc{q}$-dependence and TMD factorization for small $\Tsc{q}$-dependence.  
+A reasonable description of the full transverse momentum
+dependence would be obtained by simply interpolating between the
+two descriptions~\cite{Chay:1991jc,Anselmino:2006rv}.
+
+However, the region between large and small $\Tsc{q}$ needs special
+treatment if errors are to be  power suppressed point-by-point
+in $\Tsc{q}$.  The standard method is to construct a sequence of
+nested subtractions~\cite{Collins:2011zzd}. The smallest-size region is a neighborhood of
+$\Tsc{q} = 0$, where $\appor{TMD}$ gives a very good approximation.
+So, one starts by adding and subtracting the $\appor{TMD}$
+approximation:
+\begin{align}  \cs{}{} \, =  \, & \appor{TMD} \cs{}{}   +   \Bigg[ \cs{}{} - \appor{TMD} \cs{}{} \Bigg] \, .
+\label{eq:nextapp}
+\end{align}
+From Eq.~\eqref{eq:TMDapdef}, the error term in the square brackets is order $( \Tsc{q}/Q )^a$ and is
+only unsuppressed at $\Tsc{q} \gg m$.
+Thus, one can apply $\appor{coll}$ and then use a fixed-order
+  perturbative expansion in collinear factorization:
+\begin{align}
+\Gamma(  m \lesssim \Tsc{q} \lesssim Q,Q) 
+={}&   \appor{TMD} \cs{}{}
+ + \appor{coll} \left[ \cs{}{} - \appor{TMD} \cs{}{} \right]
+\nonumber\\
+&
+ + O\left( \left( \frac{m}{\Tsc{q}} \right)^b \left( \frac{\Tsc{q}}{Q} \right)^a  \right) \cs{}{}
+\no
+&
+ + O\left( \left( \frac{m}{\Tsc{q}} \right)^b \left( \frac{m}{Q} \right)^{a'}  \right) \cs{}{} 
+\no
+={}& \TT{}{} +  \appor{coll}\cs{}{} -  \appor{coll}\appor{TMD} \cs{}{}
+\no 
+& + O\left(  \frac{m}{Q}\right)^{\rm c} \cs{}{}
+\, ,
+\label{eq:powercounting}
+\end{align}
+where $c = \min(a,a',b)$.  Thus, the cross section is determined
+point-by-point in the mid-$\Tsc{q}$ region, up to powers of $m/Q$, by a combination of TMD and
+collinear correlation functions.
+
+
+
+This construction of $W+Y$ defines $W$, Eq.~\eqref{eq:wterm}, the first term, and  $Y$, to be the second  and third  terms after the second equality in Eq.~\eqref{eq:powercounting}: that is,
+\begin{align}\label{eq:yterm}
+& \YY{}{}\equiv
+\appor{coll} \cs{}{} - \appor{coll} \appor{TMD} \cs{}{}. 
+\end{align}
+The specific definitions of
+  $\appor{coll}$ and $\appor{TMD}$ allowed Eq.\
+  (\ref{eq:powercounting}) to work only in the $m
+  \lesssim \Tsc{q} \lesssim Q$ region, which we emphasize by the
+  argument on the left side of Eq.~\eqref{eq:powercounting}.
+
+In common terminology, the first term in braces in ~\eq{yterm} is
+called the ``fixed order'' (FO) contribution, while the second term is 
+the ``asymptotic'' (AY) contribution. We will
+use the notation
+\begin{align}
+\fixo{}{} & \equiv \appor{coll} \cs{}{} \label{eq:fodef}  \\
+\ays{}{} &\equiv \appor{coll} \appor{TMD} \cs{}{}  \label{eq:asydef} \, .
+\end{align}
+
+This corresponds to the terminology in, for example, Ref.~\cite{Nadolsky:1999kb}. The term ``fixed order'' is meant to imply 
+that the calculation of $\Gamma$ is done entirely with collinear factorization with hard parts calculated to low order in perturbation theory using $\mu = Q$ and 
+with collinear PDFs (and in the case of SIDIS or SIA, FFs) calculated using $\mu = Q$. That is, the hard part and the parton correlation functions are evaluated at the same scale.
+
+
+The
+resulting cross section is accurate up to an error that is of order
+$(m/Q)^{c}$, where $c$ is a positive power, and $m$ is a typical
+hadronic mass scale. We note that the actual value
+for $c$ in the error term $O((m/Q)^{c})$ depends on which structure
+function we look at in $\Gamma (\qt,Q,S)$.
+
+In the next subsection we provide some details on the implemenation of the approximators and the 
+and we will examine some of the complications involved when combining (matching) TMD factorization with collinear factorization to allow accurate predictions over the whole range of measured transverse momentum in a process like Drell-Yan~\cite{Collins:1984kg,Arnold:1990yk,Berger:2001wr,Bozzi:2003jy}.  We review some improved methods for combining the two types of factorization~\cite{Collins:2016hqq,Gamberg:2017jha}.
+ 
+
+\tocless\subsubsection{Improved  Matching TMD and Collinear Factorization}
+ 
+ The error estimates in Eq.~\eqref{eq:powercounting} are inapplicable
+  outside this range, i.e., they must not be applied when $\Tsc{q} \gg
+  Q$ or $\Tsc{q} \ll m$.  This is because they were extracted from the
+  leading power of expansions in relatively small kinematic variables
+  $\Tsc{q}/Q$ and $m/\Tsc{q}$
+  to give Eqs.~(\ref{eq:TMDapdef}) and~(\ref{eq:collapdef}).
+  The issues are illustrated by Eq.\ (\ref{eq:collapdef}).  The
+  $(m/\Tsc{q})^b$ estimate is obtained from an expansion in powers of
+  mass with respect to the smallest scale in the collinear
+  hard-scattering; it is of the order of the first omitted term in the
+  expansion.  But once $\Tsc{q}$ gets much smaller, the error can be
+  arbitrarily larger. 
+
+
+The above observations do not represent a fundamental breakdown of the
+formalism.  They merely indicate that some extra care is needed to
+  construct a formalism valid also for 
+  $\Tsc{q} \lesssim m$ and $\Tsc{q} \gtrsim Q$.
+
+Let's consider first, $\Tsc{q} \lesssim m$: Clearly collinear factorization is
+certainly not applicable for the differential cross section.  But
+  this region is actually where the $W$-term in
+  Eq.~\eqref{eq:TMDapdef} has its highest validity.  So one simply
+  must ensure that the would-be $Y$-term
+\begin{equation}
+\appor{coll} \cs{}{} - \appor{coll} \appor{TMD} \cs{}{}
+\end{equation}
+  is sufficiently suppressed in Eq.~\eqref{eq:powercounting} for
+  $\Tsc{q} \lesssim m$.  Therefore, we will modify the usual
+  definition of $Y$ by inserting a suppression factor at low
+  $\Tsc{q}$:
+\begin{align}
+\label{eq:yterm2}
+\YY{}{} 
+&{}\equiv \left\{ \appor{coll} \left[ \cs{}{} - \TT{}{} \right] \right\} X(\Tsc{q}/\lambda) \nonumber \\
+   &{}= \left\{ \appor{coll} \cs{}{} - \appor{coll} \appor{TMD} \cs{}{} \right\} X(\Tsc{q}/\lambda) \, . 
+\end{align}
+The smooth cutoff
+function $X(\Tsc{q}/\lambda)$  approaches zero for $\Tsc{q}
+\lesssim \lambda$ and unity for $\Tsc{q} \gtrsim \lambda$.  It ensures
+that the $Y$-term is a correction for $\Tsc{q} \gtrsim m$ only.  As
+long as $\lambda = O(m)$, any $\lambda$-dependence must be weak.
+This is analogous to the introduction of a $Q_T^{\rm min}$ in Ref.~\cite[Eq.~(2.8)]{Collins:1984kg}.
+
+The exact functional form of $X(\Tsc{q}/\lambda)$ is arbitrary, but is most useful in calculations if it sharply 
+suppresses $\Tsc{q} \ll m$ contributions while not affecting $\Tsc{q} \gtrsim m$.  While a step function is acceptable,  
+we suggest using a slightly smoother function since one expects the transition from perturbative to nonperturbative physics to 
+be relatively smooth. One possible choice is
+\begin{equation}
+X(\Tsc{q}/\lambda) = 1 - \exp \left\{ -(\Tsc{q} / \lambda)^{a_X} \right\} \ . \label{eq:Xparam}
+\end{equation}
+This is what is  used in sample calculations in~\cite{Collins:2016hqq,Collins:2017ybb}. A large value for the 
+power $a_X$ makes the switching function more like a step function. 
+
+So, now, 
+\begin{equation}
+\YY{}{} \equiv \left\{ \fixo{}{} - \ays{}{}  \right\} X(\Tsc{q}/\lambda) \, .
+\label{eq:Y_}
+\end{equation}
+The term ``fixed order'' here is meant to imply 
+that the calculation of $\Gamma$ is done entirely with collinear factorization with hard parts calculated to low order in perturbation theory using $\mu = Q$ and 
+with collinear pdfs (and ffs in the case of SIDIS and SIA) calculated using $\mu = Q$. That is, the hard part and the parton correlation functions are evaluated at the same scale.
+
+
+
+Now one  can extend the power
+suppression error estimate in~\eq{powercounting} down to
+$\Tsc{q} = 0$ to recover~\eq{DY_WY}.  
+Equation~\eq{powercounting} becomes
+\begin{align}
+\label{eq:basic2}
+\Gamma(\Tsc{q} \lesssim Q,Q)  = &\TT{}{} +  \YY{}{}
+ + O\left( \frac{m}{Q}\right)^{\rm c} \cs{}{},
+\end{align} 
+which is Eq.~\eqref{eq:DY_WY}, but restricted to $\Tsc{q} \lesssim Q$.
+
+So far, aside from introducing an explicit $X(\Tsc{q}/\lambda)$, we have only 
+reviewed the standard $W+Y$ construction. The $\Tsc{q} \lesssim Q$ restriction on 
+the left of Eq.~\eqref{eq:basic2} should be emphasized. Since we rely 
+on strict power counting in $\Tsc{q}/Q$ and $m/\Tsc{q}$, the region of $\Tsc{q} \gtrsim Q$ is 
+not guaranteed to be well-described by the above $W+Y$ construction.
+
+Also, these  modifications to the transition to the $\Tsc{q} / Q \gtrsim 1$ region will leave the  
+standard treatment of TMD factorization~\cite{Collins:2011zzd} in the $\Tsc{q} / Q \ll 1$ region
+only slightly modified.  In particular, 
+the operator definitions for transverse-coordinate-space TMD
+functions, along with their evolution properties, are exactly the same as in the usual formalism. 
+This is an important aspect of these modifications~\cite{Collins:2016hqq}.
+
+
+Next, a  modification of  the definition of $W$ was carried out.  This is to provide a
+  convenient solution to the problem that with the definition of the $W$ term,  the integral over all $\qt$ of $W(\Tsc{q})$ is zero, because
+  $\tilde{W}(\Tsc{b})$ is zero at $\Tsc{b}=0$~\cite{Collins:2016hqq}.
+
+  It would be preferable for the integral to have a normal collinear
+  expansion in terms of pdfs and ffs at scale $\muQ$; the lowest order
+  term then reproduces the lowest order collinear factorization result
+  for the integrated cross section.  At the same time, we wish to
+  preserve the results for the Fourier transform of 
+  $\tilde{W}(\Tsc{b})$, since these embody the derived factorization
+  and evolution properties.   Most importantly, the modified $W$ term must still approximate the
+  cross section at low $\Tsc{q}$ to the same accuracy as in 
+  \eq{TMDapdef}.  One can achieve the modified $W$ in two stages.
+
+  The first is to modify the Fourier transform of the $W$ term 
+  where by $\tilde W(\bsc,Q)$ we refer to the integrand of \eq{sigma_W_reminder}
+  to read
+\begin{equation}
+\label{eq:FTdef1}
+  \TTa{}{}
+  =
+   \int \frac{d^2\bt}{(2 \pi)^2}
+   e^{i\qt\cdot\bt} \, \tilde{W}(\bone(\Tsc{b}),Q) \, .
+\end{equation}
+where
+\begin{equation}
+  \bone(\Tsc{b}) = \sqrt{ \Tsc{b}^2 + b_0^2/(C_5Q)^2 } \, .
+\label{eq:bcut}
+\end{equation}
+That is, $\tilde{W}(\Tsc{b},Q)$ is replaced by
+$\tilde{W}(\bone(\Tsc{b}),Q)$.
+ The function $\bone(\Tsc{b})$ is arranged to agree with $\Tsc{b}$
+  when $\Tsc{b} \gg 1/Q$, but to be of order $1/Q$ when $\Tsc{b}=0$, ,
+  thereby providing a cutoff at small $\Tsc{b}$.
+Then, when \eq{FTdef1} is integrated over $\qt$, we
+get $\tilde{W}(b_0/(C_5Q),Q)$, instead of the previous value
+$\tilde{W}(0,Q)=0$.  We have included an explicit numerical factor of $b_0 \equiv 2
+\exp(-\gamma_E)$. 
+We have chosen the value of $\bone(0)$ to be
+proportional to $1/Q$, so that, 
+$\tilde{W}(b_0/(C_5Q),Q)$ has a normal collinear factorization
+  property. The numerical constant $C_5$ fixes 
+the exact proportionality between $\bone(0)$ and $1/Q$.
+
+Note that the integrand in (\ref{eq:FTdef1}) is nonsingular at
+$\Tsc{b}=0$, unlike the unmodifed $\tilde W(\bsc,Q)$.  Thus the large $\Tsc{q}$
+behavior is exponentially damped.  Even so, the function still extends
+to arbitrarily large $\Tsc{q}$.  
+
+The second and final stage of modification for $W$ is to make an
+explicit cutoff at large $\Tsc{q}$, to give:
+\begin{align}
+  \label{eq:Wnew}
+  \TTnew{}{}
+  \equiv
+  \Xi\left(\frac{\Tsc{q}}{Q},\eta\right)
+  \int \frac{d^2 \bt}{(2 \pi)^2}
+    e^{i\bt\cdot \qt } \tilde{W}(\bone(\Tsc{b}),Q) \, .
+\end{align}
+Here $\Xi\left(\Tsc{q}/ (Q\eta)\right)$ is a cutoff function that we
+introduce to ensure that $\TTnew{}{}$ vanishes for $\Tsc{q} \gtrsim
+Q$, and $\eta$ is a parameter to control exactly where the suppression
+of large $\Tsc{q}$ begins. $\Xi\left(\Tsc{q}/Q,\eta\right)$ should
+approach unity when $\Tsc{q}\ll Q$ and should vanish for $\Tsc{q}
+\gtrsim Q$.  This preserves the required approximation property of
+$\TTnew{}{}$ at small $\Tsc{q}$.  At the same time, since the changes
+are dominantly at large $\Tsc{q}$, the integral over all $\T{q}$ still
+has a normal collinear expansion, as we will make more explicit below.
+
+A simple $\Theta(Q - \Tsc{q})$ step function is acceptable for
+$\Xi$.
+When we combine $\TTnew{}{}$ with a $Y$ 
+one  introduce methods to
+minimize sensitivity to the exact form of
+$\Xi\left(\Tsc{q}/Q,\eta\right)$.  However, a smoother function is
+preferred since the domain of validity of the $W$-term approximation
+does not end at a sharp point in $\Tsc{q}$, and thus a smooth function
+characterizes general physical expectations.  A reasonable choice is
+\begin{equation}
+\Xi\left(\frac{\Tsc{q}}{Q},\eta\right) = \exp \left[ -\left( \frac{q_T}{ \eta Q} \right)^{a_\Xi}   \right] \, , \label{eq:Xiparam}
+\end{equation}
+with $a_\Xi > 2$.  
+
+The only differences between the old and new $W$-term are: i) the use
+of $\bone(\Tsc{b})$ rather than $\Tsc{b}$ in $\tilde{W}$, and ii) the
+multiplication by $\Xi\left(\Tsc{q}/Q,\eta\right)$. (The second
+modification was proposed by Collins~\cite{Collins:2011zzd}. There $\Xi$ is called
+$F(\Tsc{q}/Q)$.) Equation~\eqref{eq:Wnew} matches the standard
+definition in the limit that $C_5$ and $\eta$ approach infinity~\cite{Collins:2016hqq,Collins:2017ybb}.
+
+
+
+\tocless\subsubsection{SCET: profile scales}
+\label{sec:profiles}
+
+In SCET the $W$ in \eq{DY_WY} may be viewed as the part of the cross section predicted using the leading-power effective theory Lagrangian, resummed using all the technology reviewed in \sec{evolution_SCET}. The $T$ approximator in \eq{wterm} can be viewed as the set of instructions that describes how to match QCD onto leading-power SCET and compute with it, with power corrections being contained in the corresponding terms of \eq{TMDapdef}. The $Y$ term would be described in SCET as the difference between the prediction of fixed-order perturbative calculation in full QCD with the truncated fixed-order expansion of the resummed leading-power SCET prediction, called the ``nonsingular function'' or ``remainder function''. A smooth interpolation that combines the resummed prediction with this fixed-order remainder is then needed.
+
+In SCET the matching of the resummed result ($W$) onto the fixed-order result for large $q_T$ ($Y$) 
+  is naturally achieved by the use of so-called ``profile scales'', see, e.g., \cite{Ligeti:2008ac,Abbate:2010xh,Berger:2010xi}. The $W$-term cross section \eq{resummedcs} sums logs of $\mu_L/\mu_H$ or $\nu_L/\nu_H$, where $\mu_L,\nu_L \sim 1/b_T$ or $q_T$, and $\mu_H,\nu_H\sim Q$. These logs are large and must be resummed when the low and high scales are actually well separated. However, for $1/b_T$ or $q_T\sim Q$, the logs are no longer large, and equally important as the nonsingular terms in the $Y$-term part of the cross section. The resummation of logs in the $W$ term can be smoothly turned off, and properly matched with the nonsingular $Y$ term, by choosing $\mu_L,\nu_L$ to be functions of $1/b_T$ or $q_T$ such that for some value $1/b_T,q_T \lesssim Q$, the low and high scales merge, that is,
+\begin{equation}
+    \mu_L = \mu_\text{run}(q_T) \,,\quad \nu_L = \nu_\text{run}(q_T)\,,
+\end{equation}
+(or, alternatively, as functions of $1/b_T$)\,, where $\mu_\text{run},\nu_\text{run}$ are \emph{profile functions}, which must have the behavior
+\begin{equation}
+\label{eq:profilerun}
+    \mu_\text{run}(q_T),\nu_\text{run}(q_T) \sim 
+    \begin{cases}
+    \mu_0,\nu_0 & \Lambda_\text{QCD} \lesssim q_T\ll Q \\
+    q_T & \Lambda_\text{QCD} \ll q_T\ll Q \\
+    \mu_H & 1/b_T,q_T \lesssim Q\,,
+    \end{cases}
+\end{equation}
+which freezes the scales at $\mu_0,\nu_0\gtrsim \Lambda_\text{QCD}$ for very low $q_T$, to allow for matching onto a nonperturbative model (a key difference to the $b^*$ prescription is that this only freezes out the scales, not $b_T$ itself); 
+achieves perturbative resummation of logs of $q_T/Q$ in the region where these logs are large; and turns off the resummation in the $W$ term by setting all scales equal $\mu_L,\nu_L = \mu_H,\nu_H$ for large $q_T $, automatically turning it into a fixed-order expansion of the log terms. Then in the large $q_T$ region, the $W$ and $Y$ terms automatically combine to give the correct full QCD prediction at a fixed order in $\alpha_s$, where $W$ and $Y$ satisfy the relation
+\begin{equation}
+\sigma_{\text{FO}(n)}^\text{QCD} = \sigma^W\bigr\rvert_{\text{FO}(n)} + \sigma^Y_{(n)}\,,
+\end{equation}
+with the subscript $_{(n)}$ indicating the $\alpha_s^n$ term in the fixed-order expansion of the full QCD prediction, the expanded $W$ term, or the nonsingular $Y$ term.
+
+
+\begin{figure}
+\centering
+\vspace{-18pt}
+\includegraphics[width=.48\textwidth]{sec-evolution/figs/profile2017}
+\qquad\raisebox{-1ex}{
+\includegraphics[width=.45\textwidth]{sec-evolution/figs/profile2015}
+}
+\vspace{-16pt}
+\caption{Examples of profile functions for scales $\mu_L,\nu_L$ interpolating between resummation region for small $q_T$ or $1/b_T$ and high $q_T\sim Q$ \cite{Kang:2017cjk,Neill:2015roa}.}
+\label{fig:profiles}
+\end{figure}
+Exactly how the profile scales interpolate between the regions indicated in \eq{profilerun} is a matter of choice. A simple example (by no means unique) from \cite{Kang:2017cjk} interpolating between the resummation and fixed-order region is:
+\begin{align}
+\label{eq:profile2017}
+    \mu_\text{run}(q_T),\nu_\text{run}(q_T) &= q_T^{1-\zeta(q_T)} \mu_H^{\zeta(q_T)} \,,\quad 
+    \zeta(q_T) = \frac{1}{2}\biggl\{1 + \tanh\biggl\{\rho\Bigl(\frac{q_T}{q_0} - 1\Bigr)\biggr]\biggr\} \,,
+\end{align}
+where $\rho$ controls the rate of the rise of the profile from low to high values, and $q_0$ controls the transition point. This point should be chosen to occur close the region where nonsingular terms become comparable in size to the logs in the singular part, see \fig{profiles} (left).
+Another example from \cite{Neill:2015roa} is:
+\begin{align}
+    \label{eq:profile2015}
+    \mu_\text{run},\nu_\text{run} = \frac{L}{2}\biggl\{ 1 - \tanh\biggl[s \biggl(\frac{4 q_T}{t}-4\biggr)\biggr]\biggr\} + \frac{H}{2}\biggl\{ 1 + \tanh\biggl[s \biggl(\frac{4 q_T}{t}-4\biggr)\biggr]\biggr\} \,,
+\end{align}
+with $L,H$ the initial (low) and final (high) values of the scales and $s,t$ determining the rate and location of the transition, respectively, see \fig{profiles} (right).
+
+
+Many other choices for functional forms of profile scales are possible. Variations in profile parameters can form part of the estimate of theoretical uncertainty. All of this is to illustrate the flexibility afforded by the variable and various scales in the effective field theory framework allowing smooth connections of resummed, fixed-order, and nonperturbative regimes, and robust estimations of theoretical uncertainties.
+
+In the notation of Table~\ref{tbl:resum_orders}, when a resummed $W$ term at a given accuracy is matched onto a $Y$ term at a given fixed-order accuracy, the literature will normally refer to the accuracy of such a matched cross section as N$^k$LL$(')$+N$^n$LO or N$^k$LL$(')+\mathcal{O}(\as^m)$, as the case may be. Recall that the primed $'$ accuracies of the resummed part indicate that the finite coefficient functions $\tilde C$ in Table~\ref{tbl:resum_orders} are kept to one higher power of accuracy in $\as$ than the unprimed. This is often beneficial when matching an N$^k$LL$'$ resummed calculation with a fixed-order calculation to the same accuracy to which $\tilde C$ is known.
+
+
+
+
+\subsection{Resummation in Momentum Space}
+\label{sec:momentumspace}
+ 
+ The renormalization group and rapidity evolution equations are simplest when expressed in $b_T$ space. In this form they are ordinary differential equations and can be solved using standard techniques. After the evolution equations are solved, a Fourier integral of a product of the TMDs must be computed in order to obtain the $p_T$ dependence of the cross section. This integration must be done numerically and can be technically challenging. The integral is over all values of $b_T$, including large $b_T$ where perturbation theory is no longer valid. Therefore the resummed expressions involve the running coupling $\alpha_s(\mu)$ evaluated at a scale $\mu \sim 1/b_T$, in which case one will run into the Landau pole where $\alpha_s$ diverges. Earlier we described the most commonly used prescription for dealing with these issues in Eq.~\ref{eq:bstardef}. In this section, we review some recent attempts to avoid these difficulties by formulating the evolution equations directly in momentum space so that one can evolve only between perturbative scales.  
+ 
+ 
+\tocless \subsubsection{Distributional momentum-space scheme}
+
+When solving the RGE and RRGE in $b_T$-space one necessarily has to perform scale setting in $b_T$-space. For example, in the last section we evolved the scales $\mu,\nu$ from the scale $Q$ to the scale $b_0/b_T$.
+This resums logs of $Q b_T$ in the Fourier transform of the cross section. The goal of Ref.~\cite{Ebert:2016gcn} is to resum logs of the form $[{\rm ln}^2(k_T^2/Q^2)/k_T^2]_+$ directly in momentum space.
+As we will see below,  in momentum space the perturbative evaluation of the elements of the factorization theorem leads to distribution functions like $\delta(k_T)$ and $[\theta(k_T)/k_T]_+$. For ordinary functions, RGE is run between the high and low scales to resum logarithms and then in the perturbative part of the calculation $\mu$ is set to a scale that minimizes the logarithms in the perturbative part. Something similar can be done directly in momentum space, but this requires a procedure to set scales in the presence of distributions, as shown in Ref.~\cite{Ebert:2016gcn}.
+ 
+
+The work of Ref.~\cite{Ebert:2016gcn} is based on the SCET formalism as presented in \sec{evolution_SCET}.
+In momentum space, the evolution in $\mu$ takes the same simple form as in \eqs{beamRGE}{softRGE},
+as the corresponding anomalous dimensions are independent of $b_T$,
+\begin{subequations}
+\begin{align}
+\label{eq:beamRGE_kT}
+\mu\frac{\df}{\df\mu} B(x,\kt,\mu,\zeta/\nu^2) &= \gamma_\mu^{B}(\mu,\zeta/\nu^2) B(x,\kt,\mu,\zeta/\nu^2) \\
+\label{eq:softRGE_kT}
+\mu\frac{\df}{\df\mu} S(k_T,\mu,\nu) &= \gamma_\mu^S(\mu,\mu/\nu) S(k_T,\mu,\nu)
+\,.\end{align}
+\end{subequations}
+In contrast, the anomalous dimensions in the $\nu$ evolution in \eqs{beamRRGE}{softRRGE}
+depend on $b_T$, and upon Fourier transform the simple product in $b_T$ space
+turns into a convolution in momentum space,
+\begin{subequations}
+\begin{align}
+\label{eq:beamRRGE_kT}
+\nu\frac{\df}{\df\nu} B(x,\kt,\mu,\zeta/\nu^2) &= \int\df^2\kt' \gamma_\nu^{B}(\kt',\mu) B(x,\kt-\kt',\mu,\zeta/\nu^2) \\
+\label{eq:softRRGE_kT}
+\nu\frac{\df}{\df\nu} S(k_T,\mu,\nu) &= \int\df^2\kt' \gamma_\nu^{S}(\kt',\mu) S(|\kt - \kt'|,\mu,\nu)
+\,.\end{align}
+\end{subequations}
+The $\nu$-independence of cross section requires $\gamma_{\nu}(\kt,\mu)\equiv \gamma_\nu^S(\kt,\mu) = -2 \gamma_\nu^B(\kt,\mu)$, and commmutativity of $\mu$ and $\nu$ derivatives requires
+
+\begin{align} \label{eq:consistency_kt}
+\mu \frac{d}{d\mu} \gamma_\nu^S(\kt,\mu)
+ = \nu \frac{d}{d\nu} \gamma_\mu^S(\mu,\nu)\delta(\kt)
+ = - 4 \Gamma_{\rm cusp}[\alpha_s(\mu)]\delta(\kt)
+\,.\end{align}
+\eq{consistency_kt} clearly illustrates that anomalous dimensions,
+and consequently the beam and soft functions themselves,
+are distributions in momentum space. This complicates the solution
+of their (R)RGEs compared to Fourier space. For example,
+the formal solution of \eq{consistency_kt} is easily obtained as
+\begin{align} \label{eq:sol_consistency_kt}
+ \gamma_\nu^S(\kt, \mu)
+ = - 4 \delta(\kt) \int_{\mu_0}^\mu \frac{\df \mu'}{\mu'} \Gamma_{\rm cusp}[\alpha_s(\mu')]
+ +  \gamma_\nu^S(\kt, \mu_0)
+\,.\end{align}
+Here, we expect the boundary term to contain logarithms $\ln(k_T / \mu_0)$,
+suggesting to choose $\mu_0 = k_T$ to minimize these.
+Clearly, this choice clashes with \eq{sol_consistency_kt},
+as the $\delta(\kt)$ makes it mathematically ill-defined to
+set the lower scale of the integral to $\mu_0 = k_T$.
+This is in sharp contrast to Fourier space, where the $\delta(\kt)$ becomes unity,
+and one can straightforwardly set $\mu_0 = b_0 / b_T$ to minimize all logarithms
+resulting in the simple solution in \eq{gammanuBS}.
+
+To circumvent the above problem, Ref.~\cite{Ebert:2016gcn} developed
+a method to solve differential equations such as \eq{consistency_kt}
+directly in distribution space. For the simpler case of a one-dimensional
+distribution, their prescription is given by
+\begin{align}
+ D(k,\mu=k|_+)=\frac{d}{dk} \int^k dk' D(k',\mu=k)
+\,,\end{align}
+where the $\mu = k|_+$ denotes the \emph{distributional scale setting}.
+In essence, the prescription is to first take the cumulant of the distribution,
+which turns it into a regular function, then set the scale as usual,
+and finally take the derivative to go back to distribution space.
+In the two-dimensional case relevant for TMD factorization, this becomes
+\begin{align}
+ D(\pt,\mu=p_T) \equiv
+\frac{1}{2\pi p_T}\frac{d}{dp_T}
+\left[\int_{|\kt| \leq p_T} d^2\kt D(\kt,\mu=p_T)\right]
+\,,\end{align}
+where the cumulant and derivative are taken in two dimensions.
+
+Applying this method to \eq{consistency_kt}, we obtain
+\begin{align} \label{eq:sol2_consistency_kt}
+ \gamma_\nu^S(\pt, \mu) &
+ = \left\{- 4 \delta(\pt) \int_{\mu_0}^\mu \frac{\df \mu'}{\mu'} \Gamma_{\rm cusp}[\alpha_s(\mu')]
+ +  \gamma_\nu^S(\pt, \mu_0) \right\}_{\mu_0 = p_T|_+}
+\nn\\&
+ = \frac{1}{2\pi p_T} \frac{\df }{\df p_T}
+   \left\{ - 4 \theta(p_T) \int_{p_T}^\mu \frac{\df \mu'}{\mu'} \Gamma_{\rm cusp}[\alpha_s(\mu')]
+           + \theta(p_T) \gamma_\nu^S[\as(p_T)] \right\}
+\nn\\&
+ = \left[ \frac{4 \GammaC[\as(p_T)]}{2 \pi p_T^2} \right]_+^\mu
+ + \left[ \frac{1}{2\pi p_T^2} \frac{\df \gamma_\nu[\as(p_T)]}{\df \ln p_T} \right]_+^\mu
+ + \delta(p_T) \gamma_\nu^S[\as(\mu)]
+\,.\end{align}
+In the second step, $\theta(p_T)$ is the Heaviside function
+which is crucial for the correct distributional behavior after taking the derivative,
+and the boundary term is denoted as $\gamma_\nu^S[\as(p_T)]$, as it only depends on the scale $p_T$.
+In the last step, we have taken the derivative; the resulting two-dimensional
+distributions are defined as
+\begin{align}
+ \left[f(\pt)\right]_+^\mu = f(\pt) \quad {\rm for}~p_T > 0
+\,,\qquad
+ \int_{|\pt| \le \mu} \df^2\pt \left[f(\pt)\right]_+^\mu = 0
+\,.\end{align}
+One can check that the $\mu$ dependence of the first term in the last line of \eq{sol2_consistency_kt}
+precisely obeys \eq{consistency_kt}, while the $\mu$ dependence cancels between
+the last two terms. Nevertheless, these two terms have a non-trivial structure,
+showing that the boundary term in momentum space is not only located at $p_T = 0$,
+but spread throughout $p_T$ space.
+
+\eq{sol2_consistency_kt} illustrates a few key features of the solution
+in momentum space, and how it relates to the solution Fourier space.
+First, we see that the strong coupling in \eq{sol2_consistency_kt}
+is evaluated at $\as(p_T)$ and thus exhibits a Landau pole at $p_T \lesssim \lqcd$,
+similar to the result in Fourier space becoming nonperturbative for
+$b_0 / b_T \lesssim \lqcd$.
+Due to this divergence, one can not Fourier transform \eq{sol2_consistency_kt}.
+However, upon expanding \eq{sol2_consistency_kt} in $\as(\mu)$, one can Fourier transform
+$\gamma_\nu^S$ order by order in $\as(\mu)$. From this, Ref.~\cite{Ebert:2016gcn}
+observed that the fixed-order expansions of $\gamma_\nu^S(\pt, \mu)$ and
+$\tilde \gamma_\nu^S(\bt, \mu)$ agree order by order, up to different boundary
+terms in their solutions. This implies that to a given resummation accuracy,
+both approaches are formally equivalent, despite differing by formally higher-order
+terms of nonperturbative origin.
+
+
+Let us now turn to the solution of the more complicated evolution in $\nu$.
+Focusing on the soft function, the formal solution of \eq{softRRGE_kT} is
+\bea
+S(\pt,\mu,\nu_B) = \int d^2\kt  V(\pt-\kt,\mu,\nu_B,\nu_S)  S(\kt,\mu,\nu_S)\,.
+\label{eq:convolution}
+\eea
+where the rapidity evolution kernel is given by
+\bea \label{eq:sol_RRGE_MS}
+V(\pt,\mu,\nu_B,\nu_S) = \delta(\pt) +\ln\frac{\nu_B}{\nu_S}\gamma_{\nu}(\pt,\mu)
++\frac{1}{2}\ln^2\frac{\nu_B}{\nu_S}\int d^2\kt  \gamma_{\nu}(\kt,\mu)\gamma_{\nu}(\pt-\kt,\mu)  + ...  .
+\eea
+where higher order terms involve multiple convolutions.
+Similar to the case of $\gamma_\nu^S$, the correct solution
+in momentum space is obtained by distributionally setting $\nu_S = p_T|_+$.
+This can not be achieved in closed form, and one has to resort to numerical methods,
+which so far have not been developed.
+ 
+
+  The authors of Ref.~\cite{Monni:2016ktx} developed a numerical resummation of TMD distributions in momentum space based on the general methods of \cite{Banfi:2004yd,Banfi:2014sua} which do not begin from factorization and RGEs per se, but can be applied even to observables that do not manifestly factorize. 
+A full review of these methods is outside the scope of this Handbook,
+and we refer to \cite{Bizon:2017rah} for more details on their method.
+In the following, we briefly discuss their method at NLL accuracy, following the presentation of Ref.~\cite{Monni:2016ktx}.
+Their starting point is the cumulant of the $q_T$ distribution,
+which at NLL accuracy can be written as follows:
+\begin{align} \label{eq:MRT_1}
+ \Sigma(q_T) &
+ = \int_0^{q_T}\! \df k_T\, \frac{\df \sigma(k_T)}{\df k_T}
+ \\ \nn
+ &= \sigma_0 \int_0^\infty\! \langle\df k_1\rangle \, R'(k_1)\, e^{-R(\eps k_1)}
+   \sum_{n=0}^\infty \frac{1}{n!} \prod_{i=2}^{n+1}
+   \int_{\eps k_1}^{k_1}\! \langle{\df k_i}\rangle\, R'(k_i)\,
+   \theta\biggl(|\qt| - \biggl\lvert\sum_j \mathbf{k}_j \biggr\rvert\biggr)
+\,.\end{align}
+Here, the $k_i$ are the real emissions recoiling against the color-singlet final state,
+and the largest emission $k_1$ has been singled out. Each emission comes with a measure
+$\langle{k_T}\rangle = \frac{\df k_T}{k_T} \frac{\df \phi}{2\pi}$.
+The parameter $\eps \ll 1$ indicates that emissions with momenta below $\eps k_1$
+are unresolved, i.e.~do not contribute to the observable $q_T$, up to small corrections in $\eps$.
+Thus, they can be neglected in the calculation of $q_T$, and have already been integrated over,
+with their effect being encoded by the so-called radiator~\cite{Banfi:2012yh},
+\begin{equation} \label{eq:MRT_2}
+ R(\eps k_T)
+ = \int_{\eps k_T}^Q \frac{\df\mu'}{\mu'} \gamma_\mu^H(Q,\mu')
+\,.\end{equation}
+Its derivative $R'(k_i)$ approximates the full matrix element at NLL,
+and is corrected at higher orders.
+In essence, \eq{MRT_1} thus constitutes the calculation of the cumulant in $q_T$
+by explicitly summing over all possible real emissions weighted by an approximate
+matrix element. By working in cumulant space, this can be implemented numerically
+via a parton-shower approach. The $q_T$ spectrum is then obtained by a (numerical)
+derivative with respect to $q_T$.
+
+Naively, in order to resum logarithms of $\ln(Q/q_T)$, where $Q$ is the hard scale,
+one would like to expand $R(\eps k_1)$ and $R'(k_i)$ around $k_i \sim q_T$.
+However, this leads to a well known singularity~\cite{Frixione:1998dw}, see \eq{NLL_div} below.
+To circumvent this problem, \cite{Monni:2016ktx} proposes to expand around the hardest
+emission $k_1$ instead, such that
+\begin{align}
+ R(\eps k_1) = R(k_1) + R'(k_1) \ln\frac{1}{\eps} + \cdots
+\,,\qquad
+ R'(k_i) = R'(k_1) + \cdots
+\,.\end{align}
+Effectively, this approach thus resums logarithms $\ln(Q/k_1)$ rather than
+$\ln(Q/q_T)$ in momentum space, and leads to a stable prediction.
+On the other hand, it is argued that small $q_T$ can be dominated
+by large $k_i$ due to kinematic cancellations in $\qt = \sum_i \mathbf{k}_i$,
+and thus $k_1$ is a more appropriate resummation scale than $q_T$ itself.
+
+The structure of \eq{MRT_1} is similar to the convolution structure in \eq{sol_RRGE_MS},
+but with the critical difference of scales being set to $k_1$ rather than distributionally.
+In Ref.~\cite{Bizon:2017rah}, their approach was also compared to conventional
+resummation in Fourier space. Similar to the discussion above, it was found
+that formally both approaches are equivalent, up to different terms entering
+the boundary conditions of the resummation. Finally, we remark that \eq{MRT_2}
+also suffers from the Landau pole when the scales entering the radiator $R(k_1)$
+become nonperturbative. This region is simply excluded in the direct-space approach,
+and it has not been established yet how to supplement their numerical approach with a nonperturbative model.
+
+
+
+\tocless \subsubsection{Hybrid schemes}
+
+Another set of approaches take what we call a \emph{hybrid} approach. Namely, in the expression \eq{DYbspace} for the momentum-space $q_T$ spectrum, one does still choose the low rapidity $\nu$ scale in the soft function to be a function of $b_T$ but chooses the low $\mu$ scale in the beam and soft functions to be purely in momentum space. In \cite{Becher:2011xn,Becher:2012yn}, an early version of this was introduced, with an implicit choice of $\nu_L\sim 1/b_T$ already made but without an actual rapidity scale that can be varied (to properly probe uncertainties). The $\mu_L$ scale was left to be chosen in momentum space, thus avoiding an explicit Landau pole in transforming from $b_T$ to $q_T$ space. In \cite{Neill:2015roa}, the full power of SCET and the RRG was implemented, though with all low scales chosen in $b_T$ space as $\sim 1/b_T$. However, the variable RG and rapidity scales were also made functions of $q_T$ (i.e., profile scales) in such as way as to achieve a smooth matching of the momentum-space cross section onto the fixed-order result for large $q_T$. This paved a path to a more fully ``hybrid'' scheme using SCET and the RRG in \cite{Kang:2017cjk}, where the $\mu_L$ scale was chosen fully in momentum space while $\nu_L$ was left in $b_T$ space. The choice of $\mu_L$ paralleled the choices of \cite{Becher:2011xn,Becher:2012yn} while maintaining full variable dependence on the rapidity scale $\nu_L$ as in \cite{Neill:2015roa}. Without making any attempt to compare the advantages of any of these approaches, we will review the  hybrid approach of \cite{Kang:2017cjk} in some detail here, for its pedagogical value.
+
+In \cite{Kang:2017cjk}, the natural, central choices for the scales are slightly modified from the na\i ve choices $\nu_L\sim 1/b_T$ and $\mu_L\sim q_T$. The Fourier transform integral in \eq{DYbspace} can then either be done   numerically, but much faster than typical in a purely $b_T$-space scale-setting scheme, or be done after a very good approximation to the $b_T$ integrand in \eq{DYbspace} that makes it \emph{analytically} integrable.
+
+After evolution from their natural scales, the $b_T$ integrand of \eq{DYbspace} takes the form \eq{resummedcs}. With the form of the evolution factor in \eq{Utot}, the integral that must be done to bring the cross section back to momentum space is:
+\begin{align}
+\label{eq:bTintegrand}
+\frac{d\sigma^W}{dq_T^2} &\sim \int db_T\, b_T\,J_0(bq_T)S(b_T;\mu_L,\mu_L/\nu_L) B(x_a,\vect{b}_T,\mu_L,\zeta_a/\nu_H^2)B(x_B,\vect{b}_T,\mu_L,\zeta_b/\nu_H^2) \nn \\
+&\qquad \times \exp\biggl[ -\Gamma_0\frac{\as(\mu_L)}{\pi}\ln\frac{\nu_H}{\nu_L}\ln\frac{\mu_L b_T}{b_0}\biggr]\,,
+\end{align}
+where we have truncated the rapidity evolution kernel for now to NLL accuracy (and displayed only terms that have $b_T$ dependence). The high rapidity scale $\nu_H$ here can be considered to be the standard choice $\sim Q$, but the low scale $\nu_L,\mu_L$ are not yet specified. 
+We can try to evaluate the integral in \eq{bTintegrand} explicitly at NLL accuracy (setting $S$ and $B$ to tree level):
+\begin{equation}
+\label{eq:NLL_div}
+\frac{d\sigma^W}{dq_T^2} \sim e^{-2\omega_S\gamma_E} \frac{\Gamma(1-\omega_S)}{\Gamma(\omega_S)} \frac{1}{\mu_L^2} \biggl(\frac{\mu_L^2}{q_T^2}\biggr)^{1-\omega_S} f(x_a,\mu_L)f(x_B,\mu_L)\,, \quad \text{where } \omega_S = \Gamma_0\frac{\alpha_s(\mu_L)}{2\pi}\ln\frac{\nu_H}{\nu_L}\,,
+\end{equation}
+which is a nice simple analytic result, but has a divergence at $\omega_S = 1$. This is a problem since $\omega_S>0$, and typically we do have $\omega_S\sim 1$. This divergence comes from the $\ln \mu_L b_T$ in \eq{bTintegrand}, or from small values of $b_T$, not large, as we would have otherwise expected. This problem was first noted and studied in \cite{Frixione:1998dw}.
+Normally choosing $\mu_L\sim b_0/b_T$ solves this issue (while large $b_T$ still requires a regulator/cutoff like those described earlier), but we would like here to leave $\mu_L$ unspecified for now and be free to choose it in momentum space. What we need, then, is a way to regulate the integral in \eq{bTintegrand} for \emph{both} small and large $b_T$.
+
+In \cite{Kang:2017cjk} it was observed that in the low-scale soft function $S(b_T;\mu_L,\mu_L/\nu_L)$, there are terms which if exponentiated would naturally provide a regulator for both the low- and high-$b_T$ regions of the integral. Namely, we would like to include the terms in $S$ that organize themselves into the form:
+\begin{equation}
+S_\text{exp}(b_T) = \exp\biggl[ -\frac{\as(\mu_L)}{2\pi}\Gamma_0\ln^2(\mu_L b_T/b_0)  - \frac{\as^2(\mu_L)}{4\pi^2}\Gamma_0\beta_0\ln^2(\mu_L b_T/b_0) \ln \frac{\nu_H}{\nu_L}\biggr]\,,
+\end{equation} 
+which do in fact exist as part of its all-orders expansion. We can shift these terms from the fixed-order expansion of $S$ in \eq{bTintegrand} into the exponent of the rapidity evolution kernel by making a shift in the natural choice of scale $\nu_L$, namely, instead of starting the evolution of $S$ at $\nu_L\sim \mu_L$, we choose to evaluate it instead at the scale:
+\begin{equation}
+\label{eq:nuLstar}
+\nu_L \to \nu_L^* = \nu_L(\mu_L b_T/b_0)^{-1+p}\,,\quad p = \frac{1}{2}\Bigl[ 1- \frac{\as(\mu_L)\beta_0}{2\pi}\ln\frac{\nu_H}{\nu_L}\Bigr]\,,
+\end{equation}
+This factor now naturally regulates the large (and small) $b_T$ regions of the integral in \eq{bTintegrand}. With $\nu_L$ replaced by $\nu_L^*$ in \eq{bTintegrand}, one can choose $\mu_L$ as a function of a momentum, not of $b_T$, and evaluate the $b_T$ integral numerically fairly quickly, without encountering a Landau pole in $\as(\mu_L)$. There is an optimal choice of $\mu_L$ which is not exactly $q_T$ as one might na\i vely expect but is slightly higher. See \cite{Kang:2017cjk} for details (cf. also \cite{Becher:2011xn,Becher:2012yn}).
+
+
+
+One can go further in this approach and obtain an analytic result for the integral in \eq{bTintegrand} that is a very close approximation to the exact numerical result. The approach tackles integrals of the form
+\begin{equation}
+I_b^0 = \int_0^\infty db\,b J_0(b q_T) e^{-A \ln^2\Omega b}\,,
+\end{equation}
+in which \eq{bTintegrand} can be put with the choice $\nu_L\to\nu_L^*$ in \eq{nuLstar}. $A,\Omega$ are functions of the various scales \cite{Kang:2017cjk}. By using the Mellin-Barnes representation of the Bessel function,
+\begin{equation}
+J_0(z) = \frac{1}{2\pi i}\int_{c-i\infty}^{c+i\infty}dt\frac{\Gamma[-t]}{\Gamma[1+t]}\Bigl(\frac{z}{2}\Bigr)^{2t}\,,
+\end{equation}
+where $c$ lies to the left of all poles of the Gamma function, we obtain a form of $I_b^0$ that is amenable to a series expansion of part of the integrand and an analytic integration:
+\begin{equation}
+\label{eq:Gaussianintegrand}
+I_b^0 = \frac{2}{\pi q_T^2 \sqrt{\pi A}} \Imag\biggl\{e^{-A(L-i\pi/2)^2}\int_{-\infty}^\infty dx\Gamma[-c-ix]^2 e^{-\frac{1}{A}[x+A\pi/2-i(c-t_0)]^2}\biggr\}\,,
+\end{equation}
+where $L = \ln(2\Omega/q_T)$ and $t_0 = -1+AL$. $c=-1$ turns out to be a stable choice for the integration contour, and the Gamma function admits a useful series expansion in Hermite polynomials:
+\begin{equation}
+\label{eq:Hermiteexpansion}
+\Gamma(1-ix)^2 = e^{-A_0 x^2}\sum_{n=0}^\infty c_{2n}H_{2n}(\alpha x) + \frac{i\gamma_E}{\beta} e^{-B_0 x^2}\sum_{n=0}^\infty c_{2n+1} H_{2n+1}(\beta x)\,,
+\end{equation}
+$A_0,B_0$ are numerical coefficients chosen so the right-hand side most closely approximates the Gaussian nature of $\Gamma(1-ix)^2$, and $\alpha,\beta$ are also coefficients that are chosen to speed up convergence of the series expansion, while maintaining accuracy of the expansion over a wide enough range in $x$ to capture the range of the Gaussian factor in \eq{Gaussianintegrand}. There is not a unique best choice, but in \cite{Kang:2017cjk} some suggested choices are given. In terms of these choices, the series coefficients $c_{2n,2n+1}$ in \eq{Hermiteexpansion} are uniquely determined. Typically only the first three or so of the even and the odd coefficients are needed for sufficient accuracy. In terms of these coefficients, the result of the integral $I_b^0$ (and thus, the $q_T$ spectrum in momentum space) can be expressed in the explicit form:
+\begin{equation}
+I_b^0 = \frac{2}{\pi q_T^2} \sum_{n=0}^\infty \Imag \Bigl[ c_{2n} \mathcal{H}_{2n}(\alpha,A_0) + \frac{i\gamma_E}{\beta}c_{2n+1}\mathcal{H}_{2n+1}(\beta,B_0)\Bigr] \,,
+\end{equation}
+%
+\begin{figure}[t!]
+\centering
+\vspace{-12pt}
+\includegraphics[width=\textwidth]{sec-evolution/figs/Hcomparison}
+\vspace{-24pt}
+\caption{Systematic improvement in the accuracy of Higgs (left) and DY (right) $q_T$ cross sections with increasing number of terms, with increasing nmber of terms in the Hermite polynomial expansion used in \eq{Hermiteexpansion}. ``Exact'' (red) gives resummed cross section without Hermite expansion (i.e. numerical b integration). $N = 6$ (blue) is the result with six terms in this expansion, three each for real and imaginary terms. $N = 7$ (black) is the result with one more real term. Here we plot only the purely resummed result, i.e. with no matching to the fixed order cross section. From \cite{Kang:2017cjk}.}
+%\vspace{-1em}
+\label{fig:Hcomparison}
+\end{figure}
+where
+\begin{equation}
+\mathcal{H}_n(\alpha,A_0) = \mathcal{H}_0(\alpha,A_0)\frac{(-1)^n n!}{(1+A_0 A)^n} \sum_{m=0}^{\lfloor{n/2}\rfloor}\frac{1}{m!}\frac{1}{(n-2m)!} \Bigl\{ [ A(\alpha^2-A_0) - 1] (1+A_0 A)\Bigl\}^m(2\alpha z_0)^{n-2m}\,,
+\end{equation}
+where $z_0 = A(\pi/2+iL)$, the prefactor is
+\begin{equation}
+ \mathcal{H}_0(\alpha,A_0) = e^{\frac{-A(L-i\pi/2)^2}{1+A_0A}} \frac{1}{\sqrt{1+A_0 A}}\,,
+\end{equation}
+and the same formulas hold for odd $n$ with $\alpha\to \beta,A_0\to B_0$. Though these expressions are a bit involved, they represent forms of the momentum-space result for the inverse Fourier transform of the $b_T$-space integrand of the form appearing in the cross section \eq{bTintegrand}, retaining the full analytic dependence on all resummation and momentum scales. They are useful for a fast and efficient evaluation of the resummed momentum-space spectrum.
+
+
+\begin{figure}[t!]
+\centering
+\vspace{-12pt}
+\includegraphics[width=\textwidth]{sec-evolution/figs/NNLL+NLO}
+\vspace{-24pt}
+\caption{Comparison of $q_T$ distributions at NNLL accuracy matched to fixed-order $\cO(\as)$, in a $b$-space scheme numerically integrated with a cutoff in $b_T$ to Fourier transform to momentum space (gray solid band) vs. in the hybrid scheme of \cite{Kang:2017cjk}. The overlap shows the consistency of the methods with one another. The fixed-order matching is done with the method of profile scales similar to that described in \sec{profiles} and \cite{Neill:2015roa}.}\vspace{-1em}
+\label{fig:bvsp_comparison}
+\end{figure}
+In \fig{Hcomparison} we show results from \cite{Kang:2017cjk} for the $q_T$ spectrum in Higgs production or Drell-Yan at the LHC, comparing the exact numerical result from evaluating \eq{bTintegrand} numerically, versus the method of Hermite polynomials outlined above, with a total of six or seven basis terms used in the expansion. The discrepancies are smaller than the perturbative uncertainty in the NNLL result. In \fig{bvsp_comparison} we then compare the result of computing the NNLL resummed cross section matched to a fixed-order $\cO(\as)$ prediction, in this hybrid scheme vs. a $b$-space resummation scheme as implemented in \cite{Neill:2015roa}.
+
+
+
+
+\subsection{Summary and Outlook}
+
+In this chapter, we reviewed evolution and resummation for TMDs  which arise as consequences of the renormalization and definitions of TMD PDFs discussed in depth in \chap{TMDdefn} and factorization of TMD cross sections whose demonstration was reviewed in \chap{Factorization}. \sec{evolutionintro} gave the primary motivations to study evolution for TMDs: to compare TMDs extracted at different scales and to resum large logarithms to all orders in perturbation theory.  We also presented a brief historical review of work on deriving the evolution equations. In \sec{EvolResum} we schematically displayed the all orders form of the fixed-order expansion of the perturbative cross section, as well as the reorganized exponentiated form it takes in the resummed perturbative expansion. This was crucial to obtain a well-behaved perturbative expansion for the TMD cross section for small $q_T$. This  schematic description also allows the reader to understand 
+which terms are captured by LL, NLL, NNLL, etc.~accuracy  and the order to which individual ingredients in the factorized cross section need to be computed to achieve these accuracies. This section also showed how to solve evolution equations and obtain resummed expressions for the hard function, as an illustrative example. In \sec{TMDEvol} the full TMD evolution was studied. The full form of the CSS equations is given, as well the form of the evolution equations in other approaches including SCET. The anomalous dimensions are extracted at one-loop order from the one-loop calculation of the TMD PDF in \sec{tmd_defs_nlo}. The CSS formalism was further discussed in \sec{CoordEvol}, where the need for a nonperturbative treatment of the large $b_T$ region is explained along with the commonly used $\bstarsc$ prescription for freezing $b_T$ to perturbative scales in the cross section. The perturbative and nonperturbative contributions to the TMD PDF are defined. 
+
+Beginning in \sec{evolution_SCET} the SCET approach to evolution is described in detail. The SCET factorization theorems  emphasize beam and soft functions,  which correspond to matrix elements of collinear and soft operators in the effective theory Lagrangian. Using the relations derived in \chap{TMDdefn} between these beam and soft functions and the TMD PDFs, we were able to derive RG and RRG evolution equations for TMD PDFs that are equivalent to those found in the CSS formalism. Solutions to RG and RRG evolution equations were given and path independence of the solutions was emphasized.  This property motivates the full two-dimensional picture of TMD evolution reviewed in \sec{2dRRGE},  leading to an intuitive geometrical interpretation and  analogies to
+ equipotential lines, along which evolution vanishes.
+ In addition to the resummed expression for the $W$ term it is important to be able to interpolate between regions in which resummation is needed and regions where fixed order calculations are appropriate. This is the subject of matching the $W$ term onto  large $\qt$
+ collinear factorized cross section. This was the subject
+ of \sec{nonsingular}, where both CSS and SCET approaches are again reviewed in parallel.
+ In the former approach,  $W+Y$ construction is reviewed, where matching of the $W$ term onto the fixed order term is implemented thru the asymptotic term supplemented with cutoff functions designed to respect the errors of the approximators that designate the TMD and collinear momentum regions.  
+In the latter approach,  profile functions, which allow one to turn on and turn off resummation as needed, are introduced. \sec{momentumspace}
+describes recent proposals to formulate the evolution equations and their corresponding solutions directly in momentum space, or in a hybrid of $b_T$ and momentum spaces, in an attempt to get around some of the   issues encountered in resumming in $b_T$ space, e.g., Landau poles. This is an area in which we expect more work to be done in coming years. 
+
+Evolution and resummation will play a crucial role in subsequent chapters. The following \chap{phenoTMDs}  gives a broad and thorough overview of the phenomenology of TMDs,  and detailed comparison of the predictions TMD formalism with Drell-Yan, SIDIS,  and di-hadron production will be discussed. As we will see, early fits used naive gaussians multiplying collinear PDFs and did not incorporate evolution. As more detailed information about TMDs has become available, the TMD evolution discussed in this  chapter has become essential for properly interpreting and extracting the TMDs.
+

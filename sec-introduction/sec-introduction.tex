@@ -1,0 +1,577 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% section - introduction
+\section{Introduction}
+\label{sec:Intro}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+Nucleons are the fundamental building blocks of all atomic nuclei and make up essentially all the visible matter in the universe, including the stars, the planets, and us. However, the nucleon is not static but has a complex and dynamic internal structure,
+the details of which are only beginning to be revealed in modern experiments. A deeper understanding of this building block of matter therefore requires that we understand the nucleon's internal structure in terms of its constituents. 
+
+In Quantum Chromodynamics (QCD), the theory of the strong interactions, the nucleon emerges as a strongly interacting, relativistic bound state of quarks and gluons (referred to collectively as partons). Fifty years of experimental investigations into the nucleon's internal structure have provided remarkable insight into the dynamics of quarks and gluons~\cite{Brambilla:2014jmp}. However, many outstanding questions remain. This is largely because of the {\it color confinement} -- a fundamental property of QCD. Even the most advanced detector can not see quarks and gluons in isolation as they are forever bound inside nucleons, or in general, in all hadrons.  It is an unprecedented intellectual challenge to probe the quark-gluon dynamics, quantify the quark-gluon structure of hadrons, and study the emergence of hadrons from quarks and gluons, given that we can not see quarks and gluons directly by any modern tools.  
+
+On the other hand, QCD has another equally important and fundamental property, {\it asymptotic freedom} -- the strong force is weakly coupled if it is probed at a sufficiently short-distance~\cite{Gross:1973id,Politzer:1973fx}.  It is asymptotic freedom that makes it possible for us to develop the powerful theoretical formalism, known as QCD factorization~\cite{Collins:1989gx}, that links the quarks and gluons at sub-femtometer scales to the hadrons measured by modern detectors in high energy experiments with a set of well-defined and fundamental distribution functions that encode rich information on nucleon's internal structure.  It is the universality of these distribution functions and the precision that we can achieve in determining them from known experimental data that ensures the predictive power of QCD and allows us to explore and study the dynamics of quarks and gluons and the structure of 
+the nucleon by  
+performing experiments in which the nucleon receives
+large momentum transfers, even though we never ``see" quarks and gluons directly.  QCD along with its factorization formalism has been extremely successful in interpreting all available data from high energy scatterings when probing distances less than 0.1~fermi (fm) (or equivalently, with larger than 2~GeV momentum transfer in the collision), which has provided us the confidence and the tools to discover the Higgs particle at the LHC and to explore the new physics beyond QCD and the Standard Model in high energy hadronic collisions.  
+
+Interestingly, many typical hard probes for distance scales
+ less than 0.1~fm 
+in high energy scattering are not very sensitive to the confined spatial landscape and motion of quarks and gluons inside the bound nucleon with a radius about one fermi. 
+For this reason, the results of generations of experiments have only provided one-dimensional snapshots of the longitudinal momentum distributions of quarks and gluons inside a colliding nucleon, utilizing the well-developed collinear QCD factorization formalism to encode them in universal parton distribution functions (PDFs).
+In recent years we have begun to capture more detailed information about nucleon structure
+due to our ability to precisely measure new types of observables in high energy scattering with two distinctive momentum scales:  one hard scale with a large momentum transfer to pin down the particle nature of quarks and gluons along with one soft scale to be sensitive to the confined motion and the spatial landscape of the quarks and gluons inside the nucleon. Most importantly, theoretical advances over the past decade have resulted in the development of a powerful  transverse momentum dependent (TMD) QCD factorization formalism that  
+enables
+us to extract the 3-dimensional (3D) motion of quarks and gluons inside a colliding nucleon. Information from these new and precise data enables the determination of universal transverse momentum dependent parton distributions (or simply, TMDs).  With additional data from experiments around the world and the future Electron-Ion Collider (EIC)~\cite{Accardi:2012qut}, a much sharper and detailed picture of the nucleon's internal landscape will  become available to shed light on the 
+dynamics of confined quarks and gluons that form the nucleon
+- the building block of our visible world.
+
+In this TMD Handbook, we provide a modern introduction to the physics of transverse momentum dependent distributions -- the TMDs, which encode the quantum correlations between hadron polarization and the motion and polarization of quarks and gluons inside it, as sketched in Fig.~\ref{fig:TMDPDFcartoon}.  We cover the precise definition of these fundamental and universal TMDs and their properties, the TMD factorization formalisms to match these quantum distributions to physical observables measured in high energy scattering experiments, and phenomenological approaches for extracting them from precise experimental data.  We introduce new advances in ab initio lattice QCD (LQCD) calculations, as well as various model calculations of the TMDs. We discuss what 
+we can
+learn from the TMDs to understand better how the dynamics of QCD determines the properties of the nucleon and its internal landscape.  This TMD handbook is a project of the TMD Collaboration -- a Topical Collaboration in Nuclear Theory for the Coordinated Theoretical Approach to Transverse Momentum Dependent Hadron Structure in QCD [\href{https://sites.google.com/a/lbl.gov/tmdwiki/}{\textcolor{blue} {https://sites.google.com/a/lbl.gov/tmdwiki/}}], supported by the Office of Nuclear Physics of the U.S. Department of Energy.
+
+\begin{wrapfigure}{r}{0.35\textwidth}
+\vspace{-0.35in}
+\begin{center}
+\includegraphics[width=0.33\textwidth]{sec-introduction/figs/TMDPDFcartoon.jpeg}
+\end{center}
+\vspace{-0.2in}
+%
+ \caption{Illustration of the momentum and spin variables probed by TMD parton distributions.}
+\vspace{-0.3in}
+ \label{fig:TMDPDFcartoon}
+\end{wrapfigure}
+
+
+In the rest of this 
+Chapter,
+we provide an intuitive introduction to the TMDs and their role in describing the hadron's internal structure, and the role of lattice QCD for calculating these intrinsically nonperturbative but fundamental distribution functions.  
+An outline for the material in the remaining chapters of this handbook can be found in \sec{outline}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Hadrons, Partons and QCD}
+
+The discovery of the neutron by Chadwick in 1932 heralded the strong interactions, as a force much stronger than the electromagnetic Coulomb repulsion between the protons in a nucleus was needed to keep atomic nuclei together. In the twenty years following this discovery tremendous progress was made in understanding the interactions between two nucleons, however particle physics was still rather simple with the only additions being the pions ($\pi$) as expected from Yukawa theory and the muons ($\mu$) (``Who ordered that?"~\cite{muon-Times}). In the next decade this simple state of affairs was blown apart by the proliferate  discovery of different particles, which led to the development of the eight-fold way by Gell-Mann and Ne`eman that put light hadrons and mesons into multiplets of flavor $SU(3)$, as shown in Fig.~\ref{fig:QM}. The eight-fold way was given deeper meaning by Gell-Mann and Zweig with the introduction of the quark model (QM) of hadrons: mesons were bound states of quark-antiquark pairs and baryons bound states of three quarks. 
+
+%------------------------------------------
+\begin{figure}[t]
+\begin{center}
+\vspace{-0.08in}
+  \includegraphics[width=0.27\textwidth]{sec-introduction/figs/meson8.png}
+  \ \
+  \includegraphics[width=0.29\textwidth]{sec-introduction/figs/baryon8.png}
+  \ \
+  \includegraphics[width=0.32\textwidth]{sec-introduction/figs/baryon10.png} 
+  \\
+{\hskip -0.038\textwidth} (a) {\hskip 0.255\textwidth} (b)  {\hskip 0.29\textwidth} (c) 
+\end{center}
+\vspace{-0.1in}
+ \caption{The Quark Model of hadrons in the eight-fold way. (a) mesons (flavor 8 representation); (b) baryons (flavor 8 representation); and (c) baryons (flavor 10 representation).}
+ \label{fig:QM}
+\end{figure}
+%------------------------------------------
+
+Quarks with spin-$\frac{1}{2}$ and fractional charges were not taken seriously as fundamental particles at that  
+time, but rather were
+regarded as a convenient bookkeeping device.  Taking the quarks as real degrees of freedom requires 
+understanding
+how the $\Delta^{++}(1232)$ could be a low-lying state. In the 
+original QM, this particle is a bound state of three ``up'' quarks, {\tt uuu} as shown in Fig.~\ref{fig:QM}(c). If it were presumed to be the product of three S-wave quarks to make it the lowest lying state, its wave function would be 
+symmetric under the interchange of any two quarks, which is not allowed for fermions. The puzzle was resolved after the color of quarks was introduced. In 1964 O.\ W.\ Greenberg proposed adding to the quarks a new quantum number
+called color that could take on  $N_c$ values, where  $N_c$ is the number of colors. Choosing  $N_c$ = 3 made
+the $\Delta^{++}(1232)$ wave function antisymmetric under interchange of two quarks with different colors as required by fermi statistics. Thus was born the seed of QCD.
+
+The discovery that the nucleon is composed of spin-$\frac{1}{2}$ point-like particles from the experimental measurements of inclusive electron-proton deeply inelastic scattering (DIS) cross section, $e(l)+p(P) \to e(l')+X$, performed at SLAC over 50 years ago, confirmed the existence of quarks~\cite{Bloom:1969kc}.  By measuring the scattered lepton momentum $l'$ to define the momentum transfer of the collision, $q = l-l'$, as sketched in Fig.~\ref{fig:dis-pm}(a), and keeping $Q \equiv \sqrt{-q^2} \gg 1/R$, where $R$ is the proton radius, DIS \index{deeply inelastic scattering (DIS)} experiments provided a short-distance electromagnetic probe for the charged point-like particles inside the proton. 
+With the momentum transfer, 
+$Q\gg 1/R$, 
+and the effective size of the hard collision 
+$\sim {\mathcal O} (1/Q) \ll R$, 
+pulling two or more point-like particles 
+out from
+the same hard collision would be penalized by  powers of %$\frac{1/Q}{R}$,
+$1/(QR)$,
+and therefore, the DIS cross section is dominated by the scattering off a single point-like particle, as indicated in Fig.~\ref{fig:dis-pm}(b).  Furthermore, the time of the hard collision 
+$\sim 1/Q$ 
+is much shorter than the characteristic time scale $R$ for the dynamics inside the proton, implying that interactions inside the proton are effectively frozen during the hard collision.  Although the inclusive DIS cross section 
+$E'\df\sigma_{ep\to e' X}/\df^3l'$
+is 
+invariant under boosts along the collision axis,
+the scattering is
+best pictured in the infinite momentum frame in which the proton moves very fast and all point-like particles inside it move in parallel. The momentum of the active point-like particle is $k\approx \xi P \sim Q$ with a momentum fraction $\xi$, while its  typical transverse momentum 
+$k_T \sim 1/R \ll Q$.
+Let $f_{i/p}(\xi)$ be the probability distribution density to find a type ``$i$'' point-like particle inside the fast moving proton carrying momentum fraction $\xi$, then the DIS cross section on the proton can be approximated as sketched in Fig.~\ref{fig:dis-pm}(c), and expressed as
+\begin{align}
+E'\frac{\df\sigma_{ep\to e'X}}{\df^3l'} 
+& \approx
+\sum_i \int d\xi\, f_{i/p}(\xi)\, E'\frac{d\hat{\sigma}_{ei\to e'X}}{d^3l'} 
+=  \sum_i e_i^2 \left\{
+\frac{2\alpha^2}{Q^2 s}\left[\frac{1+(1-y)^2}{y^2}\right] \right\}
+ f_{i/p}(x)
+\nonumber\\
+&\equiv \sum_i f_{i/p} \otimes  \hat{\sigma}_i \,.
+\label{e:dis-pm}
+\end{align}
+Here $\alpha=e^2/4\pi$
+is the electromagnetic fine structure constant, $\sum_i$ sums over all possible types of point-like particles weighted by the fractional charge squared $e_i^2$, $s=(l+P)^2\simeq 2P\cdot l$ is the %collision energy\tom{
+center of mass energy squared,
+$y=P\cdot q/P\cdot l$ 
+is the fractional energy loss of the electron in the proton rest frame
+, and 
+$x=Q^2/2P\cdot q$ 
+is the Bjorken variable. The $\hat{\sigma}_i$ in the abstract notation of Eq.~(\ref{e:dis-pm}) represents the partonic cross section, $E'd\hat{\sigma}_{ei\to e'X}/d^3l'$ and $\otimes$ refers to the convolution over momentum fraction $\xi$.  
+%------------------------------------------
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.16\textwidth]{sec-introduction/figs/dis.jpeg}  
+  {\hskip 0.03\textwidth} 
+\includegraphics[width=0.16\textwidth]{sec-introduction/figs/dis0.jpeg} 
+  {\hskip 0.05\textwidth} 
+\includegraphics[width=0.56\textwidth]{sec-introduction/figs/dis-pm.jpeg}
+\\  {\hskip -0.13\textwidth}
+  {(a)} {\hskip 0.15\textwidth} {(b)} {\hskip 0.405\textwidth} {(c)} 
+  \vspace{-0.05in}
+  \caption{
+  Inelastic electron-proton DIS with one-photon exchange (a), via a single point-like particle (b), and the DIS cross section in the parton model (c). 
+  }
+  \vspace{-0.2in}
+\label{fig:dis-pm}
+\end{center}
+\end{figure} 
+%-----------------------------------------
+Eq.~(\ref{e:dis-pm}) is Feynman's parton model 
+formula \cite{Feynman:1969ej} for the inclusive DIS cross section, where  
+$f_{i/p}(\xi=x)$ 
+are the parton distribution functions (PDFs), and the partons are spin-$\frac{1}{2}$ point-like particles, which are now identified as quarks. The \index{parton model} 
+%PM 
+parton model
+formula in Eq.~(\ref{e:dis-pm}) shows that other than the lepton-parton scattering, $E'd\hat{\sigma}_{ei\to e'X}/d^3l'$, the rest of DIS cross section on the proton is inpendent of $Q^2$ and depends only on 
+%$x_B$,
+$x$. This phenomenon is 
+known as Bjorken scaling, and was verified by the early SLAC experiments. 
+
+The success of the 
+parton model
+formula in Eq.~(\ref{e:dis-pm}) to interpret the DIS data verifies the existence of spin-$\frac{1}{2}$ point-like particles inside the proton and provides a way to extract the PDFs.  However, it does not provide an independent test of this parton picture.  The inclusive production of massive lepton pairs in hadron-hadron collisions, $H_a(P_a)+H_b(P_b) \to \gamma^{*}(q)[\to l\overline{l}(q)]+X$, known as the Drell-Yan process \cite{Drell:1970wh}, provided the much needed test.  With the invariant mass of the lepton pair $Q^2\equiv q^2 \gg 1/R^2$, the inclusive cross section should be dominated by the probability to find a quark in one hadron and an antiquark in another hadron convolved with the annihilation of the quark-antiquark pair into the observed lepton pair, as sketched in Fig.~\ref{fig:dy-pm}, 
+\begin{align}
+\frac{\df \sigma_{H_a+H_b\to l\bar{l}+X}}{\df Q^2 \df Y}
+&\approx \sum_{i,j} f_{i/H_a} \otimes f_{j/H_b} \otimes \hat{\sigma}_{ij}
+= \frac{4\pi\alpha^2}{3N_cQ^2 s} 
+\sum_{i}\, e_i^2\,
+f_{i/H_a}(x_a)\, f_{\bar{i}/H_b}(x_b)
+\,.
+\label{e:dy-pm}
+\end{align}
+Here 
+$Y=\frac{1}{2}\ln(x_a/x_b)$ 
+is the rapidity of the lepton pair, 
+$\sum_i$ sums over all possible types of quark and antiquark,
+the parton momentum fractions are given by 
+$x_a = Q\, e^{Y}/\sqrt{s}$ and 
+$x_b = Q\, e^{-Y}/\sqrt{s}$ 
+with total center of mass collision energy squared ${s} = (P_a+P_b)^2$, and 
+$1/N_c=1/3$ is the color factor, which was missing in the original Drell-Yan formula 
+since it predated QCD.  With PDFs extracted from the DIS measurements, 
+the Drell-Yan formula in Eq.~(\ref{e:dy-pm}) has effectively no free parameter 
+for predicting the massive lepton pair production in hadronic collisions including 
+its dependence on $Q^2$, $Y$ and collision energy $\sqrt{s}$.
+However, a somewhat large 
+$K_{\rm factor}=\sigma_{\rm Exp}/\sigma_{\rm Thy}\sim 2$ was found~\cite{Berger:1982vs},
+which indicates that the normalization of the predicted cross section is off 
+by roughly a factor of 2.  
+%------------------------------------------
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.9\textwidth]{sec-introduction/figs/dy-pm.jpeg} 
+  \vspace{-0.05in}
+  \caption{
+The Drell-Yan cross section in the parton model. 
+}
+  \vspace{-0.2in}
+\label{fig:dy-pm}
+\end{center}
+\end{figure} 
+%------------------------------------------
+
+A better microscopic picture of the strong interactions emerged in the form of QCD, and the quarks are held together by the strong color force via gluons.  As a quantum field theory, the QCD Lagrange density is constructed from two types of particle fields: spin-$\frac{1}{2}$ Dirac fields (quarks), $\psi^i_f$ with color $i=1,2,3=N_c$ and flavor $f=u,d,s,c,b,t$ 
+for up, down, strange, charm, bottom, and top quarks, respectively,
+and massless spin-1 vector fields (gluons), $A_{\mu}^a$ with color $a=1,2,\dots,8=N_c^2-1$, with SU(3) local color gauge symmetry,
+\begin{equation}
+{\cal L}_{QCD}(\psi_f, A_{\mu}) 
+= -\frac{1}{4} G_{\mu\nu,a}^2[A] +
+\sum_f \overline{\psi}_f \left(iD_{\mu}[A]\gamma^{\mu} - m_f \right) \psi_f
+\label{e:qcd}
+\,.
+\end{equation}
+Here the gluon field strength 
+$G_{\mu\nu,a}[A] = \partial_{\mu}A_{\nu,a} -
+  \partial_{\nu}A_{\mu,a}-g\,f_{abc}\, A_{\mu,b}\, A_{\nu,c} $,
+the covariant derivative 
+$D_{\mu}[A] = \partial_{\mu}+ig\, A_{\mu,a}\, t_a $,
+the generator $t_a$ and structure constant $f_{abc}$ define the SU(3) color 
+%------------------------------------------
+\begin{wrapfigure}{r}{0.5\textwidth}
+\begin{center}
+\vspace{-0.26in}
+\includegraphics[width=0.14\textwidth]{sec-introduction/figs/fig15-qg} 
+  {\hskip 0.1in}
+\includegraphics[width=0.14\textwidth]{sec-introduction/figs/fig15-3g} 
+ {\hskip 0.1in}
+\includegraphics[width=0.14\textwidth]{sec-introduction/figs/fig15-4g}  
+ \\
+ {\footnotesize {\hskip 0.005\textwidth} (a) {\hskip 0.13\textwidth} (b) {\hskip 0.13\textwidth} (c)}
+  \vspace{-0.05in}
+  \caption{
+  QCD interactions: quark-gluon (a), three-gluon (b) and four-gluon (c).
+  }
+\label{fig:feynman-rule}
+\end{center}
+\vspace{-0.3in}
+\end{wrapfigure} 
+%------------------------------------------
+algebra, $\left[t_a,\, t_b\right] = i f_{abc}\, t_c $, and 
+$g$ is the strong coupling constant.  Symbolically, the elementary interaction between quark (solid-line) and gluon (curly-line) can be represented by the Feynman diagram in Fig.~\ref{fig:feynman-rule}(a), and three-gluon and four-gluon interactions in Fig.~\ref{fig:feynman-rule}(b) and (c), respectively, with corresponding Feynman rules given in the Appendix~\cite{Collins:2011zzd}. 
+QCD is a renormalizable quantum field theory and its effective interaction strength is characterized by a running coupling $\alpha_s(\mu) = g^2(\mu)/(4\pi)$, 
+depending on the renormalization scale $\mu$ which corresponds with the scale at which the interaction was probed.  
+At the lowest order, $\alpha_s(\mu) = 
+4\pi/\beta_0\ln(\mu^2/\Lambda_{\rm QCD}^2)$ 
+with $\beta_0=\frac{11}{3}C_A - \frac{4}{3}T_F\, n_f$, where $C_A=N_c$, $T_F=\frac{1}{2}$, $n_f$ is number of active quark flavors, and the fundamental strong interaction scale $\Lambda_{\rm QCD} \sim 1/R$ depends on $n_f$.  Unlike the electromagnetic force, $\alpha_s(\mu)$ decreases as the $\mu$ increases, that is, the strong interaction becomes weaker at a shorter distance or with a larger momentum transfer. This property is called  
+asymptotic freedom, and makes it possible to perform controlled perturbative evaluation
+of strong interaction dynamics at short distances using QCD perturbation theory.
+
+However, the nucleon (in general, all hadrons) has internal strong dynamics taking place at the characteristic scale of $1/R\sim 200$~MeV~$\sim\Lambda_{\rm QCD}$. At these scales the strong coupling  is so large that QCD perturbation theory is not applicable.  That is, any high energy scattering cross section with identified hadron(s), even with a large momentum transfer $Q$, can not be fully calculated in QCD perturbation theory. In the 
+parton model,
+as shown in Eqs.~(\ref{e:dis-pm}) and (\ref{e:dy-pm}), the leading nonperturbative information of the hadron is embedded into the universal PDFs.  
+Using QCD, we can identify the parton constituents $i$ that are probed by $f_{i/p}$ as the quarks, antiquarks and gluons, 
+and define PDFs in terms of matrix elements of gauge invariant quark or gluon operators (see Eqs.~(\ref{eq:barepdf}) and (\ref{eq:renpdf}) below).
+It is QCD factorization that allows us to consistently separate physics taking place at different momentum scales, to organize the leading process-{\it independent} nonperturbative contributions to high energy scattering cross sections with identified hadron(s) into universal distribution functions, such as PDFs, combined with perturbatively calculable short-distance partonic cross sections $\hat{\sigma}(Q)$, and to justify that all process-{\it dependent} nonperturbative information can be neglected as power suppressed corrections.  On the other hand, physically observed cross sections should not depend on 
+the precise scale at which short and long distance contributions are factorized from each other, 
+which leads naturally to renormalization group improved QCD factorization and the scale-dependence of the factorized universal distribution functions, including PDFs and TMDs (as discussed in Sec.~\ref{sec:evolution} of this handbook). That is, like the strength of strong interaction, $\alpha_s$, the PDFs, and in general, the factorized universal distribution functions depend on the scale at which they are probed. 
+The renormalization group improved QCD factorization formalism allows us to calculate the partonic cross section $\hat{\sigma}(Q)$ order-by-order in perturbation theory to improve its precision, to extract the nonperturbative, but, universal PDFs from experimental data, to predict the scale dependence of the PDFs, and to test QCD dynamics and factorization by verifying the universality of these PDFs.  
+As discussed in \chaps{TMDdefn}{Factorization} of this handbook, the parton
+model formulas in Eqs.~(\ref{e:dis-pm}) and (\ref{e:dy-pm}) can be derived from QCD as the leading power contribution in both $\alpha_s$ and $1/Q$ to the corresponding QCD processes. Furthermore, corrections from higher orders in $\alpha_s$ can be systematically included.
+The nonperturbative PDFs can also be studied and extracted from lattice QCD calculations of hadron matrix elements of quark and gluon correlators, as discussed in the Sec.~\ref{subsec.intro-lattice}, 
+complementary to what can be extracted from experimental data.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Structure of the Nucleon}
+
+As a relativistic bound state of quarks and gluons, the nucleon's internal structure can not be described by any kind of ``still picture'' that is often used to describe atomic or molecular structure.  As shown in Eqs.~(\ref{e:dis-pm}) and (\ref{e:dy-pm}), the leading structure information of the nucleon, which we can extract from experimental data of high energy scattering with a large momentum transfer $Q$, is embedded in the PDFs as the probability densities 
+to find a collinear quark, or antiquark, or gluon carrying a momentum fraction $\xi$ inside a colliding nucleon. This is pictured in Fig.~\ref{fig:dis-pm} or Fig.~\ref{fig:dy-pm}.  
+In QCD, the nucleon's rich internal structure can be described by its matrix elements of gauge-invariant partonic operators composed of quark and gluon fields with various spin projections, similar to the definition of quark distribution in Eqs.~(\ref{eq:barepdf}) and (\ref{eq:renpdf}). 
+Although none of these matrix elements are direct physical observables, owing to the fact that no quark and gluon can be seen in isolation, the QCD factorization formalism does link these matrix elements to physically measured cross sections with power suppressed and controllable approximations.
+
+%------------------------------------------
+\begin{figure}[t!]
+\begin{center}
+  \includegraphics[width=0.42\textwidth]{sec-introduction/figs/unpol-quark.jpeg}
+  {\hskip 0.08\textwidth}
+  \includegraphics[width=0.45\textwidth]{sec-introduction/figs/pol-quark.jpeg} 
+  \\
+  \includegraphics[width=0.45\textwidth]{sec-introduction/figs/trans-quark.jpeg}
+\end{center}
+\vspace{-0.2in}
+%
+\caption{Graphic representation of leading order collinear quark distributions of hadron $h$: 
+$f_{q/h}(\xi)$ (unpolarized),
+$\Delta f_{q/h}(\xi)$ (longitudinally polarized) and
+$\delta f_{q/h}(\xi)$ (transversely polarized).  The red and black arrow represent spin direction of the quark and hadron, respectively.  See the text for more details.
+ }
+ \label{fig:quark-pdfs}
+\end{figure}
+%------------------------------------------
+
+
+\index{transversity!introduction|(}
+When a spin-$1/2$ quark of longitudinal momentum fraction $\xi$ is probed in a scattering experiment with polarized nucleons, we can access 
+four possible quark polarization states, which are often referred as unpolarized, longitudinally polarized and two transversely polarized states.  With a spin-$\frac{1}{2}$ nucleon, we can define the unpolarized collinear quark distribution of an unpolarized nucleon $f_{q/h}(\xi)$, the collinear quark helicity distribution of a longitudinally polarized nucleon $\Delta f_{q/h}(\xi)$, and the collinear transversity distribution of a transversely polarized nucleon with the direction of quark transverse polarization parallel to the direction of nucleon's polarization 
+$\delta f_{q/h}(\xi)$ (equivalent to the notations $h_1(\xi)$ or $\delta q (\xi)$ 
+that are also used in the literature)
+as sketched in Fig.~\ref{fig:quark-pdfs}.  Similarly, we have three collinear antiquark distributions for the nucleon.  However, the nucleon has only two collinear gluon distributions: the unpolarized collinear gluon distribution of a unpolarized nucleon $f_{g/h}(\xi)$ and the collinear gluon helicity distribution of a longitudinally polarized nucleon $\Delta f_{g/h}(\xi)$.  Transverse spin-flip of a spin-$\frac{1}{2}$ nucleon can not generate a two-unit spin-flip needed to define the collinear gluon transversity of the nucleon, and therefore the nucleon does not have a gluon transversity distribution.  Unpolarized collinear PDFs have been well-determined from experimental data on QCD factorizable high energy scattering observables with large momentum transfers \cite{Constantinou:2020hdm}.  Helicity distributions and transversity distributions are expected to be better determined from future precision data from Jefferson Lab and the EIC.
+\index{transversity!introduction|)}
+
+
+With a large momentum transfer $Q\gg 1/R$, 
+the scattering takes place at such a short time $\sim 1/Q$ that the hard probe
+is not very sensitive to the physics at the scale of $\Lambda_{QCD}\sim 1/R$, 
+including the active parton's confined transverse motion ($k_T$) in momentum space and its spatial distribution ($b_T$) in position space, as shown in Fig.~\ref{fig:TMDPDFcartoon}. 
+On the other hand, both the confined motion and the spatial distribution of quarks and gluons inside a bound nucleon 
+are important part of the nucleon's 3D internal structure, which is 
+an immediate consequence of QCD dynamics.  
+To probe such 3D internal structure, 
+we need a new type of {\it two-scale} ``hard-probes'', which are physical observables with a large momentum transfer $Q_1\gg \Lambda_{\rm QCD} \sim 1/R$ to localize the probe to see the particle nature of quarks and gluons, while they also have an additional well-measured soft momentum scale, $Q_2 \ll Q_1$, so that they are much more sensitive to the details of hadron's internal structure. 
+For example, as described in \chap{TMDdefn}, the Drell-Yan cross section is an ideal two-scale observable if we measure the differential cross section as a function of the pair's transverse momentum $q_T = |{\bf q}_T|$ in addition to measuring the invariant mass of the lepton pair, $Q$, 
+%\iains{and}{
+in particular because
+%} 
+the production rates are dominated by the region where $q_T \ll Q$. 
+In terms of the parton model picture in Fig.~\ref{fig:dy-pm}, the pair's transverse momentum is a sum of the transverse momentum of the active quark and antiquark, 
+$\qt = {\bf k}_{aT}+{\bf k}_{bT}$.  
+The parton model formula in Eq.~(\ref{e:dy-pm}) is then modified as,
+\begin{align}
+\frac{\df \sigma_{H_a+H_b\to l\bar{l}+X}}{\df Q^2 \df Y \df^2\qt}
+&= \frac{4\pi\alpha^2}{3N_cQ^2 s} 
+\sum_{i}\, e_i^2\,
+\int \df^2{\bf k}_{aT}\, \df^2{\bf k}_{bT}\, \delta^{(2)}(\qt - {\bf k}_{aT} - {\bf k}_{bT})
+\nonumber \\
+& {\hskip 1.4in} \times
+f_{1({i/H_a})}(x_a,{\bf k}_{aT})\,  f_{1({\bar{i}/H_b})}(x_b,{\bf k}_{bT})
+\nonumber\\
+&=  \hat{\sigma}_{q\bar{q}\to l\bar{l}}\;
+\otimes\,
+f_1\, 
+\widetilde{\otimes}\,
+f_1
+\,.
+\label{e:dyqt-pm}
+\end{align}
+where $f_{1}(x_a,{\bf k}_{aT})$ is the TMD version of the collinear quark distribution $f(\xi=x_a)$, and 
+$\widetilde{\otimes}$ represents the convolution of both longitudinal momentum fraction and transverse momenta of the active quark and antiquark, different from $\otimes$ that represents only the convolution of longitudinal momentum fraction as in Eq.~(\ref{e:dy-pm}).
+The 
+transverse momenta, which are expected to be much smaller than the hard scale $Q$, are neglected in evaluating the hard part $\hat{\sigma}_{q\bar{q}\to l\bar{l}}$.
+
+That is, the $q_T$-distribution of Drell-Yan cross section is directly sensitive to the transverse momentum of the active partons, and a good probe for the TMD PDFs (or simply, TMDs).  
+
+Like the collinear PDFs, the TMDs are distribution densities to find a quark or a gluon carrying a longitudinal momentum fraction $\xi$ and transverse momentum ${\bf k}_T$ inside a colliding nucleon.  The detailed definitions of TMDs in QCD will be given in \chap{TMDdefn}.  
+With the dependence on the active parton's transverse momentum, the TMDs carry much more information on hadron structure than what longitudinal PDFs can provide.   The TMDs provide the leading information on quantum correlation between nucleon's spin and active parton's polarization as well as its motion. Instead of three independent quark PDFs in Fig.~\ref{fig:quark-pdfs}, we will have eight independent and non-vanishing quark TMDs because of the quark's transverse motion, as summarized in Fig.~\ref{fig:qTMDPDFsLP}. Here the TMDs are organized in terms of the correlation between polarization states of quark and nucleon: unpolarized ($U$), longitudinally polarized (L), and transversely polarized (T).  Similarly, we have TMDs for gluons and antiquarks, introduced in \chap{TMDdefn}.
+%------------------------------------------
+\begin{figure}[pt]
+ \centering
+  \includegraphics[width=0.85\textwidth]{sec-introduction/figs/TMDPDFs_Leading}
+ \caption{Leading power spin dependent quark TMDPDFs.
+ The red dot and black circle represent the quark and nucleon, while the red and black arrow represent their spin direction, respectively. 
+}
+ \label{fig:qTMDPDFsLP}
+\end{figure}
+%------------------------------------------
+
+Like the unpolarized quark PDF, $f_{q/h}(\xi)$ in Fig.~\ref{fig:quark-pdfs}, its TMD version, $f_1(\xi,{\bf k}_T)$ in Fig.~\ref{fig:qTMDPDFsLP} represents the probability density to find an unpolarized quark carrying collinear momentum fraction $\xi$ and transverse momentum ${\bf k}_T$ inside an unpolarized nucleon.
+On the other hand, some TMDs have no correspondence to collinear PDFs.  For example, the Sivers function $f_{1T}^{\perp}$ represents a quantum correlation between the transverse spin direction of the nucleon and the strength and direction of transverse motion of a unpolarized active quark, as well as its flavor dependence.  Another interesting TMD, with no collinear correspondence, is the pretzelosity $h_{1T}^{\perp}$ that
+\index{pretzelosity $h_{1T}^{\perp}$}
+represents how the correlation of nucleon spin and quark spin can influence the quark's transverse motion, and approximately, its moment 
+in a model dependent way
+can be interpreted as quark orbital angular momentum contribution to the proton's spin~\cite{She:2009jq,Avakian:2010br,Efremov:2010cy}, see 
+Sec.~\ref{subsec:pretzel-and-orbital-angular-momentum}.
+
+In summary, TMDs are fundamental distributions which carry novel information about the nucleon's internal momentum and spin structure, beyond what is known from high precision determinations of the classic PDFs.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Matching Cross Section to the Structure}
+
+The TMDs, and in general any parton distributions or correlation functions, can not be directly measured in physical experiments since we can not directly detect quarks and gluons in isolation.  We need QCD factorization formulas to relate TMDs to physical observables, such as cross sections or spin asymmetries defined in terms of ratios of polarized and unpolarized cross sections.  
+Like the parton model formula for inclusive Drell-Yan cross section in Eq.~(\ref{e:dy-pm}), sketched in Fig.~\ref{fig:dy-pm},
+we have an extended parton model factorization formula 
+in Eq.~(\ref{e:dyqt-pm})
+to express the differential Drell-Yan cross section, $\df\sigma/\df^4q$, in terms of TMDs when $q_T\ll Q$.  
+A similar and more rigorous QCD factorization formula for the differential Drell-Yan cross section will be introduced in \chap{TMDdefn}.
+
+
+However, with the Drell-Yan process alone in Eq.~(\ref{e:dyqt-pm}), it is impossible to extract and disentangle various quark TMDs listed in Fig.~\ref{fig:qTMDPDFsLP}, not to mention the antiquark and gluon TMDs.  We need more well-defined and factorizable two-scale observables 
+to be able to probe all TMDs.  By detecting a hadron (or jet) of momentum $P_h$ in the final state of electron-proton DIS in addition to the scattered electron,
+as sketched in Fig.~\ref{fig:sidis-pm}, this semi-inclusive DIS (SIDIS) process provides more well-defined two-scale observables, where the hard scale $Q\gg \Lambda_{\rm QCD}$ and the soft scale is the transverse momentum of the observed final-state hadron $P_{hT}$ in the photon-hadron frame where the exchanged virtual photon and the colliding hadron define the $z$-axis.
+In this virtual photon-hadron frame, the produced leading hadron in the most events of SIDIS is very likely to go in the direction opposite to the colliding hadron and to have a very small $P_{hT}$.  So that, the $P_{hT}$-distribution of lepton-hadron SIDIS is another natural {\it two-scale} observable.  
+In particular, it forms an important part of the physics program at a future electron-ion collider~\cite{Accardi:2012qut}, where it will be fully explored.
+
+
+
+
+%------------------------------------------
+\begin{figure}[thb]
+\begin{center}
+  \includegraphics[width=0.9\textwidth]{sec-introduction/figs/sidis-pm.jpeg} 
+% 
+  \vspace{-0.05in}
+  \caption{The semi-inclusive DIS cross section in the parton model. 
+  }
+  \vspace{-0.2in}
+\label{fig:sidis-pm}
+\end{center}
+\end{figure} 
+%------------------------------------------
+
+In the parton model picture, the lepton-proton SIDIS cross section can be factorized, as sketched in Fig.~\ref{fig:sidis-pm}, when 
+$Q\gg P_{hT}/z_h \gtrsim \Lambda_{\rm QCD}$ with $\zh = P\cdot P_h / P \cdot q$,  
+\begin{align}
+E'E_h\frac{\df\sigma_{ep\to e' h X}}{\df^3l' \df^3P_h}
+&\approx 
+\hat{\sigma}_{eq\to e' q'}
+\otimes f_1\, 
+\widetilde{\otimes}\, D_{h/q'} ,
+\label{e:sidis-pm}
+\end{align}
+where $f_1(\xi,k_T)$ is defined in Fig.~\ref{fig:qTMDPDFsLP} and $D_{h/q}(\zeta,{\bf k}'_T)$ is a new type of TMDs, which are quark TMD fragmentation functions (FFs) for a quark of flavor $q$ to hadronize into an observed hadron $h$ carrying the momentum fraction $\zeta$ of the fragmenting quark momentum, as sketched in Fig.~\ref{fig:sidis-pm}. 
+Like the quark TMD PDFs in Fig.~\ref{fig:qTMDPDFsLP}, the quark TMD FFs are also organized in terms of the correlation between the polarization and transverse momentum of the fragmenting quark and the properties of the hadron observed in the final-state, as summarized in Fig.~\ref{fig:TMDFFsLP}.  With well-defined antiquark and gluon TMD FFs, these distributions provide the fundamental information on how hadrons with measured transverse momentum emerge from energetic quarks and gluons.  
+In Eq.~(\ref{e:sidis-pm}), $\widetilde{\otimes}$ represents the convolution of both momentum fraction $\xi$ and $k_T$ or $\zeta$ and $k'_T$ in case of FFs. Like the Drell-Yan $q_T$ distribution, the lepton-proton SIDIS cross section can also be factorized in QCD in terms of TMDs \cite{Ji:2004wu}. More detailed formulae for the SIDIS factorization theorem are given in \chap{TMDdefn}, and more detailed arguments for this factorization are given in Chapter~\ref{sec:Factorization}.
+
+
+With SIDIS, we obtain a new type of two-scale observables that are sensitive to the TMD PDFs in addition to the Drell-Yan process.  However, SIDIS also introduces the capability to probe a new type of TMD physics encoded in the universal TMD FFs.  In order to extract these TMDs from experimental data, clearly, we need to identify more factorizable two-scale observables that are sensitive to the same TMDs, including both TMD PDFs and TMD FFs.  Another natual two-scale observable is the di-hadron production in $e^+e^- $ collisions: $e^+ + e^- \to H_1(P_1) + H_2(P_2) +X$.  In the region where the two produced high momentum hadrons are almost back-to-back, the momentum imbalance, $\bar{p}\equiv |\vec{P}_1 + \vec{P}_2| \ll |\vec{P}_1 - \vec{P}_2|/2 \equiv \overline{P} $, defines a soft momentum scale $\bar p$ together with a hard scale $\overline{P}$. A TMD factorization theorem can then be derived to express the di-hadron production in this region in terms of two TMD FFs together with a perturbatively calculable hard part~\cite{Collins:1981va}
+\begin{align}
+E_1E_2\frac{\df\sigma_{e^+e^-\to H_1 H_2 X}}{\df^3P_1 \df^3P_2}
+&\approx \sum_{i,j}
+\hat{\sigma}_{e^+e^-\to ij } \otimes 
+D_{H_1/i}\, \widetilde{\otimes}\, D_{H_2/j}.
+\label{e:ee-pm}
+\end{align}
+In Fig.~\ref{fig:TMDcrosssect}, we summarize how TMD PDFs and TMD FFs are connected to the three classical two-scale factorizable observables with parton model factorization formalisms in Eqs.~(\ref{e:dyqt-pm}), (\ref{e:sidis-pm}) and (\ref{e:ee-pm}), respectively.  Corresponding QCD factorization formalisms are presented in the later Chapters in this Handbook.
+
+
+%------------------------------------------
+\begin{figure}[t!] 
+\begin{center}
+\includegraphics[width=1.0\textwidth]{sec-introduction/figs/tmd-global-fit} 
+\end{center}
+\vspace{-0.1in}
+%
+ \caption{Schematic illustration of TMD parton distributions and fragmentation functions which appear in key cross sections.
+}
+ \label{fig:TMDcrosssect}
+\end{figure}
+%------------------------------------------
+
+
+Much of the predictive power of perturbative QCD factorization approach to experimentally measured cross sections relies on the universality of these TMDs and our ability to calculate the short-distance hard parts $\hat{\sigma}$'s.  However, extracting the 3D hadronic structure information, encoded in these TMDs, from experimentally measured data of these cross sections requires to solve an inverse problem to deconvolute TMDs from the factorization formalisms, such as those in Eqs.~(\ref{e:dyqt-pm}), (\ref{e:sidis-pm}) and (\ref{e:ee-pm}).  
+As discussed in Chapter~\ref{sec:phenoTMDs}, with the experimental data of these two-scale observables we can extract these TMDs simultaneously by QCD global analysis of all available data \cite{Cammarota:2020qcw}.  A typical procedure for global analysis involves following necessary steps:
+\begin{enumerate}
+\item 
+Identify good ``two-scale'' observables, such as cross sections or spin asymmetries that are defined as ratios of polarized and unpolarized cross sections, that can be factorized into convolution of TMDs along with perturbatively calculable short-distance hard parts, like those three classical examples in Fig.~\ref{fig:TMDcrosssect}; 
+\item 
+Make a choice of experimental data sets for these good observables, such that the data set can give the best constraints on a close set of TMDs; 
+\item 
+Calculate and/or verify the perturbative short-distance hard parts for these good observables;
+\item
+Develop a program for solving the scale dependence of the TMDs, which depend on the hard scale at which they are probed, just like PDFs;
+\item 
+Choose an algorithm to minimize the difference between the data and theoretical calculations based on the factorization formalisms to extract the set of universal TMDs that can best describe the data within the experimental uncertainties.  
+\end{enumerate} 
+However, with the limited data on the ``two-scale'' observables, our knowledge on the TMDs is still limited~\cite{Cammarota:2020qcw}.  More detailed methods and procedures for extracting TMDs from QCD global analysis are given in Chapter~\ref{sec:phenoTMDs}.
+
+With the large number of independent TMD PDFs and TMD FFs, and the rich information of TMD physics, it is a challenge to find more two-scale observables and new approaches to isolate different TMDs.  Since all TMDs are classified in terms of the correlation of hadron polarization and the polarization of quarks and gluons, spin asymmetries of cross sections with polarized beams can provide many more independent observables from the three classical two-scale observables alone.  In addition, with the well-defined leptonic plane, defined by the colliding and scattered lepton, and the hadronic plane, in terms of the colliding hadron and the observed final-state hadron, as shown in Fig.~\ref{fig:sidis-trento}, 
+%------------------------------------------
+\begin{figure}
+\begin{center}
+\vspace{-0.3in} 
+\includegraphics[width=0.75\textwidth]{sec-introduction/figs/sidis-frame.jpeg} 
+\vspace{-0.1in}
+  \caption{\footnotesize The Trento convention for the ``photon-hadron" frame of SIDIS~\cite{Bacchetta:2004jz}.
+  }
+\label{fig:sidis-trento}
+\end{center}
+\vspace{-0.25in}
+\end{figure} 
+%------------------------------------------
+we can measure the lepton-hadron SIDIS cross section as a function of the angle $\phi_h$ between these two planes, and the angle $\phi_S$ between the direction of hadron spin and the leptonic plane.
+Measuring various angular modulations of these two planes in SIDIS provides a unique way to isolate the information on various combinations of TMDs, 
+as demonstrated in \chap{phenoTMDs}.
+For example, for SIDIS with an unpolarized electron beam scattered off a transversely polarized proton (${\bf S}_\perp$), we can define the single transverse spin asymmetry as 
+$
+A_{UT}=[ \sigma_{UT}({\bf S}_\perp) - \sigma_{UT}(-{\bf S}_\perp)]
+/ [\sigma_{UT}({\bf S}_\perp) + \sigma_{UT}(-{\bf S}_\perp)]
+$
+which is a function of the angle between the leptonic and hadronic plane 
+and the direction of hadron spin.
+By measuring different angular modulations, 
+\begin{align}
+A_{UT}^{Collins} &\propto \langle \sin(\phi_h+\phi_S)\rangle_{UT} \propto h_1 \, 
+\widetilde{\otimes}\,
+H_1^\perp\, ,
+\nonumber\\
+A_{UT}^{Sivers} &\propto \langle \sin(\phi_h-\phi_S)\rangle_{UT} \propto f_{1T}^\perp \, 
+\widetilde{\otimes}\,
+D_1\, ,
+\nonumber\\
+A_{UT}^{Pretzelosity} &\propto \langle \sin(3\phi_h-\phi_S)\rangle_{UT} \propto h_{1T}^\perp \, 
+\widetilde{\otimes}\, 
+H_1^\perp\, ,
+\label{e:sidis-modulation}
+\end{align}
+where TMD PDFs and TMD FFs are defined in Figs.~\ref{fig:qTMDPDFsLP} and \ref{fig:TMDFFsLP}, respectively, we can obtain enhanced sensitivities to different TMDs.  
+With experiments carried out at HERMES and COMPASS, the
+on-going experiments at Jefferson Lab and more at the future EIC, lepton-hadron SIDIS experiments with various beam polarizations will provide rich information on the TMDs
+and the 3D hadron structure in momentum space. 
+
+However, above angular modulations rely on our ability to determine the ``photon-hadron ($\gamma^* P$)'' frame where the TMD factorization and the lepton and hadron planes are defined.  The large momentum transfer between the colliding lepton and hadron can trigger QED photon radiation from the colliding and scattering leptons to make it difficult, if not impossible, to fully determine the momentum of the exchanged virtual photon and the photon-hadron frame, which immediately impact the meaning of above angular modulations as well as the measured value of $P_{hT}$ \cite{Liu:2020rvc,Liu:2021jfp}. More discussion on the role of QED radiation in extracting TMDs from SIDIS will be given in \sec{QED} of Chapter~\ref{sec:phenoTMDs}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Calculation of Hadron Structure in Lattice QCD}
+\label{subsec.intro-lattice}
+
+Hadron structure, encoded in the universal PDFs, TMDs and other quark-gluon correlation functions of the hadron, can not be calculated in QCD perturbation theory.
+The numerical technique of lattice QCD in principle provides a way in which to calculate nonperturbative QCD information about the properties of hadrons by directly evaluating the QCD path integrals that define such quantities. For many years, this technique has been used to access static and quasi-static quantities such as magnetic moments and electroweak form factors of the proton. Calculations of some of these quantities are now reaching a level of sophistication where the small effects of QED and isospin-breaking must be included in the LQCD calculations and a community consensus of such results is  maintained by the Flavour Lattice Averaging Group \cite{Aoki:2021kgd}.
+
+
+PDFs and TMDs 
+and related objects are defined precisely in QCD  by operators that involve correlations of quark and gluon fields with lightlike separations in spacetime.  It is therefore very natural to ask whether given sufficient computing power we could calculate the PDFs and TMDs, and in general, the leading quark-gluon correlations inside a bound nucleon {\it directly} in LQCD. If it were possible,   the quantum correlations between a hadron's mass and  spin and the motion of quarks and gluons inside it could be determined,  shedding  light on how quarks and gluons are confined inside the hadrons. 
+However for these partonic  quantities, an impediment to LQCD calculations is raised by the light-cone nature of their definition. 
+Since LQCD is most practically formulated in Euclidean space, direct determinations of such lightlike separated correlations are not possible. For that reason, most QCD studies of partonic physics have concentrated on the $x^n$ weighted Mellin moments of PDFs. However for technical reasons, these calculations have been restricted  to the lowest few moments, $n\in\{1,2,3\}$.
+
+Despite the challenges, various approaches to go beyond calculations of moments and extract quark-gluon correlation functions from lattice QCD have been  proposed and investigated over the years~\cite{Liu:1993cv,Liu:1999ak,Liu:2016djw,Aglietti:1998ur,Abada:2001if,Detmold:2005gg,Braun:2007wv,Musch:2010ka}.  Stimulated by the quasi-PDFs approach introduced in Ref.~\cite{Ji:2013dva} (the approach was later formulated in a large-momentum effective field theory \cite{Ji:2014gla,Ji:2020ect}), many new ideas and approaches have been proposed for the extraction of PDFs, TMDs and other quark-gluon correlation functions from LQCD calculations. These approaches include the pseudo-PDFs~\cite{Radyushkin:2017cyf}, current-current correlators in momentum space  \cite{Chambers:2017dov} and current-current correlators in position space~\cite{Ma:2017pxb}.  The central idea of all these new approaches is to identify quantities that can  be reliably calculated in LQCD as well as being objects from which the PDFs, TMDs or other quark-gluon correlation functions can be extracted with controllable approximations~\cite{Ma:2014jla}. 
+While calculations of these quantities are still being refined, tremendous progress has been made and these developments hold the exciting potential for accurate, model-independent determinations of (TMD) PDFs directly from QCD. 
+
+In Chapter~\ref{sec:lattice}, the recent developments in LQCD calculations of the PDFs and TMDs will be covered.  Although extracting the fundamental PDFs, TMDs and other quark-gluon correlation functions from LQCD calculations is analogous to
+extracting such distributions from  observables that are measured precisely in experiments and factorizable in QCD, LQCD calculations may provide additional complementary information on hadrons that is difficult to extract from experiment. For example, calculations can cover parameter values and kinematics
+that are difficult for experiments to reach. Moreover in LQCD, we have the freedom to choose the combinations of operators that are calculated in order to determine aspects of hadron structure that might not be readily accessible in experiments. Despite the so-far insurmountable challenges for {\it direct} LQCD calculations of PDFs, TMDs and other leading quark-gluon correlation functions, the various LQCD approaches that will be discussed below  definitively enhance our ability to explore the rich, nonperturbative structure of hadrons and the dynamics of quarks and gluons at the QCD scale.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Guide to Reading the Handbook}
+\label{sec:outline}
+
+As this handbook is quite comprehensive, a guide to the reader that goes beyond the section titles in the table of contents is likely to be of benefit to all readers. With that in mind we will introduce various subjects in the chapters, making editorial comments regarding each section with the aim of guiding a reader in the desired direction. 
+
+If there is one chapter that lies at the heart of this document it is \chap{TMDdefn} ``Definitions of TMDs'', which should not be skipped, though some sections may be omitted depending on the depth of knowledge that is being sought. Keep in mind that studying the definition of TMDs is like peeling off the layers of an onion with each new layer exposing further subtle facts. It would not be inappropriate to take this metaphor literally as well and there is no shame in keeping some tissues handy. The layers start with an overview based on the parton model in \sec{naivedef} and become successively more detailed. The complexity of the later sections is softened by explicit examples that are worked out in the text.  
+We recommend that everyone read Secs.~\ref{sec:naivedef}--\ref{sec:tmdpdfs_new}, \ref{sec:TMDFFs}, \ref{sec:universality}, \ref{sec:leadingTMDPDF}, \ref{sec:latt_def_connection}, and \ref{sec:TMDfactSIDISee}. Those interested in getting to the core of the onion should also read Secs.~\ref{sec:tmd_defs}, \ref{sec:other_tmd_defs}, the remaining parts of \sec{qgspinTMDFF}, and Secs.~\ref{sec:largeqT} and \ref{sec:integratedTMDs}.
+In \sec{TMDforDY} the factorization theorem for Drell-Yan is covered, which is important because it introduces many of the concepts and much of the notation that is used later. Section~\ref{sec:tmdpdfs_new} introduces the high-level definitions of the TMD functions, including the two broad categories of definitions widely used in the literature.  
+Section~\ref{sec:tmd_defs}  covers the concept of rapidity regulators in TMDs. The need to regulate rapidity divergences is an important feature of TMD functions and they can not be fully understood without an understanding of this topic. This section also contains an explicit one-loop example that illustrates rapidity regulation in action. 
+Section~\ref{sec:other_tmd_defs} connects the main definition of the TMD PDF used in this handbook to some others in the literature. 
+Section~\ref{sec:TMDFFs} introduces the TMD fragmentation functions.  
+Section~\ref{sec:qgspinTMDFF} discusses the universality of TMDs for different processes and introduces the full complement of spin dependent TMDs. 
+The connection between TMDs and PDFs at perturbative transverse momentum is discussed in \sec{largeqT}, and the extent to which integrating TMDs over their transverse momentum results in longitudinal PDFs is taken up in \sec{integratedTMDs}. 
+The connection of continuum TMDs and lattice friendly definitions for TMD correlators is introduced in \sec{latt_def_connection}, including the Lorentz invariance and large momentum effective theory (LaMET) approaches.
+Finally, \sec{TMDfactSIDISee} dives into TMD factorization for DY, SIDIS and $e^+ e^-$ cross sections including the definitions of kinematic variables that are used throughout the handbook.
+ 
+\chap{Factorization} provides a broad view of the ideas behind proofs of factorization for TMD processes, without diving too deep into the details. Readers interested in more technical details are referred to the referenced literature, while those seeking to get an intuitive understanding of the key concepts will find what they are looking for.  A novel aspect of this section is the simultaneous treatment of both the traditional QCD factorization approach of Collins-Soper-Sterman and the more recent SCET approach, with parallels also drawn. 
+
+\chap{evolution} covers evolution and resummation of large logarithms in TMD physics. Again this chapter peels like an onion with the broadest view being the outer layer, and successive layers zooming in on the details. An effort is made to cover and connect approaches from QCD factorization and SCET. 
+Section~\ref{sec:evolutionintro} gives a historical overview of the development of TMD evolution starting with QCD factorization and then the SCET approach. 
+In \sec{EvolResum} one finds an overview of what the goal of resummation is and what can be achieved, while in \sec{TMDEvol} gets into the beautiful nitty-gritty of resummation, and also provides a short one-loop example. 
+Section~\ref{sec:CoordEvol} covers solutions of the evolution equations used in the CSS formalism, while the path followed to solve evolution equations in SCET is taken up in \sec{evolution_SCET}. 
+\sec{2dRRGE}
+on ``Two-dimensional evolution'' reviews novel insights that can be gained from treating simultaneously the evolution in invariant mass and rapidity and is a recommended read. 
+Section~\ref{sec:nonsingular} is a small but important section on how the resummed results can be smoothly matched onto fixed order results, so that final cross sections are accurate in regions where resummation is or is not important. 
+Finally, \sec{momentumspace} revisits evolution but this time with all or parts of the evolution in momentum space, rather than only using position space as in the previous sections.
+
+\chap{phenoTMDs} is a thorough tour of the phenomenology involved in the extraction of TMDs. 
+Section~\ref{sec:phenoTMDs_intro} gives a historical overview of the rich phenomenology of extracting TMD functions. Not only is this section interesting reading it also will really help readers make sense of the current state of affairs, and hence is recommended. 
+Sections~\ref{sec:unpol_observables}--\ref{sec:phenomelology-other}
+give an overview of phenomenology for TMD functions ranging from the unpolarized distributions, 
+\index{Sivers function $f_{1T}^{\perp}$!introduction}
+\index{Collins function $H_1^{\perp}$!introduction}
+to the important Sivers and Collins functions, to the interesting Boer-Mulders and worm-gear distributions. These sections all involve processes that are dominated by the quark substructure of hadrons, where the wealth of available data means that we are currently very capable of probing the strong interactions. 
+Gluon TMDs are not nearly as well probed by experimental measurements, as described in 
+\sec{gluonTMD_obs}.  Experimental analysis of nuclear TMDs are also in their infancy, with plenty of open opportunities, as described in \sec{phenoTMDs_nuclei}.
+In \sec{QED} we discuss the importance of accounting for QED radiation when extracting TMD functions, and \sec{pheno_outlook} gives a glimpse into future phenomenological directions for TMD physics.
+
+
+\chap{lattice} focuses on how nonperturbative knowledge about TMDs can be obtained from first principles with lattice QCD. We begin in \sec{lqcd} with a brief review of lattice QCD techniques, to paint the stage for those unfamiliar with lattice calculations, albeit with broad brush strokes. The goal of lattice QCD calculations in the context of this handbook is to determine various aspects of TMDs. To build up to this challenging endeavor we discuss several topics that serve as important stepping stones. 
+Section~\ref{sec:lattice:structure} broadly covers the structure of the proton on the lattice, including the current status of classic results like the analysis of moments of PDFs, and the decomposition of the proton's spin.  This is followed by \sec{lattice:xdep} which gives an extensive overview of the currently very active program of determining longitudinal PDFs and  structure functions on the lattice.  This section sets the stage for lattice extractions of TMD functions, for example by reviewing work on the LaMET approach involving quasi-PDFs.
+Section~\ref{sec:lattice_tmd_calcs} then dives into lattice and TMD functions, including the Lorentz Invariants approach, calculation of TMD soft functions, and Lattice QCD information for TMD evolution.  This section will be of interests to those planning to do research on TMD functions on the lattice, as well as non-experts looking for a good overview of what information can currently be determined by lattice QCD calculations, as well as prospects for the future.
+
+
+\chap{models} covers models of hadronic physics applied to TMDs. This is well worth reading as models have played an important role in the development of this field. In particular a significant result was a model calculation by Brodsky, Hwang and Schmidt~\cite{Brodsky:2002cx} of the single spin asymmetry (SSA) that demonstrated a nonzero transverse SSA in SIDIS, as discussed in Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt}.  Sections~\ref{Sec:models-limits-in-QCD}--\ref{Sec:models-T-odd-quark-TMDs} cover frameworks for both T-even and T-odd TMDs, including various types of parton and quark models, the bag model, Nambu--Jona-Lasinio models, AdS/QCD models, and soliton models, and we also cover models for gluons TMDs (Sec.~\ref{Sec:models-gluon-TMDs}) and for fragmentation functions (Sec.~\ref{Sec:models-fragmentation}). We also discuss in Sec.~\ref{Sec:formal-constraints} more general results for TMDs that so far lack QCD derivations, namely positivity constraints and sum rules. Finally, we constrast relations derived from models with results obtained from QCD in Sec.~\ref{Sec:relations-in-models}.
+ 
+\chap{smallx} focuses on the small-$x$ kinematic region of TMDs with important implications for our understanding of QCD.  An overview of why this region is of such interest, and the connection between TMDs and saturation phenomena for hadronic systems is given in \sec{saturation}. It also gives a foundation to the sections that follow and is recommended reading for anyone interested in the small-$x$ regime. Section~\ref{sec:WW-DGD} takes a closer look at the gluon distribution functions at small $x$, including both the Weiz\"acker-Williams and dipole distributions. In \sec{TMDsmallxevol} we discuss the evolution of TMD distributions when simultaneously accounting for small-$x$ resummation. Section~\ref{sec:smallxSDtmds} concentrates on the more advanced topic of spin-dependent TMDs at small-$x$. Finally, \sec{satMS} leads us to the frontier of the field in terms of the physics of saturation and multiple scattering effects.  A road map of future research that needs to be done is given in \sec{smallxOutlook}. 
+ 
+\chap{JetFrag} takes a different approach to the extraction of TMD functions by considering measurements of jet observables; specifically jet fragmentation. The chapter begins with an overview of jets to a level that is needed to understand subsequent sections. \sec{jet-TMDPDFs} considers jets as probes of TMD PDFs, which while more complicated than the processes already considered can provide a wealth of data from hadron colliders. The following sections are refinements on this idea: \sec{jetsubjetfrag} considers jet substructure, \sec{jetquarkonia} studies jets with heavy quarkonium and \sec{TEEC} introduces transverse energy-energy correlators. \sec{mediumjets} takes jets into the realm of in-medium effects as applied to either cold QCD matter or the QGP. This is a rich field so that this section only provides a broad view. 
+ 
+\chap{twist3} is recommended for anyone interested in azimuthal asymmetry observables  whose structure functions enable us to probe novel subleading-power TMDs, such as quark-gluon-quark correlators. These observables depend on sixteen new TMD PDFs and four new TMD FFs, in addition to those that already appeared at leading power, making the subject somewhat daunting. 
+After an introduction in \sec{subTMDintro}, we describe in \sec{subTMDobs} to discussing observables, focussing on terms in the SIDIS cross section that are sensitive to subleading TMDs, and giving their general decomposition in terms of hadronic structure functions.  Historically SIDIS provided our first view of these asymmetries.
+In \sec{subTMDdistns} we define the subleading power TMD distributions as operator matrix elements, and then in \sec{subTMDfact} we present the factorization formula that relates the structure functions to leading and subleading TMDs.  In \sec{subTMDexpt} we give a review of experimental measurements of subleading power TMD observables. 
+Section~\ref{sec:subTMDcalc} discusses both lattice and model based methods for estimating the contribution of subleading TMDs to different processes. 
+Many things remain to be worked out for the subject of subleading power TMDs, and \sec{subTMDoutlook} gives a summary and outlook. 
+
+In \chap{gtmd} we zoom out to consider a more general class of multidimensional functions which probe quark substructure, of which the TMDs are just an important case. Section~\ref{sec:Wigner} introduces the Wigner distribution and how it reduces to more familiar TMD PDFs, impact parameter-dependent parton distributions, PDFs, and form factors. Section~\ref{sec:GTMD} introduces generalized TMDs (GTMDs) through a Fourier transform in transverse position space of the Wigner distribution. Section~\ref{sec:GTMD_observables} discusses observables which can be used to measure the GTMDs. Section~\ref{sec:GTMD_OAM} connects the GTMDs and associated GPDs (generalized parton distributions) to the orbital angular momentum of partons. Section~\ref{sec:GTMD_OAM_lattice} discusses the measurement of GTMDs on the lattice, while \sec{GTMD_models} considers the evaluation of the GTMDs and Wigner distributions in specific models.

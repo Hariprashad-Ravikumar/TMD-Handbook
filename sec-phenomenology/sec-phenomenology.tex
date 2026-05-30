@@ -1,0 +1,1278 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Phenomenology and Extraction of TMDs}
+\label{sec:phenoTMDs}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%===============================================================================
+\subsection{Introduction: Historical Perspective}
+\label{sec:phenoTMDs_intro}
+%===============================================================================
+
+TMD phenomenology plays an important role in testing theoretical ideas about the properties of TMDs, the applicability of QCD factorization theorems, the interplay between perturbative and nonperturbative regimes; and, ultimately, in the analysis of the existing experimental data and predictions for future measurements.
+
+The importance of the transverse motion of partons confined  inside the nucleon  was  pointed out in the 1970s by Feynman, Field, and
+Fox~\cite{Feynman:1977yr,Feynman:1978dt}, who realized that the origin of transverse momentum of the produced lepton pair in 
+Drell-Yan processes could be either due to the nonzero  
+{\em intrinsic} transverse momentum of partons confined in the nucleon (nonperturbative effect) or due to the 
+ gluon radiation off active partons (perturbative effect). These studies were precursors of the naive TMD picture such as the Generalized Parton Model, Sec.~\ref{Sec:parton-model-general}, 
+ \index{parton model|(}
+ developed by the Torino-Cagliari group in pioneering studies of asymmetries in hadron-hadron scattering~\cite{Anselmino:1994tv,Anselmino:1999pw,Boglione:1999dq,Anselmino:2004nk}, 
+ and to the rigorous QCD factorization proofs by Collins-Soper-Sterman (CSS)~\cite{Collins:1981uk,Collins:1984kg, Collins:2011zzd}. The modern TMD factorization theorems with  well-defined TMDs are discussed in Chapters~\ref{sec:TMDdefn}- \ref{sec:evolution}.
+ 
+ Azimuthal asymmetries in unpolarized reactions, Drell-Yan, and SIDIS, can be used to test the perturbative and 
+nonperturbative aspects of strong interactions, as recognized in early work by 
+Georgi and Politzer~\cite{Georgi:1977tv}, Mendez~\cite{Mendez:1978zx}, and Kane, Pumplin, and 
+Repko~\cite{Kane:1978nd}.
+It was Robert Cahn~\cite{Cahn:1978se,Cahn:1989yf} who first pointed out that intrinsic quark motion can generate an azimuthal $\cos\phi_h$ asymmetry in unpolarized SIDIS, where $\phi_h$ is the azimuthal angle of the hadron plane with respect to the lepton scattering plane. 
+This  $\cos \phi_h$ or   ``Cahn effect''  in SIDIS
+is a subleading TMD effect and presented in \chap{twist3}.
+\index{Cahn effect} 
+
+The systematic description of  SIDIS cross sections in terms of TMD functions began in 1995,
+ when Kotzinian \cite{Kotzinian:1994dv} and 
+ later 
+ Mulders and Tan\-ger\-man \cite{Tangerman:1995hw}, Boer and Mulders \cite{Boer:1997nt} expressed the
+unpolarized and polarized SIDIS cross sections in terms of structure functions that are, at tree level, described by convolutions of TMDs. See Ref.~\cite{Bacchetta:2006tn} and \sec{TMDSIDIS} for the modern description of SIDIS in terms of TMDs. The polarized Drell-Yan process was parametrized in terms of TMDs by Mulders and 
+Tan\-ger\-man in Ref. \cite{Tangerman:1994eh} and recently the description was completed by Arnold, Metz,  and Schlegel in Ref.~\cite{Arnold:2008kf}, see also \sec{TMDDrellYan}. 
+Boer,  Jakob, and Mulders investigated asymmetries in polarized hadron production in $e^+ e^-$ annihilation, see  \sec{TMDee}, Ref.~\cite{Boer:1997mf}, and Pitonyak, Schlegel, and Metz extended upon this work in Ref.~\cite{Pitonyak:2013dsu}. 
+
+
+
+Simultaneously, the description of asymmetries in terms of multi-parton quantum mechanical correlations, or twist-3 functions, a well-known example being the Efremov-Teryaev-Qiu-Ster\-man 
+matrix element~\cite{Efremov:1981sh,Efremov:1983eb,Qiu:1991pp,Qiu:1998ia}, was formulated for processes with only one large hard scale. \index{Qiu-Sterman (QS) function}
+These correlations are suppressed relative to the leading power contribution to the unpolarized 
+cross-sections, but can be dominant in spin asymmetries. They are key ingredients in collinear approach to factorization~\cite{Qiu:1991pp,Qiu:1991wg}. 
+It was later realized that TMD and twist-3 approaches are intimately related~\cite{Ji:2006ub}. The first phenomenological demonstration of the common origin of the transverse  single spin asymmetries in various processes was performed in Ref.~\cite{Cammarota:2020qcw}.
+
+In the 1990s two very important TMD functions encoding correlations of transverse motion and spin were proposed by 
+Sivers~\cite{Sivers:1989cc,Sivers:1990fh} and Collins~\cite{Collins:1992kk}. 
+In order to describe the large (left-right) single spin asymmetries (SSAs) of pion 
+production in hadron-hadron scattering, Sivers suggested that they could originate, at leading 
+power, from the intrinsic motion of quarks in the colliding hadrons generating an inner asymmetry  
+of unpolarised quarks in a transversely polarized hadron, the so-called ``Sivers effect''. \index{Sivers effect}
+He proposed a new TMD  function, now commonly called 
+the Sivers function ($f_{1T}^\perp$), which represents the number density of unpolarized partons inside a 
+transversely polarized nucleon. \index{Sivers function $f_{1T}^{\perp}$!introduction} This mechanism was criticized at first~\cite{Collins:1992kk} as it seemed to violate 
+time-reversal invariance of QCD; however Brodsky, Hwang and Schmidt proved 
+by an explicit calculation that initial-state interactions in Drell-Yan  
+processes~\cite{Brodsky:2002rv,Brodsky:2013oya} and final-state interactions in SIDIS \cite{Brodsky:2002cx}, 
+arising from gluon exchange between the struck quark and the nucleon remnants, can generate a leading (not power suppressed) transverse spin asymmetry.
+This model calculation is reviewed in Sec.~\ref{Subsec-models:review-Brodsky-Hwang-Schmidt}.
+The situation was further clarified by Collins \cite{Collins:2002kn} who pointed out that this transverse spin asymmetry is due to the Sivers function which,
+taking correctly into account the gauge links in the TMDs, is not forbidden by time-reversal but rather enters the descriptions of SIDIS and Drell-Yan processes with opposite signs.
+
+Collins proposed a mechanism based on a spin asymmetry
+in the fragmentation of transversely polarized quarks into a spinless hadron~\cite{Collins:1992kk},
+\index{Collins function $H_1^{\perp}$!introduction}
+\index{transversity!introduction}
+which involved a TMD fragmentation function, called the Collins 
+function ($H_{1}^\perp$), which generates a typical azimuthal correlation, later denoted as the ``Collins effect''. \index{Collins effect}
+This work was preceded by other proposed
+methods to measure the polarization state of a parton
+coming out of a hard scattering process. Nachtmann
+suggested a parity-odd three-particle correlation 
+within a jet to determine the longitudinal polarization
+of a parton \cite{Nachtmann:1977ek}, and
+Dalitz, Goldstein and Marshall discussed how to 
+probe the helicity of heavy quarks in $e^+e^-$
+annihilation \cite{Dalitz:1988ab,Dalitz:1988aq}.
+Efremov, Mankiewicz and T\"ornqvist showed how to
+probe {\it transverse} polarization of partons 
+using the concept of ``jet handedness'' and
+showed how it can be used to measure transversity
+\cite{Efremov:1992pe}. This concept was later 
+independently elaborated by Collins, Heppelmann
+and Ladinsky in Ref.~\cite{Collins:1993kq}. 
+(For completeness, it should be mentioned that
+transversity can also be accessed in a collinear
+factorization approach in terms of the so-called
+interference fragmentation functions. 
+We refer the interested reader to \cite{Jaffe:1997hf,Bianconi:1999cd,Radici:2001na,Bacchetta:2002ux}.)
+
+
+The definition of TMDs is gauge invariant and follows from QCD factorization theorems, see the discussion in \chaps{TMDdefn}{Factorization}.  A generic unpolarized TMD PDF $f$ in momentum ${k_T}$-space is related to TMD $\tilde f$ in configuration $b_T$-space  via the inverse Fourier transform. 
+Note that theoretically TMDs are usually studied in $b_T$-space, for instance, in studies of the operator definition and evolution of $\tilde f (x, {b_T})$, see \chaps{TMDdefn}{Factorization}, while experimental measurements are carried out in momentum space. Experimentally measured observables, such as cross-sections, are related to the structure functions that encode the dynamics of confined partons and can be expressed in the TMD approximation as convolutions. The convolution in momentum space implies an integration over the unobserved parton momenta, while in configuration space the convolution becomes a simple product~\cite{Boer:2011xd} of TMDs in $b_T$-space. Thus, experimentally measured cross-sections are not a direct measure of TMDs and global QCD fits have to deal with the model dependence and shape bias of TMD parametrizations. 
+In addition, the extraction of the hadron structure relies on the  precise reconstruction of the $\gamma^* P$ frame of SIDIS events. The QED radiation distorts the $\gamma^* P$ frame and therefore impacts precise extraction of the underlying hadron structure. The formalism that incorporates both QED and TMD physics will be discussed in \sec{QED}.
+
+In this Chapter we will review phenomenological predictions and extractions of TMDs from SIDIS, Drell-Yan, weak gauge boson production, $e^+e^-$ annihilation into hadron pairs, proton-proton scattering, including corresponding azimuthal and spin modulations of cross sections at leading power. The subleading effects will be discussed in \chap{twist3}. We will also discuss open questions in modern phenomenological studies and outline future directions.
+
+We refer the reader to \chap{JetFrag} for discussions of jets in QCD and the corresponding phenomenology.  Ref.~\cite{Metz:2016swz} is a review on parton fragmentation functions. The 3-D structure of the nucleon is discussed in a topical issue of the European Physical
+Journal A~\cite{EPJA}. The path to obtaining
+a multi-dimensional ``picture'' of the proton is discussed in Ref.~\cite{Bacchetta:2016ccz},   an overview on the current experimental and phenomenological status of transverse single-spin asymmetries (SSAs) in proton-proton collisions is presented  in Ref.~\cite{Aschenauer:2015ndk}, 
+phenomenology of transverse spin is in Ref.~\cite{Boglione:2015zyc}, and experimental results on TMDs are discussed in Ref.~\cite{Avakian:2016rst}.
+
+
+
+%===============================================================================
+\subsection{Unpolarized Observables}
+%===============================================================================
+\label{sec:unpol_observables}
+
+%===============================================================================
+\subsubsection{SIDIS multiplicities}
+\label{sec:SIDISmult}
+%===============================================================================
+ 
+
+\index{multiplicities in SIDIS|(}Perhaps one of the most fundamental measurements in SIDIS related to TMD physics is the study of the unpolarized $\Phperp$ differential cross section  obtained by integrating  Eq.~\eqref{eq:SIDIS-leading} over the angle $\phi_h$:
+\begin{equation}
+    \frac{d^4\sigma_{\rm SIDIS}}{d\xbj\,dy\,d\zh\,d \Phperp}
+   =	 4\pi \Phperp \frac{\alpha_{em}^2}{x\,y\,Q^2}\biggl(1-y+\frac12y^2\biggr)\;F_{UU,T} 
+	\,. \hspace{12mm} \label{Eq:SIDIS-averaged}
+\end{equation}
+This cross section contains dependence on  $\Phperp$ and is thus sensitive to transverse momentum dependence of TMDs~\footnote{Notice that if one keeps $1/Q^2$ suppressed terms, then an additional contribution $p_1 F_{UU,L}$ is present in Eq.~\eqref{Eq:SIDIS-averaged}, see Eq.~\eqref{e:SIDIS_subleading}, and 
+Eq.~(\ref{Eq:DIS}) contains an additional structure function $F_L(\xbj,Q^2)$
+\cite{Bacchetta:2006tn}.  \label{footnote-subsubleading-terms-in-multiplicities}}. The study of $\Phperp$ differential cross section \eqref{Eq:SIDIS-averaged} in a wide range of $\Phperp$ will be crucial for modern and future phenomenology of TMD physics.
+ 
+Two experimental collaborations, HERMES and COMPASS, reported the measurements of the $\Phperp$ differential cross section~\cite{Airapetian:2012ki,Aghasyan:2017ctw}. Both collaborations presented their results in terms of multiplicities.
+The HERMES experiment measured 
+ pion or kaon production  in the scattering of 27.6 GeV 
+positrons from the HERA polarized positron storage ring at DESY 
+off proton and deuteron targets in the SIDIS kinematics 
+$Q^2 > 1 \,{\rm GeV}^2$, $W^{2}\equiv (P+q)^2 > 10\,{\rm GeV}^{2}$, 
+$0.023 < \xbj < 0.4$, $y < 0.85$, $0.2<\zh<0.7$. 
+The  
+measured multiplicity~\cite{Airapetian:2012ki}  is defined as
+\be\label{Eq:multiplicity-HERMES}
+	M_n^h  \equiv 
+	\frac{d^4\sigma_{\rm SIDIS}/d\xbj\,d Q^2\,d\zh\,d\Phperp}
+	{d^2\sigma_{\rm DIS}/d\xbj\,dQ^2} \; ,
+\ee
+where the DIS cross section in the denominator is
+\begin{align}
+\label{Eq:DIS}
+	\frac{d^2\sigma_{\rm DIS}}{d\xbj\,dQ^2} = \frac{4 \alpha_{em}^2}{\xbj\,Q^4} \left[ \biggl(1-y+\frac{1}{2}y^2\biggr) F_2(\xbj,Q^2)\right]\, .
+\end{align}
+
+
+\begin{figure*}[t!]
+  \centering
+  \includegraphics[width=0.45\textwidth]{sec-phenomenology/figs/figure8-1}
+(a)
+  \includegraphics[width=0.45\textwidth]{sec-phenomenology/figs/mul_hpm_xQ2_zeq0p35_final_cor}
+(b)
+  \caption{{\bf(a)} HERMES multiplicities \cite{Airapetian:2012ki} of $\pi^\pm$ pions 
+        for the proton and the deuteron as a function of {$\Phperp$}  in four $\zh$ bins. Positive charge is on the left
+        and negative charge is on the right of each panel. The figure is from Ref.~\cite{Airapetian:2012ki}. \\
+        {\bf(b)} COMPASS results~\cite{Aghasyan:2017ctw}. Top row, upper panels: Multiplicities of positively (full squares) and negatively (full circles) charged hadrons as a function of $\Phperp^2$ at fixed $Q^2$, i.e. $\langle Q^2\rangle \simeq 1.3$~(GeV/$c$)$^2$, for lower (left) and higher (right) $\xbj$ bins. Top row, lower panels: Ratio of multiplicities of positively and negatively charged hadron. Right column: Same at fixed $\xbj$, i.e. $\langle \xbj \rangle \simeq 0.04$, for lower (top) and higher (bottom) $Q^2$ bins. All measured at $\langle \zh \rangle = 0.35$. Only statistical uncertainties are shown. Figures from Ref.~\cite{Aghasyan:2017ctw}
+	\label{fig:mult_zpt_pions}}	
+\end{figure*} 
+Results of HERMES measurements for charged pions are presented in Fig.~\ref{fig:mult_zpt_pions}(a). Notice the kinematical zero at $\Phperp=0$ and the typical shape of the multiplicity which could in principle be described by the TMD approach, provided that TMD approximations hold, for instance $q_T/Q \ll 1$, where $q_T \simeq \Phperp/\zh$.
+
+The COMPASS collaboration 
+performed measurements of charged pions, kaons, or charged hadrons produced in collisions of 160 GeV 
+longitudinally polarized muons scattered off proton and deuteron 
+targets in the typical SIDIS kinematics 
+$Q^2 > 1 \,{\rm GeV}^2$, $W > 5\,{\rm GeV}$, 
+$0.003 < \xbj < 0.7$, $0.1<y < 0.9$, $0.2<\zh<1$. 
+The  COMPASS multiplicity 
+\cite{Aghasyan:2017ctw} 
+is defined as 
+\be\label{Eq:multiplicity-COMPASS}
+	M^h  \equiv 
+	\frac{d^4\sigma_{\rm SIDIS}/d\xbj\,dQ^2\,d\zh\,d\Phperp^2}
+	{d^2\sigma_{\rm DIS}/d\xbj\,dQ^2}\; 
+\ee
+and shown in Fig.~\ref{fig:mult_zpt_pions}(b).
+One can see that HERMES and COMPASS definitions of multiplicity are related by: % \\
+$M_n^h(\xbj,\zh,Q^2,\Phperp) = 2  \Phperp \; M^h(\xbj,\zh,Q^2,\Phperp^2)$.
+
+ 
+\subsubsection*{Parton model approximation} The early attempts to describe the unpolarized multiplicities in SIDIS were made in parton model-like approximations to TMDs  in Refs.~\cite{Anselmino:2005nn,Schweitzer:2010tt,Anselmino:2013lza,Signori:2013mda}. 
+Here we will discuss the analyses performed in the parton model approximation for TMDs, also known as Generalized Parton Model (GPM).
+Refs.~\cite{Anselmino:2005nn,Schweitzer:2010tt,Anselmino:2013lza} assumed factorization of  $\xbj (\zh)$ and $k_T (p_T)$ dependencies,
+ and  
+ the $k_T$ and $p_T$ dependencies 
+ were 
+ assumed to be Gaussian, as historically was done for instance in Ref.~\cite{Gardiner:1970wy}, with one free parameter 
+which fixes the Gaussian width,
+\bea
+f_{1\, q/N} (\xbj,k_T)&= f_{1\, q/N} (\xbj)\,\frac{e^{-k_T^2/\avk}}{\pi\avk}
+\label{unp-dist}\\
+D_{1\, h/q}(\zh,p_T)&=D_{1\, h/q}(\zh)\,\frac{e^{-p_T^2/\avp}}{\pi\avp}\,\cdot
+\label{unp-frag}
+\eea
+The collinear PDFs, $f_{1\, q/N}(\xbj)$ and $D_{1\, h/q}(\zh)$, were taken from the 
+available fits of the world data. The widths of the Gaussians could 
+depend on $x$ or $z_h$ and might be different for different flavors, and Ref.~\cite{Signori:2013mda} explored flavor dependence of TMDs. 
+Ref.~\cite{Anselmino:2013lza} assumes flavor independence and one obtains
+\be
+F_{UU, T}  =  \xbj \sum_{q} \, e_q^2 \,f_{1\, q/N}(\xbj)\,D_{1\, h/q}(\zh)
+\frac{e^{-P_{hT}^2/\avPT}}{\pi\avPT} \label{G-FUU}
+\ee
+where
+\be
+\avPT = \avp + \zh^2 \, \avk \>. \label{avPT}
+\ee
+
+The Gaussian parameterization of TMDs, used in the GPM, is supported by a number of 
+experimental observations~\cite{Schweitzer:2010tt} as well as by dedicated lattice 
+simulations~\cite{Musch:2007ya,Orginos:2017kos}. It has the advantage that the intrinsic transverse 
+momentum dependence of the cross section can be integrated out analytically. The GPM is a very simple model, which successfully describes a vast body of data and is useful for estimating   the outcome of experimental measurements; however, it is not   the right model for description of  TMD physics. 
+Factorization of collinear and transverse momentum dependence as in Eq.~(\ref{unp-frag}) is certainly violated in full TMD evolution beyond the lowest $C^{(0)}$ coefficient function. Also, recent TMD analyses found that more complicated functional forms of intrinsic TMDs are needed to describe the experimental data, see the next subsection.
+
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.8\textwidth]{sec-phenomenology/figs/Ppp-vs-PT-f0d0-hermes-pifit-final-cuts6}
+\caption{\label{fig:hermes-p-pi+}
+The multiplicities $M_p^{\pi^+}$ obtained from Eq.~(\ref{Eq:multiplicity-HERMES}), with the parameters of Eq.~(\ref{avPT}), are compared with 
+HERMES measurements for $\pi^+$ SIDIS production off a proton 
+target~\cite{Airapetian:2012ki}. The shaded uncertainty bands correspond
+to a $5$\% variation of the total $\chi^2$. Plot from Ref.~\cite{Anselmino:2013lza}.}
+\end{center}
+\end{figure}
+
+Nevertheless, this simple TMD Gaussian parameterization, with constant and flavor independent
+widths, delivers a satisfactory description~\cite{Schweitzer:2010tt,Anselmino:2013lza,Cammarota:2020qcw} of the
+HERMES and COMPASS data points over large ranges of $\xbj$, $\zh$, $P_{hT}$ and $Q^2$. 
+These analyses used the following data selection cuts:
+ \begin{align}
+  0.2< z_h< 0.6,\; Q^2>1.63\,{\rm GeV^2}, \;{\rm and}\;0.2 <P_{hT}<0.9\; \rm (GeV).
+\label{eq:cutsJam}
+\end{align}
+Notice that from the point of view of power counting the conditions $q_T \ll Q$, where $\qt$ is the transverse momentum of the virtual photon in a frame  in which both the target particle and the final-state hadron have no transverse momentum, and $P_{hT} \ll Q$, where $P_{hT}$ is the transverse momentum of the produced hadron in $\gamma^* P$ frame, are equivalent since $q_T \simeq P_{hT}/z_h$. However,  depending on the numerical value for $z_h$, data which satisfy $P_{hT} \ll Q$ may not satisfy $q_T \ll Q$ and therefore be difficult to describe in a TMD approach.
+Examples of description of HERMES multiplicities from Ref.~\cite{Anselmino:2013lza} are shown in Fig.~\ref{fig:hermes-p-pi+}.
+
+\subsubsection*{Analyses with TMD evolution} 
+
+In order to go beyond a simple parton model and implement QCD evolution  to connect the different $Q$ scales, one needs to solve the evolution equations, introduce perturbative and nonperturbative Sudakov form factors, and a nonperturbative shape of intrinsic  TMDs, see \chap{evolution}. 
+
+Fits of experimental data from high-energy experiments have been well 
+developed in the literature, in particular, in the publications
+of the Brock-Laundry-Nadolsky-Yan (BLNY)-type of parameterizations~\cite{Landry:2002ix,Su:2014wpa} utilizing the $b_*$ prescription, see \chap{evolution}.  
+Other choices, other than $b_*$ to avoid the Landau pole, have been
+made in the literature, see, for example, 
+Refs.~\cite{Qiu:2000hf,Qiu:2000ga,Kulesza:2002rh,Kulesza:2003wn,Catani:2000vq, Catani:2003zt,Bozzi:2003jy,Bertone:2019nxa,Scimemi:2019cmh}. 
+The HERMES and COMPASS SIDIS data were used for an NLL TMD extraction (in conjunction with Drell-Yan, and Z-boson production data) in Ref.~\cite{Bacchetta:2017gcc}  and also partly used in NLL analysis of Ref.~\cite{Su:2014wpa}.  An N$^3$LO 
+description of the SIDIS data was achieved in Ref.~\cite{Scimemi:2019cmh}. 
+
+One of the important nonperturbative functions, $g_K$, encodes the information on large $b_T$ behavior of the evolution kernel $\tilde K$. \index{Collins-Soper evolution kernel}
+This function does not depend on the particular process, it does not depend on the scale and has no dependence on the momentum fractions $\xbj$, $\zh$. 
+The large-$b_T$ behavior of the CS evolution kernel, $\tilde K$,can be related~\cite{Vladimirov:2020umg} to properties of QCD vacuum and therefore is an important object of study in its own right.
+This function should be parametrized phenomenologically and an often-used ~\cite{Nadolsky:1999kb,Landry:2002ix,Konychev:2005iy} parametrization is
+\begin{equation}\label{Eq:BLNY-type-parametrization}
+g_K(b_T; b_{max}) = g_2 b_T^2 \, ,
+\end{equation}
+which proved to be very reliable to describe Drell-Yan data and $W^\pm,Z$ boson production. It is often referred to as   the BLNY-type of parameterization~\cite{Nadolsky:1999kb,Landry:2002ix,Konychev:2005iy}.  This Gaussian-type parametrization, $\exp(-g_K(b_T; b_{max}) \log(Q^2/Q_0^2))$, suggests that large $b_T$ region is strongly suppressed \cite{Aidala:2014hva} and in principle can be unreliable to describe data at lower energies which are more sensitive to moderate-to-high values of $b_T$. Other parametrizations were proposed in Refs.~\cite{Aidala:2014hva} and \cite{Su:2014wpa}
+and have the form:
+\begin{equation} g_K(b_T; b_{max}) =  g_2 \ln\left(\frac{b_T}{b_*}\right) \, ,
+\end{equation}
+and allows one to describe simultaneously 
+unpolarized multiplicities from SIDIS measurements by HERMES, low energy Drell-Yan as well as $Z$ boson production
+up to LHC energies~\cite{Su:2014wpa}. 
+It was suggested in Ref.~\cite{Collins:2014jpa} that $g_K(b_T; b_{max})$ becomes a constant at large values of $b_T$.
+
+
+
+In Ref.~\cite{Scimemi:2019cmh} a global analysis of a large set of DY and SIDIS data, including precision LHC measurements, was performed with N$^3$LO TMD evolution and NNLO matching to the collinear distributions.
+   The unpolarized TMD PDFs for the pion were extracted in the same framework in Ref.~\cite{Vladimirov:2019bfa}. In these extractions the Collins-Soper kernel is parameterized as
+\begin{eqnarray}\label{def:RAD}
+\mathcal{D}(b_T,\mu)=\mathcal{D}_{\text{resum}}(b_*,\mu)+c_0 b_T b_*,
+\end{eqnarray}
+where $\mathcal{D} \equiv -\tilde K/2$, see Table~\ref{tbl:anom_dim_notation}, and $\mathcal{D}_{\text{resum}}$ is the resummed N$^3$LO expression for the perturbative part of the Collins-Soper kernel, see Ref.~\cite{Vladimirov:2016dll}, and $c_0$ is a free parameter, so that
+\begin{eqnarray}\label{def:RAD1}
+g_K(b_T; b_{max}) = -2c_0 b_T b_*,
+\end{eqnarray}
+in our notations. The linear behavior at large-$b_T$ of Eq.~(\ref{def:RAD}) is in agreement with the predicted nonperturbative behavior~\cite{Collins:2014jpa,Vladimirov:2020umg} and  coefficient $c_0$ can be related to the gluon condensate and therefore is exclusively sensitive~\cite{Vladimirov:2020umg} to the structure of QCD vacuum.
+
+The comparison of extractions of the Collins-Soper kernel from the data are shown in Fig.~\ref{fig:phenomenology}. Notice that results differ at large values of $b_T$ because the contribution from this region is additionally suppressed by the intrinsic TMD shape, see Eq.~\eqref{eq:sol1},
+therefore more experimental data is needed to explore the large-$b_T$ behavior of the Collins-Soper kernel.
+Studies of the Collins-Soper kernel will become increasingly important in future 
+for the understanding~\cite{Vladimirov:2020umg} of the universal properties of TMDs and the QCD vacuum.
+
+\begin{figure}[t!]
+\centering
+ \includegraphics[width=0.45\textwidth]{sec-phenomenology/figs/RAD_phenomenology.pdf}
+\caption{\label{fig:phenomenology} Comparison of extracted values of $\cal D$. The lines labeled as SV19, SV17, Pavia19 and Pavia17 correspond to  Refs.\cite{Scimemi:2019cmh},\cite{Scimemi:2017etj},\cite{Bacchetta:2019sam}, and \cite{Bacchetta:2017gcc}. Plot from Ref.~\cite{Vladimirov:2020umg}.}
+\end{figure}
+
+
+
+The first extraction of unpolarized TMDs from a simultaneous fit of available data measured in SIDIS, Drell-Yan and Z boson production was reported in Ref.~\cite{Bacchetta:2017gcc}.
+To connect data at different scales, the authors used TMD evolution at NLL accuracy.
+The authors of Ref.~\cite{Bacchetta:2017gcc} extracted unpolarized TMDs using 8059 data points with 11 free parameters. 
+Ref.~\cite{Bacchetta:2017gcc} used the following data selection criteria:
+\begin{align}
+Q^2 > 1.4 \,{\rm GeV}^2\, , \;\; 0.2<z_h<0.74\, , \nonumber \\
+P_{hT}<{\rm min} [ 0.2 \, Q, 0.7 \, z_h Q] + 0.5 \; \rm {GeV}\, .
+\label{eq:cutsPavia}
+\end{align}  
+The average $\chi^2$/d.o.f. is $1.55 \pm 0.05$ and can be improved up to 1.02 by
+restricting the kinematic cuts, without changing the parameters. 
+
+
+The authors used a more complicated shape of intrinsic TMDs compared to the simple Gaussian parameterizations used in Eq.~\eqref{unp-frag}
+\begin{align} 
+f_{1 {\rm NP}}^a (x, \bm{k}_{\perp}^2) &= \frac{1}{\pi} \  
+                        \frac{\big( 1 +\lambda \bm{k}_{\perp}^2\big)}
+                         { g_{1a} +\lambda \   g_{1a}^2}
+                        \  e^{- \frac{\bm{k}_{\perp}^2}{g_{1a}}} \  ,
+\label{e:f1NPk}   \\
+D_{1 {\rm NP}}^{a\to h} (z, \bm{p}_{\perp}^2) &=  \frac{1}{\pi} \   
+                  \frac{1}{g_{3 a\to h} +
+                    \big(\lambda_F/z^2\big) g_{4 a \to h}^{2}}
+           \   \bigg( e^{- \frac{\bm{p}_{\perp}^2}{g_{3 a \to h}}}
+                            + \lambda_F \frac{\bm{p}_{\perp}^2}{z^2} \  
+           e^{- \frac{\bm{p}_{\perp}^2}{g_{4 a \to h}}} \bigg) \  .
+\label{e:D1NPk}
+\end{align} 
+Resulting widths of TMDs are shown in Fig.~\ref{f:kT2_vs_PT2}.  The horizontal axis shows 
+the value of the average transverse
+momentum squared for the incoming parton, 
+$\big \langle \bm{k}_{\perp}^2 \big \rangle$ at $\la x\ra =0.1$. 
+The vertical axis shows the value of $\big \langle \bm{p}_{\perp}^2 \big \rangle$ at $\la z\ra=0.5$,
+the average transverse momentum squared acquired during the fragmentation process. 
+The white square (label 1) indicates the average values of the two quantities
+obtained in the analysis of Ref.~\cite{Bacchetta:2017gcc} at $Q^2=1$ GeV$^2$.
+Each black dot around the white square is an outcome of one replica. The replica approach consists in creating several replicas of the data points. In each replica each data point in the data set is shifted by a Gaussian noise with the same variance as the measurement and, therefore, represents a possible outcome of an independent experimental measurement. These replicas are then used in the data analysis.
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.65\textwidth]{sec-phenomenology/figs/kT2_PT2_flav_indep}
+\end{center}
+\vspace{-0.3cm}
+\caption{Correlation between transverse momenta in TMD FFs, $\langle P_\perp^2
+  \rangle(z=0.5)$, and in TMD PDFs, $\langle k_\perp^2 \rangle(x=0.1)$, in
+  different phenomenological extractions. 
+ (1): average values (white square) obtained in  Ref.~\cite{Bacchetta:2017gcc}, values
+ obtained from each replica (black dots) and
+ $68\%$ C.L. area (red); (2) results from Ref.~\cite{Signori:2013mda},
+ (3) results from Ref.~\cite{Schweitzer:2010tt}, (4) results from Ref.~\cite{Anselmino:2013lza} for
+ HERMES data, 
+ (5) results from Ref.~\cite{Anselmino:2013lza} for HERMES data at high $z$, (6) results from Ref.~\cite{Anselmino:2013lza} for normalized COMPASS data, (7) results from Ref.~\cite{Anselmino:2013lza} for normalized COMPASS data at high $z$, (8) results from Ref.~\cite{Echevarria:2014xaa}. Plot from Ref.~\cite{Bacchetta:2017gcc}  } 
+\label{f:kT2_vs_PT2}
+\end{figure}
+
+The red region around the white square contains the $68\%$ of the replicas that are closest to the average value.
+The same applies to the white circle and the orange region around it (label 2),
+related to the flavor-independent version of the analysis in
+Ref.~\cite{Signori:2013mda}, obtained by fitting only HERMES SIDIS
+data at an average $\langle Q^2 \rangle= 2.4$ GeV$^2$ and neglecting QCD evolution. 
+A strong anticorrelation between the transverse momenta is evident in this
+older analysis. 
+In Ref.~\cite{Bacchetta:2017gcc}, the inclusion of Drell--Yan and $Z$ production data adds physical information
+about TMD PDFs, free from the influence of TMD FFs. This reduces significantly the 
+correlation between $\big \langle \bm{k}_{\perp}^2 \big \rangle$ at $\la x\ra =0.1$ and $\big \langle \bm{p}_{\perp}^2 \big \rangle$ at $\la z\ra=0.5$.  
+The $68\%$ confidence region is smaller than in the older analysis in Ref.~\cite{Signori:2013mda}. 
+The average values of $\big \langle \bm{k}_{\perp}^2 \big \rangle$ at $\la x\ra =0.1$  are similar and compatible within error bands. 
+The values of $\big \langle \bm{p}_{\perp}^2 \big \rangle$ at $\la z\ra=0.5$ in Ref.~\cite{Bacchetta:2017gcc} analysis
+turn out to be larger than in the older Ref.~\cite{Signori:2013mda} analysis by the same group, an effect that is due mainly to COMPASS data.
+
+The first NNLO and N$^3$LO analysis of a large body of SIDIS and DY data, see Fig.~\ref{fig:dataPoints}, was presented in Ref.~\cite{Scimemi:2019cmh}. In Ref.~\cite{Scimemi:2019cmh} the hard coefficient function is taken at $\alpha_s^3$-order, the anomalous dimensions are at $\alpha_s^3$-order, and the double-logarithm part  ($\Gamma_{\text{cusp}}$) is at  $\alpha_s^4$-order. It gives N$^3$LO perturbative precision. In the resummation nomenclature, \chap{evolution}, the perturbative input of Ref.~\cite{Scimemi:2019cmh} can be mapped as NNLO-N$^3$LL, see Table~\ref{tbl:resum_orders}, indicating that the order of small-$b_T$ matching for the unpolarized distributions is $\alpha_s^2$.
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.65\textwidth]{sec-phenomenology/figs/TMDPDF-data.pdf}
+\caption{\label{fig:dataPoints} Data used in analysis of Ref.~\cite{Scimemi:2019cmh} (a darker color corresponds to a higher density). Plot from Ref.~\cite{Scimemi:2019cmh}.}
+\end{center}
+\end{figure}
+Altogether the authors of Ref.~\cite{Scimemi:2019cmh} obtain the  global value of $\chi^2/N_{pt}=0.95$ and $1.06$ for NNLO and N$^3$LO respectively of the simultaneous fits of Drell-Yan and SIDIS data, see~\fig{dataPoints}, with the following cuts to select the data: 
+\begin{align}
+Q > 2 \;{\rm (GeV)},\; q_T/Q < 0.25\, \label{eq:cutsVladimirov}
+\end{align}
+where $q_T = P_{hT}/z_h$ in SIDIS or $q_T$ in Drell-Yan.
+
+The TMD distribution $F(x,b_T;\mu,\zeta_\mu)$ with $\zeta_\mu$ 
+is expressed in the $\zeta$-prescription~\cite{Scimemi:2019cmh}, see \sec{2dRRGE}, as a function of $\mu$ and Collins-Soper kernel $\mathcal{D}$.  
+The resulting expression for the evolved TMD distributions reads 
+\begin{eqnarray}\label{def:TMD-evolved}
+F(x,b_T;Q,Q^2)=\left(\frac{Q^2}{\zeta_Q(b_T)}\right)^{-\mathcal{D}(b_T,Q)}F(x,b_T)\; ,
+\end{eqnarray}
+where the function $F(x,b_T)$ is the so-called ``optimal" TMD distribution.  The prescription consists in defining the TMD distribution on a null-evolution line $\zeta_Q(b_T)$, see appendix C2 of Ref.~\cite{Scimemi:2019cmh}, that makes evolution factor for TMD distributions to be equal one for all values of the impact parameter $b_T$  such that   $F(x,b_T;Q,\zeta_Q(b_T)) = F(x,b_T)$ becomes independent of any perturbative parameter. This function is completely nonperturbative and one can freely parameterize it without any reference to perturbative order. 
+Another important feature of the $\zeta$-prescription used in Eq.~(\ref{def:TMD-evolved}) is that the nonperturbative Soper-Collins kernel $\mathcal{D}$ with its arbitrary functional form at large $b_T$ is the argument of $\zeta_Q(b_T)$. Therefore the evolution can be defined unambiguously in both perturbative and most importantly, the nonperturbative regions. Lastly, no integration is involved in the computation of the evolution exponent and it speeds up numerical computations.
+
+The TMD distributions show a non-trivial intrinsic structure. The authors of Ref.~\cite{Scimemi:2019cmh} use the following parameterizations for intrinsic shapes of TMDs
+\begin{eqnarray}\label{def:fNP}
+f_{NP}(x,b_T)&=&\exp\left(-\frac{\lambda_1(1-x)+\lambda_2 x+x(1-x)\lambda_5}{\sqrt{1+\lambda_3 x^{\lambda_4} b_T^2}}b_T^2\right),
+\\\label{def:DNP}
+D_{NP}(z,b_T)&=&\exp\left(-\frac{\eta_1 z+\eta_2 (1-z)}{\sqrt{1+\eta_3(b_T/z)^2}}\frac{ b_T^2}{z^2}\right)\left(1+\eta_4 \frac{ b_T^2}{z^2}\right),
+\end{eqnarray}
+and extract $\lambda_i$ and $\eta_i$. This functional form of $f_{NP}$ was also  used in \cite{Bertone:2019nxa}. It has five free parameters which grant a sufficient flexibility in $x$-space as needed for the description of the precise LHC data. 
+An example of distributions in $(x,b_T)$-plane is presented in Fig.~\ref{fig:TMDs}. Depending on the value of $x$, the $b_T$-behavior apparently changes. The authors of Ref.~\cite{Scimemi:2019cmh} observe (the same observation was made in Ref. \cite{Bacchetta:2017gcc}) that the unpolarized TMD FF gains a large $b_T^2$-term in the nonperturbative part. It could indicate non-trivial consequences of hadronization physics, or a tension between collinear and TMD distributions.\index{multiplicities in SIDIS|)}   
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.48\textwidth]{sec-phenomenology/figs/uPDF.pdf}
+\includegraphics[width=0.48\textwidth]{sec-phenomenology/figs/uFF.pdf}
+\caption{\label{fig:TMDs} Example of extracted (optimal) unpolarized TMD distributions. The color indicates the relative size of the uncertainty band. Plot from Ref.~\cite{Scimemi:2019cmh}.}
+\end{center}
+\end{figure}
+
+
+%===============================================================================
+
+
+
+\subsubsection{Drell-Yan and weak gauge boson production}
+\label{sec:DYpheno}
+\index{Drell-Yan|(}
+
+Drell-Yan lepton pair production via either virtual photon or $Z$ boson served in prior chapters of this handbook to set up the basic notation and concepts for TMD factorization.
+Factorized in terms of a convolution of two TMD PDFs from each incoming proton at the small transverse momentum $q_T$ as shown in Eq.~\eqref{eq:sigma_new_a}, Drell-Yan production in unpolarized proton-proton collisions is one of the most important processes for extracting unpolarized quark TMD PDFs. 
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.95\textwidth]{sec-phenomenology/figs/Bacchetta_DataTheoryComparison.pdf}
+\caption{\label{fig:DYcomparison} Comparison between experimental data and theoretical predictions from the TMD formalism at ${\rm N^3LL}$ accuracy. Plot from Ref.~\cite{Bacchetta:2019sam}.}
+\end{center}
+\end{figure}
+
+There is a  tremendous amount of experimental data for Drell-Yan production, ranging from lower energy Fermilab experimments to the highest energy data at the LHC. The lower-energy fixed-target Fermilab data include E605~\cite{Moreno:1990sf} and E288~\cite{Ito:1980ev}, while the higher-energy Fermilab data from collider Tevatron include CDF Run~I~\cite{Affolder:1999jh} and Run~II~\cite{Aaltonen:2012fi}, and D0 Run~I~\cite{Abbott:1999wk} and Run~II~\cite{Abazov:2007ac,Abazov:2010kn}. LHC data include forward $Z$-production data from the LHCb experiment at 7~\cite{Aaij:2015gna}, 8~\cite{Aaij:2015zlq}, and 13~\cite{Aaij:2016mgv} TeV, $Z$-production data from the CMS experiment at 7~\cite{Chatrchyan:2011wt} and 8~\cite{Khachatryan:2016nbe} TeV, $Z$-production data differential in rapidity from the ATLAS experiment at 7~\cite{Chatrchyan:2011wt} and 8~\cite{Aad:2015auj} TeV, and off-peak (low- and high-mass) Drell-Yan data from the ATLAS experiment at 8 TeV~\cite{Aad:2015auj}. Finally, there is also preliminary $Z$ production data from the STAR experiment at 510 GeV. 
+  
+Earlier description of the small-$q_T$ Drell-Yan data from both fixed-target and collider Fermilab data within the Collins Soper Sterman (CSS) framework has been performed by several groups in, e.g.~\cite{Landry:2002ix,Qiu:2000hf,Qiu:2000ga,Su:2014wpa}, where different ways of implementing nonperturbative contributions have been explored. In recent years, the perturbative precision for the resummation of logarithms of the transverse momentum of the vector boson have been further increased up to the ${\rm N^3LL}$ order. At the same time, a more stringent cut of $q_T/Q\lesssim 0.2$ has been implemented to ensure the data is in the domain of the TMD factorization region. The most recent extractions of the TMD PDFs have been performed by two groups in~\cite{Scimemi:2019cmh} and~\cite{Bacchetta:2019sam} independently. Ref.~\cite{Scimemi:2019cmh} includes both SIDIS and Drell-Yan data, and thus allows simultaneous extraction of both TMD PDFs and TMD FFs. On the other hand, Ref.~\cite{Bacchetta:2019sam} excludes SIDIS data but extends the Drell-Yan data sets, and improves the logarithmic accuracy to the ${\rm N^3LL}$ order. 
+
+It is also important to keep in mind that these two groups use slightly different TMD evolution schemes and also different nonperturbative contributions. Nevertheless, both groups have achieved very good description of the available data. The global analysis of Drell-Yan experimental data generally leads to very good $\chi^2/N_{\rm data}\sim 1$, indicating very good quality of the fit.  Although not available at the moment, it would be highly desirable to compare the extracted unpolarized TMD PDFs from these two groups. Instead here we show in Fig.~\ref{fig:DYcomparison} a comparison between experimental data and theoretical predictions from the TMD formalism at ${\rm N^3LL}$ accuracy. \index{Drell-Yan|)}
+
+
+
+
+%===============================================================================
+\subsection{Polarized Observables}
+\label{sec:PolarizedObservables}
+%===============================================================================
+
+%===============================================================================
+\subsubsection{Sivers effect in SIDIS and DY \label{sec:Sivers_SIDIS}}
+\index{Sivers function $f_{1T}^{\perp}$!phenomenology|(}
+%===============================================================================
+\index{Sivers effect|(}
+
+The  Sivers function $f_{1T}^\perp$~\cite{Sivers:1989cc} encodes the correlation
+between the partonic intrinsic motion and the transverse spin of the
+nucleon, and it generates a dipole deformation in momentum space and could
+not exist without the contribution of orbital angular momentum of
+partons to the spin of the nucleon. It arises from interaction of the initial or final state quark with the remnant of the nucleon and thus, many of its features reveal the gauge link structure that reflects the kinematics of the underlining process \cite{Belitsky:2002sm}. 
+Above all, the difference between initial and final state gauge link  contours leads to  the opposite signs for Sivers functions in SIDIS and DY kinematics \cite{Brodsky:2002rv,Brodsky:2013oya,Brodsky:2002cx,Collins:2002kn}, see Eq.~\eqref{eq:kappaDYSIDIS}
+\begin{eqnarray}\label{eq:sign}
+f_{1T}^\perp(x,k_T)_{\text{[SIDIS]}}=-f_{1T}^\perp(x,k_T)_{\text{[DY]}}.
+\end{eqnarray}
+In the limit of the large transverse momentum the Sivers function is related~\cite{Ji:2006ub} to the key ingredient of collinear factorization of SSAs, the  Qiu-Sterman (QS) function~\cite{Efremov:1981sh,Efremov:1983eb,Qiu:1991pp,Qiu:1998ia}, 
+\index{Qiu-Sterman (QS) function|(}
+which describes the correlation of quarks with the null-momentum gluon field. Therefore, the measurement of Sivers function and the exploration of its properties is a crucial test of our understanding of the strong force, and one of the goals of polarized SIDIS and DY experimental programs of  future and existing experimental facilities such as the Electron Ion Collider~\cite{Boer:2011fh,Accardi:2012qut}, Jefferson Lab 12~GeV Upgrade~\cite{Dudek:2012vr}, RHIC~\cite{Aschenauer:2015eha} at BNL, and COMPASS~\cite{Gautheron:2010wva,Bradamante:2018ick} at CERN.
+It has so far
+received the widest attention, from both phenomenological and experimental
+points of view.
+The Sivers function has been extracted from SIDIS data
+by several groups, with consistent results
+\cite{Anselmino:2010bs,Anselmino:2005ea,Anselmino:2005an,Collins:2005ie,Vogelsang:2005cs,Anselmino:2008sga,Bacchetta:2011gx,Echevarria:2014xaa,Bacchetta:2020gko,Echevarria:2020hpy,Bury:2020vhj}.
+
+The Sivers asymmetry in SIDIS,  $A_{UT,T}^{\sin( \phi_h-\phi_S)}$, is
+\begin{eqnarray}\label{eq:sidisaut}
+A_{UT,T}^{\sin(\phi_h-\phi_S)}&\equiv&\frac{F_{UT ,T}^{\sin(\phi_h -\phi_S)}}{F_{UU ,T}} = -M_N\frac{\mathcal{B}\left[\tilde f_{1T}^{\perp (1)} \tilde D_{1}^{(0)}\right]}{\mathcal{B}\left[\tilde f_{1}^{(0)} \tilde D_{1}^{(0)}\right]}\; ,
+\end{eqnarray}
+where $M_N$ is the mass of the nucleon.
+In the Drell-Yan process $h_1(P_1,S)+h_2(P_2)\to l^+(l)+l^-(l')+X$  
+the experimentally measured transverse spin asymmetry is
+\begin{eqnarray}\label{th:AUT}
+A_{TU}^{\sin(\phi_h -\phi_S)}\equiv\frac{F_{TU}^{\sin(\phi_h -\phi_S)}}{F_{UU}^1}=
+-M\frac{\mathcal{B}[\tilde f_{1T}^{\perp (1)} \, \tilde f_1^{(0)}]}{\mathcal{B}[\tilde f_1^{(0)}\, \tilde f_1^{(0)}]}\, ,
+\end{eqnarray}
+where $M$ is the mass of the polarised hadron $h_1$.
+The Sivers asymmetry has been measured in SIDIS and DY~\cite{Airapetian:2009ae,Airapetian:2020zzo,Alekseev:2008aa,Adolph:2014zba,Qian:2011py,Aghasyan:2017jop,Adamczyk:2015gyk}, Figs.~\ref{fig-sx32},~\ref{Fig:W-An-chi2}.  In particular, these are SIDIS measurements collected in $\pi^\pm$ and $K^\pm$ production off polarized proton target at  HERMES~\cite{Airapetian:2020zzo}, off a deuterium target from COMPASS~\cite{Alekseev:2008aa}, Fig.~\ref{fig-sx32}(a), and $^3$He target from JLab~\cite{Qian:2011py,Zhao:2014qvx}, $h^\pm$ data on the proton target  from COMPASS~\cite{Adolph:2016dvl}. In Drell-Yan the data exist from DY measurements of $W^\pm/Z$ production from STAR~\cite{Adamczyk:2015gyk}, Fig.~\ref{Fig:W-An-chi2}, and pion-induced DY from COMPASS~\cite{Aghasyan:2017jop}, Fig.~\ref{fig-sx32}(b).
+ 
+
+\begin{figure}[t!]
+\centering
+(a)
+\includegraphics[width=0.75\textwidth,,trim=0 0 0 0,clip=true]{sec-phenomenology/figs/fig11}
+\\
+(b)
+\includegraphics[width=0.55\textwidth]{sec-phenomenology/figs/Sivers_xF.pdf}
+\caption{{\bf(a)} COMPASS results of Ref.~\cite{Adolph:2014zba} on the Sivers asymmetries for positive pions (top) and kaons (bottom) on
+ proton as a function of $\xbj$, $\zh$ and $\Phperp$, requiring $\xbj> 0.032$. The
+ asymmetries are compared to HERMES results~\cite{Airapetian:2009ae}. The plot is from Ref.~\cite{Adolph:2014zba}.\\
+{\bf(b)} COMPASS experimental result~\cite{Aghasyan:2017jop} for the Sivers asymmetry in Drell-Yan and the
+theoretical  predictions for different $Q^2$ evolution schemes from Refs.~\cite{Anselmino:2016uie} (DGLAP),~\cite{Echevarria:2014xaa} (TMD1)
+and~\cite{Sun:2013hua} (TMD2).
+The dark-shaded (light-shaded) predictions are evaluated with (without) the sign-change prediction. The error bar represents the total experimental uncertainty. The plot is from Ref.~\cite{Aghasyan:2017jop}.
+ }
+\label{fig-sx32}  
+\end{figure}
+
+  
+\begin{figure*}[t!]
+  \centering
+  \includegraphics[width=0.9\textwidth]{sec-phenomenology/figs/hd_PaperFig_AsymAmpSqrt_chi2Fit}
+  \vspace{-0.2cm}
+  \caption{STAR results~\cite{Adamczyk:2015gyk} for transverse single-spin asymmetry 
+  for $W^{+}$ ({\it left plot}) and $W^{-}$ ({\it right plot}) versus $y^{W}$ compared with the non TMD-evolved KQ~\cite{Kang:2009bp} model, assuming ({\it solid line}) or excluding ({\it dashed line}) a sign change in the Sivers function. The plot from Ref.~\cite{Adamczyk:2015gyk}.}
+  \label{Fig:W-An-chi2}
+\end{figure*}
+
+
+\subsubsection*{Parton model approximation} 
+Extractions~\cite{Anselmino:2010bs,Anselmino:2005ea,Anselmino:2005an,Collins:2005ie,Vogelsang:2005cs,Anselmino:2008sga,Bacchetta:2011gx,Boglione:2018dqd} of the Sivers functions that utilize parton model approximation, including the Generalized Parton Model, 
+generically use the Gaussian model for the $k_T$-dependence 
+and generically parametrize the Sivers function as
+\begin{align}
+    f_{1T}^{\perp a}(x,\kperp^2) =  f_{1T}^{\perp (1) a}(x)   \;
+	\frac{2 M^2}{\pi \avkperp_{f_{1T}^\perp}^2} \;
+	e^{-\kperp^2/{\avkperp_{f_{1T}^\perp}}}
+	\label{Eq:Gauss-f1Tperp}\, ,
+\end{align}
+where the first moment of the Sivers function $f_{1T}^{\perp (1) a}(x)$,
+is, in $k_T$-space and within the Gaussian model approximation,
+simply defined  according to
+\be\label{eq:define-(1)-mom-in-kT-space}
+    f_{1T}^{\perp (n) a}(x)   = \int d^2k_T\;
+    f_{1T}^{\perp (n) a}(x,k_T)\, , \quad \quad
+    f_{1T}^{\perp (n) a}(x,k_T) = 
+    \biggl(\frac{k_T^2}{2M^2}\biggr)^n
+	f_{1T}^{\perp a}(x,k_T)\,.
+\ee
+The exact QCD definition in terms of renormalized functions 
+in $b_T$-space is given in Chapter~\ref{sec:TMDdefn}
+in Eq.~(\ref{eq:TMD_bt_derivative_inv}), see also 
+\app{Fourier_transform}. Since here the meaning of the scales 
+$\mu$ and $\zeta$ is undefined, typically no scale dependence 
+is indicated in parton model expressions. It is implicitly
+understood that parameters, like Gaussian width, refer to the
+typical $Q^2$ at which the investigated data was taken. Some of 
+these early Sivers function extractions also explored the 
+connection to the QS)
+function (defined below in Eq.~\ref{e:QS_Siv}, 
+see also footnote~\ref{footnote-on-QS-in-pheno-section}).
+
+\subsubsection*{Extractions with TMD evolution} 
+
+Many analyses~\cite{Echevarria:2014xaa,Bacchetta:2020gko,Echevarria:2020hpy} that utilize TMD evolution employ the small-$b_T$ operator product expansion  of the Sivers function via the QS function and parametrize the QS function.\footnote{\label{footnote-on-QS-in-pheno-section} The definitions of the QS function vary in different analyses. 
+The following relations can be found for the QS functions used: $-\pi T_q(-x,0,x;\mu)|_{\text{\cite{Bury:2020vhj, Bury:2021sue}}}= f_{1T}^{\perp(1)}(x,\mu)|_{\text{\cite{Bacchetta:2020gko}}}=-\frac{T_F(x,x;\mu)}{2 M}|_{\text{\cite{Echevarria:2020hpy}}}=\pi F_{FT}(x,x;\mu)|_{\text{\cite{Cammarota:2020qcw}}}$.
+} This approach avoids possible complications of the  integral relations~\cite{Qiu:2020oqr} however the QS function is not an autonomous function, but mixes with other twist-3 distributions \cite{Braun:2009mi}, and therefore taking into account the correct twist-3 evolution becomes troublesome in these analyses. Ref.~\cite{Echevarria:2020hpy}  uses NNLL resummation while Ref.~\cite{Bacchetta:2020gko} uses NLL resummation.
+ 
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.3\textwidth]{sec-phenomenology/figs/QS-comparison-Up-10GeV.pdf}
+\includegraphics[width=0.3\textwidth]{sec-phenomenology/figs/QS-comparison-Down-10GeV.pdf}
+\\
+\centering
+\includegraphics[width=0.3\textwidth]{sec-phenomenology/figs/QS-comparison-S-10GeV.pdf}
+\includegraphics[width=0.3\textwidth]{sec-phenomenology/figs/QS-comparison-Sea-10GeV.pdf}
+\caption{\label{fig:QS} Qiu-Sterman function  from Ref.~\cite{Bury:2021sue} at $\mu=10$ GeV for different quark flavors, derived from the Sivers function (\ref{th:QS=f}). Ref.~\cite{Bury:2021sue} results are labeled as BPV20. The black line shows the central value. Blue band shows 68\%CI without gluon contribution added. The green band shows the band obtained by adding the gluon contribution estimated to be $G^{(+)}=\pm (|T_d|+|T_u|)$.  The results are compared to JAM20~\cite{Cammarota:2020qcw} (gray dashed line with the error corridor hatched), PV20~\cite{Bacchetta:2020gko} (magenta hatched region), EKT20~\cite{Echevarria:2020hpy} (violet hatched region, dashed line). Figure from Ref.~\cite{Bury:2021sue}.
+}
+\end{figure}
+
+The N$^3$LO global analysis of SIDIS and DY data including $W^\pm/Z$ boson production data and extraction of the Sivers function~\cite{Bury:2020vhj,Bury:2021sue}
+uses a novel method of inverting the OPE relation and reconstructs QS function from the Sivers functions in a model independent way circumventing the problem of implementation of twist-3 evolution:
+\begin{eqnarray}\label{th:QS=f}
+T_q(-x,0,x;\mu_b)&=&-\frac{1}{\pi}\left(1+C_F \frac{\alpha_s(\mu_b)}{4\pi}\frac{\pi^2}{6}\right)f_{1T;q\leftarrow h}^\perp(x,b_T)
+\\\nonumber &&\!\!\!\!\!\! \!\!\!\!\!\!\!\!\! \!\!\!   -\frac{\alpha_s(\mu_b)}{4\pi^2} \int\limits_{x}^{1} \frac{dy}{y} 
+\Big[
+\frac{\bar y}{N_c}f_{1T;q\leftarrow h}^\perp\left(\frac{x}{y},b_T\right)+
+ \frac{3y^2\bar{y}}{2x}G^{(+)}\left(-\frac{x}{y},0,\frac{x}{y};\mu_b\right)\Big]
++\mathcal{O}(a_s^2,b_T^2)\; ,
+\end{eqnarray}
+where $\bar{y} = 1-y$,  $\alpha_s$ is the strong coupling constant, $T_q$ and $G^{(+)}$ are QS quark and gluon functions. 
+This expression is valid only for small (nonzero) values of $b_T$.
+Ref.~\cite{Bury:2020vhj} uses $b_T\simeq 0.11$ GeV$^{-1}$ such that $\mu_b = 10$ GeV. The resulting QS-functions are shown in Fig.~\ref{fig:QS}. \index{Qiu-Sterman (QS) function|)}To estimate the uncertainty due to the gluon contribution,  the gluon contribution is varied as $G^{(+)}=\pm (|T_u| + |T_d|)$.
+The resulting 68\% confidence interval uncertainty band and comparison to Refs.~\cite{Cammarota:2020qcw,Bacchetta:2020gko,Echevarria:2020hpy} are also shown in Fig.~\ref{fig:QS}. 
+
+The only global QCD analysis to date that uses SIDIS, DY, $W^\pm/Z$ production data, and $pp\to \pi X$  data on $A_N$ asymmetries is presented in Ref.~\cite{Cammarota:2020qcw} and uses the parton model approximation. This analysis shows universality of the mechanism for spin asymmetries in various processes and extracts the Sivers functions, transversity, and the Collins fragmentation functions from the available experimental data. 
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.31\textwidth]{sec-phenomenology/figs/tomography_u.pdf}
+\includegraphics[width=0.31\textwidth]{sec-phenomenology/figs/tomography_d.pdf}
+\end{center}
+\caption{\label{fig:tomography} Tomographic scan of the nucleon via the momentum space quark density function $\rho_{1;q\ot h^\uparrow}(x,\vec k_T,\vec S_T,\mu)$ defined in Eq.~(\ref{eq:tomography}) at $x=0.1$ and $\mu=2$ GeV.   Panels are for $u$ and $d$ quarks. The variation of color in the plot is due to variation of replicas and  illustrates the uncertainty of the extraction. The nucleon polarization vector is along $\hat y$-direction.  The figures are from Ref.~\cite{Bury:2021sue}.}
+\end{figure}
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.375\textwidth]{sec-phenomenology/figs/Tomo_Siv_x01_u.pdf}
+\includegraphics[width=0.375\textwidth]{sec-phenomenology/figs/Tomo_Siv_x01_d.pdf}
+\end{center}
+\caption{\label{fig:tomography1}
+  The density distribution $\rho_{p^\uparrow}^a$ of an unpolarized quark
+  with flavor $a$ in a proton
+  polarized along the $+y$ direction and moving towards the
+  reader, as a function of $(k_x, k_y)$ at $Q^2 = 4$ GeV$^2$. The figures are from Ref.~\cite{Bacchetta:2020gko}.}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\vskip -2.cm
+\includegraphics[width=0.565\textwidth]{sec-phenomenology/figs/sivers_3D_JAM20.pdf}
+\vskip -1.5cm
+\caption{\label{fig:tomography2} 
+The density distribution of an unpolarized up and down quarks
+using Sivers functions from Ref.~\cite{Cammarota:2020qcw}.}
+\end{figure}
+The magnitude of the Sivers function extracted in these fits is generally much smaller than the unpolarized TMD PDF. To present the distortion effect on the unpolarized quarks driven by the hadron polarization, we introduce the momentum space quark density function
+\begin{eqnarray}
+\rho_{1;q\ot h^\uparrow}(x,\vec k_T,\vec S_T, \mu)=f_{1;q\ot h}(x,k_T;\mu,\mu^2)-\frac{k_{Tx}}{M} f_{1T;q\ot h}^\perp(x,k_T;\mu,\mu^2),
+\label{eq:tomography}
+\end{eqnarray}
+where $\vec k_T$ is a two-dimensional vector $(k_{Tx},k_{Ty})$. This function reflects the TMD density of unpolarized quark $q$ in the spin-$1/2$ hadron totally polarized in $\hat y$-direction, 
+{$\vec S_T = (0, 1)$.}
+In Figs.~\ref{fig:tomography},~\ref{fig:tomography1},~\ref{fig:tomography2} we plot $\rho$ from Refs.~\cite{Bury:2021sue,Bacchetta:2020gko,Cammarota:2020qcw}  at $x=0.1$ and $\mu=2$ GeV. In Fig.~\ref{fig:tomography}, to present the uncertainty in unpolarized and Sivers function, the authors randomly select one replica for each point of a figure. Thus, the color fluctuation roughly reflects the uncertainty band of their extraction. The presented pictures have a shift of the maximum in $k_{Tx}$, which is the influence of Sivers function that introduces a dipole modulation of the momentum space quark densities. This shift corresponds to the correlation of the orbital angular momentum (OAM) of quarks and the nucleon's spin. One can see from Figs.~\ref{fig:tomography},~\ref{fig:tomography1},~\ref{fig:tomography2}  that $u$ quark has a negative correlation and $d$ quark has a positive correlation. Without OAM of quarks, such a correlation and the Sivers function are zero, and thus we can observe in Figs.~\ref{fig:tomography},~\ref{fig:tomography1},~\ref{fig:tomography2} the evidence for OAM of $u$ and $d$ quarks in the wave function of the nucleon.\index{Sivers effect|)} 
+
+\index{Sivers function $f_{1T}^{\perp}$!phenomenology|)}
+
+%===============================================================================
+
+
+\FloatBarrier
+\subsubsection[Collins effect in SIDIS and \texorpdfstring{$e^+e^-$}{ep} annihilation]{\boldmath Collins effect in SIDIS and $e^+e^-$ annihilation}
+\FloatBarrier
+ \index{Collins function $H_1^{\perp}$!phenomenology|(}
+\label{subsubsec:Collins_pheno}
+
+\index{Collins effect|(}\index{transversity!phenomenology|(}
+
+Transversity, $h_1$, measures the probability to find a quark in an eigenstate of the transversely projected Pauli-Lubanski operator $s\cdot \gamma_\perp \gamma_5 $ in a transversely polarized nucleon~\cite{Jaffe:1991kp}. The ``transversity'' basis was introduced in hadron-hadron scattering by Goldstein and Moravcsik in Ref~\cite{Goldstein:1974ym}.  Transversity or $h_1(x)$ as a PDF was introduced for the first time by Ralston and Soper in Ref.~\cite{Ralston:1979ys} in their systematic study of the polarized Drell-Yan process. The transversity PDF together with unpolarized and helicity PDFs, describes the structure of a spin-$1/2$ hadron in the leading-power collinear description. The possibility of accessing transversity in double polarized Drell-Yan process and a careful study of its properties and sum rules was explored by Jaffe and Ji in Ref.~\cite{Jaffe:1991kp}. The $Q^2$ evolution of transversity was investigated by Artru and Mekhi in Ref.~\cite{Artru:1989zv} at leading order (LO) in QCD.   Soffer derived a positivity bound for transversity in Ref.~\cite{Soffer:1994ww}, and it was shown by Barone that Soffer inequality is preserved by QCD evolution at LO in Ref.~\cite{Barone:1997fh}. Vogelsang studied NLO evolution of transversity in Ref.~\cite{Vogelsang:1997ak} and showed that Soffer inequality is preserved at NLO QCD.
+\index{positivity of TMDs} \index{Soffer bound}
+
+
+Being chiral-odd, $h_1(x)$ can not be directly accessed in DIS, as another chiral-odd function is needed to form a chiral even observable. Such a function can be a chiral-odd fragmentation function of transversely polarized quark into an unpolarized nucleon, the so-called Collins fragmentation function~\cite{Collins:1992kk}, and transversity can be accessed in  SIDIS. The Collins FF $H_1^\perp$ decodes the
+fundamental correlation between the transverse spin of a fragmenting quark
+and the transverse momentum of the produced final hadron~\cite{Collins:1992kk}. The measurements that access Collins FF were discussed in Ref.~\cite{Collins:1993kq}. The description of SIDIS in terms of TMD functions was performed by Kotzinian in Ref.~\cite{Kotzinian:1994dv} and by Mulders and Tangerman in Ref.~\cite{Mulders:1995dh}. See Ref.~\cite{Bacchetta:2006tn} for the modern description of SIDIS in terms of TMDs.
+
+The Collins asymmetry in SIDIS is $A_{UT}^{\sin( \phi_h+\phi_S)}$ 
+and given by the expression
+\begin{equation}
+    A_{UT}^{\sin( \phi_h+\phi_S)} \equiv \frac{F_{UT}^{\sin(\phi_h+\phi_S)}}{F_{UU,T}} = \mh \frac{\mathcal{B}[\tilde h_{1} ^{(0)}\, \tilde H_1^{\perp (1)}]}{\mathcal{B}[\tilde f_1^{(0)}\, \tilde D_1^{(0)}]}\; .
+\end{equation}
+The $F_{UT}^{\sin(\phi_h+\phi_S)}$ structure function of the SIDIS cross section is
+given by the convolution of the transversity distribution $h_1$ and the Collins
+FF $H_1^\perp$, \eqref{eq:structure-functions-twist-2},\eqref{eq:structure-functions-sidis-bspace},
+\begin{align}
+F_{UT}^{\sin(\phi_h+\phi_S)}={\cal C}\left[\;\frac{\bfhp\cdot\bfpperp^{ }}{z \mh} \,h_{1} H_1^{\perp}\;\right] = \mh \mathcal{B}[\tilde h_{1}^{(0)} \, \tilde H_1^{\perp (1)}]\; .
+\end{align}
+The Collins function generates the $\cos 2 \phi_0$ modulation in the $e^+e^-$ cross-section, see Eq.~\eqref{eq:xs_e+e-}, 
+ and therefore by combining the data from $e^+e^-$ and SIDIS processes in a global analysis one is able to constrain both transversity and Collins TMD FF.
+
+\begin{figure*}[t!]
+\centering 
+\includegraphics[width=0.7\textwidth]{sec-phenomenology/figs/fig6}
+\caption{ COMPASS results of Ref.~\cite{Adolph:2014zba} on the Collins asymmetries for charged pions (top), charged kaons (middle)
+ and neutral kaons (bottom) on proton as a function of $\xbj$, $\zh$ and $\Phperp$. The plot from Ref.~\cite{Adolph:2014zba}.}
+\label{fig-call}    
+\end{figure*}
+
+
+The HERMES Collaboration measured Collins asymmetries
+in electron proton scattering at the laboratory electron beam energy 27.5 GeV in production of $\pi^+$, $\pi^-$, and $\pi^0$~\cite{Airapetian:2010ds,Airapetian:2020zzo}. The data are presented in bins of $\xbj$, $\zh$, and $\Phperp$ respectively. Clear nonzero asymmetries were found for both $\pi^+$ and $\pi^-$. Large negative asymmetry for $\pi^-$ suggest that unfavored Collins fragmentation function is large and not suppressed with respect to the favored one. Recall that isospin and charge conjugation symmetries suggest that
+\begin{align}
+H_{1 \,\pi^+/u}^{\perp} = H_{1 \,\pi^+/\bar d}^{\perp} = H_{1 \,\pi^-/\bar u}^{\perp} = H_{1 \,\pi^-/d}^{\perp} \equiv H_{1 \,fav }^{\perp} \nonumber \\
+H_{1 \,\pi^+/\bar u}^{\perp} = H_{1 \,\pi^+/d}^{\perp} = H_{1 \,\pi^-/u}^{\perp} = H_{1 \,\pi^-/\bar d}^{\perp} \equiv H_{1 \,unf  }^{\perp}
+\end{align}
+3D binned data are presented by HERMES in Ref.~\cite{Airapetian:2020zzo}. The favored Collins functions describe valence quarks fragmenting to the pion while unfavored correspond to nonvalence quarks.
+
+HERMES~\cite{Airapetian:2009ae,Airapetian:2020zzo} and JLab Hall A~\cite{Qian:2011py} include the kinematic factor $p_1$ from Eq.~\eqref{eq:y-prefactors} in the measured asymmetry,
+\begin{equation}
+  A_{UT}^{\sin( \phi_h+\phi_S)}|_{HERMES} \equiv \langle \sin( \phi_h+\phi_S) \rangle = p_1 A_{UT}^{\sin( \phi_h+\phi_S)} \; .
+\end{equation}
+
+
+
+\begin{figure}[t!]
+\includegraphics[width=0.455\textwidth]{sec-phenomenology/figs/transversity_comparison}
+\includegraphics[width=0.535\textwidth]{sec-phenomenology/figs/qcf.pdf}
+\caption{Left panel: Comparison of extracted transversity from Refs.~\cite{Kang:2014zza,Kang:2015msa} (solid lines  and  vertical-line hashed region) at $Q^2 = 2.4$ GeV$^2$ with  Torino-Cagliari-JLab 2013 extraction \cite{Anselmino:2013vqa} (dashed lines and shaded region).
+Right panel:  The extracted functions $h_1(x)$, $f_{1T}^{\perp(1)}(x)$, and
+$H_1^{\perp(1)}(z)$ at $Q^2=4$ GeV$^2$ from JAM20 global
+analysis~\cite{Cammarota:2020qcw} (red solid curves with 1-$\sigma$ CL error bands).  The
+functions from other groups
+~\cite{Anselmino:2013vqa,
+       Echevarria:2014xaa,
+       Kang:2015msa,
+       Anselmino:2015sxa,
+       Anselmino:2016uie,
+       Radici:2018iag,
+       Benel:2019mcq,
+       DAlesio:2020vtw} 
+are also shown. Plot from Ref.~\cite{Cammarota:2020qcw}} 
+\label{f:qcf}
+\end{figure}
+
+The COMPASS Collaboration uses muon beam of energy 160 GeV and have measured Collins asymmetries on both NH$_3$
+(proton) \cite{Adolph:2014zba}, see Fig.~\ref{fig-call}, and LiD (deuterium) \cite{Alekseev:2008aa} targets. The data are presented as function of $x_B$, $z_h$, and $P_{h\perp}$. Results on the proton target are compatible with HERMES findings and asymmetries are found to be compatible with zero on the deuterium target. The beam energy of COMPASS is higher than the energy of HERMES and thus COMPASS reaches lower values of $\xbj\sim 10^{-3}$. For each point in $\xbj$ the scale $Q^2$ is higher at COMPASS as one has $Q^2 \simeq s \xbj y$. Both experiments consider $Q^2 >1 $ GeV$^2$ in order to be in DIS region and center-of-mass energy of the $\gamma^* p$ system, $W^2 > 10$ GeV$^2$ for HERMES and $W^2 > 25$ GeV$^2$ for COMPASS in order to be outside of the resonance region. 
+
+The COMPASS Collaboration considers $z_h >0.2$ region and the HERMES Collaboration uses $0.2 < z_h < 0.7$ in order to minimize both target fragmentation effects and exclusive reaction contributions. All other experimental cuts are described in Refs.~\cite{Airapetian:2009ae,Alekseev:2008aa,Adolph:2014zba}.
+ The definition of azimuthal angle $\phi_S$ of COMPASS experiment is such that
+\begin{equation}
+  A_{UT}^{\rm Collins}|_{COMPASS} = - A_{UT}^{\sin( \phi_h+\phi_S)}\; . 
+\end{equation}
+due to a different convention the notation of the Collins angle $\phi_C$ used by the COMPASS Collaboration, see Ref.~\cite{COMPASS:2005csq}.
+Jefferson Lab's Hall A published data
+on $\pi^\pm$ pion production in 5.9 GeV electron scattering on $^3$He (effective neutron) target \cite{Qian:2011py}.
+Jefferson Lab operates at relatively low energy and reaches higher values of $\xbj \sim 0.35$.
+
+Information on Collins fragmentation functions is contained in data from $e^+e^-$ collisions at the energy $\sqrt{s} \simeq 10.6$ GeV  of the BELLE \cite{Seidl:2008xc} and the {\em BABAR} \cite{TheBABAR:2013yha} Collaborations. Both BELLE and {\em BABAR} Collaborations
+require the momentum of the virtual photon $P_{h\perp}/z_{h1} < 3.5$ GeV in order to remove contributions
+from hadrons assigned to the wrong hemisphere, and it also helps to remove contributions from gluon radiation.  
+The analysis of BELLE is performed in ($z_{h1}$,$z_{h2}$) bins with boundaries
+at $z_{hi}=$ $0.2$, $0.3$, $0.5$, $0.7$ and $1.0$. The {\em BABAR} Collaboration chooses 6 $z_{hi}$-bins: $[0.15-0.2]$, $[0.2-0.3]$,
+$[0.3-0.4]$, $[0.4-0.5]$, $[0.5-0.7]$, $[0.7-0.9]$. A characteristic feature of the asymmetry is growth with $z_{hi}$ which is compatible with the kinematical zero in the limit  $z_{hi}\to 0$.
+
+
+A recent study presented in Ref.~\cite{Wan:2020lps} considered the $\cos 2\phi_h$ azimuthal asymmetry in $e^+e^-$ due to Collins functions and the acoplanarity to the azimuthal asymmetry due to the digluon radiation. The authors found  that in the region $q_T\ll Q$ region, the asymmetry is dominated by the Collins effect, while the acoplanarity effect dominates in the large $q_T$ region ($q_T/Q>0.5$) and is negligible in the small $q_T$ region. In the intermediate region the two contributions are comparable.
+
+
+There are many extractions of $h_1$ and $H_1^\perp$ from 
+combined fits of SIDIS and $e^+e^-$ data, for instance those of
+Refs.~\cite{Anselmino:2013vqa,Kang:2014zza,Kang:2015msa,Anselmino:2015sxa,Cammarota:2020qcw,Vogelsang:2005cs,Efremov:2006qm}. In the extractions in Refs.~\cite{Anselmino:2013vqa,Kang:2014zza,Anselmino:2015sxa,Cammarota:2020qcw,Vogelsang:2005cs,Efremov:2006qm} the parton model approximation is used and TMDs are parametrized as
+\begin{align}
+h_1^{q}(x,\kperp)
+&= 
+    h_{1}^{q}(x)\
+    \frac{1}{\pi\langle k_T^2\rangle_{h_1^{}}}\;
+{\exp\left[{-\frac{k_T^2}{\langle k_T^2\rangle_{h_1^{}}}}\right]}\,,\label{e:h1} \\
+H_1^{\perp h/q}(z,\pperp)
+&= \frac{2 z^2 \mh^2}{\langle \pperp^2\rangle_{H_1^\perp}}\,
+    H_{1\, h/q}^{\perp (1)}(z)\
+    \frac{1}{\pi\langle \pperp^2\rangle_{H_1^{\perp}}}\;
+{\exp\left[{-\frac{\pperp^2}{\langle \pperp^2\rangle_{H_1^{\perp}}}}\right]}\,,
+\label{e:collins1}
+\end{align}
+while in Refs.~\cite{Kang:2014zza,Kang:2015msa} the OPE is used for TMDs and the extraction is performed at NLL accuracy. 
+For completeness we remark that the definition of the transverse moment of the Collins function in (\ref{e:collins1}) in terms of renormalized functions in $b_T$-space, see Chap.~\ref{sec:TMDdefn} and \app{Fourier_transform}, simplifies within the Gaussian model similarly to (\ref{eq:define-(1)-mom-in-kT-space}) as follows
+\be\label{eq:define-(1)-mom-in-kT-space-FF}
+    H_1^{\perp (n) a}(z)   = \int d^2p_T\;
+    H_1^{\perp (n) a}(z,p_T)\, , \quad \quad
+    H_1^{\perp (n) a}(z,p_T) = 
+    \biggl(\frac{p_T^2}{2M_h^2}\biggr)^n
+	H_1^{\perp a}(z,p_T)\,,
+\ee
+where $\pt = -z \pt'$.\index{Collins effect|)}
+
+
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.75\textwidth]{sec-phenomenology/figs/gT.pdf}
+\caption{
+Figure from Ref.~\cite{Cammarota:2020qcw} of the tensor charges $g_T^u$, $g_T^d$, and $g_T^{u-d}$. Note that Ref.~\cite{Cammarota:2020qcw} uses $\delta u$, $\delta d$, and $g_T$, respectively, to denote these quantities.  The JAM20 result refers to that obtained in Ref.~\cite{Cammarota:2020qcw} at
+$Q^2=4$~GeV$^2$.  Also shown are other results from phenomenology (black)~\cite{Anselmino:2013vqa,
+       Goldstein:2014aja,
+       Radici:2015mwa,
+       Kang:2015msa,
+       Radici:2018iag,
+       Benel:2019mcq,
+       DAlesio:2020vtw}, lattice QCD (purple)~\cite{Gupta:2018qil,Hasan:2019noy,Alexandrou:2019brg}, and
+Dyson-Schwinger (cyan)~\cite{Pitschmann:2014jxa} at the same scale.
+}
+\label{f:gT}
+\end{figure}
+\index{tensor charge|(}A quantity of interest that can be calculated from extractions of the transversity function are the presently still not well-known tensor charges $g_T^q$~\cite{Ralston:1979ys,Jaffe:1991kp,Jaffe:1991ra,Cortes:1991ja,Gamberg:2001qc}. The tensor charges play an important role for the understanding of the nucleon spin structure, and are important for the nucleon tomography in momentum space. Unlike the axial charge of the nucleon, which is related by the Bjorken sum rule to the axial coupling constant through which the nucleon couples to weak interactions, the tensor charge is not a conserved charge and has no practical application within the Standard Model. However,  certain hypothetical beyond the Standard Model  (BSM) particles could couple  to the nucleon through the tensor charges. For this reason, $g_T^q$ plays a role for BSM physics, see, e.g., Refs.~\cite{Courtoy:2015haa,Yamanaka:2017mef,Gao:2017ade,Gonzalez-Alonso:2018omy}. 
+
+The tensor charges are computed from the following integrals of $h^q_1 (x)$~\cite{Ralston:1979ys,Jaffe:1991kp,Jaffe:1991ra,Cortes:1991ja,Gamberg:2001qc} over the parton momentum fraction $x$:
+\begin{equation}
+    g_T^u = \int_0^1 \! dx\,(h_1^u(x)-h_1^{\bar{u}}(x))\,, 
+\qquad 
+    g_T^d = \int_0^1 \! dx\,(h_1^d(x)-h_1^{\bar{d}}(x))\,, \label{e:gT}
+\end{equation}
+where $u$ and $d$ represent up and down quarks, respectively.  The isovector combination $g_T^{u-d} \equiv g_T^u - g_T^d$ is also of particular focus. The quantities $g_T^u$, $g_T^d$, and $g_T^{u-d}$ have all been computed in lattice QCD~\cite{Gupta:2018qil,Yamanaka:2018uud,Hasan:2019noy,Alexandrou:2019brg}. Some results for the tensor charges are collected in Fig.~\ref{f:gT}.  The JAM20 results from Ref.~\cite{Cammarota:2020qcw} show what happens to the extracted values for for $g_T^u$, $g_T^d$, and $g_T^{u-d}$ if one includes only SIDIS data (blue), SIDIS and $e^+e^-$ semi-inclusive annihilation (SIA) data (green), and then a global analysis of SIDIS, $e^+e^-$, and $A_N$ data (red).  (See Sec.~\ref{sec:AN}  for more details about the $A_N$ observable in proton-proton collisions.)  Notice how only after a global analysis do the phenomenological values for $g_T^u$, $g_T^d$, and $g_T^{u-d}$ agree with lattice QCD. \index{tensor charge|)}
+\index{Collins function $H_1^{\perp}$!phenomenology|)}
+\index{transversity!phenomenology|)}
+
+
+%===============================================================================
+\FloatBarrier
+\subsubsection[ \texorpdfstring{$A_N$}{AN} in proton-proton collision]{\boldmath $A_N$ in proton-proton collision}
+\FloatBarrier
+\label{sec:AN}
+
+%===============================================================================
+\subsubsection*{Cross Section Formulas} \index{$A_N$ in $pp$ collisions|(}Let us consider the production of a single hadron from the collision of two protons $A$ and $B$:
+\begin{equation}
+    p_A(P) + p_B(P') \rightarrow h(P_h) + X\,. \label{e:pp_reac}
+\end{equation}
+The differential cross section $d\sigma$ for this reaction can be written in a twist expansion,
+\begin{equation}
+    d\sigma = d\sigma_{t2} + d\sigma_{t3} + \dots\,,
+\end{equation}
+where $d\sigma_{t2}$ ($d\sigma_{t3}$) represents the twist-2 (twist-3) term.  This reaction can be analyzed within collinear factorization so long as the hard scale, set by the transverse momentum of the produced hadron $P_{hT}$, satisfies $P_{hT}\gg \Lambda_{QCD}$.
+
+For the case that the initial state protons are unpolarized, the leading-power term in the cross section  $d\sigma_{t2}$ is given at leading-order (in the strong coupling $\alpha_s$) by
+\begin{align}
+E_h\frac{d\sigma} {d^{3}\vec{P}_{h}} = \frac{\alpha_s^2} {S} \sum_i \sum_{a,b,c}
+\int_0^1\!\frac{dz} {z^2}\int_0^1 \!\dfrac{dx'} {x'}\int_0^1 \!\dfrac{dx} {x}\,\,\delta(\hat{s}+\hat{t}+\hat{u})
+\,f_1^a(x)\,f_1^b(x')\,D_1^{h/c}(z)\,\mathcal{H}_U^i\,,
+\label{e:spin-avg}
+\end{align}
+where $\sum_i$ is a sum over all partonic interaction channels, $a$ can be a quark, anti-quark, or gluon (and likewise for $b,c$), and $f_1$ ($D_1$) is the usual unpolarized PDF (FF).  The well-known hard factors  for the unpolarized cross section are denoted
+by $\mathcal{H}_U^i$~\cite{Owens:1986mp,Kouvaris:2006zy,Kang:2013ufa} 
+and can be found in, e.g., appendix A of Ref.~\cite{Kouvaris:2006zy}. They are functions of the partonic Mandelstam variables $\hat{s} = xx' S,\,\hat{t} = xT/z,\,{\rm and}\;\hat{u} = x'U/z$, where $S = (P+P')^2$, $T = (P-P_h)^2$, and $U = (P'-P_h)^2$.
+
+If any of the particles in (\ref{e:pp_reac}) carry a transverse polarization $S_T$, one can then define the SSA $A_N$, 
+\begin{equation}
+A_N \equiv \frac{d\Delta\sigma(S_T)}{d\sigma}, \label{e:AN}
+\end{equation}
+where
+$d\Delta\sigma(S_T)\equiv \frac{1}{2}\left[d\sigma(S_T)-d\sigma(-S_T)\right]$ and
+$d\sigma \equiv\frac{1}{2}\left[d\sigma(S_T)+d\sigma(-S_T)\right]$.
+The leading-power contribution to $A_N$ is twist 3,   
+and the relevant nonperturbative functions are now twist-3 multi-parton correlators (e.g., quark-gluon-quark or tri-gluon)~\cite{Efremov:1981sh,Efremov:1984ip,Qiu:1991pp,Qiu:1991wg,Qiu:1998ia,Eguchi:2006qz,Kouvaris:2006zy,Eguchi:2006mc,Koike:2009ge, Metz:2012ct,Beppu:2013uda}.  From an experimental standpoint, recent focus has been  on pion production where one of the initial-state protons is transversely polarized.  Schematically, we can write $d\Delta\sigma(S_T)$ as
+\begin{align} 
+d\Delta\sigma(S_{T}) &= \,\mathcal{H}_A\otimes f_{a(3)}\otimes f_{b(2)}\otimes D_{h/c(2)}\nonumber\\  
+&\;\;\;+ \mathcal{H}_B\otimes f_{a(2)}\otimes f_{b(3)}\otimes D_{h/c(2)} \nonumber\\
+&\;\;\;+ \mathcal{H}_h\otimes f_{a(2)}\otimes f_{b(2)}\otimes D_{h/c(3)}\,,
+\label{e:collfac}
+\end{align} 
+where $f_{a(t)}$ is the twist-$t$ PDF associated with parton $a$ in proton $A$ (similarly for $f_{b(t)}$), while $D_{h/c(t)}$ is the twist-$t$ FF associated with the hadron $h$ in parton~$c$.  The hard parts are different for each term, depending on which nonperturbative function is kept at twist 3, and are denoted by $\mathcal{H}_A$, $\mathcal{H}_B$, and $\mathcal{H}_h$. In the case of $p^\uparrow p\to \pi\, X$, all three terms in Eq.~(\ref{e:collfac}) enter into the analysis.  
+
+Specifically, one receives twist-3 contributions from (a) the transversely polarized proton, (b) the unpolarized proton, and (c) the (unpolarized) final-state pion.  
+For (a), there are two types of terms that arise, a so-called soft-gluon pole (SGP) term and a soft-fermion pole (SFP) term.  These are so named because, since SSAs are a na\"{i}ve time-reversal odd (T-odd) effect, one must pick up a pole in the hard scattering. This pole causes the momentum fraction of either a gluon or quark in the multi-parton correlator to vanish, which leads, respectively, to a SGP or SFP.  The SGP term was calculated in Refs.~\cite{Qiu:1998ia,Kouvaris:2006zy} for $qgq$ correlators and Ref.~\cite{Beppu:2013uda} for tri-gluon ($ggg$) ones, while the SFP term was computed in Ref.~\cite{Koike:2009ge}.  
+
+The contribution from the $qgq$ SGP function $F_{FT}(x,x)$, called the Qiu-Sterman (QS) \index{Qiu-Sterman (QS) function|(} function,\footnote{There are several notations use in the literature for the QS function, e.g., $T_F(x,x)$ and $G_F(x,x)$.} to the spin-dependent cross section reads~\cite{Qiu:1998ia,Kouvaris:2006zy}
+\begin{align}
+\label{e:QSfinalcr}
+\frac{E_hd\sigma_{(T)}^{SGP_{qgq}}(S_T)} {d^{3}\vec{P}_{h}}
+&= -\frac{4\alpha_s^2 M} {S}\,\epsilon_{\mu\nu\rho\sigma}P^{'\!\mu}P^\nu P_h^\rho S_T^\sigma\,\sum_i\sum_{a,b,c}\int_0^1\!\frac{dz} {z^3}\int_0^1 \!dx'\int_0^1 \!dx\,\delta(\hat{s}+\hat{t}+\hat{u})\nonumber\\
+&\times\, \frac{\pi} {\hat{s}\hat{u}} \,f_1^b(x')\,D_1^{\pi/c}(z)\left[F_{FT}^a(x,x)-x\frac{dF_{FT}^a(x,x)} {dx}\right]\mathcal{H}^i_{F_{FT}}\,,
+\end{align}
+where the Levi-Civita tensor is defined with $\epsilon^{0123} = +1$. 
+The hard factors are denoted by $\mathcal{H}_{F_{FT}}^i$ and can be found in Ref.~\cite{Kouvaris:2006zy}.  
+The notation used for the cross section indicates that this is the $qgq$ SGP term for the transversely polarized proton.
+\begin{figure}[t!]
+\centering
+  \includegraphics[width=0.6\textwidth]{sec-phenomenology/figs/AN_pi0_sum.pdf}
+\caption{Summary of $A_N$ data for $\pi^0$ production from Ref.~\cite{Adam:2020edg}.}
+\label{fig:AN_pp}
+\end{figure}
+The QS function has an important, model-independent relation to the TMD Sivers function~\cite{Sivers:1989cc} $f_{1T}^{\perp}(x,k_T)$ that enters SSAs in processes like SIDIS and Drell-Yan (DY), see ~\sec{Sivers_SIDIS}. 
+The identity reads~\cite{Boer:2003cm}
+\begin{equation}
+ \pi F_{FT}(x,x) =  f_{1T}^{\perp(1)}(x)\big|_{SIDIS} = -f_{1T}^{\perp(1)}(x)\big|_{DY}\,.
+ \label{e:QS_Siv}
+\end{equation}
+The Sivers function is also connected to the QS function through the OPE~\cite{Aybat:2011ge}, see Eq.~\eqref{th:QS=f}.\index{Qiu-Sterman (QS) function|)}
+ 
+
+The case of twist-3 effects in the unpolarized proton was analyzed many years ago in Ref.~\cite{Kanazawa:2000hz} and they were found to be negligible.   The twist-3 effects due to the final-state pion were computed in Ref.~\cite{Metz:2012ct} and re-written in Ref.~\cite{Gamberg:2017gle} using Lorentz invariance and equation of motion relations~\cite{Kanazawa:2015ajw}.  The result reads
+\begin{align}
+\frac{E_hd\sigma^{Frag}(S_T)} {d^{3}\vec{P}_{h}} &=-\frac{4\alpha_{s}^{2}m_{h}} {S}\, \epsilon_{\mu\nu\rho\sigma}P^{'\!\mu}P^\nu P_h^\rho S_T^\sigma\sum_{i}\sum_{a,b,c}\int_{0}^{1}\frac{dz} {z^{3}} \int_{0}^{1}\!dx' \int_0^1 \!dx\,\,\delta(\hat{s}+\hat{t}+\hat{u}) \frac{1} {\hat{s}}\,\nonumber\\ 
+&\hspace{-2cm}\times\,h_{1}^{a}(x)\,f_{1}^{b}(x')\left\{\left[H_{1,\pi/c}^{\perp(1)}(z)-z\frac{dH_{1,\pi/c}^{\perp(1)}(z)} {dz}\right]\mathcal{H}_1^i
+ +\left[-2H_{1,\pi/c}^{\perp(1)}(z) + \frac{1} {z}\tilde{H}^{\pi/c}(z)\right]\mathcal{H}_2^i\right\}, 
+ \label{e:sigmaFrag}
+\end{align}
+where $m_h$ is the pion mass, $h_1$ is the standard twist-2 transversity function, and the hard factors for each term are given by $\mathcal{H}_1^i$ and $\mathcal{H}_2^i$, which can be found in Ref.~\cite{Gamberg:2017gle}.  In Ref.~\cite{Gamberg:2017gle}, the notation $\tilde{S}^i_{H_1^\perp}$ and $\tilde{S}^i_{H}$ is used for the hard factors, and one has $\mathcal{H}_1^i = \tilde{S}^i_{H_1^\perp}$ and $\mathcal{H}_2^i = \tilde{S}^i_{H}$. 
+The notation for the cross section indicates that this is the entire fragmentation term.  The functions $H_1^{\perp(1)}$ and $\tilde{H}$ are unpolarized twist-3 FFs connected to $qgq$ matrix elements~\cite{Kanazawa:2015ajw}.
+The function $H_1^{\perp(1)}$ is the first moment of the TMD Collins FF $H_{1}^{\perp}(z,\pperp)$ that enters SSAs in SIDIS and electron-positron annihilation $e^+e^-\!\to h_1\,h_2 \,X$. 
+The Collins TMD FF $H_{1}^{\perp}(z,\pperp)$ can also be written in terms of $H_1^{\perp(1)}(z)$ using the OPE~\cite{Kang:2015msa}.
+
+\subsubsection*{Phenomenology}
+
+\begin{figure}[t!]
+\centering
+ \includegraphics[width=0.8\textwidth]{sec-phenomenology/figs/AN_pp_JAM20.pdf}
+\caption{Results for the fit in Ref.~\cite{Cammarota:2020qcw} to the $A_N$ data in \cite{Lee:2007zzh,Adams:2003fx,Abelev:2008af,Adamczyk:2012xd}.}
+\label{fig:AN_pp_JAM20}
+\end{figure}
+The experimental measurements of $A_N$ span several decades~\cite{Bunce:1976yb,Klem:1976ui,Adams:1991rw,Krueger:1998hz,Allgower:2002qi,Adams:2003fx,Adler:2005in,Lee:2007zzh,Abelev:2008af,Arsene:2008aa,Adamczyk:2012qj,Adamczyk:2012xd,Bland:2013pkt,Adare:2013ekj,Adare:2014qzo,Acharya:2020opv,Adam:2020edg} and show a characteristic rise at large $x_F$, as one sees for the $\pi^0$ production data in Fig.~\ref{fig:AN_pp}. 
+Recent phenomenology  found that the fragmentation piece is dominant~\cite{Kanazawa:2014dca,Gamberg:2017gle,Cammarota:2020qcw}.  The results from the most recent work in Ref.~\cite{Cammarota:2020qcw} are presented in Fig.~\ref{fig:AN_pp_JAM20}, which included only $A_N$ data where $P_{hT}>1\,{\rm GeV}$.  The analysis exploited the relationships between moments of TMDs and twist-3 functions along with a Gaussian ansatz for the TMD transversity, Sivers, and Collins functions, see Ref.~\cite{Cammarota:2020qcw} for details. 
+A Monte Carlo framework was used to reliably sample the Bayesian posterior distribution for the parameters.
+Such an approach allows the relevant regions in parameter space to be determined, and gives state-of-the-art uncertainty quantification, for the hadronic functions that best describe the data.\index{$A_N$ in $pp$ collisions|(}
+
+%===============================================================================
+\subsection{Boer-Mulders Effect} 
+\label{sec:phenomelology-Boer-Mulders-and-beyond}
+%===============================================================================
+
+\index{Boer-Mulders function $h_1^\perp$} \index{Boer-Mulders effect|(}The Boer-Mulders function $h_1^\perp$~\cite{Boer:1997nt}, describing the distribution of transversely polarized quarks in an unpolarized target, 
+can be considered the counterpart of the Sivers function $f_{1T}^\perp$
+discussed in \sec{Sivers_SIDIS}.
+Both functions are T-odd and therefore vanish if the gauge-link is not taken into account in their field-theoretic definition.
+In other words, their existence requires initial and/or final state interactions between the active partons of a process and the target remnants.
+Both TMDs change sign when going from SIDIS to the Drell-Yan process~\cite{Collins:2002kn}, see~\sec{Sivers_SIDIS}.
+Since the Boer-Mulders function is chiral-odd, it is generally harder to measure than the Sivers function, even though no target polarization is required.
+
+
+
+
+Let us first discuss the case of the Boer-Mulders function
+in the Drell-Yan process.
+It was argued that $h_1^\perp$ could be essential for a full understanding of the data for the angular distribution of the unpolarized Drell-Yan process~\cite{Boer:1999mm}. 
+To be more specific, the structure of the Drell-Yan cross section is given by (see~\cite{Boer:2006eq} and references therein)
+\begin{equation} \label{e:dy_cs}
+\frac{1}{\sigma_{DY}} \frac{d \sigma_{DY}}{d \Omega} = \frac{3}{4
+\pi} \frac{1}{\lambda + 3} \Big( 1 + \lambda \cos^2 \theta + \mu
+\sin 2 \theta \cos \phi + \frac{\nu}{2} \sin^2 \theta \cos 2\phi
+\Big) \,,
+\end{equation}
+ the angles $\theta$ and $\phi$ characterizing the lepton-pair orientation in a dilepton rest frame like the Collins-Soper frame~\cite{Collins:1977iv}. 
+In comparison to Eq.~(\ref{eq:sigma_polarized_DY}), in Eq.~(\ref{e:dy_cs}) all variables but the Collins-Soper angles have been integrated over, while power corrections (for small transverse momenta of the di-lepton pair) have been kept.
+Of particular interest in this context is the so-called Lam-Tung relation between the coefficients $\lambda$ and $\nu$~\cite{Lam:1978pu, Lam:1980uc, Collins:1978yt},
+\begin{equation} \label{e:lamtung}
+\lambda + 2 \nu = 1 \,,
+\end{equation}
+which is exact at ${\cal O}(\alpha_s)$ in the standard collinear pQCD framework. 
+Even at ${\cal O}(\alpha_s^2)$ the numerical violation of~(\ref{e:lamtung}) was originally reported to be small~\cite{Mirkes:1994dp}. 
+This was also studied at NNLO (i.e.~$\cO(\as^3)$) in \cite{Gauld:2017tww}. Measurements of the angular coefficients are now available over a wide kinematical range, from fixed-target energies~\cite{Falciano:1986wk, Guanziroli:1987rp, Conway:1989fs, Zhu:2006gx, Zhu:2008sj} to collider Tevatron~\cite{Aaltonen:2011nr} and LHC~\cite{Khachatryan:2015paa} kinematics.
+Various beams and targets have been used in the fixed-target regime --- data exist for pion beams scattering off tungsten targets~\cite{Falciano:1986wk, Guanziroli:1987rp, Conway:1989fs}, as well as $pp$ and $pd$ collisions~\cite{Zhu:2006gx, Zhu:2008sj}.
+Some of the mentioned data sets show a clear violation of the Lam-Tung relation where, in particular, a large $\cos2\phi$ term was observed. 
+Different explanations of this experimental result were then put forward where the most popular one is based on intrinsic transverse motion of partons leading to the Boer-Mulders effect~\cite{Boer:1999mm}. 
+The product of two Boer-Mulders functions --- one for each initial-state hadron --- generates a $\cos 2\phi$ term at leading order in $1/Q$~\cite{Boer:1999mm}. 
+First extractions of the Boer-Mulders function, based on fixed-target data from Fermilab~\cite{Zhu:2006gx, Zhu:2008sj} were then reported in Refs.~\cite{Zhang:2008nu, Lu:2009ip}.
+In Ref.~\cite{Lambertsen:2016wgj} the collinear pQCD calculation of the angular dependence was revisited, and it was argued that the data could actually be largely explained in this framework, including the results from the fixed-target experiments.
+Extractions of the Boer-Mulders function should take those results into account.
+A geometric picture that has been invoked to explain the angular dependence of the unpolarized Drell-Yan process~\cite{Peng:2015spa} is in qualitative agreement with the finding in Ref.~\cite{Lambertsen:2016wgj}.
+More work on this geometric approach and higher-order pQCD calculations, extended to the production of weak gauge bosons, where the cross section has a richer angular dependence, can be found in Refs.~\cite{Chang:2017kuv, Peng:2018tty, Chang:2018pvk, Lyu:2020nul}.
+
+The Boer-Mulders function can also be studied in SIDIS where it appears in combination with the chiral-odd Collins function, giving rise to a $\cos 2 \phi_h$-modulation of the unpolarized cross section~\cite{Boer:1997nt}. 
+The relevant structure function takes the generic form \eqref{eq:structure-functions-twist-2}
+\begin{equation} \label{e:sf_cos2phi}
+F_{UU}^{\cos 2\phi_h} =  {\cal C}\left[\;\frac{2\, \bigl(\bfhp\cdot\bfpperp^{ }\bigr)\,
+			\bigl(\bfhp\cdot\bfkperp^{ }\bigr)-\bfpperp^{ }\cdot\bfkperp^{ }}{zM_N\mh} h_1^{\perp q} H_1^{\perp q}\right] +
+       \frac{4M_N^2}{Q^2} \; {\cal C}\left[\;\frac{2\,(\bfhp\cdot\bfkperp^{ })^2-\bfkperp^2}{2M_N^2}\,f_{1}\,D_{1}\;
+	\right]
+ + \ldots  \,
+\end{equation}
+The second term on the r.h.s~of Eq.~(\ref{e:sf_cos2phi}) is the so-called Cahn effect~\cite{Cahn:1978se, Cahn:1989yf}, 
+\index{Cahn effect} which is also caused by intrinsic transverse parton motion, but related to unpolarized TMDs. 
+The Cahn effect is a kinematic twist-4 contribution and as such suppressed by a factor $1/Q^2$ relative to the first term. 
+On the other hand, since $f_1^q\otimes D_1^q$ is clearly larger than $|h_1^{\perp q}\otimes H_1^{\perp q}|$, 
+suppressing the Cahn effect requires very large $Q^2$. 
+It should also be noted that the Cahn effect does not represent the entire twist-4 term of a QCD analysis, even though numerically it is most likely the dominant contribution.
+The SIDIS structure function $F_{UU}^{\cos 2\phi_h}$ has already been measured in Hall B and Hall A at Jefferson Lab~\cite{Osipenko:2008aa, Yan:2016ods}, at DESY by the HERMES Collaboration~\cite{Airapetian:2012yg}, and at CERN by the COMPASS Collaboration~\cite{Adolph:2014pwc, Moretti:2020uee}.
+A first extraction of the Boer-Mulders function based on SIDIS data was reported in Ref.~\cite{Barone:2009hw}.
+The results were also used to obtain information about the Boer-Mulders function for antiquarks from the early fixed-target measurements of the angular distribution of the Drell-Yan cross section~\cite{Barone:2010gk}.
+More recent attempts to pin down the Boer-Mulders function for the nucleon from SIDIS were presented in Refs.~\cite{Barone:2015ksa, Christova:2017zxa, Christova:2020ahe}.
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.62\textwidth]{sec-phenomenology/figs/h1perpBM}
+\caption{\label{basis}
+	The first moment of Boer-Mulders functions $
+	h_1^{\perp a}$ Ref.~\cite{Barone:2009hw}}
+\end{figure}
+For the currently available SIDIS data, the Cahn effect is indeed quite large and can even dominate the $\cos 2\phi_h$ term of the cross section.
+Similar to the above discussion for the Drell-Yan process, a thorough higher-order collinear pQCD calculation for SIDIS is mandatory in order to be able to draw definite quantitative conclusions about the Boer Mulders function from this process.
+Also, new data would be very helpful, where the EIC with its large kinematical coverage could play a crucial role.
+The pion and nucleon Boer-Mulders functions were studied intensively in lattice QCD and models, see Chap.~\ref{sec:lattice} and \ref{sec:models}.
+Fig.~\ref{basis} shows the first moments of Boer-Mulders functions for up and down quarks extracted from the experimental data in Ref.~\cite{Barone:2009hw}. \index{Boer-Mulders effect|)}
+
+
+
+\FloatBarrier
+\subsection[  
+Worm-gear  \texorpdfstring{$g_{1T}^\perp$}{g1tperp} and \texorpdfstring{$h_{1L}^\perp$}{h1Lperp} and Pretzelosity  \texorpdfstring{$h_{1T}^{\perp}$}{h1Tpeerp} TMD PDFs]{\boldmath Worm-gear  $g_{1T}^\perp$ and $h_{1L}^\perp$ and Pretzelosity  $h_{1T}^{\perp}$ TMD PDFs}
+\FloatBarrier
+\label{sec:phenomelology-other}
+\index{pretzelosity $h_{1T}^{\perp}$}
+
+In this section, we review several other TMDs for which presently the information from experiment is still sparse, yet they are as important as the TMDs discussed above in this chapter for obtaining a complete understanding of the transverse-momentum-dependent nucleon structure and fragmentation process.
+Specifically, we consider the worm-gear functions $g_{1T}^\perp$ and $h_{1L}^\perp$, and the pretzelosity TMD $h_{1T}^\perp$.
+
+\subsubsection*{Worm-gear TMD PDFs $g_{1T}^\perp$ and $h_{1L}^\perp$}
+
+\index{worm-gear functions!phenomenology|(} Let us begin with the worm-gear function $g_{1T}^\perp$, which describes the distribution of longitudinally polarized quarks in a transversely polarized nucleon. 
+Very recently, this function was extracted for the first time from a global analysis of SIDIS data using Monte Carlo techniques~\cite{Bhattacharya:2021twu}.
+To this end, the asymmetry
+(see Eq.~\eqref{eq:structure-functions-twist-2}, \eqref{eq:structure-functions-sidis-bspace}) 
+\begin{equation}
+A_{LT}^{\cos (\phi_h - \phi_S)} \equiv \frac{F_{LT}^{\cos (\phi_h - \phi_S)}}{F_{UU,T}} =
+M \; \frac{{\cal B}\left[\tilde g_{1T}^{\perp (1) }\,\tilde D_{1}^{(0)}\right]}{\mathcal{B}\left[\tilde f_{1}^{(0)} \tilde D_{1}^{(0)}\right]}\; .
+\label{eq:g1Tperp}
+\end{equation} 
+was considered for which data from COMPASS~\cite{COMPASS:2016led, Parsamyan:2018evv}, HERMES~\cite{HERMES:2020ifk}, and Jefferson Lab~\cite{JeffersonLabHallA:2011vwy} exist. 
+A Gaussian ansatz was made for $g_{1T}^\perp(x,k_T)$, and the $k_T$-moment
+\begin{equation}
+g^{\perp(1)}_{1T}(x) = \int d^{2} k_T  \, \dfrac{k^{2}_T}{2M^{2}} \, g_{1T}^\perp(x, k_T)
+\label{e:g1Tperp_moment}
+\end{equation}
+was fitted for the up quark and down quark, with the results of the fit shown in Fig.~\ref{fig:g1Tperp_fit}.
+
+
+\index{Wandzura-Wilczek (type) approximation|(}
+Estimates for the worm-gear TMDPDFs can be obtained using the so-called Wandzura-Wilczek-type (WW-type)
+approximation which is based on the QCD equations of motion and consistently neglecting quark-gluon and current quark mass terms \cite{Tangerman:1994bb,Kotzinian:1995cz,Mulders:1995dh,Kotzinian:1997wt,Kotzinian:2006dw,Avakian:2007mv,Metz:2008ib,Teckentrup:2009tk}.
+This allows one to approximate 
+$g_{1T}^{\perp(1)}(x)$ (and $h_{1L}^{\perp(1)}(x)$) in terms of integral relations involving twist-2 PDFs.
+In the case of $g_{1T}^\perp$ one has
+\begin{equation}
+g^{\perp(1)}_{1T}(x) = \stackrel{\text{WW-type}}{\approx} x \int^{1}_{x} \dfrac{dy}{y} g_{1}(y) \,, \label{e:WWtype}
+\end{equation}
+where $g_1(x)$ is the helicity PDF.
+The WW-type relations become exact in the parton model and
+are discussed in Sec.~\ref{Sec:parton-model}. 
+The fit results of Ref.~\cite{Bhattacharya:2021twu} are compatible with the WW-type approximation in Eq.~\eqref{e:WWtype}, which is in line with the general finding in Ref.~\cite{Bastami:2018xqd} that the 
+WW-type approximation for the worm-gear functions is compatible with available data on the pertinent asymmetries regarding sign and magnitude.
+The extracted results for $g_{1T}^{\perp (1)}$ in Ref.~\cite{Bhattacharya:2021twu} also agree within errors with information from lattice QCD~\cite{Yoon:2017qzo}.
+Furthermore, it was shown that at present the data for the asymmetry $A_{LT}^{\cos (\phi_h - \phi_S)}$ can not rule out the strict large-$N_c$ approximation, according to which $g_{1T}^{\perp u} = - g_{1T}^{\perp d}$~\cite{Pobylitsa:2003ty}; see also Sec.~\ref{subsubsec:largeNc}.
+More precise data are needed in order to move the phenomenology of $g_{1T}^\perp$ to the next level.
+
+
+\begin{figure}[t!]
+  \centering
+\includegraphics[width=0.9\columnwidth]{sec-phenomenology/figs/g1Tperp_fit.pdf}
+  \caption{Results of global fit for $xg_{1T}^{\perp(1)}(x)$ at $Q^{2}$ = 4 ${\rm GeV}^2$ for up quarks (left) and down quarks (right).
+  The figures are from Ref.~\cite{Bhattacharya:2021twu}.}
+  \label{fig:g1Tperp_fit}
+\end{figure}
+
+ 
+
+
+
+
+
+The Kotzinian-Mulders or worm-gear distribution $h_{1L}^{\perp}(x,k_T)$~\cite{Kotzinian:1994dv} describes the probability of finding a transversely polarized quark but inside a longitudinally polarized nucleon. 
+Since $h_{1L}^{\perp}$ is chiral odd, it has to be coupled to another chiral-odd function to manifest its effects in semi-inclusive processes. In SIDIS, this can be achieved via a $\sin2\phi_{h}$ azimuthal asymmetry~\cite{Kotzinian:1994dv,Kotzinian:1997wt} when $h_{1L}^{\perp}$ is combined with the chiral-odd Collins function $H_1^\perp$~\cite{Collins:1992kk}, see Eqs.~\eqref{eq:structure-functions-twist-2}, \eqref{eq:structure-functions-sidis-bspace}:
+\begin{equation}
+A_{UL}^{\sin 2\phi_h} \equiv \frac{F_{UL}^{\sin 2\phi_h}}{F_{UU,T}} =
+M_N\, M_h \; \frac{{\cal B}\left[\tilde h_{1L}^{\perp (1) }\,\tilde H_{1}^{\perp (1)}\right]}{\mathcal{B}\left[\tilde f_{1}^{(0)} \tilde D_{1}^{(0)}\right]}\; .
+\label{eq:wormgearAsym}
+\end{equation}  
+The early work on the $\sin2\phi_{h}$ asymmetry in the longitudinally polarized SIDIS process have been performed in Refs.~\cite{HERMES:1999ryv,HERMES:2002buj,Avakian:2010ae,Lu:2011pt,
+Zhu:2011zza,Boffi:2009sh,Ma:2000ip,Ma:2001ie,Bastami:2018xqd}, showing that the asymmetry is around several percent.
+
+There are no extractions of $h_{1L}^{\perp}$ from the experimental data, however a few analyses used the WW-approximation in which one can write $h_{1L}^{\perp (1)}(x)$  in terms of an integral relation involving the transversity distribution $h_1(x)$ as follows
+\begin{align}
+h_{1L}^{\perp (1)}(x)\overset{WW-type}{\approx} -x^2\int_{x}^{1}\frac{dy}{y^2}h_1^a(y).
+\label{WW-type}
+\end{align}
+In particular, Ref.~\cite{Li:2021mmi} used NLL TMD factorization formalism to study the $\sin2\phi_h$ asymmetry in SIDIS process at the kinematical configuration of HERMES, CLAS and CLAS12. Good agreement with the existing data was found.
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=0.45\columnwidth]{sec-phenomenology/figs/xh1l-u}
+  \includegraphics[width=0.45\columnwidth]{sec-phenomenology/figs/xh1l-d}
+  \caption{Left panel: $xh_{1L}^{\perp (1)}(x,Q^2)$ of the proton 
+  for up quark at $Q^2=2.4\ \textrm{GeV}^2$ and $Q^2=100\ \textrm{GeV}^2$. Right panel: similar to the left panel, but for the down quark. Plots from Ref.~\cite{Li:2021mmi}.
+  }
+  \label{fig1:xh1l}
+\end{figure}
+In Fig.~\ref{fig1:xh1l}, we plot the $x h_{1L}^{\perp (1)}(x,Q^2)$  from Ref.~\cite{Li:2021mmi}  for up and down quarks at the initial scale $Q^2$=2.4 GeV$^2$ as well as the evolved scale $Q^2 =100$ GeV$^2$.
+The plots show that the $h_{1L}^{\perp(1)}(x,Q^2)$ for the up quark is larger than the one for the down quark in size, and with the opposite sign.\index{worm-gear functions!phenomenology|)}
+\index{Wandzura-Wilczek (type) approximation|)}
+
+\subsubsection*{Pretzelosity TMD PDF, $h_{1T}^{\perp}$}
+The pretzelosity distribution function   
+$h_{1T}^{\perp}$~\cite{Lefky:2014eia} describes transversely polarized quarks 
+inside a transversely polarized nucleon. The measured asymmetry in SIDIS contains the convolution of pretzelosity $h_{1T}^\perp$ and 
+the Collins FF $H_1^\perp$, Eqs.~\eqref{eq:structure-functions-twist-2}, \eqref{eq:structure-functions-sidis-bspace}:
+\begin{equation}
+A_{UT}^{\sin(3\phi_h -\phi_S)} \equiv \frac{F_{UT}^{\sin(3\phi_h -\phi_S)}}{F_{UU,T}} =
+\frac{M_N^2\, m_h}{4} \; \frac{{\cal B}\left[\tilde  h_{1T}^{\perp (2)}\, \tilde H_1^{\perp (1)}\right]}{\mathcal{B}\left[\tilde f_{1}^{(0)} \tilde D_{1}^{(0)}\right]}\; .
+\label{eq:pretzelosity}
+\end{equation}  
+Notice that the knowledge of the Collins FF is needed for the extraction of pretzelosity. 
+$h_{1T}^{\perp}$ was extracted in parton model approximation in Ref.~\cite{Lefky:2014eia} and the results are shown in Fig.~\ref{fig:pretzelosity}.
+\index{parton model|)}
+Weighted SIDIS asymmetries and predictions for the EIC can be found in Ref~\cite{xue:2021svd}.
+One interesting aspect of pretzelosity is that it is the only 
+leading TMD PDF which is related to orbital angular momentum of quarks, 
+even though this relation only holds in quark models,
+see Sec.~\ref{Sec:relations-in-models}. 
+
+
+\begin{figure*}[t!]
+ \begin{tabular}{c@{\hspace*{-1cm}}c}
+ \includegraphics[width=6cm,angle=-90]{sec-phenomenology/figs/firstmomentUP}
+  &
+  \hskip 1cm 
+ \includegraphics[width=6cm,angle=-90]{sec-phenomenology/figs/firstmomentDOWN}
+  \\
+  (a) & (b)
+  \end{tabular}     
+\caption{First moment of the pretzelosity distribution for up (a) and down (b) quarks at $Q^2=2.4$ GeV$^2$. The solid line corresponds to
+the best fit and the shadowed region corresponds to the error corridor.}
+\label{fig:pretzelosity}
+\end{figure*}
+
+
+
+
+
+%===============================================================================
+\subsection{Observables for Gluon TMDs} \label{s:gluonTMDs}
+\label{sec:gluonTMD_obs}
+
+This section is devoted to presenting an overview on the work that has been done on TMD analyses of experimental observables that may provide information on gluon TMDs. We review the present status on where we stand with respect to gluon TMD phenomenology (see also a fairly recent review \cite{Angeles-Martinez:2015sea}). At the same time we want to emphasize that the theoretical and experimental research on gluon TMDs is an ongoing endeavor. At present, the TMD theory for gluon distributions is less developed compared to their quark counterparts. While precise all-order definitions of gluon TMDs were discussed in the literature (see, e.g., \cite{Echevarria:2015uaa}) rigorous TMD factorization of physical observables involving gluon TMDs has been suggested only for a small number of very simple final states in proton collisions, such as Higgs boson production \cite{Echevarria:2015uaa} or $\eta_{c,b}$-production \cite{Echevarria:2019ynx}. Nonetheless, several spin-independent and spin-dependent observables sensitive to gluon TMDs have been investigated at tree-level (LO) or to one-loop accuracy (NLO) {\it under the working assumption} that rigorous TMD factorization for those observables would hold and be proved in the future. Possible observables sensitive to gluon TMDs have been identified both for lepton-nucleon and proton-proton collisions. Experimentally, a future EIC will be suitable to perform measurements on gluon TMD observables in lepton-nucleon collisions. A limited amount of data for gluon TMD observables in proton collisions has been generated at the LHC. Thus, in principle, one may be able to learn about (unpolarized) gluon TMDs from existing LHC data $\--$ even if this information is rather limited at the moment due to a small number of LHC data points. In future, the knowledge of gluon TMDs can be improved through precise EIC measurements.
+
+Several (color-singlet) final states have been identified in proton collisions that may provide insight into gluon TMDs: photon pair production \cite{Balazs:2006cc,Nadolsky:2007ba,Qiu:2011ai}, Higgs boson production \cite{Boer:2011kf,Sun:2011iw,Boer:2013fca,Echevarria:2015uaa}, single quarkonium production \cite{Boer:2012bt,Ma:2012hh,Ma:2014oha}, associated quarkonium-photon pair production \cite{Dunnen:2014eta}, associated quarkonium-dilepton pair production \cite{Lansberg:2017tlc} and quarkonium pair production \cite{Lansberg:2017dzg,Scarpa:2019fol}. For proton collisions it is important to keep in mind that TMD factorization breaking effects $\--$ the so-called {\it color entanglement} $\--$ may occur for colored final states like jets of hadrons produced within a fragmentation process (see Refs. \cite{Collins:2007nk,Rogers:2010dm} and the following section). Therefore, if TMD factorization is considered for final states in proton collisions that involve quarkonia, those quarkonia need to be produced as color singlet states rather than color octet states \cite{Yuan:2008vn}. We again emphasize that TMD factorization has not been rigorously proven for the associated quarkonium and quarkonium pair final states listed above, even for color singlet quarkonia. On the other hand TMD factorization has not been shown to fail either for color singlet quarkonium final states (except for single $\chi$ production \cite{Ma:2014oha}), and one may consider it as a {\it working hypothesis}.
+The correct definition of TMD parton distributions has been discussed in detail in Secs.~\ref{sec:tmdpdfs_new},~\ref{sec:tmd_defs}. Here, we focus on the various gluon TMDs that are relevant for TMD observables. This concerns in particular the TMD distribution of unpolarized gluons in the unpolarized nucleon, $f_1^g(x,{\bm k}_T^2)$, the TMD distribution of linearly polarized gluons in the unpolarized nucleon, $h_1^{\perp g}(x,{\bm k}_T^2)$, and the TMD distribution of unpolarized gluons in a transversely polarized nucleon, $f_{1T}^{\perp g}(x,{\bm k}_T^2)$ $\--$ the gluonic counterpart to the quark Sivers function. Those functions were introduced in Sec.~\ref{sec:gluonTMD_def}.
+
+\subsubsection{Gluon TMDs from proton-proton collisions}
+
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.35\textwidth]{sec-phenomenology/figs/GluonTMD.jpg}
+\caption{General setup of a hard process in proton collisions that is sensitive to gluon TMDs.
+}
+\label{fig:GeneralGluon}
+\end{figure}
+The following subsection is devoted to observables in proton-proton collisions that are sensitive to gluon TMDs. The general formalism of how these observables emerge theoretically has been described in Ref. \cite{Lansberg:2017tlc}. Let us consider a general final state of $n$ particles carrying momenta $q_1$, ... , $q_n$ that has been produced in a collision of two protons of momenta $P_a$ and $P_b$, see Fig. \ref{fig:GeneralGluon}. The overall 4-momentum of the final state is labelled as $q^\mu=\sum_{i=1}^n q_i^\mu$. We assume that the production mechanism of the final state is via gluon fusion in a hard scattering amplitude $\mathcal{M}$. The application of TMD factorization to this general process demands (at least) two necessary conditions:
+\begin{itemize}
+    \item The transverse momentum of the final state, $|{\bm q}_T|$ is much smaller than its invariant mass $Q=\sqrt{q^2}$, i.e., $|{\bm q}_T|\ll Q$. Ideally, $|{\bm q}_T|$ is of the order of some hadronic scale in order to maximize the effect of the intrinsic transverse gluonic motion. At the same time, this condition forbids the production of unobserved partons in the hard scattering amplitude $\mathcal{M}$. In other words, all particles $1$,...,$n$ in the final state must be detected. Otherwise, the final state may recoil against an unobserved parton, such as a radiated gluon. This situation would be described within collinear factorization.
+    \item The particles in the final state need to be color singlets, such as leptons, photons, Z-bosons, Higgs bosons, but also quarkonium states like $\eta$, $J/\psi$ or $\Upsilon$ in a color singlet mode. Final state events that are sensitive to color, such as jets, fragmenting hadrons, quarkonia in color octet modes, etc., should be treated with great care as the aforementioned color entanglement may potentially spoil TMD factorization.
+\end{itemize}
+If these conditions are met one may analyze a general process as in Fig. \ref{fig:GeneralGluon}. According to Ref. \cite{Lansberg:2017tlc} the fully differential cross section for a general process then acquires the following form,
+\begin{eqnarray}
+    \frac{\mathrm{d}\sigma (|{\bm q}_T|\ll Q)}{\mathrm{dPS}_n} & = & \frac{(2\pi)^4}{4x_ax_bs^2}\,\Big(\hat{F}_1\,\mathcal{C}[f_1^g\,f_1^g]+\hat{F_2}\,\mathcal{C}[w_2\,h_1^{\perp g}\,h_1^{\perp g}]\nonumber\\
+    &&\hspace{1.5cm}+\hat{F}_{3a}\,\mathcal{C}[w_{3a}\,h_1^{\perp g}\,f_1^g]+\hat{F}_{3b}\,\mathcal{C}[w_{3b}\,f_1^g\,h_1^{\perp g}]\nonumber\\
+    &&\hspace{1.5cm}+\hat{F}_4\,\mathcal{C}[w_4\,h_1^{\perp g}\,h_1^{\perp g}]\Big)+\mathcal{O}(M/Q)\,.\label{eq:GluonTMDMaster}
+\end{eqnarray}
+In this formula, $s=(P_a+P_b)^2$ denotes the center-of-mass energy. In addition, there are two kinematical scaling variables $x_{a/b}= q\cdot P_{b/a}/P_a\cdot P_b$. 
+The $3n$-dimensional phase space element for an $n$-particle final state is denoted by $\mathrm{dPS}_n$. Notice that we consider unpolarized collisions. The structures like, 
+e.g., $h_1^{\perp g}\,f_1^g$ are possible because both TMDs 
+are chiral-even, since the gluon Boer-Mulders function is not
+chiral-odd as in quark case. 
+The TMD formula (\ref{eq:GluonTMDMaster}) contains four different convolution integrals of the gluon TMDPDFs $f_1^g$ and $h_1^{\perp g}$, with the general form of the TMD convolution,
+\begin{equation}
+    \mathcal{C}[w\,f\,g]=\int d^2{\bm k}_{aT}\int d^2{\bm k}_{bT}\,\delta^{(2)}({\bm k}_{aT}+{\bm k}_{bT}-{\bm q}_T)\,w({\bm k}_{aT},{\bm k}_{bT},{\bm q}_T)\,f(x_a,{\bm k}_{aT}^2)\,g(x_b,{\bm k}_{bT}^2)\,.\label{eq:Convg}
+\end{equation}
+The TMD weights $w_i$ in (\ref{eq:GluonTMDMaster}) read (with $M_N$ being the nucleon mass),
+\begin{eqnarray}
+w_2 & = & \frac{2({\bm k}_{aT}\cdot {\bm k}_{bT})^2-{\bm k}_{aT}^2{\bm k}_{bT}^2}{4M_N^4}\,,\nonumber\\
+w_{3a/b} & = & \frac{{\bm k}_{a/bT}^2{\bm q}_T^2-2({\bm q}_T\cdot{\bm k}_{a/bT})^2}{2M_N^2{\bm q}_T^2}\,,\nonumber\\
+w_4 & = & 2\left[\frac{{\bm k}_{aT}\cdot {\bm k}_{bT}}{2M_N^2} - \frac{({\bm k}_{aT}\cdot {\bm q}_T)({\bm k}_{bT}\cdot{\bm q}_T)}{M_N^2{\bm q}_T^2} \right]^2-\frac{{\bm k}_{aT}^2{\bm k}_{bT}^2}{4M_N^4}\,.\label{eq:weightsG}
+\end{eqnarray}
+The beauty of the "master formula" (\ref{eq:GluonTMDMaster}) is that the TMD convolution integrals that we are ultimately after are completely independent of the final state, and universal  up to the caveats discussed earlier. This, in principle, allows for a combined analysis of gluon induced processes with various final states, each of which have their own peculiarities, advantages and disadvantages.
+
+The factors $\hat{F}_i$ in (\ref{eq:GluonTMDMaster}) are partonic functions that can be calculated in pQCD. In fact, they can be written in terms of helicity amplitudes $\mathcal{M}_{\lambda_a \lambda_b;I}(k_{a/b}=x_{a/b}P_{a/b})$ where $k_{a/b},\lambda_{a/b}$ are the momenta and helicities of the two fusing gluons, respectively (cf. Fig. \ref{fig:GeneralGluon}). Those helicity amplitudes have been well studied in collinear factorization and are often known to higher orders in perturbation theory for a specific final state. According to Ref. \cite{Lansberg:2017tlc} the factors $\hat{F}_i$ acquire the following form,
+\begin{eqnarray}
+\hat{F}_1 & = & \frac{1}{(N_c^2-1)^2}\sum_{\lambda_a,\lambda_b=\pm 1}\sum_I\mathcal{M}_{\lambda_a,\lambda_b;I}^{ab}(k_{a/b}=x_{a/b}P_{a/b})\,\left(\mathcal{M}_{\lambda_a,\lambda_b;I}^{ab}\right)^\ast (k_{a/b}=x_{a/b}P_{a/b})\,,\nonumber\\
+\hat{F}_2 & = & \frac{1}{(N_c^2-1)^2}\sum_{\lambda=\pm 1}\sum_I\mathcal{M}_{\lambda,\lambda;I}^{ab}(k_{a/b}=x_{a/b}P_{a/b})\,\left(\mathcal{M}_{-\lambda,-\lambda;I}^{ab}\right)^\ast (k_{a/b}=x_{a/b}P_{a/b})\,,\nonumber\\
+\hat{F}_{3a} & = & \frac{1}{(N_c^2-1)^2}\sum_{\lambda_a,\lambda_b=\pm 1}\sum_I\mathcal{M}_{\lambda_a,\lambda_b;I}^{ab}(k_{a/b}=x_{a/b}P_{a/b})\,\left(\mathcal{M}_{-\lambda_a,\lambda_b;I}^{ab}\right)^\ast (k_{a/b}=x_{a/b}P_{a/b})\,,\nonumber\\
+\hat{F}_{3b} & = & \frac{1}{(N_c^2-1)^2}\sum_{\lambda_a,\lambda_b=\pm 1}\sum_I\mathcal{M}_{\lambda_a,\lambda_b;I}^{ab}(k_{a/b}=x_{a/b}P_{a/b})\,\left(\mathcal{M}_{\lambda_a,-\lambda_b;I}^{ab}\right)^\ast (k_{a/b}=x_{a/b}P_{a/b})\,,\nonumber\\
+\hat{F}_4 & = & \frac{1}{(N_c^2-1)^2}\sum_{\lambda=\pm 1}\sum_I\mathcal{M}_{\lambda,-\lambda;I}^{ab}(k_{a/b}=x_{a/b}P_{a/b})\,\left(\mathcal{M}_{-\lambda,\lambda;I}^{ab}\right)^\ast (k_{a/b}=x_{a/b}P_{a/b})\,.\label{eq:Fs}
+\end{eqnarray}
+In these equations, $a,b$ are the color indices of the two fusing gluons, and $N_c=3$ the number of colors. The index $I$ combines all of the quantum numbers of the final state that are summed over.
+
+Equation (\ref{eq:GluonTMDMaster}) becomes particularly simple for a one-particle final state. In this case the partonic factors $\hat{F}_{3a,b}$ and $\hat{F}_4$ vanish. The prefactor $\hat{F}_1$, together with the convolution $\mathcal{C}[f_1^g\,f_1^g]$, leads to the typical $q_T$-transverse momentum spectrum of the final state particle that one would also expect from collinear factorization (using CSS resummation techniques \cite{Collins:1984kg}). This $q_T$-spectrum may be modified by the factor $\hat{F}_2$, together with the convolution integral $\mathcal{C}[w_2\,h_1^{\perp g}\,h_1^{\perp g}]$ of linearly polarized gluon distributions. This modification has been discussed for the production of a Higgs boson \cite{Boer:2011kf} and for the production of color-singlet quarkonia $\eta_{c,b}$ and $\chi_{c,b;0,2}$ \cite{Boer:2012bt}. The scale evolution of the modification of the $q_T$-spectrum from linearly polarized gluons has been studied in Ref. \cite{Boer:2014tka}. It was estimated in Ref. \cite{Boer:2014tka} that the effect of linearly polarized gluons becomes negligible for large scales while it may play a non-negligible role for lower scales in quarkonium production.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.50\textwidth]{sec-phenomenology/figs/disgdqt_norm.pdf}
+\caption{Fit of the azimuthally independent term of the $J/\psi$-pair production cross section to LHCb data \cite{Aaij:2016bqq}. Plot is from Ref. \cite{Scarpa:2019fol}.
+}
+\label{fig:FitunpolG}
+\end{figure}
+
+One disadvantage of a one-particle final state, from the point of view of extracting the TMD convolution integrals from experimental data, is that its invariant mass is simply the particle's mass, $Q=M$, so that it can not be tuned. This is however possible for particle pair production. For a two-particle final state one may conveniently work out the partonic prefactors $\hat{F}_i$ in (\ref{eq:Fs}) in the Collins-Soper frame \cite{Collins:1981uk}, i.e., a specific realization of a pair center-of-mass frame where the spatial orientation of the two particles is described by the Collins-Soper angles $\theta$ and $\phi$. In particular the angle $\phi$ is of interest as it describes azimuthal modulations of the differential cross section. It turns out that the partonic factors $\hat{F}_1$ and $\hat{F}_2$ are azimuthally independent while $\hat{F}_{3a/b}$ and $\hat{F}_4$ show a $\cos(2\phi)$ and $\cos(4\phi)$ dependence \cite{Lansberg:2017tlc}, respectively\footnote{Strictly speaking, this statement is only true if the interactions entering the partonic amplitude $\mathcal{M}$ are CP-conserving. If CP symmetry is not conserved one may also find $\sin(2\phi)$ and $\sin(4\phi)$ modulations \cite{Boer:2013fca}.}. The physical explanation for this behaviour is that $\hat{F}_{3a/b}(\phi)\equiv F_3\,\cos(2\phi)$ is generated by a single gluon helicity flip whereas $\hat{F}_4(\phi)\equiv F_4\,\cos(4\phi)$ is related to a double gluon helicity flip, see Eq.~(\ref{eq:Fs}).
+
+Several 2-particle final states have been investigated with the aim of gaining information on gluon TMDs: "background" photon pair production \cite{Qiu:2011ai}, photon pairs as a decay channel of the Higgs boson \cite{Boer:2011kf,Boer:2013fca}, quarkonium-photon pairs \cite{Dunnen:2014eta}, quarkonium-dilepton pairs \cite{Lansberg:2017tlc} and quarkonium pairs \cite{Lansberg:2017dzg,Scarpa:2019fol}. In particular the last final state, i.e., $J/\psi$ pairs, has some advantages over the others. First of all, there exist LHC data on the $q_T$-spectrum of $J/\psi$-pairs, from LHCb \cite{Aaij:2011yc,Aaij:2016bqq}, CMS \cite{Khachatryan:2014iia} and ATLAS \cite{Aaboud:2016fzt}, as well as from D0 at  FermiLab \cite{Abazov:2014qba}. In fact, in Refs. \cite{Lansberg:2017dzg,Scarpa:2019fol} LHCb data was used to fit the convolution integral $\mathcal{C}[f_1^g\,f_1^g]$ in order to extract the TMD distribution of unpolarized gluons for the first time (see Fig. \ref{fig:FitunpolG}).
+
+Even though experimental data is presently not available on the azimuthal dependencies of the differential $J/\psi$-pair cross section, one may theoretically estimate the maximum possible size of the $\cos(2\phi)$ and $\cos(4\phi)$ modulations by assuming the saturation of positivity bounds for gluon TMDs, in particular for the distribution of linearly polarized gluons \cite{Bacchetta:1999kz}. It again turns out that the final state of $J/\psi$ or $\Upsilon$ pairs is exceptionally suitable (compared to other 2-particle final states) for the experimental exploration of the $\cos(2\phi)$ and $\cos(4\phi)$ dependence as the partonic factors $F_{3a/b}$, $F_4$ can become $\--$ in certain kinematical regions $\--$ as large as the one accompanying the unpolarized gluon TMDs, $F_1$ (cf. Eq. (\ref{eq:GluonTMDMaster})). For details we refer the reader to Refs. \cite{Lansberg:2017dzg,Scarpa:2019fol}.
+
+In summary, various final states have been identified theoretically in proton collisions that may be utilized to learn about gluon TMDs, in particular about the gluon TMDs $f_1^g$ and $h_1^{\perp g}$. At present, the lack of experimental data on the $\cos(2\phi)$ and $\cos(4\phi)$ modulations slows down our progress on the exploration of those functions. This will change in the future after the high-luminosity upgrade of the LHC when more precise LHC data can be expected.
+
+The study of polarized gluon TMDs like the gluon Sivers function $f_{1T}^{\perp g}$ (and others) through spin asymmetries in proton collisions requires either a polarized nuclear target or a polarized proton beam.  The latter option has been realized at RHIC, while future polarized targets are being discussed at the LHC, in particular the implementation of such a target at AFTER@LHC \cite{Hadjidakis:2018ifr,Kikola:2017hnp} or at LHCb \cite{Aidala:2019pit}. For more details about the gluon Sivers function we refer the reader to a recent review on that function \cite{Boer:2015vso}. \index{Sivers function $f_{1T}^{\perp}$!gluon}
+
+
+\subsubsection{Gluon TMDs in lepton-nucleon collisions}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.3\textwidth]{sec-phenomenology/figs/GluonTMDdijet.jpg}
+\caption{Tree-level diagram for heavy back-to-back jet pair production in lepton-nucleon collisions.
+}
+\label{fig:Gluon2dijet}
+\end{figure}
+
+
+In this subsection we will briefly discuss observables in lepton-nucleon collisions that are sensitive to gluon TMDs. The exploration of the gluonic structure of the nucleon is an important part of the experimental program at the future Electron-Ion Collider, and we will see that this experiment is well suited for the study of gluon TMDs.
+
+The theoretically cleanest process at an EIC that may be used to study gluon TMDs is the production of two back-to-back jets. The two jets need to be produced by two heavy quarks. This process, $ep\to e+\mathrm{jet}+\mathrm{jet}+X$, has been first analyzed in the TMD framework at tree-level in Ref. \cite{Boer:2010zf}. For more formal aspects about TMD factorization of heavy dijet production beyond tree-level we refer the reader to Refs.~\cite{Kang:2020xgk,delCastillo:2020omr,Zhang:2017uiz}.
+
+At tree-level, the only diagram (+ crossed) that contributes in the TMD framework for heavy dijet production in lepton-nucleon collisions, i.e., $\gamma^\ast(q)+n(P)\to \mathrm{jet}(p_1)+\mathrm{jet}(p_2)+X$ is shown in Fig. \ref{fig:Gluon2dijet}. Its calculation is straightforward. If the dijet momentum is labeled as $p\equiv p_1+p_2$, then TMD factorization can be applied if the dijet transverse momentum $p_T$ is much smaller than the hard scale of the process, typically the virtuality of the exchanged photon, $Q$. A small $|{\bm p}_T|$ may be viewed as a small transverse momentum imbalance of the two jets. In other words, the jets are almost back-to-back in transverse space. In the kinematical region $p_T\ll Q$, the differential cross section for dijet production then reads according to Ref.~\cite{Boer:2010zf},
+\begin{eqnarray}
+\frac{\mathrm{d}\sigma(|{\bm p}_T|\ll Q)}{\mathrm{dPS}_3} & = & A\,f_1^g(x,{\bm p}_T^2)+B\,h_1^{\perp g}(x,{\bm p}_T^2)\,\cos(2\phi)\,.\label{eq:CSdijet}
+\end{eqnarray}
+In this schematic formula, $A$ and $B$ are partonic factors given in Ref. \cite{Boer:2010zf}, while $\phi$ is the azimuthal angle between lepton plane and the dijet transverse momentum. It is quite remarkable that in Eq.~(\ref{eq:CSdijet}) the gluon TMDs $f_1^g$ and $h_1^{\perp g}$ do not show up in a convolution integral combined with other gluon TMDs as they do in proton collisions (see previous section). Instead, formula in Eq.~(\ref{eq:CSdijet}) suggests that one can probe the support of those functions, in principle point-by-point. In particular the intrinsic transverse gluon momentum ${\bm k}_T$ is replaced by the heavy dijet transverse momentum imbalance ${\bm p}_T$. This is truly a unique feature of this process, and makes it an ideal candidate to be investigated at a future EIC. Since the EIC will also allow for polarized proton beams, this process also offers the opportunity to study polarized gluon TMDs like the gluon Sivers function \cite{Zheng:2018ssm,Kang:2020xgk}.\index{Sivers function $f_{1T}^{\perp}$!gluon}
+
+Certainly, heavy dijet production is not the only final state that can be used to probe gluon TMDs in lepton-nucleon production. As for proton collisions, the production of quarkonium states can also shed information on the gluonic transverse motion in the nucleon. This has been studied recently in a series of papers, see Refs. \cite{Mukherjee:2016qxa,Kishore:2018ugo,Kishore:2019fzb,DAlesio:2019qpk}.
+
+
+%==============================================================================
+\subsection{TMDs in Nuclei}
+\label{sec:phenoTMDs_nuclei}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.99\textwidth]{sec-phenomenology/figs/fit_AAKTX2021_RHIC.pdf}
+\caption{Theoretical description of selected experimental data for SIDIS process in lepton-nucleus collisions and DY process in proton-nucleus scatterings. Plot from Ref.~\cite{Alrashed:2021csd}.}
+\label{fig:data-inc}
+\end{figure}
+Significant progress has been made in extracting TMDs for free nucleons from experimental data. On the other hand, the corresponding TMDs in a heavy nucleus is still at a primitive stage. Identifying the partonic structure of quarks and gluons in nuclei has remained as one of the most important challenges confronting the nuclear physics community since the pioneering EMC measurements in 1980s~\cite{EuropeanMuon:1983wih}, and has been regarded as one of the major goals at the future EIC~\cite{Accardi:2012qut,AbdulKhalek:2021gbh}.
+
+The determination of nuclear TMD PDFs and nuclear TMD FFs (collectively called nTMDs) relies on the corresponding TMD QCD factorization. At the moment, experimental data are available from the SIDIS process on a nuclear target, and the Drell-Yan process in proton-nucleus (pA) and pion-nucleus collisions. For a compilation of Drell-Yan data prior to 1993 we refer to the review \cite{Stirling:1993gc}. More recent nTMD measurements were reported by HERMES~\cite{HERMES:2007plz}, JLab~\cite{Dudek:2012vr,Burkert:2008rj,CLAS:2021jhm}, Fermilab~\cite{NuSea:1999egr,Alde:1990im}, RHIC~\cite{Leung:2018tql} and the LHC~\cite{CMS:2015zlj,ATLAS:2015mwq}, and will be further measured by the future EIC with unprecedented precision.
+
+The first simultaneous global QCD extraction of the TMD parton distribution functions and the TMD fragmentation functions in nuclei was performed in Ref.~\cite{Alrashed:2021csd}. The world set of data from semi-inclusive electron-nucleus deep inelastic scattering and Drell-Yan di-lepton production was considered. In total, this data set consists of 126 data points from HERMES, Fermilab, RHIC and LHC. Working at next-to-leading order and next-to-next-to-leading logarithmic accuracy, a very good $\chi^2$/d.o.f. $= 1.045$ was achieved. In this analysis, the broadening of TMDs in nuclei was quantified for the first time .  
+
+In Fig.~\ref{fig:data-inc}, we plot the result of the fit and  the experimental data. In the top row of this figure, we plot the comparison against: the multiplicity ratio measurement at HERMES 
+\cite{HERMES:2007plz}
+as a function of $z$ (left two columns) and $P_{h\perp}$ (third column from the left), and the DY $q_\perp$ distribution from the LHC (right column). We note that the $P_{h\perp}$ dependent data in the third column is a prediction for those data points. Furthermore, for the LHC data \cite{CMS:2015zlj,ATLAS:2015mwq}, we have provided the $\mathcal{N}_i$ for each of the data sets. In the left three columns of the second row, we plot the comparison against the $R_{AB}$ ratio for the E866~\cite{NuSea:1999egr} and E772~\cite{Alde:1990im} experiments. Finally, in the right column of this row, we plot the $R_{AB}$ at RHIC~\cite{Leung:2018tql}. In each subplot, we have provided the uncertainty from our fit as a dark band, and the uncertainty from the collinear distributions as a light band.
+
+
+
+In the right panel of Fig.~\ref{fig:nTMDs}, we plot the ratio of the $u$-quark TMDPDF of a bound proton in a gold nucleus and that in a free proton as a function of $x$ and $k_\perp$. The curve along the plane for $k_\perp = 1$ GeV demonstrates the shadowing, anti-shadowing, and the EMC effect which originate from the collinear distribution. The curves which lie in planes of constant $x$ increase with increasing $k_\perp$, which indicates the transverse momentum broadening effect, with a suppression at low $k_{\perp}$ and an enhancement at high $k_{\perp}$. In the second panel of this figure, we plot the ratio of the nTMDFF for $u\rightarrow \pi^+$ in a $\rm Xe$ nucleus and that in vacuum as a function of $z$ and $p_\perp$. Analogous to the nTMDPDFs, we see that as $p_\perp$ grows, this ratio becomes larger, indicating that hadrons originating from fragmentation in the presence of a nuclear medium will tend to have a broader distribution of transverse momentum relative to vacuum TMDFFs. 
+
+\begin{figure}[t!]
+    \centering\offinterlineskip
+    \includegraphics[height = 0.22\textheight]{sec-phenomenology/figs/PDF.pdf}
+    \hskip 0.05in
+    \includegraphics[height = 0.22\textheight]{sec-phenomenology/figs/FF.pdf}
+  \caption{The extracted nuclear ratio for the TMDPDF (left) and the TMDFF (right).}
+    \label{fig:nTMDs}
+\end{figure}
+
+%===============================================================================
+\subsection{Importance of QED Corrections to SIDIS for Extracting TMDs}
+\label{sec:QED}
+%===============================================================================
+
+By evaluating various angular modulations of the angles $\phi_h$ and $\phi_S$, as defined in Fig.~\ref{fig:sidis}, the lepton-hadron SIDIS has a unique advantage in separating contributions from different TMDs, as reviewed in this chapter.  However, lepton scattering at large momentum transfer can be a source of considerable photon radiation, which can significantly distort the inferred hadron structure if it is not properly accounted for. The collision induced radiation can not only affect the momentum transfer $q$ from the colliding lepton to the hadron, preventing a well-defined $\gamma^*(q)P$ frame in Fig.~\ref{fig:sidis} where the TMD factorization is defined, it can also alter the angular modulation between the lepton and hadron planes, making it problematic to define the transverse momentum of the produced hadron, $P_{hT}$, in the ``true'' $\gamma^*P$ frame.  This in turn can induce angular modulations which can mimic those arising from the true hadron structure effects encoded by the TMDs.
+
+With a large momentum transfer, the collision-induced QED radiation is an integral part of the experimentally measured cross section for deep-inelastic lepton-hadron scattering.  Historically, tremendous efforts have been devoted to isolate and remove collision-induced QED contributions from measured cross sections, which would enable one to focus purely on QCD effects in lepton-hadron scattering, by adding a radiative correction factor to the ``Born'' cross section that does not include any collision-induced QED radiation effect.  However, such QED radiative corrections factors that aim to ``correct'' for this QED contamination are necessarily sensitive to the very hadronic physics that we aim to explore in SIDIS reactions~\cite{Liu:2020rvc,Liu:2021jfp}.  This is because the colliding hadron has to experience a range of momentum transfer after we sum over the collision-induced QED radiation. Instead of the single value of momentum transfer $q$ for the Born cross section, QED radiation changes the kinematic variables $(x=Q^2/2P\cdot q,\, Q^2=-q^2)$ for the Born cross section to $(x\in [Q^2/2P\cdot q,1],\, Q^2\in [Q^2_{\rm min}, Q^2_{\rm max}])$ for the SIDIS cross section with the approximation of one-photon exchange.  
+With $Q^2_{\rm min}=Q^2(1-y)/(1-x\, y)$ and $Q^2_{\rm max}=Q^2/(1-(1-x)y)$, the radiative corrections factors could be sensitive to nonperturbative hadron physics if $Q^2_{\rm min}$ is sufficiently small even if $Q^2$ is a hard scale.   
+
+The lepton-hadron SIDIS cross section is effectively an inclusive cross section to observe one lepton and one hadron in the final state. It is a well-defined two-scale observable when $Q^2$ is much larger than the momentum imbalance between the observed final-state lepton and hadron, and the imbalance is sensitive to the collision-induced QED and QCD radiation and transverse momentum of the active partons and leptons.  Instead of dealing with a full TMD factorization for all four observed particles (the two leptons and two hadrons) in both QED and QCD, which is likely to be violated~\cite{Collins:2007nk}, a hybrid factorization approach was proposed for treating lepton-hadron SIDIS with collinear factorization for the two leptons and TMD factorization for two hadrons when the SIDIS cross section is in the two-scale regime~\cite{Liu:2020rvc,Liu:2021jfp}.  Such a hybrid factorization approach to SIDIS is possible because the amount of transverse momentum broadening generated by the collision-induced QED and QCD radiation from a ``point-like'' lepton is much smaller than the typical transverse momentum of a colliding parton (which could be further enhanced by QCD radiation from its intrinsic value) for all foreseeable energies of lepton-hadron scattering experiments~\cite{Liu:2021jfp}. The momentum imbalance between the observed lepton and hadron in the final state is therefore dominated by the transverse momentum dependence of the hadron TMDs, which ensures SIDIS to be a useful process for extraction of TMDs.  The key impact of QED radiation on the SIDIS cross section is from the change of the momentum transfer to the colliding hadron, in both its direction and invariant mass, caused mainly by the logarithmic-enhanced collinear QED radiation.
+
+With this hybrid factorization approach, the SIDIS cross section for a colliding lepton of momentum $l$ and helicity $\lambda_l$ and a nucleon of momentum $P$ and spin $S$ can be factorized as~\cite{Qiu:1990xy,Liu:2021jfp}
+\begin{eqnarray}
+\label{e.sidis-fac-qed} 
+    E_{l'} E_{P_h} 
+    \frac{d\sigma_{l(\lambda_l) P(S)\to l' P_hX}}
+         {d^3 l'\, d^3P_h}
+    &\approx&
+     \sum_{i j \lambda_k}
+    \int_{\zeta_{\rm min}}^1 \frac{d\zeta_l}{\zeta_l^2} \, D_{l'/j}(\zeta_l)
+    \int_{\xi_{\rm min}}^1 d\xi_l\, f_{i(\lambda_k)/l(\lambda_l)}(\xi_l)
+    \nonumber\\
+    &\quad&
+    \times
+    \left[
+    E_{k'} E_{P_h} 
+    \frac{d{\hat{\sigma}}_{k(\lambda_k) P(S)\to k' P_hX}}
+         {d^3k'\, d^3P_h}
+    \right]_{k=\xi_l l, k'=l'/\zeta_l},
+\end{eqnarray}
+where $D_{l'/j}(\zeta_l)$ and $f_{i(\lambda_k)/l(\lambda_l)}(\xi_l)$ are lepton FFs and lepton PDFs, respectively, the $\zeta_l$ and $\xi_l$ are corresponding lepton momentum fractions, and the integration limits $\zeta_{\rm min} = 1- (1-x)y$ and $\xi_{\rm min}=(1-y)/(\zeta_{\rm min} - x y)$~\cite{Liu:2021jfp}.  In Eq.~(\ref{e.sidis-fac-qed}), the $\hat{\sigma}_{k(\lambda_k) P(S)\to k' P_hX}$ is infrared-safe as lepton mass $m_e\to 0$ with all infrared sensitive collinear radiative contributions along the direction of colliding and observed lepton resummed into the lepton PDFs and lepton FFs, respectively.  In the Born approximation in QED for the $\hat{\sigma}_{k(\lambda_k) P(S)\to k' P_hX}$, which is the LO contribution in $\alpha$, the differential SIDIS cross section in the presence of QED effects can be written in the TMD regime as~\cite{Liu:2021jfp}
+\begin{eqnarray}
+    \frac{d\sigma_{l(\lambda_l) P(S) \to l' P_h X}}
+         {dx\, dy\, d\psi\, dz_h\, d\phi_h dP_{hT}^2}
+    &=& \sum_{i j \lambda_k}
+       \int_{\zeta_{\rm min}}^1 \frac{d\zeta_l}{\zeta_l^2}
+       \int_{\xi_{\rm min}}^1 \frac{d\xi_l}{\xi_l}\, f_{i(\lambda_k)/l(\lambda_l)}(\xi_l)\, D_{l'/j}(\zeta_l)
+    \label{e.sidisRC}\\
+    & &
+    \times
+    \frac{\hat{x}}{x \xi_l \zeta_l}
+    \bigg[ \frac{\alpha^2}{\hat{x}\, \hat{y}\, \widehat{Q}^2} 
+        \frac{\hat{y}^2}{2(1-\hat{\varepsilon})}
+    \left(1+\frac{\hat{\gamma}^2}{2\hat{x}}\right)
+    \sum_n \hat{w}_n F_n^h(\hat{x},\widehat{Q}^2,\hat{z}_h,\widehat{P}_{hT}^2)
+    \bigg],
+    \nonumber
+\end{eqnarray}
+where the kinematic variables with carets in the factorized expression are defined in the same way as those in~\cite{Bacchetta:2006tn} without carets, except the momentum $q = l-l'$ of the exchanged virtual photon (or vector boson in general) is replaced by $\hat{q}(\xi_l,\zeta_l) \equiv \xi_l l - l'/\zeta_l$, and the produced hadron transverse momentum $\widehat{P}_{hT}$ is defined in the virtual $\gamma^*(\hat{q})P$ frame.  In Eq.~(\ref{e.sidisRC}), 
+the expression in the square brackets is the one without the presence of collision-induced QED effects with 
+the usual 18 SIDIS structure functions, $F_n^h$ with $n=1,\ldots,18$, weighted by factors $\hat{w}_n$ that are functions of the kinematic variables~\cite{Bacchetta:2006tn}, and the factor in front of the square brackets is a Jacobian between the $\gamma^*(q)P$ and $\gamma^*(\hat{q})P$ frame for corresponding variables~\cite{Liu:2021jfp}.
+
+
+%===============================================================================
+\subsection{Outlook and Future Work}
+\label{sec:pheno_outlook}
+%===============================================================================
+
+Phenomenology of TMDs have made a huge leap from partonic model approximations to high precision fits up to N$^3$LO in the last decade. Universal QCD fits including data from SIDIS, DY, $W^\pm/Z$ and $pp$ scattering have been successfully performed.
+
+Phenomenology of TMDs will evolve into global QCD analyses of data at high order perturbative precision and will utilize data from various processes and facilities. Machine learning and AI techniques have been already employed in these types of fits and will continue to be developed and utilized. The 3D structure of the nucleon encoded in TMDs is very intimately related to 1D structure encoded in collinear distributions including twist-3 distributions and in the coming years we will see merging of 1D and 3D phenomenology. We will see increasing impact from ab-initio calculations using lattice QCD
+on phenomenological studies of the nucleon structure, see \chap{lattice}.
+New precise experimental data will allow studies of other TMDs including subleading TMD functions, see \chap{twist3}. Other observables and measurements will become available that will allow the phenomenology to go beyond the 3D picture and utilize Wigner 5D distributions, see \chap{gtmd}. Gluon and sea-quark structure of the nucleon as well as nuclear modifications to TMDs will be explored with the advent of new experimental measurements, see \chap{smallx}.
+
+Experimental programs of  future and existing experimental facilities such as the Electron Ion Collider~\cite{Boer:2011fh,Accardi:2012qut}, Jefferson Lab 12~GeV Upgrade~\cite{Dudek:2012vr}, RHIC~\cite{Aschenauer:2015eha} at BNL, COMPASS~\cite{Gautheron:2010wva,Bradamante:2018ick} at CERN, BELLE II at KEK, BES III in Beijing, and the LHC at CERN will contribute immensely to our understanding of the hadron structure and progress  of phenomenology in general and 3D structure in particular.
+
+   

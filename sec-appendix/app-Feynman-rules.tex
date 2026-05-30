@@ -1,0 +1,39 @@
+ %  This appendix provides Feynman rules of Wilson lines etc
+
+\section{Feynman rules}
+\label{app:feynman_rules}
+
+
+In order to evaluate \eq{beam_nlo_1} perturbatively, we need to know the Feynman rules of the Wilson line $W_{\sqsubset}(b^\mu,0)$.
+Since it is composed of several straight Wilson line segments, it suffices to consider the straight Wilson line defined in \eq{Wilson_lines}.
+We can perturbatively expand it as
+\begin{align}
+ W_n(x; a,b) &
+ = P \exp\biggl[ -\img g_0 \int_a^b \df s \, n \cdot A^{a\,0}(x^\mu + s n^\mu) t^a\biggr]
+ \nn\\&
+ = 1 - \img g_0 n^\mu t^a \int_a^b \df s \, A^{a\,0}_\mu(x^\mu + s n^\mu)
+   + \cO(g_0^2)
+\,.\end{align}
+At this order, the path ordering $P$ has no effect. The corresponding Feynman rule can be obtained using standard techniques
+for the Feynman rules of the gluon field $A^a_\mu$ itself. We obtain
+\begin{align}
+ \raisebox{-2ex}{
+\includegraphics[height=1cm]{sec-definition/figs/wilson_line_rule.pdf}
+}~
+ &= - \img g_0 n^\mu t^a \int_a^b \df s \, e^{-\img k \cdot (x + s n)}
+ \nn\\&
+ = g_0 n^\mu t^a e^{-\img k \cdot x} \frac{e^{-\img b (k \cdot n)} - e^{-\img a (k \cdot n)}}{k \cdot n}
+\,.\end{align}
+Care has to be taken when taking the limit of either $a \to \infty$ or $b \to \infty$,
+in which case one has to give momentum $k$ a small imaginary part to make the pure phase vanish.
+For concreteness, the one-loop Wilson rules for the linear segments in \eq{Wilson_lines} are given by
+\begin{align}
+ W_{n_b}(b^\mu;-\infty,0) \,\text{:}\qquad&
+ -g_0 n_b^\mu t^a \frac{1}{k^+ + \img0} e^{-\img k \cdot b}
+\,,\nn\\
+ W_{n_b}^{\dagger}(0;-\infty,0) \,\text{:}\qquad&
+ +g_0 n_b^\mu t^a \frac{1}{k^+ - \img0}
+\,,\end{align}
+and the transverse Wilson vanishes at light-cone infinity.
+The relative sign between the two results reflects the inverse direction of $W_{n_b}$ and $W_{n_b}^\dagger$.
+

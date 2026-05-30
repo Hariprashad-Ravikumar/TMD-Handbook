@@ -1,0 +1,661 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Generalized TMDs and Wigner Phase Space Distributions}
+\label{sec:gtmd}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+TMDs provide, on the one hand, the most complete description of hadronic structure as far as its dependence on quark and gluon longitudinal and transverse momentum components is concerned. On the other hand, however, a full representation of hadron dynamics is only attained by addressing, in addition to the quark and gluon 3D momentum structure, the correlation between their 
+momenta and spatial coordinates. Through this correlation we can study rotational motion and, in particular, angular momentum as well as other mechanical properties of the proton. 
+
+The idea of a phase-space distribution for a quantum mechanical system was first introduced by Wigner \cite{Wigner:1932eb}. Wigner distribution based approaches were subsequently applied to a large variety of systems; in the context of nuclear physics, this includes the description of parton showers  \cite{Geiger:1998yk} and  heavy ion collisions \cite{Heinz:2009xj}. To study the structure of the proton an approach was developed in \cite{Belitsky:2003nz} where it was shown that Wigner distributions can reduce to positive definite probability density distributions in particular limits. As we explain in detail in what follows, by taking the integral of the Wigner distribution over transverse momentum, one obtains a so-called impact parameter distribution (IPD)
+\index{impact parameter distribution}
+\cite{Soper:1976jc,Burkardt:2000za,Ralston:2001xs, Diehl:2002he, Burkardt:2002hr} describing the longitudinal momentum fraction $x$ distribution of partons located at a given transverse distance from the hadron center of momentum.\footnote{The ``impact parameter'' entering the Wigner distribution must be distinguished from the coordinate $\bt $ introduced for TMDs in this handbook. In the present treatment, we use the notation $\rt $ for the impact parameter to avoid confusion with the coordinate space quantity $\bt $ conjugate to $\kt $ used throughout.}
+Furthermore, performing a Fourier transform with respect to the transverse coordinate variable, one obtains a generalized parton distribution (GPD).
+\index{GPD}
+GPDs bring the study of momentum-coordinate-space correlations inside the proton within experimental grasp since, as observed in Refs.~\cite{Muller:1994ses,Ji:1996ek,Ji:1996nm,Radyushkin:1996nd,Radyushkin:1996ru,Radyushkin:1997ki},
+they are key observables parametrizing the matrix elements of deeply virtual exclusive scattering experiments. The prototype of a deeply virtual exclusive scattering experiment is deeply virtual Compton scattering (DVCS),
+\index{deeply virtual Compton scattering (DVCS)}
+where a photon is produced in the hard scattering while the initial proton recoils intact, cf.~Fig.~\ref{fig:BHDVCS}. In particular, Ji provided a connection between the DVCS scattering amplitude and angular momentum as described by the matrix elements of the QCD energy momentum tensor \cite{Ji:1996ek}.
+Other deeply virtual exclusive experiments include meson electroproduction and crossed channel experiments such as timelike Compton scattering.
+
+%%%%%%%%%%%%%%%%%%%%% FIGURE KINEMATICS
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=15cm]{sec-gtmds/figs/v3.png}
+\vspace{-0.3cm}
+\caption{(adapted from Ref.~\cite{Kriesten:2019jep}) Exclusive electroproduction of a photon through the DVCS and Bethe-Heitler processes.}
+\label{fig:BHDVCS}
+\end{center}
+\end{figure}
+\begin{figure}[t!]
+\centering 
+\includegraphics[width=0.75\textwidth]{sec-gtmds/figs/corr_tmd_handbook.png} 
+\phantom{x}\vspace{-1cm}
+\caption{Transverse spatial coordinates entering the definition of GPDs through the correlation function in Eq.~\eqref{eq:GPDcorr_def}, cf.~also Ref.~\cite{Diehl:2002he}.}
+\label{fig:GPDcorrelator}
+\end{figure}
+GPDs can be viewed as hybrid objects that, on the one hand, similarly  to the collinear PDFs, describe quark and gluon distributions in the longitudinal momentum fraction, $x$, at a given scale, $Q^2$. On the other hand, similarly to the nucleon elastic form factors, they give insight into the internal spatial distribution of the quark and gluon constituents through two additional kinematic variables: $\xi$, known as the skewness parameter, and the Mandelstam invariant $t=\Delta^{2} $. These, respectively, describe the longitudinal component and the square of the proton momentum transfer variable, $\Delta=P'-P$. GPDs parametrize the following collinear correlation function,
+\index{GPD}
+\begin{equation} 
+\label{eq:GPDcorr_def}
+{\cal F}^{q [\Gamma ]}_{S^{\prime } , S} 
+  = \left. \frac{1}{2} \int  \frac{db^-}{2 \pi} \, e^{ix(P^+ + P'^+)b^-/2} \,  \Bigl\langle p(P^{\prime} ,S') \Big| 
+    \bar\psi_{q} (b^{out}) \,  \Gamma \, W(b^{out} , b^{in } ) \,
+     \psi_{q} (b^{in}) 
+     \Big| p(P,S) \Bigr\rangle \right|_{b_T=0,b^+=0} \, ,
+\end{equation}
+where the Wilson line $W$ takes a straight path between $b^{in} $ and $b^{out} $ on the light cone. For example, in the particular case where the quark helicity is conserved, the structures $\Gamma=\gamma^+,\gamma^+\gamma_5$ are relevant; various combinations of operators and proton polarizations then lead to the correlation function being parametrized by four independent twist-two GPDs, $H^q $ and $E^q $ for $\gamma^+$, and $\widetilde{H}^{q} $ and $\widetilde{E}^{q} $ for $\gamma^+\gamma_5$.
+For detailed reviews on GPDs and their experimental access, we refer the reader to Refs.~\cite{Ji:1998pc,Diehl:2003ny,Belitsky:2005qn,Boffi:2007yc,Kumericki:2016ehc}.
+
+TMDs represent another limit of the Wigner distribution obtained by integrating over the transverse coordinate, ${\bf r}_T$. 
+TMDs and GPDs can be seen, therefore, as different ``slices" of Wigner distributions, giving  complementary information on the distributions of partonic transverse momentum on the one hand, and transverse spatial coordinates on the other. 
+
+Two sets of coordinate space quantities are needed to describe a phase-space distribution in QCD: ${\bf r}_T= ({\bf b}_T^{in}+{\bf b}_T^{out})/2$, which is Fourier conjugate to ${\bf \Delta}_T$, and ${\bf b}_T= {\bf b}_T^{in}-{\bf b}_T^{out}$, which is Fourier conjugate to the transverse momentum, ${\bf k}_T$.  All quantities are measured with respect to the proton center of momentum (CoM). By considering the collinear $\kt $ integrated quantity,  setting ${\bf b}_T=0$ as in Eq.~(\ref{eq:GPDcorr_def}), one has that $\rt$ can be interpreted as the average position of the parton inside the proton with respect to the CoM.  
+Quark and gluon spatial probability distributions in the transverse coordinate,
+$\rt $, $f(x,\rt )$,
+are obtained by Fourier transformation with respect to the transverse component ${\bf \Delta}_T $, where ${\bf \Delta}_T^{2} = -t$ by setting the skewness parameter, $\xi=0$. The transverse coordinate space variables for the GPD correlator are shown in Figure \ref{fig:GPDcorrelator}, cf.~also Ref.~\cite{Diehl:2002he}. 
+
+Wigner distributions encompass both types of distributions, TMDs and GPDs. In what follows, we elaborate on the complementary role of TMDs and GPDs using the concept of Wigner distributions as illustrated in the scheme in Figure \ref{f:multi_dim_imaging}.
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.80\textwidth]{sec-gtmds/figs/multi_dim_imaging.pdf} 
+\caption{Quantities characterizing the multi-dimensional parton structure of hadrons and the relations between them.~\protect\footnotemark
+In order to arrive through a Fourier transform~(F.T.) from GPDs and GTMDs, which (in principle) can be measured, at impact parameter distributions (IPDs) and Wigner distributions (WDs), respectively, an extrapolation to the kinematical point $\xi = 0$ is needed.}
+\label{f:multi_dim_imaging}
+\end{figure}
+
+
+
+
+\subsection{Wigner Distributions}
+\label{sec:Wigner}
+\index{Wigner distribution}
+
+\footnotetext{These relationships all hold for the bare versions of these functions. For the renormalized versions the correspondence can be more complicated; see \sec{integratedTMDs} for a discussion of the $\int d^2{\bf k}_T$ integral relation between the TMD and PDF.}
+
+Wigner distributions were first introduced in non-relativistic quantum mechanics \cite{Wigner:1932eb}.
+For quantum particles, they are also known as quasi-distributions\footnote{Note this is a different concept than the quasi-distributions introduced in Chapter \ref{sec:lattice}.}
+since they are affected by the uncertainty principle; in general, they are not positive definite, and therefore they do not have a straightforward probability interpretation.
+For a 1D system, the relation between a Wigner distribution and the wave function in position space or momentum space reads \cite{Hillery:1983ms},
+\begin{equation}
+{\cal W}(x,k) = \int \frac{dx'}{2\pi} \, e^{i \, k \, x'} \psi^{\ast} \Big( x + \frac{x'}{2} \Big) \, \psi \Big( x - \frac{x'}{2} \Big)
+= \int \frac{dk'}{2\pi} \, e^{- \, i \, k' x} \, \tilde{\psi}^{\ast} \Big( k + \frac{k'}{2} \Big) \, \tilde{\psi} \Big( k - \frac{k'}{2} \Big) \,,
+\label{e:wigner_qm}
+\end{equation}
+which readily implies that integrating the Wigner distribution ${\cal W}(x,k)$ upon $k$ gives the position space density $|\psi(x)|^2 $, while integrating upon $x$ gives the momentum space density $|\tilde{\psi}(k)|^2$.
+The calculation of the expectation value of an
+observable $O$ is very appealing in the Wigner distribution framework. In particular,
+\begin{equation}
+\big\langle O \big\rangle = \int dx \, dk \, O(x,k) \, {\cal W}(x,k) \,,
+\label{e:wigner_qm_obs}
+\end{equation}
+which is identical to the calculation of an expectation value using a classical phase space distribution.
+In other areas of physics, such as quantum optics, Wigner distributions have been frequently used.
+They can give deeper insights into the relation between quantum mechanics and classical mechanics.
+The generalization from 1D to 3D is straightforward in non-relativistic quantum mechanics and leads to 6D Wigner distributions.
+
+Partonic Wigner distributions can be defined in quantum field theory in terms of correlation functions in analogy to Eq.~(\ref{e:wigner_qm}).
+To this end, we consider the Wigner operator~\cite{Ji:2003ak, Belitsky:2003nz, Lorce:2011kd}
+\begin{equation}
+\widehat{\cal W}^{q \, [{\Gamma}] \, W}(x, \kt, \rt)  = 
+\int \frac{db^- \, d^2 \bt}{ 2 \, (2\pi)^3} \, e^{-i k \cdot b} \, 
+\bar{\psi}_q \Big( \rt + \frac{b}{2} \Big) \, \Gamma \, W_{\sqsupset \eta}^{v}
+\Big( \rt + \frac{b}{2} , \rt - \frac{b}{2} \Big) \, \psi_q \Big( \rt - \frac{b}{2} \Big) \Big|_{b^+ = 0} \,,
+\label{e:wigner_op}
+\end{equation}
+where the analogy to Eq.~\eqref{e:wigner_qm} is obvious.
+This operator depends on the longitudinal and transverse parton momenta, the transverse parton position $\rt$ (impact parameter), the Dirac structure $\Gamma$, and on the path of the Wilson line, denoted by the superscript $W$ on the left-hand side of Eq.~(\ref{e:wigner_op}). Note that, in the description of the Wilson line, the flexible notation of Eq.~(\ref{eq:stapleLattice}) is adopted, which includes the option of choosing a straight path between the quark operators, by setting $\eta =0$. The reason is that, in the context of Wigner distributions and GTMDs, both staple-shaped and straight Wilson line paths constitute physically interesting cases, as will be discussed further in Sec.~\ref{sec:GTMD_OAM} in the context of quark Orbital Angular Momentum (OAM).
+
+We limit our description to 2D spatial Wigner distributions 
+which can be unambiguously extracted from experiment through Fourier transformation in the transverse momentum transfer $\deltat $. 
+It is well known
+that a full 3D spatial description is hampered by relativistic proton recoil effects~\cite{Licht:1970pe,Licht:1970de}, while these effects are mitigated in a heavy nucleus. Whether it is possible to define meaningful 6D Wigner distributions for partons has generated some debate with various approaches addressing this problem \cite{Belitsky:2003nz,Lorce:2011kd}. 
+
+The Wigner operator in Eq.~\eqref{e:wigner_op} can now be used to define the correlator for 5D Wigner distributions of quarks \cite{Ji:2003ak, Belitsky:2003nz, Lorce:2011kd},
+\begin{align}
+{\cal W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt, \rt )  & =
+ \int\frac{d^2 \deltat}{(2\pi)^2} \; \bigg\langle
+ p(P^{\prime } ,S^{\prime } ) \,\bigg| \, \widehat{\cal W}^{q \, [{\Gamma}] \, W}(x, \kt, \rt) \, \bigg| \, p(P,S) \bigg\rangle \,,
+\label{e:wigner_corr1}
+\end{align}
+where $S^{\prime } $, $S$ denote the spins of the external states,
+the average proton momentum $\bar{P} = (P^{\prime } +P)/2$ defines the longitudinal direction, and the momentum transfer is purely transverse, $P^{\prime } = \bar{P} + \deltat /2$, $P=\bar{P} -\deltat /2$.
+
+The full 5D information contained in the Wigner distribution can be reduced in several ways by integrating out some of the variables. In particular, one can extract
+\begin{align}
+{\cal F}^{q \, [\Gamma]}_{S^{\prime } ,S} (x, \rt ) & = \int d^2 \kt \, {\cal W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt, \rt ) \,,
+\label{e:Wigner_position} \\
+\Phi^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt ) & = \int d^2 \rt \, {\cal W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt, \rt ) \,,
+\label{e:Wigner_momentum} \\
+\big \langle O \big \rangle^{[\Gamma ] W}_{S^{\prime } ,S}
+& = \int dx \, d^2 \kt \, d^2 \rt \, O(x, \kt, \rt) \, {\cal W}^{q [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt, \rt ) \,,
+\label{e:Wigner_expectation_value}
+\end{align}
+where ${\cal F}^{q \, [\Gamma]}_{S^{\prime } ,S} (x,\rt )$ is the density of quarks in longitudinal momentum and transverse position space, while $\Phi^{q \, [\Gamma] W}_{S^{\prime } ,S} (x,\kt )$ is the density in momentum space. The quantity ${\cal F}^{q \, [\Gamma]}_{S^{\prime } ,S} (x,\rt )$ is what defines the so-called 
+\index{impact parameter distribution}
+impact parameter distributions $f_{S^{\prime } ,S} (x,\rt )$, cf.~\cite{Soper:1976jc}, which are related to GPDs, taken at $\xi =0$, through a Fourier transform~\cite{Burkardt:2000za}. 
+Note that, upon taking the $\kt $ integral in Eq.~\eqref{e:Wigner_position}, the dependence on the path of the Wilson line disappears.  
+We also point out that, strictly speaking, in this relation the same complications can arise that one has when integrating TMDs in order to get to PDFs. In particular, these relations are true at a bare level and must be reconsidered after renormalization has been carried out, cf.~the detailed discussion of the relation between TMDs and PDFs given in Sec.~\ref{sec:integratedTMDs}.
+Note the very close analogy of Eqs.~\eqref{e:Wigner_position}-\eqref{e:Wigner_expectation_value} with the situation in non-relativistic quantum mechanics.
+In Sec.~\ref{sec:GTMD_OAM}, we return to Eq.~(\ref{e:Wigner_expectation_value}) in the context of partonic orbital angular momentum and spin-orbit correlations.
+
+The range of physical information contained in the full set of leading-twist nucleon Wigner distributions, including, in particular, the dependence on the nucleon spins $S^{\prime } $,
+$S$ and the quark polarization encoded in the $\Gamma $ structure, has been further elucidated  in Ref.~\cite{Lorce:2015sqe}.
+By decomposing these Wigner distributions into multipoles in the transverse phase space, correlations between target polarization, quark polarization and quark orbital angular momentum can be isolated and exhibited, and the structure of the different components visualized.
+
+
+\subsection{Momentum Space Definition -- Generalized TMDs (GTMDs)}
+\label{sec:GTMD}
+\index{GTMD}
+
+Similar to the relationship between impact parameter distributions and GPDs already mentioned above, the full
+Wigner distributions defined in Eq.~\eqref{e:wigner_corr1}
+can be connected to distributions that depend on transverse momentum transfer, ${\bf \Delta}_T$,
+through Fourier transformation,
+ \begin{align}
+\mathbb{W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (\bar{P} ,\Delta ,x, \kt ) \Big|_{\xi = 0} & = \int\frac{d^2 \deltat}{(2\pi)^2} \,
+ e^{i \, \deltat \cdot \rt} \, {\cal W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} (x, \kt, \rt )  \,.
+\label{e:wigner_corr2}
+\end{align}
+Note that in Eq.~\eqref{e:wigner_corr2} the Wigner operator is evaluated between states which have the same plus-momentum, that is, for $\xi = 0$.
+On the other hand, the correlator on the left-hand side, $\mathbb{W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S}$, can be defined for general momentum transfer $\Delta $,
+including a longitudinal component, cf.~Eq.~(\ref{e:gtmd_corr}) below; only its $\xi =0 $ limit enters the relation (\ref{e:wigner_corr2}). Also the dependence on the average hadron momentum $\bar{P} $ has been made explicit on the left-hand side.
+
+The correlator $\mathbb{W}^{q \, [\Gamma] \, W}_{S^{\prime } ,S} $ serves to define generalized TMDs (GTMDs) \cite{Meissner:2008ay, Meissner:2009ww,Lorce:2013pza},
+which can be considered a natural extension of the concept of TMDs.
+As will be discussed below, 
+GTMDs are important for the definition of Orbital Angular Momentum (OAM) carried by partons.
+As discussed in Sec.~\ref{sec:GTMD_observables}, the presently available information on GTMDs from experimental data is still extremely sparse, despite considerable progress towards identifying scattering processes from which GTMDs could, in principle, be extracted.
+
+For a spin-$\frac{1}{2}$-target, the GTMD correlator in the quark sector in a helicity basis, i.e., in terms of longitudinal spin components $S^{\prime }_{L} $, $S_L $ can be written as~\cite{Meissner:2009ww}, cf. Eqs.~(\ref{e:wigner_op}) and (\ref{e:wigner_corr1}),
+\begin{equation} 
+\mathbb{W}_{S^{\prime }_{L} , S_L }^{q \, [\Gamma] \, W} (\bar{P}, \Delta, x, \kt) = 
+\int \frac{db^- \, d^2 \bt}{2 (2\pi)^3} \, e^{-i k \cdot b} \, 
+\langle p(P^{\prime } , S^{\prime }_{L} ) | \, \bar{\psi}_q(\tfrac{b}{2}) \, \Gamma \, W_{\sqsupset \eta}^{v} (\tfrac{b}{2},-\tfrac{b}{2} ) \, \psi_q(-\tfrac{b}{2}) \, | p(P, S_L ) \rangle \Big|_{b^+ = 0}
+\label{e:gtmd_corr}
+\end{equation}
+with $q$ indicating the quark flavor, $\Gamma$ a generic gamma matrix, and the superscript $W$ the dependence on the choice of the Wilson line $W_{\sqsupset \eta}^{v} (b/2,-b/2)$.
+Similar to the definition of GPDs, the matrix element is taken between states with, in general, different four-momenta and spins.
+The correlator in Eq.~\eqref{e:gtmd_corr} can be parametrized in terms of Dirac bilinears multiplied by GTMDs, where at leading power $(\Gamma = \gamma^+, \; \gamma^+ \gamma_5, \; i\sigma^{+i} \gamma_{5} , i=1,2)$ a total of 16 quark GTMDs exist for a spin-$\frac{1}{2}$ hadron~\cite{Meissner:2009ww, Lorce:2013pza}.
+As examples, we list the expressions for the vector and the axial-vector operators~\cite{Meissner:2009ww},\footnote{For ease of notation, in Eqs.~(\ref{e:gammap}),~(\ref{e:gammap5})~we suppress the arguments of the GTMD correlators and the GTMDs.}
+\begin{eqnarray} 
+\label{e:gammap}
+\mathbb{W}_{S^{\prime }_{L} , S_L }^{q \, [\gamma^+] W} & = & \frac{1}{2M} \, \bar{u}(P^{\prime } ,S^{\prime }_{L} ) \bigg[ 
+F_{1,1}^{qW} + \frac{i  \sigma^{i+}  k_T^i}{P^+} \, F_{1,2}^{qW} + \frac{i \, \sigma^{i+} \Delta_T^i}{P^+} \, F_{1,3}^{qW} 
++ \frac{i \sigma^{ij} k_T^i \Delta_T^j}{M^2} \, F_{1,4}^{qW}  \bigg] u(P,S_L ) \,, \nonumber \\
+ \\
+\mathbb{W}_{S^{\prime }_{L} ,S_L }^{q \, [\gamma^+ \gamma_5] W} & = & \frac{1}{2M} \, \bar{u}(P^{\prime } ,S^{\prime }_{L} ) \bigg[ 
+- \frac{i \varepsilon^{ij} k_T^i \Delta_T^j}{M^2} \, G_{1,1}^{qW}
++ \frac{i  \sigma^{i+}  \gamma_5 k_T^i}{P^+} \, G_{1,2}^{qW} + \frac{i  \sigma^{i+}  \gamma_5 \Delta_T^i}{P^+} \, G_{1,3}^{qW}
+\nonumber \\
+&& \hspace{2.7cm} + \, i \sigma^{+-} \gamma_5 \, G_{1,4}^{qW}  \bigg] u(P,S_L ) \,,
+\label{e:gammap5}
+\end{eqnarray}
+where the indices $i, j=1,2$ represent transverse components;  $F_{1,1}^{qW}, F_{1,2}^{qW}, F_{1,3}^{qW}, F_{1,4}^{qW}$ and $G_{1,1}^{qW}$, $G_{1,2}^{qW}$, $G_{1,3}^{qW}$, $G_{1,4}^{qW}$ are the quark GTMDs.
+A generic GTMD $X(x,\kt, \xi, \deltat )$ depends on the (average) longitudinal $(x)$ and transverse $(\kt)$ parton momentum, as well as the longitudinal $(\xi)$ and transverse $(\deltat)$ momentum transfer to the target.  
+We point out that, in general, GTMDs are complex functions, where the real part is invariant ($T$-even) under reversal of the staple direction,
+$\eta \rightarrow -\eta $, whereas the imaginary part is $T$-odd, i.e., changes sign under reversal of the staple direction, cf.~also the corresponding discussion of $T$-even vs.~$T$-odd TMDs in Sec.~\ref{sec:qgspinTMDFF}. In Ref.~\cite{Meissner:2009ww}, 
+the real and imaginary parts of the GTMD $X$ are correspondingly denoted as $X= X^e + i X^o$.
+For a straight gauge link, $\eta =0$, the imaginary parts of the GTMDs vanish.
+For gluons, 16 leading-power GTMDs also exist~\cite{Lorce:2013pza}.
+Furthermore, the subleading quark and gluon GTMDs have been classified as well~\cite{Meissner:2009ww, Lorce:2013pza}.
+
+As in the case of TMDs, the subtraction of a soft factor is required in Eq.~\eqref{e:gtmd_corr} for a proper definition of GTMDs, in extension of the detailed discussion in Ch.~\ref{sec:TMDdefn}.
+In Ref.~\cite{Echevarria:2016mrc}, it was shown that the soft factor
+\index{soft factor}
+used for TMDs is also appropriate for GTMDs for $\xi = 0$, while the case of nonzero $\xi$ still needs to be explored.
+Note also that, for brevity, we omitted two auxiliary scales in Eq.~\eqref{e:gtmd_corr} that are needed in QCD.
+Studies of the scale dependence of GTMDs can be found in Refs.~\cite{Echevarria:2016mrc,Balitsky:2019ayf,Bertone:2022awq,Echevarria:2022ztg}.
+
+The reductions of Wigner distributions exhibited in Eqs.~\eqref{e:Wigner_position} and~\eqref{e:Wigner_momentum}
+have counterparts in momentum space, as a result of which
+all GPDs and TMDs are projections of certain GTMDs.
+Therefore, GTMDs, and Wigner distributions, can be considered partonic ``mother functions'', where it should be emphasized that only the GTMDs include a dependence on the skewness $\xi $ and therefore generate the full GPDs upon integrating out transverse momenta; by contrast, the Wigner distributions, because of their restriction to the 2D transverse spatial plane, only generate the GPDs evaluated specifically at $\xi =0$.
+
+On the other hand, it should also be noted that various GTMDs (or Wigner distributions) disappear due to symmetry constraints when taking the GPD limit or the TMD limit of the respective correlator~\cite{Meissner:2008ay, Meissner:2009ww, Lorce:2013pza}. 
+One important example is the GTMD $F_{1,4}^{qW}$, which is closely related to the orbital angular momentum of partons, as will be discussed further in Sec.~\ref{sec:GTMD_OAM}. 
+Therefore, GTMDs (or Wigner distributions) contain considerably more information than their GPD and TMD projections alone.
+They provide 6D (or 5D) images of hadrons, even though such images have to be interpreted with some care; see Sec.~\ref{sec:GTMD_models} below.
+The relationship between the various quantities characterizing the (multi-dimensional) parton structure of hadrons is displayed in Fig.~\ref{f:multi_dim_imaging}.
+
+The fact that all GPDs and TMDs are kinematical projections of GTMDs was used in Refs.~\cite{Meissner:2008ay, Meissner:2009ww} to explore possible non-trivial relations
+between TMDs and GPDs that can be seen to hold in semi-classical approaches~\cite{Burkardt:2002ks} and in certain spectator model calculations~\cite{Burkardt:2003je, Lu:2006kt, Meissner:2007rx}. The relation between the quark Sivers function $f_{1T}^{\perp q}$ and the GPD $E^q$ is the best known example of such a connection~\cite{Burkardt:2002ks},
+cf.~the discussion in Sec.~\ref{subsec:models-lensing-function}.
+Several additional non-trivial relations can be identified as well~\cite{Meissner:2007rx}.
+However, since the involved TMDs and GPDs appear as projections of different GTMDs, none of those
+relations is model-independent~\cite{Meissner:2008ay, Meissner:2009ww}. Indeed, these
+relations typically break down in more sophisticated model calculations~\cite{Meissner:2007rx, Pasquini:2019evu}.
+On the other hand, such relations reveal some general qualitative features of certain TMDs and GPDs, and of observables in which those functions appear~\cite{Burkardt:2002ks}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Observables for GTMDs}
+\label{sec:GTMD_observables}
+
+After the first discussion of partonic Wigner distributions appeared in Refs.~\cite{Ji:2003ak, Belitsky:2003nz}, it took more than a decade until a scattering process was identified in which GTMDs could be measured directly~\cite{Hatta:2016dxp}; see also Ref.~\cite{Altinoluk:2015dpi}.
+Specifically, in Ref.~\cite{Hatta:2016dxp} it was shown that gluon GTMDs at small $x$
+\index{small-x region}
+can be accessed through hard exclusive diffractive di-jet production in DIS,
+\index{diffractive di-jet production}
+a reaction which in the future should be measurable at the EIC.
+\index{electron-ion collider (EIC)}
+That work on observables for GTMDs was followed by several related studies~\cite{Zhou:2016rnt, Ji:2016jgn, Hatta:2016aoc, Hagiwara:2017ofm, Iancu:2017fzn, Hagiwara:2017fye, Boer:2018vdi, Mantysaari:2019csc, Salazar:2019ncp, Boussarie:2019vmk, Hagiwara:2021xkf}, all of which deal with gluon GTMDs, and all but one~\cite{Ji:2016jgn} focus on the small-$x$ region.
+In the following we provide some details of the analysis presented in Ref.~\cite{Hatta:2016dxp} and briefly summarize what is presently known about observables for quark GTMDs.
+
+To begin with, we note that in analogy to the quark Wigner distributions defined above, the gluon Wigner distributions are defined through the matrix element 
+\begin{eqnarray}
+x {\cal W}^{g} (x,\kt ;\rt )&=&\int\frac{db^-d^2\bt }{(2\pi)^3P^+}\int \frac{d^2\deltat }{(2\pi)^2} e^{-ixP^+ b^--i\kt \cdot \bt } 
+\bigg \langle p(P^{\prime}) \bigg| G^{+i} \bigg( \rt +\frac{b}{2} \bigg)
+\label{e:gluon_Wigner} \\
+&&\times \;
+W_{\sqsubset} \bigg( \rt +\frac{b}{2}, \rt -\frac{b}{2} \bigg) 
+G^{+i} \bigg( \rt -\frac{b}{2} \bigg) W_{\sqsupset}^\dagger \bigg(\rt +\frac{b}{2}, \rt -\frac{b}{2} \bigg) \bigg| p(P) \bigg \rangle \bigg|_{b^{+} =0} \,,
+\nonumber
+\end{eqnarray}
+where, as previously, $P^{\prime } = \bar{P} + \deltat /2$, $P=\bar{P} - \deltat /2$.
+Here we consider unpolarized gluons and no target polarization.
+$G^{\mu\nu}$ represents the gluon field strength tensor, $x$ and $\kt $ the (average) longitudinal momentum fraction and the transverse momentum for the gluon, respectively, and $\rt $ the coordinate space variable (gluon impact parameter).
+As in the case of quarks discussed above, the Fourier transforms of gluon Wigner distributions w.r.t.~$\rt $ are GTMDs for gluons~\cite{Meissner:2009ww, Lorce:2013pza},
+where in Eq.~(\ref{e:gluon_Wigner}) the gauge links associated with the gluon fields are such that one obtains the dipole gluon GTMD (see Ch.~\ref{sec:smallx} for more discussion) that is needed for the present purposes.
+
+The dipole gluon GTMD correlator takes the form
+\begin{eqnarray}
+xG_{dip.}(x,\kt , \deltat )&=&2\int \frac{db^{-}
+d^2 \bt}{\left(
+2\pi \right) ^{3}P^{+}}
+e^{-ixP^{+} b^{-} - i \kt \cdot \bt}
+\label{gtd}\\
+&&\times \left\langle  p(P^{\prime } )
+\left|\text{Tr}\left[ G^{+i}\left(b/2\right)
+W_{\sqsubset } (b/2,-b/2)
+G^{+i}\left( -b/2\right) W_{\sqsupset }^\dagger(b/2,-b/2)
+\right] \right| p(P)
+\right\rangle\,, 
+\nonumber
+\end{eqnarray}
+which, following the derivations in Ch.~\ref{sec:smallx}, in the small-$x$ region reduces to
+\begin{eqnarray}
+xG_{dip.}(x,\kt , \deltat )&=&\frac{2N_{c}}{\alpha_s}\int
+\frac{d^{2}{\bf R}_T d^{2}{\bf R}_{T}^{\prime }}{(2\pi)^4}e^{i\kt \cdot \left(
+{\bf R}_T -{\bf R}_{T}^{\prime }\right) +i \frac{\deltat }{2}\cdot({\bf R}_T +{\bf R}_{T}^{\prime } )} \nonumber\\
+&&\times\left(\bm{\nabla}_{{\bf R}_T }\cdot
+\bm{\nabla}_{{\bf R}_{T}^{\prime }}\right)\frac{1}{N_{c}}\left\langle\text{Tr}\left[
+U\left( {\bf R}_{T}\right) U^{\dagger }\left( {\bf R}_{T}^{\prime }\right)
+\right]\right\rangle_x \,. 
+\label{op}
+\end{eqnarray}
+In Eq.~\eqref{op} we have used the Wilson line $U({\bf R}_T) = W_n({\bf R}_T, - \infty, + \infty)$, while the subscript $x$ indicates the momentum fraction of the gluon at which the matrix element is evaluated.
+(For more information about the averaging procedure in the small-$x$ CGC formalism, indicated by $\langle \ldots \rangle_x$, we refer to the paragraph after Eq.~\eqref{GWW1}.)
+The last factor in Eq.~\eqref{op} is the well-known impact-parameter-dependent dipole amplitude. 
+Defining its double Fourier transform through
+\begin{equation}
+\frac{1}{N_{c}}\text{Tr}\left[
+U\left( \rt +\frac{\bt }{2}\right) U^{\dagger }\left( \rt -\frac{\bt }{2} \right)\right] \equiv \int d^2 \kt  d^2 \deltat e^{-i\kt \cdot \bt -i \deltat \cdot \rt } \mathcal{F}_x(\kt , \deltat )\,,\label{g2}
+\end{equation}
+allows us to write
+\begin{equation}
+xG_{dip.}(x,\kt , \deltat )=(\kt^{2} -\deltat^{2}/4)\frac{2N_c}{\alpha_s}  \mathcal{F}_x(\kt , \deltat ) \,.
+\end{equation}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.44\textwidth]{sec-gtmds/figs/dijet_HXY.pdf} 
+\hspace{1.0cm}
+\includegraphics[width=0.44\textwidth]{sec-gtmds/figs/doubleDY_BMZ.pdf}
+\caption{Processes that can provide information on GTMDs. 
+Left: Sketch of exclusive diffractive di-jet production which is sensitive to gluon GTMDs; figure from Ref.~\cite{Hatta:2016dxp}.
+(The conventions for the momenta in the figure differ from the text. In particular, the 4-momenta of the produced quark and antiquark are $q_1 = k_1|_{\rm fig.}$ and $q_2 = k_2|_{\rm fig.}$, respectively. Moreover, the average transverse gluon momentum is $\kt = {\bf q}_\perp|_{\rm fig.}$.)
+Right: One of two lowest-order diagrams for the exclusive pion-nucleon double Drell-Yan process which is sensitive to quark GTMDs; figure from Ref.~\cite{Bhattacharya:2017bvs}.
+}
+\label{f:wigner_process}
+\end{figure}
+
+
+It is $\mathcal{F}_x(\kt , \deltat )$ which shows up in the cross section for diffractive di-jet production in electron-ion collisions. Such processes probe the dipole gluon GTMD in the small-$x$ limit where the quark contribution is negligible~\cite{Hatta:2016dxp}. 
+For the calculation of the cross section, one requires that the final-state quark-antiquark pair (see Fig.~\ref{f:wigner_process}~(left)) forms a color singlet state, leading to 
+\begin{eqnarray}
+\frac{d\sigma ^{\gamma_{T}^{\ast }A\rightarrow q\bar{q}X}}{dy_1d^2{\bf q}_{1T}dy_2d^2{\bf q}_{2T}}
+&=&2N_{c}\alpha _{em}e_{q}^{2}\delta(x_{\gamma^*}-1) z(1-z) [z^2+(1-z)^2] 
+\notag \\
+&& \times \, \int d^2 \kt d^2 \kt^{\prime }  \mathcal{F}_x(\kt , \deltat )\mathcal{F}_x(\kt^{\prime } , \deltat ) 
+\notag \\
+&&\times \, \bigg[  \frac{{\bf P}_T}{{\bf P}_T^2 +\epsilon_f^2 } - \frac{{\bf P}_T-\kt }{({\bf P}_T -\kt )^2 +\epsilon_f^2} \bigg] \cdot  \bigg[  \frac{{\bf P}_T}{{\bf P}_T^2 +\epsilon_f^2 }  - \frac{{\bf P}_T -\kt^{\prime }}{({\bf P}_T -\kt^{\prime } )^2 +\epsilon_f^2 } \bigg] \,,   
+\label{dct}
+\phantom{aaaaa}
+\end{eqnarray}
+for transversely polarized photons, where $A$ indicates the target which can be a proton or any nucleus.
+In Eq.~\eqref{dct}, $x_{\gamma^*} = z_q + z_{\bar{q}}$ with $z_q = z$ and $z_{\bar{q}} = 1 - z$ the momentum fractions of the virtual photon carried by the quark and antiquark, respectively.
+Furthermore, $y_{1,2}$ and ${\bf q}_{1,2T}$ are the rapidities and transverse momenta of the quark and antiquark jets, respectively,  defined in the center of mass frame of the incoming photon and target, whereas ${\bf P}_T \equiv \frac{1}{2} ({\bf q}_{2T}-{\bf q}_{1T})$ represents the typical di-jet transverse momentum, and $\epsilon_f^2\equiv z(1-z)Q^2$. 
+We are interested in the back-to-back kinematic region for the two jets where $|{\bf P}_T | \gg |{\bf q}_{1T}+{\bf q}_{2T}|$. 
+Suppose that $\epsilon_f^2$ is not too large as compared to ${\bf P}_T^2$, then we expect that the $\kt $ integrals in Eq.~\eqref{dct} are dominated by the region $\kt \sim {\bf P}_T $ and the cross section is roughly  proportional to $\mathcal{F}_x^2({\bf P}_T , \deltat )$.
+Thus, the diffractive di-jet production will be sensitive to the correlations between ${\bf P}_T$ and $\deltat $. 
+Of particular interest is the angular correlation of the form $\cos2(\phi_{P_T }-\phi_{\Delta_{T} })$, which originates from the $\cos2\phi$ correlation in the GTMD and the Wigner distribution. 
+With the detector capability at the EIC~\cite{Accardi:2012qut, AbdulKhalek:2021gbh}, we will be able to identify both ${\bf P}_T$ and $\deltat$ and measure the angular correlation between them.
+
+Later on, the same process was considered in the small-$x$ region for a (longitudinally) polarized nucleon~\cite{Hatta:2016aoc} --- see also the recent update discussed in Ref.~\cite{Bhattacharya:2022vvo}.
+The specific interest of that work was the gluon GTMD $F_{1,4}^g$, which is directly related to the orbital angular momentum of gluons,
+\index{orbital angular momentum (OAM)}
+as discussed in detail in the following section.
+Interestingly, in Ref.~\cite{Ji:2016jgn} it was argued that di-jet production could even be used to address $F_{1,4}^g$ and, therefore, the gluon orbital angular momentum at moderate $x$.
+
+In Refs.~\cite{Mantysaari:2019csc,Salazar:2019ncp}, the small-$x$ JIMWLK evolution effects for the dipole scattering amplitude and the associated diffractive di-jet production have been investigated. It was found that the elliptic angular correlation is sensitive to the small-$x$ evolution effects. This leads to an interesting probe for the small-$x$ physics at the future EIC.
+
+In a very interesting recent work, a small-$x$ model for gluon GTMDs was fitted to HERA data on diffractive di-jet production in electron-proton collisions~\cite{Boer:2021upt}. 
+The data were described well with a small number of fit parameters, and predictions were made for both photo-production and electro-production at the EIC.
+
+GTMDs for gluons can also play an important role in exclusive $\pi^0$ production at high energies~\cite{Boussarie:2019vmk}.
+It was shown that this process is related to a particular gluon GTMD, which in the forward limit reduces to the gluon Sivers function $f_{1T}^{\perp g}$.
+In turn, at small $x$, the latter is intimately related to the QCD odderon~\cite{Zhou:2013gsa}.
+
+Let us finally discuss potential observables for quark GTMDs. 
+Presently, the only known process that is sensitive to quark GTMDs is the exclusive pion-nucleon double Drell-Yan reaction, $\pi N \to (\ell_1^- \ell_1^+) (\ell_2^- \ell_2^+) N'$~\cite{Bhattacharya:2017bvs}; see Fig.~\ref{f:wigner_process} (right). Using SCET, it has been argued recently that this process factorizes when going beyond the parton model approximation~\cite{Echevarria:2022ztg}.
+(Note that for the exclusive nucleon-nucleon double Drell-Yan process, spectator-spectator interactions enter which pose a challenge for factorization.)
+At leading order, the process would allow one to probe the Efremov-Radyushkin-Brodsky-Lepage region~\cite{Efremov:1979qk, Lepage:1979zb} of GTMDs which is characterized by $-\xi < x < \xi$, while the DGLAP region $(x \le - \xi \; {\rm or} \; x \ge \xi)$ is not accessible~\cite{Bhattacharya:2017bvs}. 
+Through the double Drell-Yan process, in principle, all leading-power quark GTMDs could be addressed by making use of suitable polarization observables~\cite{Bhattacharya:2017bvs}.
+However, the count rate for this reaction is very small since the cross section is proportional to $\alpha_{\rm em}^4$.
+Furthermore, higher-order corrections for this process need to be computed for a thorough test of factorization. 
+Closely related work~\cite{Bhattacharya:2018lgm, Boussarie:2018zwg} deals with addressing gluon GTMDs through double production of charge-parity even quarkonia such as the $\eta_c$ and $\eta_b$.
+While those reactions have sufficiently large count rates and may allow  study of gluon GTMDs at moderate $x$~\cite{Bhattacharya:2018lgm}, detecting charge-parity even quarkonia is very challenging. 
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Connection with Orbital Angular Momentum of Partons} 
+\label{sec:GTMD_OAM}
+\index{orbital angular momentum (OAM)}
+
+A central topic in the investigation of hadron structure is the decomposition of the spin of the proton into the spins and OAM of its quark and gluon constituents. As will be seen in the course of the following discussion, an important application of GTMDs is the study of the OAM component.
+
+The starting point for the discussion of angular momentum is its definition through the QCD energy momentum tensor (EMT). As already introduced in Sec.~\ref{decom_spin}, both the proton's total momentum as well as its angular momentum are encoded in the matrix elements of the EMT between proton helicity states. The latter are parametrized in terms of form factors which are functions of the four-momentum transfer squared, $t$, between the initial and the final proton \cite{Ji:1996ek}.
+In 1996, Ji \cite{Ji:1996ek} made the key observation that the form factors of the EMT can be accessed experimentally, since they coincide, through the operator product expansion (OPE), with the expressions for the second Mellin moments of certain GPDs.
+This led to the definition of the Ji sum rule that provides an initial decomposition of the proton spin into the quark and gluon total angular momenta, cf.~also the discussion in Sec.~\ref{decom_spin}, while furthermore expressing these contributions in terms of GPDs,
+\begin{eqnarray}
+J^{q (Ji)} +J^{g (Ji)} &=& \frac{1}{2} \int dx\, x \left(H^q (x,0,0) + E^q (x,0,0) \right) + \frac{1}{2} \int dx\, \left( H^g (x,0,0) + E^g (x,0,0) \right) \nonumber \\
+&=& \frac{1}{2} \ .
+\label{eq:ji_decomp_h_e}
+\end{eqnarray}
+Here, $H^{q,g}$ and $E^{q,g}$ are GPDs corresponding to different quark/gluon-proton helicity configurations, as already introduced in the discussion after Eq.~(\ref{eq:GPDcorr_def}).
+Remarkably, the first Mellin moment of $H^q +E^q $ is given by the magnetic form factor, $G_M^q =F_1^q +F_2^q $, thus uncovering an interesting connection between partonic angular momentum and the magnetization density of the nucleon. Moreover, $F_1^q $ and $F_2^q $ are comparatively well-determined from experiment, which can be useful in constraining phenomenological models for $H^q $ and $E^q $. A similar relation is found for partonic angular momentum in a spin one target, {\it e.g.}, the deuteron \cite{Taneja:2011sy}.
+
+Whereas Eq.~(\ref{eq:ji_decomp_h_e}) provides an initial decomposition of the proton spin into $J^q $ and $J^g $, a full analysis of proton spin
+requires, on the one hand, to further identify the respective operators for parton spin and orbital angular momentum (OAM), and on the other, to give a physical interpretation of the components of the sum rule while simultaneously preserving the gauge invariance of the theory.
+We recall, in what follows, the two main frameworks which have been adopted for the  decomposition of the total quark and gluon angular momenta, $J^{q}$ and $J^g$, into 
+their respective spin and orbital components (a discussion related to the evaluation of these terms in LQCD was already given in Chapter \ref{sec:lattice}).
+
+Before proceeding, note that the focus of most studies and measurements to date has been on the longitudinal/helicity components. In that case, as will be discussed in more detail below, the quark longitudinal OAM can be obtained directly from an appropriate quark-quark correlation function \cite{Lorce:2011kd}, leading to the evaluation of a moment in both $x$ and transverse momentum, $\kt $, of the GTMD $F_{1,4}^{qW} $ \cite{Meissner:2009ww}. By contrast, transverse angular momentum is more subtle, since transverse boosts are dynamical and the definition of OAM depends specifically on the point about which it is evaluated. Furthermore, transverse spin is represented by a twist three structure function, $g_T$, with a non-trivial $qgq$ structure (cf.~also the discussion in Chap.~\ref{sec:models}). For these reasons, transverse angular momentum is still an intensely debated subject as of this writing. For ongoing studies and literature on the subject we refer the reader to \cite{Ji:2020ena,Ji:2021znw,Guo:2021aik,Rajan3,Liu:2015xha} and references therein. 
+ 
+Restricting our discussion to longitudinal angular momentum (taken along the $z$ axis), there is, on the one hand, the Ji decomposition \cite{Ji:1996ek},
+\begin{equation}
+\frac{1}{2}  \Delta \Sigma + L_z^{q (Ji)} +  J^{g (Ji)}_z = \frac{1}{2},
+\label{eq:Jidecomp}
+\end{equation}
+while, on the other, the Jaffe and Manohar (JM) decomposition \cite{Jaffe:1989jz} reads,
+\begin{equation}
+\frac{1}{2} \Delta \Sigma + L^{q (JM)}_z + \Delta G + L^{g(JM)}_z = \frac{1}{2}
+\label{eq:JMdecomp}
+\end{equation}
+(see also Eqs.\eqref{eq:JM} and \eqref{eq:Ji} and discussion in Chap.~\ref{sec:lattice}).
+Various other pictures have been given in the literature that can be seen as variations of the two main frameworks represented by Eqs.~(\ref{eq:Jidecomp}) and (\ref{eq:JMdecomp}). In Ref.~\cite{Wakamatsu:2000fd}, for instance, $L^{q (Ji)}$ includes a potential term attributed to gluon angular momentum.
+On the other side, in Ref.~\cite{Bashinsky:1998if}, a gauge invariant extension of Eq.~(\ref{eq:JMdecomp}) was proposed that led to several further developments. For reviews of the various decompositions we refer the reader to Refs.~\cite{Leader:2013jra,Ji:2012gc,Wakamatsu:2011mb}.
+
+It should be stressed that, in order to validate the angular momentum decomposition in the quark sector, one needs three separate evaluations or experimental observations, for $J_z^{q (Ji)}$, $L_z^{q (Ji)}$ and $\Delta \Sigma$/2. While the LQCD calculations described in Chap.~\ref{sec:lattice} accessed $J_z^{q,g (Ji)}$ and spin, the orbital component, $L_z^{q (Ji)} $, was only obtained indirectly by subtraction. A direct quantification of the OAM contributions has been more elusive. This is the point where Wigner functions and GTMDs, as well as twist-3 GPDs connected to them, can provide new insights; they provide direct definitions of the OAM contributions and tie them to partonic distribution functions.
+
+The key observation that has led to a more thorough understanding of the quark longitudinal OAM contribution, $L_z^q $, is that the corresponding correlation between coordinate space and momentum components can be written in terms of Wigner distributions, as initially alluded to in \cite{Belitsky:2003nz} and discussed explicitly in detail in Ref.~\cite{Lorce:2011kd}. There, it was furthermore observed that the specific GTMDs obtained by Fourier transforming the appropriate Wigner distributions could be identified with the functions given in the general parametrization of correlation functions introduced in Ref.~\cite{Meissner:2009ww}.
+Specifically, longitudinal OAM in the quark sector is identified with a Wigner distribution weighted by the cross product of position and momentum in the transverse plane, $\rt \times \kt $ 
+\cite{Belitsky:2003nz,Lorce:2011kd,Lorce:2011ni},
+\begin{eqnarray}
+\label{eq:WignerOAM}
+L_z^{q,W} &=& \int dx \int d^2 \kt \int d^2 \rt \ (\rt \times \kt )_z \ \frac{1}{2} \left( {\cal W}^{q [\gamma^{+} ] \, W}_{++} - {\cal W}^{q [\gamma^{+} ] \, W}_{--} \right) \ .
+\end{eqnarray}
+The fact that both $\rt $ and $\kt $ lie in the transverse plane with respect to the proton momentum renders the longitudinal component of OAM more straightforward than the transverse one. As shown in \cite{Soper:1976jc}, the transverse plane is invariant under longitudinal boosts, i.e., transformations in the transverse plane can be effectively described by the Galilean group in 2D.
+
+By a 2D Fourier transform in $\rt $, Eq.~(\ref{eq:WignerOAM}) is related to the corresponding GTMD description \cite{Lorce:2011kd,Lorce:2011ni,Hatta:2011ku},
+\begin{eqnarray}
+L_z^{q,W}  &=& \left. \int dx \int d^2 \kt \left({\bf k}_T \times i \frac{\partial}{ \partial {\bf \Delta}_T}\right)_z \ \frac{1}{2} \left( \mathbb{W}_{++}^{q [\gamma^{+}]\, W} - \mathbb{W}_{--}^{q [\gamma^{+}]\, W } \right) \right|_{\Delta =0} \\ &=& \left. -\int dx \int d^2 \kt  \frac{\kt^{2} }{M^2} F_{1,4}^{qW} \right|_{\Delta =0} ,
+\label{eq:F14OAM}
+\end{eqnarray}
+where $\mathbb{W}_{\lambda\lambda'}^{[\Gamma]}$ was defined in Eq.~\eqref{e:gammap}. Note that the distributions are evaluated in the forward limit; below, this specification will be omitted for conciseness of notation. Eq.~(\ref{eq:WignerOAM}) on the one hand provides a very intuitive definition of OAM while, on the other, it corresponds to a specific parton helicity configuration which can be evaluated on the lattice (Secs.~\ref{sec:latt_def_lorentz}, \ref{sec:GTMD_OAM_lattice}), and, in principle, measured in experiments (Sec.~\ref{sec:GTMD_observables}).
+Ref.~\cite{Burkardt:2012sd} discusses how, in analogy with the Sivers function, the $\kt^2$ moment of $F_{1,4}^{qW} $ depends on the gauge link structure $W$ entering its evaluation: in particular, for a straight link one obtains the OAM term entering Ji's definition, as already observed in Ref.~\cite{Ji:2012sj}, while a staple link yields the JM definition, cf.~\cite{Hatta:2011ku}. In other words, Ji's picture gives the intrinsic quark angular momentum, independent from spectator interactions, while the JM picture includes interactions with the spectators.    
+The representation of OAM through \eq{F14OAM} can also be used to obtain an intuitive semi-classical interpretation of the difference $L_z^{q(JM)} - L_z^{q(Ji)}$ in terms of the torque acting on the active quark due to its interaction with the spectator partons of the target~\cite{Burkardt:2012sd}. 
+Formally, the additional term is equivalent to a Qiu-Sterman type term for a longitudinally polarized proton \cite{Hatta:2011ku,Raja:2017xlo}.
+
+The expression of OAM in terms of a Wigner distribution, Eq.~(\ref{eq:WignerOAM}), furthermore suggests defining the $x$-integrand in Eq.~(\ref{eq:WignerOAM}) to represent the corresponding partonic OAM density $L_z^{q,W} (x)$. This point of view will be taken in the further discussion to follow, with the caveat that, in general, $L_z^{q,W} (x)$ cannot be interpreted too literally as an average over the partonic OAM, $\rt \times \kt $, of bare quark partons, since the definition of the Wigner distribution includes the gauge link $W$. Therefore, it encodes a distribution of composite quark-gluon fields rather than bare quark partons. The light-cone gauge form of the Jaffe-Manohar definition of OAM, $L_z^{q (JM)} $, suggests that, in that case, a density interpretation can be justified, although the sensitivity of fields in the light-cone gauge to boundary conditions at infinity needs to be kept in mind.
+
+Further insight into the decomposition of angular momentum was obtained in Refs.~\cite{Raja:2017xlo,Rajan:2016tlg}, by connecting the GTMDs representing OAM to twist-3 GPDs via
+generalized Lorentz invariance relations (LIRs), similar to the ones introduced in Chap.~\ref{sec:twist3}, but involving off-forward proton states with $P\neq P'$.  
+The following relation was derived for $F_{1,4}^{qW} $, 
+\begin{equation}
+\label{eq:LIR3_alt}
+L_z^{q,W} (x) \equiv - \int d^2 \kt  \, \frac{ \kt^2}{M^2} \, F_{1,4}^{qW} =
+ \int_x^1 dy \, \left( \widetilde{E}_{2T}^q + H^q + E^q + {\cal A}_{F_{14}} \right)
+\end{equation}
+where, following the notation of Ref.~\cite{Meissner:2009ww}, the {\it rhs} involves the twist-2 GPD combination $H^q+E^q$,  and  introduces the twist-3 GPD $\widetilde{E}_{2T}^{q} $. Furthermore,  ${\cal A}_{F_{14}}$ is an explicit $qgq$ term containing the dependence of the equation on the gauge link structure, the form of which is given in detail further below. All expressions are given in the forward limit $(\xi,t) \rightarrow 0$, similar to the integrands in the sum rule in Eq.~(\ref{eq:ji_decomp_h_e}), although these relations are valid point by point in the kinematic variables $x$ and $t$ and can be easily extended to the $\xi \neq 0$ case \cite{Rajan3}.
+Note that the combination $\widetilde{E}_{2T}^q + H^q + E^q$ is expressed
+in a format reminiscent of the one in the original Wandzura-Wilczek (WW) relation, where the twist-3 PDF, $g_T$, was decomposed into a twist-2 PDF, $g_1$, and a twist-3 PDF, $g_2$, as: $g_T = g_1 + g_2$ \cite{Wandzura:1977qf,Mulders:1996dh}. 
+\index{Wandzura-Wilczek (type) approximation}
+In the off-forward case considered here, we have the decomposition into the twist-2 combination, $(H^q + E^q) \leftrightarrow g_1$, and the twist-3 GPD, $\widetilde{E}_{2T}^q \leftrightarrow g_T$.
+
+Eq.~(\ref{eq:LIR3_alt}) establishes a relation between the $\kt^2$ moment of $F_{1,4}^{qW} $, representing quark OAM, and the twist-3 GPD $\widetilde{E}_{2T}^{q} $.
+The latter had been previously connected to Ji OAM in Refs.~\cite{Kiptily:2002nx,Hatta:2012cs}, within a derivation using OPE \cite{Balitsky:1987bk,Kivel:2000rb}, showing that (minus) the second Mellin moment of the twist-3 GPD $G_2 $ defined in Ref.~\cite{Kiptily:2002nx} yields $J^{q (Ji)}_z - (1/2) \Sigma \equiv L^{q (Ji)}_z $; the second Mellin moments of $G_2 $ and $\widetilde{E}_{2T}^{q} $ are related as
+$\int dx \, x G_2 = -\int dx \, x (\widetilde{E}_{2T}^q + H^q + E^q)$.
+
+Using the QCD equations of motion, it was further shown in Refs.~\cite{Rajan:2016tlg,Raja:2017xlo} that the Ji decomposition of longitudinal angular momentum for a proton target in the quark sector can be written both in terms of the GTMD $F_{1,4}^{qW} $ (with, specifically, a straight gauge link $W$) and the twist-3 GPD $\widetilde{E}_{2T}^q$ as,
+\begin{eqnarray}
+J_z^{q (Ji)} \hspace{1cm} &=& \hspace{2cm} L_z^{q (Ji)} \hspace{1.95cm}
++ \hspace{1cm} S_z^q \nonumber \\
+\frac{1}{2} \int dx\, x \, (H^q+E^q) &=& \int dx\, x (\widetilde{E}_{2T}^q +H^q+E^q)
+\ \ \ \ \ \ + \ \ \ \ \ \ \frac{1}{2} \int dx\, \widetilde{H}^q
+\label{eq:gpddecomp} \\
+&=& \hspace{0.cm} -\int dx\, \int d^2 \kt \, \frac{\kt^2}{M^2} F_{1,4}^{qW} \ \ \ \  + \ \ \ \
+\frac{1}{2} \int dx\, \widetilde{H}^q.
+\label{eq:gtmddecomp}
+\end{eqnarray}
+The work in Refs.~\cite{Raja:2017xlo,Rajan:2016tlg} describes the connection between the two descriptions while introducing the following generalized WW relation for $\widetilde{E}_{2T}^q$,  obtained by extending to the off-forward case the set of QCD relations involving transverse momentum first introduced in  Refs.~\cite{Mulders:1995dh,Tangerman:1994bb}, and using the equations of motion,
+\begin{eqnarray}
+\label{F14_WW1}
+\widetilde{E}_{2T}^q(x) = \hspace{-0.5cm}
+&& - \int_x^1 \frac{dy}{y}(H^q(y) + E^q(y)) - \left[ \frac{\widetilde{H}^q(x)}{x} -\int_x^1 \frac{dy}{y^2} \widetilde{H}^q(y)\right]  - \left[ \frac{1}{x}\mathcal{M}_{F_{14} }(x) - \int_x^1 \frac{dy}{y^2} \mathcal{M}_{F_{14} }(y)  \right] \nonumber \\
+&& - \int_x^1 \frac{dy}{y} {\cal A}_{F_{14} }(y) 
+\end{eqnarray}
+In Eq.\eqref{F14_WW1}, $\mathcal{M}_{F_{14}}$ is the 
+$qgq$ interaction term stemming from the gauge field $A$ in the covariant derivative in the equations of motion, whereas ${\cal A}_{F_{14}}$ parametrizes the dependence of the Lorentz invariance relation on the gauge link. For a straight link one has ${\cal A}_{F_{14}} = 0$. 
+For a staple link, it can be written in terms of unintegrated in $k^-$ invariant amplitudes \cite{Meissner:2009ww} as \cite{Raja:2017xlo},  
+\begin{eqnarray}
+{\cal A}_{F_{14} } &=& v^{-} \frac{(2P^{+} )^2 }{M^2 } \int d^2 \kt \int dk^{-} \nonumber \\
+&& \times \left[\frac{\kt \cdot \deltat }{\deltat^{2} } (A_{11}^F +xA_{12}^F )
++A_{14}^F + \frac{\kt^2 \deltat^{2} - (\kt \cdot \deltat )^{2} }{\deltat^{2} } \left(
+\frac{\partial A_8^F }{\partial (k\cdot v)} +
+x\frac{\partial A_9^F }{\partial (k\cdot v)} \right) \right] \nonumber \\
+\label{eq:lir_staple}
+\end{eqnarray}
+where the 4-vector
+$v=(0,v^{-} ,0,0)$ describes the direction of the staple, which here is taken to extend along the light cone. The completely unintegrated invariant amplitudes named $A^F_i$ depend on all possible scalar products of the vectors $P, k, \Delta$, and $v$, and were introduced already in initial studies of TMDs \cite{Mulders:1996dh}. These amplitudes are essential for formulating the LIR that identifies partonic OAM with a twist-3 GPD, since they define common structures underlying both twist-2 and twist-3 distributions. A detailed description for both the staple and straight link cases is given in Refs.~\cite{Meissner:2009ww,Raja:2017xlo}.
+The relation between Ji and JM OAM using a straight and a staple link, respectively, can be evaluated through Eq.~\eqref{eq:lir_staple}. An explicitly calculable form of the difference between the two definitions was obtained in Ref.~\cite{Raja:2017xlo} in terms of ${\cal M}_{F_{14}}$ or ${\cal A}_{F_{14}}$ as,  
+\begin{equation}
+\label{eq:keypoint}
+ L_z^{q (JM)}(x) - L_z^{q (Ji)}(x) = \mathcal{M}_{F_{14}}(x) - \mathcal{M}_{F_{14}}(x)\Big|_{v=0} =
+    - \int_x^1 dy \, \mathcal{A}_{F_{14}}(y). 
+\end{equation}
+It is instructive to point out the similarity with the composition of the intrinsic $qgq$ contribution to the twist-3 structure function $g_T$ \cite{Accardi:2009au}. 
+Two different contributions were singled out in Ref.~\cite{Accardi:2009au}, named $\hat{g}_T$ and $\tilde{g}_T$.
+These play similar roles to  ${\cal M}_{F_{14}}$ and ${\cal A}_{F_{14}}$ for OAM. The immediate consequence of there being two separate $qgq$ terms in Eq.~(\ref{F14_WW1}) is that 
+ an experimental determination of the difference between JM and Ji OAM, described by ${\cal A}_{F_{14} } $, is possible only by measuring separately the GPDs $\widetilde{E}_{2T}^{q} $, $H^q $ and $E^q $, and the GTMD $F_{1,4}^{qW} $ for a staple-shaped gauge link $W$. 
+ 
+GTMDs and Wigner distributions are also fundamental for investigating spin-orbit correlations. 
+\index{spin-orbit correlation}
+The correlation between the quark longitudinal spin and OAM, denoted by $C_z^q$ in Ref.~\cite{Lorce:2011kd}, can be computed according to Refs.~\cite{Lorce:2011kd, Lorce:2014mxa} as
+\begin{align}
+\label{e:q_SO_corr}
+\big \langle C_z^{q,W} \big \rangle & = \int dx \int d^2 \kt \int d^2 \rt \, \big( \rt \times \kt \big)_z \, {\cal W}_{++}^{q \, [\gamma^+ \gamma_5] \, W}(x, \kt, \rt) 
+\nonumber \\
+& = \int dx \int d^2 \kt  \, \frac{\kt^2}{M^2} \, G_{1,1}^{qW}(x, \kt, \xi, \deltat) \, \big|_{\Delta = 0} \,.
+\end{align}
+In Ref.~\cite{Raja:2017xlo}, cf.~also Ref.~\cite{Lorce:2014mxa}, a relation analogous to the one for OAM in Eq.~(\ref{eq:LIR3_alt}) was obtained for $C_z^q$, namely,
+\begin{eqnarray}
+\big \langle C_z^{q,W} \big \rangle (x) \equiv \int d^2\kt \, \frac{\kt^2}{M^2} \, G_{1,1}^{qW}  & = & \int_x^1 dy \, \left(2\widetilde{H}_{2T}^{\prime \, q} + E_{2T}^{\prime \, q}
+  + \widetilde{H}^{q} - {\cal A}_{G_{11} } \right) ,
+  \label{eq:pres_so} 
+  \end{eqnarray}
+where ${\cal A}_{G_{11} }$ is a gauge link term that can be evaluated similarly to the OAM one in Eq.~(\ref{eq:lir_staple}).
+
+Finally, also the OAM component in the proton transverse spin decomposition \cite{Burkardt:2005hp,Guo:2021aik,Ji:2012vj,Rajan3} can be identified by deriving analogous relations involving transverse polarization. 
+Additional spin-orbit correlations can be identified when considering transverse polarization effects~\cite{Bhoonah:2017olu}.
+
+In conclusion, while $J^{q,g}$ and OAM measurements through collinear GPDs are feasible, 
+GTMDs, providing in principle the density distributions for OAM, remain experimentally more difficult to extract \cite{Bhattacharya:2017bvs,Hagiwara:2016kam,Liuti:2017uxp}.  
+On the other hand, twist-2 and twist-3 GPDs and GTMDs can be evaluated in ab initio calculations \cite{Engelhardt:2020qtg}, as illustrated in the following section.
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+\subsection{GTMD observables from LQCD: Quark orbital angular momentum in the proton}
+\label{sec:GTMD_OAM_lattice}
+\index{orbital angular momentum (OAM)}
+\index{lattice QCD calculations!GTMDs}
+Lattice QCD calculations of TMD observables were discussed in Sec.~\ref{sec:lattice_tmd_calcs}. They are based on evaluating the fundamental matrix element in Eq.~(\ref{eq:latt_corr_def_2})
+in the forward limit, $P^{\prime } =P$. By generalizing such calculations to include a momentum
+transfer $\deltat =P^{\prime } -P$ in the transverse direction, one can furthermore access GTMD observables; since $\deltat $ is
+Fourier conjugate to the impact parameter $\rt $ of the struck quark in a deep inelastic scattering process, one thus supplements the transverse momentum information with transverse position information. In effect, one can access information about Wigner distributions
+${\cal W}^{q[\Gamma]W} (x,\kt ,\rt )$ simultaneously characterizing quark position
+and momentum. As discussed in Sec.~\ref{sec:GTMD_OAM}, a prime application immediately offering itself is the direct
+evaluation of quark orbital angular momentum (OAM) in the proton,
+associated with the GTMD $F_{1,4}^{qW} $,
+cf.~Eq.~(\ref{eq:F14OAM}).
+Casting this, via Eq.~(\ref{e:gammap}), in terms of the matrix element in Eq.~(\ref{eq:latt_corr_def_2}) \cite{Engelhardt:2017miy}, one can evaluate the longitudinal component $L_z^{q,W} $ of quark OAM
+in a longitudinally polarized proton, normalized to the number of valence
+quarks $n$, in the form \cite{Engelhardt:2017miy,Engelhardt:2020qtg}
+\begin{equation}
+\frac{L^{q,W}_z }{n} \! = \!
+\frac{-\epsilon_{jk} \frac{\partial }{\partial b_{T,j} }
+\frac{\partial }{\partial \Delta_{T,k} }
+\left. \langle p(P^{\prime} , S_L ) \! \mid \! \bar{\psi }_i^0 (\tfrac{b}{2})
+\gamma^+ W_{\sqsupset \eta }^{v} (\tfrac{b}{2},-\tfrac{b}{2}) \psi_i^0 (-\tfrac{b}{2})  \! \mid \! p(P,S_L ) \rangle
+\right|_{b^+ = b^- =0\, , \
+\deltat =0\, , \ \bt \rightarrow 0} }{\hspace{2.15cm} \left.
+\langle p(P^{\prime}, S_L ) \! \mid \! \bar{\psi }_i^0 (\tfrac{b}{2}) \gamma^+
+W_{\sqsupset \eta }^{v} (\tfrac{b}{2},-\tfrac{b}{2}) \psi_i^0 (-\tfrac{b}{2}) \! \mid \! p(P,S_L ) \rangle
+\right|_{b^+ = b^- =0\, , \ \deltat =0\, , \ \bt \rightarrow 0} }
+\label{lratio}
+\end{equation}
+where the index $i$ specifies the quark flavor under consideration.
+The ratio Eq.~(\ref{lratio}) serves to cancel soft factors associated with the gauge
+links, in analogy to the TMD studies described in Sec.~\ref{sec:TMDratios}. The limit $\bt \rightarrow 0$ has to be taken with care, since it engenders additional divergences; this is analogous to the subtlety involved in relating TMDs to PDFs discussed in detail in Sec.~\ref{sec:integratedTMDs}. Through
+its dependence on the gauge link\footnote{In the GTMD case, the Collins-Soper type evolution parameter $\hat{\zeta } $ characterizing the staple direction $v$ of the gauge link is defined using the average hadron momentum $\bar{P} = (P^{\prime } +P)/2$ as $\hat{\zeta} = v\cdot \bar{P} /(\sqrt{|v^2|} \sqrt{\bar{P}^{2} } )$.} $W_{\sqsupset \eta }^{v} $, the ratio Eq.~(\ref{lratio}) allows one to access
+both the quark OAM of the Ji decomposition of proton spin
+\index{spin decomposition!Ji}
+(by choosing zero staple length $\eta $ in Fig.~\ref{fig:stapleLattice}, i.e., a straight gauge link between the quark
+operators) as well as the quark OAM of the Jaffe-Manohar decomposition
+of proton spin
+\index{spin decomposition!Jaffe-Manohar}
+(by choosing infinite staple length $\eta $)
+\cite{Lorce:2011kd,Ji:2012sj,Hatta:2011ku,Burkardt:2012sd}. As far as LQCD calculations are
+concerned, this formulation thus offers the opportunity to go beyond
+previous work, which has been restricted to Ji quark OAM, evaluated
+as $L_z^q =J_z^q -S_z^q $ via Ji's sum rule \cite{Ji:1996ek} (LQCD calculations employing Ji's sum rule are discussed in Sec.~\ref{decom_spin}).
+Fig.~\ref{oamplot} shows
+results for Ji OAM using the GTMD approach, compared with the Ji sum rule value, as well as a continuous, gauge-invariant interpolation between Ji OAM and
+Jaffe-Manohar OAM, achieved by varying the staple length $\eta $.
+
+\begin{figure}[t!]
+\includegraphics[width=8.4cm]{sec-gtmds/figs/der_zetaplot_umd_ji.pdf}
+\hspace{0.3cm}
+\includegraphics[width=8.4cm]{sec-gtmds/figs/der_etaplot_umd_zeta315.pdf}
+\caption{Isovector ($u-d$ quark) longitudinal orbital angular momentum in the proton in units of the number of valence quarks $n$, cf.~the definition Eq.~(\ref{lratio}), obtained using a clover fermion ensemble at $m_{\pi } =317\, \mbox{MeV} $; from Ref.~\cite{Engelhardt:2020qtg}.
+Left: Ji OAM obtained using a straight gauge link; in this case,
+$\hat{\zeta} $ essentially quantifies the proton momentum in the
+3-direction (the direction in which the staple link also extends once
+the staple length is varied), but the obtained results can not in fact depend
+on $\hat{\zeta} $, since there is no physical staple direction $v$ in the
+straight-link case. Fitting, therefore, a constant value to the data yields
+the extrapolated blue data point. The red data point is the value obtained
+from Ji's sum rule at the same pion mass (since this value was not available on the same ensemble, an interpolation of data from Ref.~\cite{Bratt:2010jn} was used instead). Right: Varying the staple length $\eta $ allows for a
+continuous, gauge-invariant interpolation between Ji OAM ($\eta =0$) and
+Jaffe-Manohar OAM ($|\eta |\rightarrow \infty $). Data are shown in units
+of the magnitude of Ji OAM. The sign of this ratio reflects the fact that isovector quark OAM is negative.}
+\label{oamplot}
+\end{figure}
+
+An important technical aspect encountered in carrying out such calculations is the need to construct an unbiased estimate of the derivative with respect to transverse momentum transfer $\deltat $ in Eq.~(\ref{lratio}). In the initial exploration \cite{Engelhardt:2017miy}, the derivative
+was evaluated as a finite difference using a rather large interval in $\deltat $, which led to a significant systematic
+bias, and consequently a discrepancy between the value obtained for
+Ji OAM from Eq.~(\ref{lratio}) and the one obtained from the Ji sum rule.
+The data shown in Fig.~\ref{oamplot}, taken from Ref.~\cite{Engelhardt:2020qtg}, were instead obtained using a direct derivative method \cite{deDivitiis:2012vs} which eliminates this bias; essentially, one samples directly the $\deltat $-derivative of the proton matrix element instead of evaluating the proton matrix element itself and numerically extracting its derivative a posteriori (details are given in Ref.~\cite{Engelhardt:2020qtg}). With this methodological improvement, agreement between the results obtained using Eq.~(\ref{lratio}) and using the Ji sum rule
+is indeed achieved, as shown in Fig.~\ref{oamplot} (left).
+
+Since, as already noted in Sec.~\ref{sec:GTMD_OAM}, a staple-shaped gauge link incorporates the final state interactions
+\index{final state interactions}
+experienced by the struck quark in a deep-inelastic
+scattering process, the data shown in Fig.~\ref{oamplot} (right)
+elucidate the consequent torque \cite{Burkardt:2012sd} experienced by a struck quark leaving
+the proton remnant, beginning with Ji OAM and approaching Jaffe-Manohar
+OAM at asymptotic distances. The difference between Jaffe-Manohar and
+Ji OAM, i.e., the accumulated torque, can be clearly resolved and is
+sizeable, amounting to roughly 1/3 of the originally present Ji OAM
+at the pion mass $m_{\pi } \approx 317\, \mbox{MeV} $. The torque is
+directed such as to enhance OAM as the quark leaves the proton.
+
+Besides the above Wigner function approach and Ji's sum rule, a third
+avenue of accessing Ji quark OAM in the proton is via the twist-3 GPD $\widetilde{E}_{2T}^{q} $ \cite{Kiptily:2002nx,Rajan:2016tlg,Raja:2017xlo}, cf.~the discussion in Sec.~\ref{sec:GTMD_OAM},
+or its twist-3 GTMD ``mother distributions''
+$F_{2,7}^{qW} $ and $F_{2,8}^{qW} $, cf.~\cite{Meissner:2009ww}.
+In this case, one
+is led to evaluate a correlator of the type in Eq.~(\ref{eq:latt_corr_def_2}) specifically
+for $\Gamma =\gamma^{i} $, where $i$ denotes one of the transverse
+directions. A preliminary analysis of corresponding lattice data as of this writing indicates that this avenue is feasible and yields results compatible with the other methods, albeit with larger numerical uncertainties at comparable numerical effort.
+
+The study of GTMD observables using LQCD can moreover be extended
+to encompass further characteristics of the nucleon, such as the quark spin-orbit correlations
+\index{spin-orbit correlation} quantified by the GTMD $G_{1,1}^{qW} $, cf.~Eq.~(\ref{e:q_SO_corr}) and the associated discussion. This case again requires employing
+the direct derivative method mentioned above, in order to evaluate a derivative with respect to momentum transfer. A first calculation in this direction, reported in \cite{Engelhardt:LATTICE2021},
+employs the domain wall fermion (DWF) discretization, which mitigates possible operator mixing effects by preserving chiral symmetry, as discussed in Sec.~\ref{sec:TMDratios}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Model results and their interpretation}
+\label{sec:GTMD_models}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{sec-gtmds/figs/Wigner_model_LP.pdf} 
+\caption{Wigner distributions for unpolarized up quarks (left) and down quarks (right), as defined in Eq.~\eqref{e:Wigner_unpol}, in a light-front constituent quark model; figure from Ref.~\cite{Lorce:2011kd}.
+The results are shown for a fixed $\kt$ with $k_T = 0.3$ GeV and pointing in the positive $y$-direction, as a function of $r_x = b_x|_{\rm fig.}$ and $r_y = b_y|_{\rm fig.}$.
+Comparing up quarks and down quarks, the same color corresponds to different values of the Wigner distributions.} 
+\label{f:wigner_model}
+\end{figure}
+
+
+GTMDs and Wigner distributions of the nucleon have been computed in different models, including diquark spectator models~\cite{Meissner:2009ww, Kanazawa:2014nha, Liu:2014vwa, Liu:2015eqa, Kaur:2018dns, Maji:2022tog}, light-front quark models~\cite{Lorce:2011dv, Lorce:2011kd, Gutsche:2016gcd}, the light-cone version of the chiral quark-soliton model~\cite{Lorce:2011dv, Lorce:2011kd}, the quark-target model~\cite{Kanazawa:2014nha, Mukherjee:2014nya, Miller:2014vla, Hagiwara:2014iya, Mukherjee:2015aja, More:2017zqq, Kumar:2017xcm, More:2017zqp}, the bag model~\cite{Courtoy:2016des}, and models which make use of the AdS/QCD correspondence~\cite{Chakrabarti:2016yuw, Chakrabarti:2017teq, Chakrabarti:2019wjx}.  
+Model calculations of those quantities for the pion are available as well~\cite{Meissner:2008ay, Ma:2018ysi, Kaur:2019kpi, Luo:2020yqj, Tan:2021osk}.
+We refer to Ch.~\ref{sec:models} for the salient features of the pertinent models and for further related references.
+Moreover, there exist various papers on (model) calculations of gluon GTMDs and Wigner distributions in the small-$x$ region~\cite{Hatta:2016dxp, Hagiwara:2016kam, Zhou:2016rnt, Hatta:2016aoc, Kovner:2017vro, Hagiwara:2017fye, Kovner:2017ssr, Boer:2018vdi, Boussarie:2018zwg, ReinkePelicer:2018gyh, Mantysaari:2019csc, Boussarie:2019vmk, Hagiwara:2020mqb}.
+Several of those studies are closely related to treatments of gluon TMDs at small $x$ which are discussed in Ch.~\ref{sec:smallx}.
+
+As one example, Fig.~\ref{f:wigner_model} displays results for the Wigner distribution
+\index{Wigner distribution}
+of unpolarized quarks in an unpolarized proton, obtained in a light-front constituent quark model~\cite{Lorce:2011kd}.
+To be precise, the figure shows the quantity
+\begin{equation}
+\rho_{UU}^{q} (\kt,\rt) = \int dx \, {\cal F}_{1,1}^{q} (x,\kt,\rt) \,,
+\label{e:Wigner_unpol}
+\end{equation}    
+where ${\cal F}_{1,1}^{q}$ is the Wigner distribution which is the Fourier transform of the GTMD $F_{1,1}^{q}$.
+(Here we have dropped the dependence of the Wigner distribution and the GTMD on the Wilson line since the model employed in Ref.~\cite{Lorce:2011kd} does not contain gluons.) 
+The distributions for up quarks and down quarks, with a fixed transverse momentum in the $y$-direction, are plotted as a function of $(r_x,r_y)$.
+The most important qualitative result is that the distributions are not axially symmetric.
+Interpreting the results as densities, one concludes that a configuration with large $\rt \perp \kt$ is more likely than a configuration with large $\rt \parallel \kt$, 
+which can be understood based on the finite extension of the proton~\cite{Lorce:2011kd}.
+The left-right symmetry of the densities is a model-independent result while the top-bottom symmetry could be traced back to the lack of gluons in the model~\cite{Lorce:2011kd}.
+Note also that the spread of the distributions is smaller for up quarks than for down quarks, reflecting the fact that up quarks are more concentrated at the center of the proton than down quarks.
+
+While the results of the previous paragraph and other similar findings suggest that Wigner distributions can be used for 5D imaging of hadrons, one must exercise some care in this context. 
+(For discussions concerning 6D imaging of hadrons we refer to~\cite{Ji:2003ak, Belitsky:2003nz, Maji:2022tog, Han:2022tlh} and references therein.)
+It is already known from non-relativistic quantum mechanics that Wigner distributions are quasi-probability distributions only, and as such they can become negative.
+Considering the quark-target model to lowest non-trivial order in pQCD, it has been made explicit that  partonic Wigner distributions can also become negative~\cite{Hagiwara:2014iya} which implies that interpretations of results for Wigner distributions in the sense of multi-dimensional densities are not always straightforward.
+In order to address this shortcoming, the authors of Ref.~\cite{Hagiwara:2014iya} suggested to use the so-called Husimi distribution~\cite{Husimi:1940} instead of the Wigner distribution.
+\index{Husimi distribution}
+Like the Wigner distribution, the Husimi phase space distribution is used in non-relativistic quantum mechanics.
+The main underlying idea is a Gaussian smearing for both position and momentum in such a manner that positivity of the distribution is maintained.
+(It is expected that also partonic Husimi distributions are positive semi-definite, but a rigorous proof of this property is still lacking~\cite{Hagiwara:2014iya}.)
+The Gaussian smearing, however, implies that for Husimi distributions the connections to the densities in position and momentum space are lost, in contrast to Wigner distributions where these connections are expressed through Eqs.~\eqref{e:Wigner_position} and \eqref{e:Wigner_momentum}.
+Further research is required in order to better understand the opportunities as well as the limitations of a 5D imaging of hadrons.
+
+

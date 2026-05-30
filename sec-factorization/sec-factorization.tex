@@ -1,0 +1,363 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% section - factorization
+\section{Factorization Theorems}
+\label{sec:Factorization}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\index{TMD factorization!basic ingredients|(}
+
+\subsection{Factorization Basics}
+\label{sec:factbasics}
+
+Ultimately, intuitive partonic pictures (like many of those discussed in the Introduction)
+need to be justified or derived in real QCD. 
+The challenge is that 
+borders separating effects that are genuinely intrinsic to bound-state particles (the hadrons) 
+from effects specific to the 
+interactions between them is ambiguous in relativistic quantum field theories like QCD. 
+In QCD, the notion of a parton as a nearly freely 
+propagating point-like quantum of the quark or gluon field is most meaningful in contexts where 
+asymptotic freedom applies. To put partonic intuition on a firm theoretical footing, therefore, 
+it is important to be able to 
+isolate a short-distance part of an interaction and calculate it with small-coupling techniques, 
+independently of nonperturbative details of physics at large distance scales. Complications can arise because actual  
+physical processes generally involve a complicated interplay between large-distance, nonperturbative dynamics 
+and short-distance, process-specific dynamics. For maintaining predictive power it is necessary, if possible, to 
+factor these different categories of QCD physics into pieces that can be calculated and interpreted independently, and then to
+reassemble them into calculations of physical observables. This is what QCD factorization theorems 
+aim to do. 
+
+Factorization theorems have many important practical consequences. For instance, they constrain the possible definitions of 
+parton densities and similar nonperturbative objects, and they ultimately lead to the evolution equations 
+that relate objects at different scales. Below we will summarize some of the main issues that must be 
+confronted in a factorization derivation generally, with a focus on aspects specific to TMD factorization.
+
+For the majority of this chapter, including Secs.~\ref{sec:factelements}-\ref{sec:factviolation}, we follow the CSS methods for deriving factorization, as in Refs.~\cite{Collins:1981uk,Collins:1984kg,Collins:2011zzd,Collins:2011zzd}, since this provides foundational and complete results for factorization proofs.  In \sec{factSCET} we discuss factorization and factorization violation from the point of view of SCET following Ref.~\cite{Rothstein:2016bsq}, and also make direct correspondences between ingredients in the CSS and SCET formalisms. 
+
+It should be understood that the discussion of factorization in this section is only an outline, and many important subtleties can not be 
+discussed in the limited space of a handbook. There remain many open questions related to understanding the applications, limits, and interpretation of factorization theorems, especially for processes with sensitivity to the details of hadron structure or nonperturbative effects.  
+
+
+ %-------------------------------------------------
+\begin{figure}[pt]
+ \centering
+ \begin{tabular}{c@{\hspace*{5mm}}c}
+  \includegraphics[width=0.45\textwidth]{sec-factorization/figs/drellyangraphs}
+  \hspace{0.45cm}
+  &
+  \hspace{0.45cm}
+  \includegraphics[width=0.45\textwidth]{sec-factorization/figs/drellyanfact} 
+ \\
+  (a) & (b) 
+\end{tabular}
+ \caption{(a) Graphical structure corresponding to leading regions in Drell-Yan scattering, before 
+ factorization. Green gluons are collinear to lines in the $A$-blob, red gluons are collinear to lines in the $B$-blob, and 
+ blue gluons have nearly zero momentum (soft).
+ (b) Separation into hard, soft, and collinear parts after approximations 
+ and Ward identities---see Sec.~\ref{subsubsec:finalsteps}.}
+ \label{fig:leadingregions}
+\end{figure}
+ %-------------------------------------------------
+ 
+\subsection{Elements of Factorization} 
+\label{sec:factelements}
+
+The starting point for deriving factorization is a study of the asymptotic behavior in general graphical structures 
+at arbitrary order in perturbation 
+theory as some particular hard scale (we will always call it $Q$) approaches infinity. 
+In principle, this needs to be done 
+separately for different processes, and the details of a specific process can be important, as will be discussed in more detail below. The factorization derivation for Drell-Yan scattering (already analyzed in detail in Chapter~\ref{sec:TMDdefn}) is a prototypical example, and we will continue to refer to it for illustrative purposes. 
+For Drell-Yan scattering, the hard scattering scale $Q$ is the invariant mass of the produced lepton-antilepton pair. 
+For definiteness, let us assume that the cross section is differential in the transverse momentum $q_T$ of the produced dilepton pair, 
+and we will further assume that $q_T \sim \Lambda_{QCD}$ so that the relevant factorization is TMD factorization with 
+sensitivity to nonperturbative hadron structure. 
+The basic steps for deriving the factorization formula in the large $Q$ limit, both for the Drell-Yan example and for those other processes for which factorization theorems exist, can be summarized according to the following steps:
+
+\subsubsection{Region analysis}  \label{sec:factregions}
+
+For an arbitrary Feynman graph contributing to a specific process, certain configurations of internal 
+momentum for internal parton lines dominate in the asymptotically large $Q$ limit. 
+The first step, then, is to identify and catalogue all these ``leading regions.'' A systematic approach to region 
+analysis was developed by Libby and Sterman~\cite{Libby:1978bx}, (also see \cite[Chapter 5]{Collins:2011zzd}), 
+and its key ideas are that:
+i.) there is a correspondence between mass divergences in Feynman graphs and their $Q \to \infty$ 
+asymptotes and ii.) the mass divergences correspond to surfaces in the higher dimensional space of the
+momentum of all lines in a general graph that are trapped between propagator poles. These ``pinched 
+singular surfaces'' (PSSs) can not be deformed away from the poles that trap them. In the Libby-Sterman approach, the 
+identification and characterization of PSSs becomes a largely geometric problem, and they are often 
+summarized in graphical form as in Fig.~\ref{fig:leadingregions}(a) for Drell-Yan scattering at small 
+transverse momentum for the produced lepton pair. The $H$ blobs 
+contain lines that are off shell by at least order $Q$, while the $A$ and $B$ blobs contain parton 
+lines that are collinear to one or the other incoming hadron momentum. The $S$ blob represents lines with nearly 
+zero momenta in the center-of-mass system. The gluon lines shown attaching $A$ and $B$ to $H$ 
+represent gluons collinear to $A$ and $B$ respectively and attaching to the interior lines of $H$. 
+The gluon lines attaching $S$ to $A$ and $B$ are soft, having nearly zero momentum in the center-of-mass system.  To summarize, an arbitrary Feynman graph contributing at leading power in $\Lambda_{QCD}/Q$ to 
+Drell-Yan scattering at low $q_T$ matches the structure of Fig.~\ref{fig:leadingregions}(a) if it contributes to a PSS. 
+The leading regions for TMD factorization of classic processes are summarized in Table~\ref{tbl:leading_regions}.
+
+It needs to be emphasized that, while Fig.~\ref{fig:leadingregions}(a) corresponds to a mass divergence, 
+the lines in actual Feynman graphs are integrated over all momenta. Therefore, different regions can overlap 
+in non-trivial ways, and this creates additional work in the factorization derivation. Ultimately, however, 
+the $H$ subgraphs will correspond roughly to hard factors, and the $A$, $B$, and 
+$S$ factors will be factored away. The extra gluon lines shown entangling the $H$, $A$, 
+$B$, and $S$ blobs represent additional collinear-to-$A$ (green) and collinear-to-$B$ (red) gluon lines that can attach inside 
+$H$, as well as soft lines (blue) that can attach inside both collinear $A$ and $B$ blobs.  These ``extra'' lines also 
+indicate that more work is needed before factorization is achieved.
+
+{
+\renewcommand{\arraystretch}{1.4}
+\begin{table*}[t!]
+\centering
+%
+\begin{tabular}{| l | c | c | c |}
+	\hline
+	Leading regions & Momentum scaling & CSS QFT blobs & SCET objects         
+	%%%
+	\\ \hline
+	%%%
+    Hard & $p^2 \gg Q^2 \lambda^2$ & $H$ & off-shell, $C$ 
+    \\ \hline
+    Collinear-a & $p^\mu\sim Q(\lambda^2,\lambda^0,\lambda)$ & $A$ & $\xi_{n_a}, A_{n_a}^\mu$ 
+	\\ \hline
+    Collinear-b & $p^\mu\sim Q(\lambda^0,\lambda^2,\lambda)$ & $B$ & $\xi_{n_b}, A_{n_b}^\mu$ 
+	\\ \hline
+	Soft & $p^\mu \sim Q(\lambda,\lambda,\lambda)$ & \multirow{2}{*}{$S$} & $\psi_s, A_s^\mu$
+	\\ \hhline{--~-} %\hhline{|-|-|}
+	Glauber & $p^+p^- \ll {\bf p}_\perp^2\sim Q^2\lambda^2$ & & off-shell, ${\cal L}_G^{(0)}$    
+%	%%%
+	\\[1ex] \hline
+	\end{tabular}
+	%
+	\caption{Summary of the leading momentum regions for the classic TMD observables (Drell-Yan, SIDIS, and back-to-back hadron production in $e^+e^-$) and their corresponding QFT blobs in the CSS formalism and objects in SCET.  Matrix elements of the SCET fields in the last column yield functions equivalent to the evaluation of the final $A,B,S$ blobs in CSS. In the momentum scaling column the parentheses refer to $(p^+,p^-,p_\perp)$ components, and $\lambda\ll 1$ is a small expansion parameter.}
+	%
+	\label{tbl:leading_regions}
+	%
+\end{table*}
+}
+
+\subsubsection{Approximations}
+\label{subsub:apps}
+
+Identifying the graphical structures that contribute to leading regions does not immediately produce
+factorization, but it does suggest the necessary approximations. Within each leading region, a specific 
+power-law expansion in $1/Q$ applies, giving region-specific approximations. These approximations 
+allow the internal kinematics of different parts of a graph to be disentangled. (Note that, without 
+approximations, all components of a parton's four-momentum can flow through both $A$ and $B$ in 
+\ref{fig:leadingregions}(a)). The exact details of the physical observable under consideration generally play 
+a role in determining which power-law approximations are applicable. In the Drell-Yan example with 
+$\Tsc{q}{} \sim \Lambda_{QCD}$, for instance, the power-law expansion includes an expansion in powers of 
+$q_T/Q$. If instead $q_T \sim Q$, a different expansion applies. 
+ %-------------------------------------------------
+\begin{figure}[pt]
+ \centering
+ \begin{tabular}{c@{\hspace*{5mm}}c}
+  \includegraphics[width=0.45\textwidth]{sec-factorization/figs/fact_example}
+  \hspace{0.45cm}
+  &
+  \hspace{0.45cm}
+  \includegraphics[width=0.45\textwidth]{sec-factorization/figs/fact_example2} \\
+  (a) & (b) 
+\end{tabular}
+ \caption{Example of a soft gluon being factorized. See Eq.~\eqref{gyapprox}. }
+ \label{fig:fact_example}
+\end{figure}
+ %-------------------------------------------------
+
+
+These approximations allow the ``extra'' gluon attachments to 
+$H$ in \ref{fig:leadingregions}(a)), which appear at first to spoil factorizability, be identified with eikonal attachments, after application of Ward identities. Ultimately, the eikonal 
+attachments are to be identified with Wilson line operators in soft and collinear factors. 
+
+As an example, consider the single gluon connecting the $A^\mu$ and $B^\nu$ blobs via the 
+$S^{\mu \nu}$ blob in Fig.~\ref{fig:fact_example}(a), where the $\mu$ and $\nu$ are the Lorentz indices associated 
+with the gluon coupling. Assume the momentum carried by this gluon is soft In the center of mass 
+system, $l \sim (0,0,{\bf 0}_T)$. Also, in the center of mass frame $A^+$ and $B^-$ are the largest components of the 
+collinear blobs. So the contraction of factors in the integrand has the leading behavior:
+\begin{equation}
+A^\mu B^\nu S_{\mu \nu} \approx A^+ B^- S^{+ -} \, , 
+\end{equation}
+ with errors being power suppressed. There are further simplifications if we multiply by 1 by 
+ including a factor of $(l^+ l^-)/(l^+ l^-)$. Then, 
+ \begin{equation} 
+A^\mu B^\nu S_{\mu \nu} \approx A^+ l^- B^- l^+ \frac{S^{+ -}}{(l^+ + i \epsilon) (l^- - i \epsilon)} \approx 
+A^\mu l_\mu B^\nu l_\nu \frac{n_{b,\mu} n_{a,\nu} S^{\mu  \nu}}{(l^+ + i \epsilon) (l^- - i \epsilon)}  \, . \label{gyapprox}
+\end{equation}
+Here $n_a$ and $n_b$ are the auxiliary vectors defined in Chapter~\ref{sec:TMDdefn}, Eqs.~\ref{eq:nab}.  
+Note that after the second $\approx$, we have had to assume that all components of $l^\mu$ are of comparable size, and we 
+have inserted the $\pm i \epsilon$ in the denominator without comment. These steps will be discussed more below. 
+Now that $l$ four-momenta are contracted exactly with $A^\mu$ and $B^\nu$, Ward identities reduce $l_\mu A^\mu$ and 
+$l_\nu B^\nu$ to simple blobs independent of any ``extra'' external gluon momentum. The only memory of the soft 
+gluon is in the last factor involving the ``eikonal''  propagators $1/(l^+ + i \epsilon) $ and $1/(l^- - i \epsilon) $, and all of this 
+has been factored away from the rest of the graph. These last factors are denoted by the $S$ blob with the double lines 
+in Fig.~\ref{fig:fact_example}(b).
+
+(Note carefully that none of the momentum integrals, including the integrals over $l$ components, 
+have been made explicit in \eqref{gyapprox}.)
+ 
+\subsubsection{The Glauber region}  \label{sec:Glauber}
+
+\index{Glauber region}
+One relies on the sorts of approximations discussed in the last subsection to convert extra gluon attachments into eikonal 
+lines when the gluons are collinear or soft. In cases where they are soft, there is also a requirement that the longitudinal 
+components are not small relative to the transverse components. If a soft gluon momentum $l$ 
+is pinched in a region where $|l^+ l^-| \ll |{\bf l}_{\perp}|^2$, then it is said to be trapped in 
+the ``Glauber region.'' (Note that multiple Glauber gluon interactions between spectator remnants are reminiscent of the 
+multiple nucleon interactions that give rise to shadowing in the classic Glauber model \cite{Glauber:1955qq} of high 
+energy nuclear scattering.) 
+Glauber gluons create complications for factorization derivations 
+because, when a gluon is pinched in the Glauber region, the Ward identities that would 
+normally disentangle it from
+$A$ or $B$, as in the example of \ref{gyapprox} do not apply. 
+If $l^+$ or $l^-$ is small relative to $l_T$, the approximation in the 
+last $\approx$ of Eq.~\eqref{gyapprox} fails.  
+
+In processes like semi-inclusive deep inelastic scattering, with at most one hadron in the initial state, 
+the Glauber region can be avoided by an 
+appropriate choice of integration contours. This is related to the choice of $\pm i\epsilon$ in Eq.~(\ref{gyapprox}). In hadron-hadron collisions, the situation is more complicated, and 
+the importance of Glauber gluons depends on the details of the process. In Drell-Yan scattering, there are in fact 
+Glauber pinches graph by graph. The solution to the Glauber gluon problem for more complicated processes like Drell-Yan scattering 
+is discussed below. 
+
+\subsubsection{Inclusivity of processes}
+
+The kinds of factorization theorems that emerge (or fail to emerge) 
+from a derivation are sensitive to the level of inclusivity of the 
+process under consideration. The above Drell-Yan example includes a sum over all final states, 
+excluding the momentum of the lepton pair. This ultimately leads to the cancellation of the Glauber pinches 
+discussed above, and so is critical to the derivation.  (Useful reviews of this cancellation can be 
+found in~\cite[Chs.14.3-14.5]{Collins:2011zzd}, and see also~\cite{Collins:1998ps} and the introduction 
+to \cite{Diehl:2015bca}.)
+
+\subsubsection{Last steps}
+\label{subsubsec:finalsteps}
+
+After the cancellation of Glauber poles, the approximations discussed in Sec.~\ref{subsub:apps} can finally be applied, 
+and a cross section separates into factors. This step is often represented graphically as in 
+Fig.~\ref{fig:leadingregions}(b). The double lines with gluon attachments represent Wilson line operators in hadronic matrix 
+elements for $A$ and $B$ and for a vacuum matrix element for $S$. To finalize the factorization 
+derivation, the overlap of momentum in integrals from one region to another need to be accounted for. 
+The important aspects of the final form of factorization are that the hard part be calculable to fixed order 
+in perturbative QCD, while the nonperturbative factors should be identifiable with interpretable matrix elements 
+like PDFs. 
+In Fig.~\ref{fig:leadingregions}(b), the separate soft factor connecting $A$ and $B$ is awkward for a TMD factorization 
+formula, and the formulas for Fig.~\ref{fig:leadingregions}(b) generally include an array of arbitrary 
+cutoffs. For this and other reasons, there is generally still room for refinement and optimization, which has led to a lot of work on this topic.  These topics go beyond the scope of this section, and are largely the topic of Chapter~\ref{sec:TMDdefn}. 
+
+\subsection{Process Dependence}
+\label{sec:procdep}
+
+Even when there are no Glauber pinches in a process, the necessity to avoid the Glauber region places constraints on the 
+types of contour deformations that can be used to derive factorization, and this translates into constraints on the Wilson lines 
+that can be used to define TMD PDFs. As a consequence, there can be interesting instances of non-trivial process dependence. 
+The most well-known case of 
+this is the Sivers function in Drell-Yan scattering (at small $q_T$) and SIDIS. 
+\index{Sivers function $f_{1T}^{\perp}$!process dependence} 
+The gluon attachments 1
+that ultimately correspond to 
+Wilson lines require contour deformations in opposite directions in the complex plane to avoid the Glauber region. 
+The end result is a future-pointing Wilson line in the TMD PDF for SIDIS and a past-pointing Wilson line for TMD PDFs in Drell-Yan scattering. The different directions for the Wilson lines amounts to an overall minus sign change for the Sivers function when comparing Drell-Yan scattering and SIDIS. See \secs{universality}{leadingTMDPDF} for further details.
+
+\subsection{Factorization Violations}
+\label{sec:factviolation}
+
+\index{TMD factorization!factorization violation}
+
+Factorization can be violated for a number of reasons. Since the derivations are based on power-law expansions in 
+ratios of invariant scales (e.g., $\Lambda_\text{QCD}/Q$ or $q_T/Q$), then factorization can fail if hard scales like $Q$ 
+become too small and power corrections are important or the power expansion fails outright. Understanding quantitatively 
+which combinations of scales allow for the safe application of particular factorization theorems is an important practical task, especially 
+given that many of the experiments designed to probe hadronic structure correspond to rather small $Q$. Much research remains 
+to be done in this area. 
+
+Particularly interesting cases of factorization breaking occur when final states are made too exclusive, so that Glauber gluons fail 
+to cancel. This can lead to very large phenomenological consequences, as in diffractive hard 
+scattering~\cite{Khoze:2000dj,Kaidalov:2001iz,Klasen:2008ah,Kaidalov:2009fp}. In hadron-hadron collisions with measured 
+transverse momentum for hadrons in 
+the final state, the contour deformations analogous to those discussed above in \sec{procdep} that avoid the Glauber region do not lead to separate  
+Wilson lines for separate TMD PDFs or fragmentation functions~\cite{Collins:2007nk,Rogers:2010dm}. Instead of a simple sign change 
+for a single TMD PDF, the process dependence involves the details of the whole process. 
+
+%---------------------------------------------
+\begin{figure}[t!]
+ \centering
+ \begin{tabular}{c@{\hspace*{5mm}}c}
+  \includegraphics[width=0.4\textwidth]{sec-factorization/figs/fig4}
+  \hspace{0.4cm}
+  &
+  \hspace{0.4cm}
+  \includegraphics[width=0.4\textwidth]{sec-factorization/figs/fig5} \\
+  (a) & (b) 
+\end{tabular}
+ \caption{A single ``extra'' gluon attachment as it appears in (a) SIDIS and (b) the Drell-Yan process. (Figures taken from~\cite{Mulders:2011zt}.)}
+ \label{fig:DYvSIDIS}
+\end{figure}
+ %------------------------------------------------
+
+%
+\begin{figure}[t!]
+\centering
+\includegraphics[width=.8\textwidth]{sec-factorization/figs/fig8}
+\caption{A visualization of the failure of color flow to factorize into independent Wilson line structures for separate hadrons in a process involving color in both the initial and final states of the hard part. The Wilson loop structures in the second line vanish due to the traceless single color matrices. (Figure taken from Ref.~\cite{Mulders:2011zt}.)}
+\label{fig:factviol}
+\end{figure}
+%
+
+This type of factorization breaking and/or process dependence arises from complications in the Ward identity arguments needed to separate long-distance interactions into gauge invariant correlation functions with appropriate Wilson line structures. The sign dependence of the Sivers function, for example, can be understood at the level of Feynman graphs by noting that the extra 
+collinear gluon attachments that result in a Wilson line attached to a quark coming in from the distant past in the case of Drell-Yan scattering while they attach to an outgoing quark in the SIDIS case. (See Fig.~\ref{fig:DYvSIDIS}). The fact that attachments are to an \emph{incoming} line in the Drell-Yan process is critical in determining the shape of the Wilson line in \eqref{eq:Staple_Wilson_line}. In the case of SIDIS, the same Wilson line is used, but pointing in the ``$+$''-infinity rather than the ``$-$''-infinity directions. In much of the original work on process dependence, the Wilson line in a TMD PDF definition was therefore notated with a ``$[+]$'' or ``$[-]$'' superscript to indicate which direction was relevant to a particular process~\cite{Bomhof:2004aw}. The quantum-mechanical phase of the quark wavefunction is shifted in an opposite way depending on whether the quark propagates in from the distant past or out to the distance future---see \cite{Collins:2008ht} for an optical analogy.
+
+
+
+
+One notes that it is the direction of flow of the color charge (incoming or outgoing) that determines the Wilson line direction, and this suggests that factorization theorems for more complicated TMD processes can be constructed, with increasingly complex Wilson line structures for the TMD correlation functions~\cite{Bomhof:2006dp}.
+However, this tends to fail for somewhat interesting reasons~\cite{arXiv:1001.2977} that can be visualized in the Feynman diagram shown in Fig.~\ref{fig:factviol}.
+There, two hadrons collide and a colorless particle is exchanged in the hard part.
+The graph before factorization is nonzero, but after factorization, the only possible Wilson line structure for each PDF is a Wilson loop. With a single gluon attachment, however, each Wilson loop gives a factor of zero. The right side of the graph thus fails to reproduce the non-vanishing unfactorized graph. In other words, the quantum-mechanical phase shift associated with extra collinear gluon attachments is a consequence of the presence of \emph{both} hadrons simultaneously, and not a simple sum of Wilson line phase shifts associated with each hadron. (This captures the essence of the problem with color flow arguments, though more details are needed to show that it represents an unavoidable problem for factorization---see, for example, Ref.~\cite{arXiv:1001.2977}.)
+
+
+\subsection{Factorization in SCET}
+\label{sec:factSCET}
+
+\index{Soft Collinear Effective Theory (SCET)}
+\index{TMD factorization!SCET}
+
+In the SCET~\cite{Bauer:2000ew,Bauer:2000yr,Bauer:2001ct,Bauer:2001yt,Bauer:2002nz} approach to factorization, an effective field theory is set up with fields that describe the infrared momentum regions of QCD, which typically have either collinear or soft scaling. 
+The effective Lagrangian encodes self interactions of these fields, as well as their interaction with each other and with the hard region of momentum space encoded in Wilson coefficients. 
+
+For the classic TMD processes described in \sec{TMDfactSIDISee} the relevant modes are soft, $n_a$-collinear, and $n_b$-collinear, in one-to-one correspondence with the regions $S$, $A$, and $B$ discussed in \sec{factregions}. Indeed, although the formal setup is different, there is a close parallel between many items appearing in the CSS formalism and SCET formalism. In our brief review of factorization in SCET we will highlight these parallels.  The relevant SCET Lagrangian for TMD observables involving at most two energetic jets or hadrons is
+\begin{align}
+  {\cal L} = 
+    {\cal L}_{n_a}^{(0)} + {\cal L}_{n_b}^{(0)} + {\cal L}_S^{(0)}
+   + {\cal L}_{\rm hard}^{(0)} + {\cal L}_{G}^{(0)} 
+   +{\cal O}(\lambda) \,,
+\end{align}
+where $\lambda\sim q_T/Q \ll 1$ is the TMD power counting parameter, and only leading power terms are kept for the discussion here as denoted by the superscripts $(0)$. 
+The term ${\cal L}_{n_a}^{(0)}$ describes interactions between $n_a$-collinear quark and gluon fields describing momenta with the scaling $(n_a\cdot p,n_b\cdot p, p_\perp)\sim Q(\lambda^2,1,\lambda)$, ${\cal L}_{n_b}^{(0)}$ does the same for $n_b$-collinear fields where $(n_b\cdot p,n_a\cdot p, p_\perp)\sim Q(\lambda^2,1,\lambda)$, and ${\cal L}_S^{(0)}$ describes interactions between soft quark and gluon fields with momenta scaling as $p^\mu \sim Q \lambda$.
+Each of the Lagrangians ${\cal L}_{n_a}^{(0)}$, ${\cal L}_{n_b}^{(0)}$,  and ${\cal L}_S^{(0)}$ is equivalent to a copy of the QCD Lagrangian for its fields, up to the fact that the fields are setup so that they induce subtractions that enable them to correctly capture their momentum region while avoiding double counting of other infrared regions~\cite{Manohar:2006nz}. In SCET these induced subtractions are referred to as zero-bin contributions, while in the CSS approach they are referred to as soft subtractions. In SCET for TMDs the leading power interactions between modes in different momentum regions are entirely contained in the Lagrangians ${\cal L}_{\rm hard}^{(0)}$  and ${\cal L}_{G}^{(0)}$, which describe the off-shell short-distance hard scattering process and off-shell long-distance Glauber interactions respectively.  A summary of the way that the leading momentum regions for classic TMD observables are described by objects in SCET is given in Table~\ref{tbl:leading_regions}.
+
+For TMD cross sections in Drell-Yan, SIDIS, or back-to-back hadron production in $e^+e^-$ collisions, the QCD current $\bar{\psi} \Gamma \psi$ is matched onto SCET to obtain a leading power hard interaction which involves a quark current with Wilson lines
+\begin{align} \label{eq:Lhard}
+    {\cal L}_{\rm hard}^{(0)} &= \int \!\! \df\omega_a\df\omega_b\: C^{(0)}(\omega_a,\omega_b) \: \bar\chi_{n_a,\omega_a} \Gamma (S_{n_a}^\dagger S_{n_b}) \chi_{n_b,\omega_b} \,.
+\end{align}
+Here the $n_a$-collinear field $\chi_{n_a,\omega_a}= \delta(\omega_a-in_b\cdot \partial) (W_{n_a}^\dagger[n_b\cdot A_{n_a}] \xi_{n_a})$ involves a quark field $\xi_{n_a}$ attached to a Wilson line built from collinear gluon fields $A_{n_a}$ that extends to infinity in the direction $n_b$, and this product of fields has minus-momentum $\omega_a$. The description is then directly analogous for $\chi_{n_b,\omega_b}$.  For intuition these $\chi_{n_a,\omega_a}$ fields are the closest possible analog of fields for partons in the parton model. \index{parton model} From the SCET point of view, the presence of the Wilson lines is necessary in order to satisfy the full structure of gauge transformations allowed in this effective theory. The $S_{n_a}[n_a\cdot A_s]$ and $S_{n_b}[n_b\cdot A_s]$ in \eq{Lhard} are Wilson lines involving soft gluon fields $A_s$. They describe the fact that soft interactions with an energetic color source in direction $n$ and a given overall color representation are described by a Wilson line in this representation along $n$. These soft Wilson lines encode the eikonal soft interactions, as discussed for CSS in Sec.~\ref{subsub:apps}.  Finally the Wilson coefficient $C^{(0)}$ encodes contributions from the hard momentum region.  
+The SCET hard scattering Lagrangian in \eq{Lhard} is derived by integrating out off-shell momentum regions with $p^2\gg \lambda^2$, which is done to all orders in perturbation theory. Integrating out hard fluctuations with $p^2\sim Q^2$ and hard-collinear fluctuations with $p^2\sim Q^2\lambda$ leads to the $W_{n_a}$, $W_{n_b}$, $S_{n_a}$, $S_{n_b}$ Wilson lines and the hard Wilson coefficient $C^{(0)}$. The structure of the resulting terms is also constrained by gauge symmetries of the effective theory. Since the hard interaction Lagrangian encodes the coupling to the leptonic currents, it is always included perturbatively, namely once for each hard interaction. 
+
+
+\index{Glauber region}
+In SCET all interactions that can potentially spoil factorization are encoded in the Glauber Lagrangian ${\cal L}_{G}^{(0)}$, whose detailed form can be found in Ref.~\cite{Rothstein:2016bsq}.  It contains leading power long-distance interactions between both $n_a$-$n_b$-soft, $n_a$-soft, and $n_b$-soft modes, all of which are forward scattering in nature with $1/p_\perp^2$ type potentials.  Since insertions of this Lagrangian are not suppressed it can be inserted an arbitrary number of times at leading power, and these interactions have the potential to spoil factorization since they recouple collinear and soft regions in a non-trivial manner. Thus the influence of ${\cal L}_{G}^{(0)}$ must be shown to be either of a form which can be absorbed into a soft or collinear matrix element, or to fully cancel out. 
+In SCET both the soft and collinear Wilson lines along a direction $n_i$ can be chosen to extend either from $-\infty n_i^\mu + x^\mu$ to $x^\mu$, or from $x^\mu$ to $x^\mu+\infty n_i^\mu$. This affects the signs $\pm i\epsilon$ of eikonal propagators like those shown in Eq.~(\ref{gyapprox}). In SCET the subtractions from the Glauber region guarantee that results are independent of this choice. However, sometimes the only non-trivial impact of the Glauber region is to influence the direction of collinear and soft Wilson lines, and in that case their effects can be absorbed into collinear and soft matrix elements with precisely specified Wilson line directions.%
+~\footnote{Technically this amounts to simultaneously not considering certain  Glauber interactions, nor corresponding soft and collinear Glauber-region subtractions. These are in 1-to-1 correspondence, such that the sum of the direct Glauber interactions and Glauber-region subtractions give zero.}
+For TMD factorization both occur, the cancellation of certain ${\cal L}_G^{(0)}$ contributions and the absorption of other ${\cal L}_G^{(0)}$ effects. In particular, Glauber interactions between so-called active partons can be absorbed into the direction of soft Wilson lines, forcing them to extend out to either $+\infty$ or $-\infty$, while analogously the interactions between active and spectator partons can be absorbed into the direction of the collinear Wilson lines~\cite{Rothstein:2016bsq}. 
+In the CSS formalism the same result is obtained but in a different manner, since the Glauber and soft regions are not separated from the start. Instead certain propagators are left in a form that can handle simultaneously the Glauber and soft contributions. The results for collinear and soft regions are determined by contour deformations that are done to put these contributions in the collinear and soft regions (that end up in their matrix elements), and expansions are carried out at this point. 
+These contour deformations are done in order to avoid the Glauber region when possible.  Finally, there are spectator-spectator Glauber interactions which cancel out due to unitarity and the inclusive sum over hadronic states in TMD observables, which has been worked out in detail in CSS~\cite{Collins:1988ig,Collins:2011zzd} and also occurs in SCET~\cite{Rothstein:unpublished}. See Sec.~\ref{sec:Glauber} for further discussion in context of CSS.  With these considerations in hand, ${\cal L}_{G}^{(0)}$ can be dropped for the remaining analysis of TMD factorization in SCET. 
+
+To derive the form of the TMD factorization, for example for Drell-Yan $pp\to X\ell^+\ell^-$, one considers the hadronic matrix elements $\langle p| {\cal L}_{\rm hard}^{(0)\dagger}| X\rangle\langle X | {\cal L}_{\rm hard}^{(0)} | p \rangle$. Since  the decoupled Lagrangians ${\cal L}_{n_a}^{(0)}$, ${\cal L}_{n_b}^{(0)}$,  and ${\cal L}_S^{(0)}$ enter as a direct sum, the state $|X\rangle$ can be factorized into soft and collinear components and the dynamics of the soft and collinear matrix elements factorizes. Finally \eq{Lhard} involves a simple product of fields from the different sectors.  This enables the cross section to be factorized without relying on perturbation theory, leading to the TMD factorization theorems discussed in \sec{TMDfactSIDISee}.   The $n_a$-collinear quark fields and Wilson lines lead to the operators with the staple-shaped path giving the bare beam function $\tilde B_{i/p}^{0}$, with another $\tilde B_{\bar i/p}^0$ from the $n_b$-collinear sector, while the soft Wilson lines give the soft function $\tilde S^0_{n_a n_b}$, which is the vacuum matrix element of the closed loop given in \eq{softfunc} and \fig{wilsonlines} (right panel). The beam functions can be further written as unsubtracted TMDPDFs and soft subtractions, $\tilde B_{i/p}^{0} = \tilde f_{i/p}^{0}/\tilde S^{0\subt}_{n_a n_b}$, where $\tilde f_{i/p}^{0}$ is given in \eq{beamfunc} and \fig{wilsonlines} (left panel), and $\tilde S^{0\subt}_{n_a n_b}$ encodes the zero-bin subtractions which stop the unsubtracted TMDPDF matrix element from double counting the soft regime.  
+
+While this discussion is only at the broad outline level, and hence leaves out many of the details and subtleties associated with actually carrying out the derivation of the TMD factorization theorems (such as the rapidity regularization), it provides the basic picture of how the factorization comes about in SCET.
+
+\index{TMD factorization!basic ingredients|)}
+
+
+
+
+   

@@ -1,0 +1,177 @@
+% DUMP FOR DIFFERENT NORMALIZATIONS OF SPIN DECOMPOSITION
+\section{Fourier transforms}
+\label{app:Fourier_transform}
+
+Here, we collect some useful definitions and identities for Fourier transforms in transverse space.
+As discussed in \sec{TMDdefn}, the sign convention of the Fourier transform differs
+between TMD PDFs and TMD FFs, and thus we will discuss both cases seperately.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Conventions for the TMD PDF}
+\label{app:FT_TMDPDF}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the case of the TMD PDF, our convention for the Fourier transform and its inverse is
+\begin{align} \label{eq:app:Fourier_definition}
+ \tilde f(\bt) = \int\df^2\pt \, e^{-\img \bt \cdot \pt} f(\pt)
+\,,\qquad
+ f(\pt) = \int\frac{\df^2\bt}{(2\pi)^2} e^{+\img \bt \cdot \pt} \tilde f(\bt)
+\,,\end{align}
+where $\tilde f(\bt)$ is the function in Fourier or position space,
+and $f(\pt)$ is the function in momentum space.
+If $f(\pt)$ is independent of the azimuthal angle, i.e.~$f(\pt) \equiv f(|\pt|)$,
+then one can use the identity
+\begin{align} \label{eq:app:Fourier_J0}
+ \tilde f(b_T) &
+ = \int_0^\infty \df p_T \, p_T \int_0^{2\pi}\df\phi \, e^{-\img b_T p_T \cos\phi} f(p_T)
+ = 2\pi \int_0^\infty \df p_T \, p_T J_0(b_T p_T) f(p_T)
+\,,\end{align}
+where $J_0(x)$ is the $0$-th order Bessel function of the first kind.
+In this case, $\tilde f(\bt) \equiv \tilde f(b_T)$ is independent of the azimuthal angle as well,
+which yields the corresponding identity for the inverse transform
+\begin{align} \label{eq:app:Fourier_J0_inv}
+ f(p_T) &
+ = \frac{1}{(2\pi)^2} \int_0^\infty \df b_T \, b_T \int_0^{2\pi}\df\phi \, e^{\img b_T p_T \cos\phi} \tilde f(b_T)
+ = \frac{1}{2\pi} \int_0^\infty \df b_T \, b_T J_0(b_T p_T) \tilde f(b_T)
+\,.\end{align}
+From \eqs{app:Fourier_J0}{app:Fourier_J0_inv}, it is clear that the Fourier transform $\tilde f(b_T)$ of a real function $f(p_T)$ is real,
+and likewise for the inverse Fourier transform.
+
+A key feature of the Fourier transform is that it turns convolutions in momentum space into simple products,
+\begin{align}
+%  (f \otimes g)(\pt) &
+ \int\df^2{\bf k}_1 \df^2 {\bf k}_2 \, \delta^{(2)}(\pt - {\bf k}_1 - {\bf k}_2) f({\bf k}_1) g({\bf k}_2)
+ = \int\frac{\df^2\bt}{(2\pi)^2} e^{\img \bt \cdot \pt} \tilde f(\bt) \tilde g(\bt)
+\,,\end{align}
+which can be easily seen by inserting \eq{app:Fourier_definition} together with the distributional identity
+\begin{align}
+ \delta^{(2)}(\pt - {\bf k}_1 - {\bf k}_2)  = \int\frac{\df^2\bt}{(2\pi)^2} e^{\img \bt \cdot (\pt - {\bf k}_1 - {\bf k}_2)}
+\,.\end{align}
+In \sec{qgspinTMDFF}, we also need Fourier transforms of functions of the form $p_T^\mu f(p_T)$,
+which can be obtained as
+\begin{align} \label{eq:app:FT_1}
+ \int\df^2\pt e^{-\img \pt \cdot \bt} \, (p_T^\mu \cdots p_T^\nu) f(p_T) &
+ = \Bigl(-\img \frac{\partial}{\partial b_{T \mu}}\Bigr) \cdots \Bigl(-\img \frac{\partial}{\partial b_{T \nu}}\Bigr)
+   \int\df^2\pt e^{-\img \pt \cdot \bt} f(p_T)
+ \nn\\&
+ = (-\img \partial^\mu) \cdots (-\img \partial^\nu) \tilde f(b_T)
+ \nn\\&
+ = (-\img \partial^\mu) \cdots (-\img \partial^\nu) \, 2 \pi \int_0^\infty \df p_T \, p_T J_0(b_T p_T) f(p_T)
+\,.\end{align}
+By acting with the partial derivative
+\begin{align}
+ \partial^\mu
+ \equiv \frac{\partial}{\partial b_{T\mu}}
+ = - \frac{b_T^\mu}{b_T} \frac{\partial}{\partial b_T}
+\end{align}
+on the exponential phase, one induces the desired tensor structure $p_T^\mu \dots p_T^\nu$ in the Fourier integral.
+(Recall that $\pt \cdot \bt = - p_T^\mu b_{T\mu}$, which fixes the sign of the derivative factors.)
+Thus, we can conveniently express this Fourier transform as derivatives acting on the Fourier transform $\tilde f(b_T)$,
+which in the last line was expressed using \eq{app:Fourier_J0}.
+Using \eq{app:FT_1} together with the Bessel function identity
+\begin{align} \label{eq:Jn_derivative_relation}
+ \frac{\df}{\df z} z^{-m} J_m(z) & = - z^{-m} J_{m+1}(z)
+\,,\end{align}
+we easily obtain the explicit results
+\begin{align} \label{eq:app:FT_2}
+ \int\df^2\pt \, e^{-\img \pt \cdot \bt} \, \frac{p_T^\mu}{p_T} f(p_T) &
+ = (-\img) \frac{b_T^\mu}{b_T} \times 2\pi\int_0^\infty \df p_T \, p_T \, J_1(b_T p_T) f(p_T)
+%%%
+\,,\\\nn
+%%%
+  \int\df^2\pt \, e^{-\img \pt \cdot \bt} \, \left(\frac{g_T^{\mu\nu}}{2} + \frac{p_T^\mu p_T^\nu}{\pt^2}\right) \, f(p_T) &
+  = (-\img)^2 \left( \frac{g_T^{\mu\nu}}{2}  +  \frac{b_T^\mu b_T^\nu}{\bt^2}  \right)
+      \times 2\pi \int_0^\infty \df p_T \, p_T \, J_2(b_T p_T) \, f(p_T)
+\,.\end{align}
+The integrals over $p_T$ have the same structure as in \eq{app:Fourier_J0}, up to exchanging $J_0(x)$ by $J_1(x)$ and $J_2(x)$, respectively.
+From \eq{app:FT_2}, we easily obtain the relations
+\begin{alignat}{2} \label{eq:app:FT_3}
+ \int\df^2\pt \, e^{-\img \pt \cdot \bt} \, \frac{p_T^\mu}{M} f(p_T) &
+ = (-\img) b_T^\mu M \tilde f^{(1)}(b_T)
+%%%
+\,,\\\nn
+%%%
+  \int\df^2\pt \, e^{-\img \pt \cdot \bt} \, \frac{\pt^2}{M^2} \left(\frac{g_T^{\mu\nu}}{2} + \frac{p_T^\mu p_T^\nu}{\pt^2}\right) \, f(p_T) &
+  = \frac{(-\img)^2}{2} b_T^2 M^2 \left( \frac{g_T^{\mu\nu}}{2}  +  \frac{b_T^\mu b_T^\nu}{\bt^2}  \right) \tilde f^{(2)}(b_T)
+\,,\end{alignat}
+where the $\tilde f^{(n)}$ denote derivatives with respect to $b_T$ as defined in \eq{TMD_bt_derivative},
+\begin{align} \label{eq:app:TMD_bt_derivative}
+ \tilde f^{(n)}(b_T) &
+ \equiv n! \left(\frac{-1}{M^2 b_T} \partial_{b_T} \right)^n \tilde f(b_T)
+% \nn\\&
+ = \frac{2\pi\, n!}{(b_T M)^n} \int_0^\infty \df p_T \, p_T \left(\frac{p_T}{M}\right)^n J_n(b_T p_T) \, f(p_T)
+\,.\end{align}
+The equality in the second step follows directly from \eq{Jn_derivative_relation}.
+The factor of $n!$ arises from following the convention of \cite{Boer:2011xd}.
+Also note that the \eq{app:TMD_bt_derivative} is manifestly real if $f(p_T)$ is real,
+and hence the explicit factors of $\img$ have been extracted in \eq{app:FT_3}.
+
+For the gluon TMD, we also need the Fourier transform
+\begin{align}
+ \int\df^2\pt e^{-\img \pt \cdot \bt} \, \frac{p_T^\mu p_T^\nu p_T^\sigma}{p_T^3} f(p_T) &
+ = \frac{1}{b_T}(b_T^\mu g_\perp^{\nu\sigma} + b_T^\nu g_\perp^{\sigma\mu} + b_T^\sigma g_\perp^{\mu\nu})
+   2\pi (-\img)^3  \int_0^\infty \df p_T \, p_T  \frac{J_2(b_T p_T)}{p_T b_T} f(p_T)
+ \nn\\&\quad
+ +  \frac{b_T^\nu b_T^\sigma b_T^\mu}{b_T^3}  2\pi (-\img)^3 \int_0^\infty \df p_T \, p_T J_3(b_T p_T) f(p_T)
+\,.\end{align}
+More precisely, we will only need the second term, while the first one that is completely
+symmetry under exchange of the indices $\mu,\nu,\sigma$ will drop out. Then, using
+\eq{app:TMD_bt_derivative}, we have
+\begin{align}
+ \int\df^2\pt e^{-\img \pt \cdot \bt} \, \frac{p_T^\mu p_T^\nu p_T^\sigma}{M^3} f(p_T) &
+ = \frac{(-\img)^3}{6} M^3 \, b_T^\nu b_T^\sigma b_T^\mu \, \tilde f^{(3)}(b_T)
+ + (\mathrm{symmetric~in~} \mu, \nu, \sigma)
+\,.\end{align}
+
+
+\eq{app:TMD_bt_derivative} can be inverted using the orthogonality relation of Bessel functions,
+\begin{align}
+ \int_0^\infty \df b_T \, b_T \, J_n(p_T b_T) \, J_n(p'_T b_T) = \frac{1}{p_T} \delta(p_T-p'_T)
+\,,\end{align}
+from which one easily finds that
+\begin{align} \label{eq:app:TMD_bt_derivative_inv}
+ f(p_T) &
+ = \frac{M^{2n}}{ 2 \pi\, n!} \int_0^\infty \df b_T \, b_T  \left(\frac{b_T}{p_T}\right)^n J_n(b_T p_T) \, \tilde f^{(n)}(b_T)
+\,.\end{align}
+
+For TMDs appearing at subleading power, we also encounter Fourier transformations of the form~\cite{Ebert:2021jhy}
+\begin{align} \label{eq:app:FT_4}
+ f^{(0')}(b_T) &\equiv
+ \int\df^2\kt \,  e^{-\img \bt \cdot \kt} \frac{k_T^2}{\Ma^2} f(k_T)
+%  \nn\\&
+ = 2 \pi \int_0^\infty \df k_T \, k_T J_0(b_T k_T) \frac{k_T^2}{\Ma^2} f(k_T)
+ \nn\\&
+ = \frac{(-\img)^2}{2}\Ma^2\, b_T^2 \tilde f^{(2)}(b_T)
+     - 2 (-\img)^2  \tilde f^{(1)}(b_T)
+%%%
+\,,\nn\\
+%%%
+ -\img \Ma b_\perp^\mu f^{(1')}(b_T) &\equiv
+ \int\df^2\kt \,  e^{-\img \bt \cdot \kt} \frac{k_\perp^\mu k_T^2}{\Ma^3} f(k_T)
+ = -\img \frac{b_\perp^\mu}{b_T}  2\pi \int_0^\infty \df k_T \, k_T J_1(b_T k_T) \frac{k_T^3}{\Ma^3} f(k_T)
+ \nn\\&
+ = -\img \Ma b_\perp^\mu \Bigl[ \frac{(-\img)^2}{6}\Ma^2\, b_T^2 \, \tilde f^{(3)}(b_T)
+  - 2 (-\img)^2 \tilde f^{(2)}(b_T) \Bigr]
+\,.
+\end{align}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Conventions for the TMD FF}
+\label{app:FT_TMDFF}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the case of the TMD FF, our convention for the Fourier transform and its inverse is
+\begin{align} \label{eq:app:Fourier_definition_FF}
+ \tilde D(\bt) = \int\df^2\kt \, e^{+\img \bt \cdot \kt} D(\kt)
+\,,\qquad
+ D(\kt) = \int\frac{\df^2\bt}{(2\pi)^2} e^{-\img \bt \cdot \kt} \tilde D(\bt)
+\,,\end{align}
+where $\tilde D(\bt)$ is the function in Fourier or position space.
+Compared to the convention for the TMD PDF in \eq{app:Fourier_definition},
+this differs by the sign of the Fourier phase. Thus, all identities
+derived in \app{FT_TMDPDF} can be applied to the TMD FF by simply letting $\bt \to -\bt$.
+Also note that the Fourier transform  of the TMD FF is defined with respect to the
+hadron frame, i.e.~$\kt$ is the transverse momentum of the parton fragmenting
+into a hadron relative to the hadron momenta, see \sec{TMDFFs} for more details.

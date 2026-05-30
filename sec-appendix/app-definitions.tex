@@ -1,0 +1,408 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Explicit definitions of TMD PDFs}
+\label{app:TMDdefn}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the following, we give more details on all rapidity regulators employed in the literature that give rise to the result in \eq{tmdpdf_nlo}, i.e.\ those that correspond to the $\MSbar$ scheme.
+We do not give explicit results for the regulated results of the bare unsubtracted TMD PDF and soft function,
+but these can be found in \cite{Ebert:2019okf} for all considered regulators.
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tocless\subsection{Wilson lines off the light-cone}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In the modern definition by Collins~\cite{Collins:2011zzd}, the lightlike direction $n_a$ and $n_b$ defined in \eq{nab} are replaced by spacelike reference vectors,
+\begin{align} \label{eq:Collins_rap_app}
+ n_a^\mu = \frac{1}{\sqrt2}(1,0,0,+1) &\quad\to\quad n_A^\mu(y_A) \equiv n_a^\mu - e^{-2 {y_A}} n_b^\mu = (1,-e^{-2 y_A},{\bf 0}_T)
+\,,\nn\\
+ n_b^\mu = \frac{1}{\sqrt2}(1,0,0,-1) &\quad\to\quad n_B^\mu(y_B) \equiv n_b^\mu - e^{+2 {y_B}} n_a^\mu = (-e^{+2 y_B},1,{\bf 0}_T)
+\,.\end{align}
+The bare unsubtracted TMD PDF in \eq{beamfunc} for a proton close to the $n_a$ direction is then defined by replacing $n_b \to n_B(y_B)$,
+\begin{align} \label{eq:beamfunc_Collins}
+ f_{i/P}^{0\,\unsub}(x,\bt,\epsilon,y_B,x P^-) &= \int\frac{\df b^+}{2\pi} e^{-\img b^+ (x P^-)}
+ \Bigl< p(P) \Bigr| \bar q(b^\mu) W_{n_B(y_B)}(b^\mu; -\infty, 0) \frac{\gamma^-}{2} W_{n_\perp}(-\infty n_B(y_B), b_T,0)
+ \nn\\&\hspace{5cm}\times
+ W_{n_B(y_B)}^\dagger(0; -\infty, 0) q(0) \Bigl| p(P) \Bigr>
+\,.\end{align}
+Similarly, the soft function in \eq{softfunc} is modified as
+\begin{align} \label{eq:softfunc_Collins}
+ S^{0}_{n_a n_b}(b_T,\epsilon,y_A-y_B) &= \frac{1}{N_c} \bigl< 0 \bigr| {\rm Tr} \bigl[
+   W_{n_A(y_A)}^\dagger(\bt;-\infty,0) W_{n_B(y_B)}(\bt;-\infty,0) W_{n_\perp}(-\infty n_B(y_B); b_T,0)
+   \nn\\&\hspace{1.7cm}\times
+   W_{n_B(y_B)}^\dagger(\bt;-\infty,0) W_{n_A(y_A)}(\bt;-\infty,0) W_{n_\perp}^\dagger(-\infty n_A(y_A); b_T,0)
+ \bigr]_\tau \bigl|0 \bigr>
+\,.\end{align}
+By Lorentz invariance, the regulated bare soft function only depends on the difference $y_A-y_B$~\cite{Buffing:2017mqm}.
+The renormalized TMD PDF is finally constructed as~\cite{Collins:2011zzd}
+\begin{align} \label{eq:tmdpdf_collins}
+ f_{i/P}(x, \bt, \mu, \zeta) &
+ = \lim_{\substack{y_A\to+\infty\\y_B\to-\infty}} Z_{\rm uv}
+   f_{i/P}^{0\,\unsub}(x,\bt,\epsilon,y_B,x P^-)
+   \sqrt{\frac{S^{0}_{n_a n_b}(b_T,\epsilon,y_A-y_n)}{S^{0}_{n_a n_b}(b_T,\epsilon,y_A-y_B) S^{0}_{n_a n_b}(b_T,\epsilon,y_n-y_B)}}
+\nn\\&
+ = \lim_{y_B\to-\infty} Z_{\rm uv}
+   \frac{f_{i/P}^{0\,\unsub}(x,\bt,\epsilon,y_B,x P^-)}{\sqrt{S^{0}_{n_a n_b}(b_T,\epsilon, 2y_n-2y_B)}}
+\,,\end{align}
+where the result in the last line was derived in \cite{Buffing:2017mqm}.
+The UV renormalization factor $Z_{\rm uv}$ is often further split into a field strength renormalization $Z_2$ and the operator renormalization $Z_F$, \emph{i.e.}~$Z_{\rm uv} = Z_2 Z_F$.
+In \eq{tmdpdf_collins}, $y_{A,B}$ are the Wilson line rapidities as defined in \eq{Collins_rap_app},
+and $y_n$ is an additional rapidity parameter that controls the split of soft radiation into the two TMD PDFs.
+The $\zeta$ scale is defined as
+\begin{align} \label{eq:zeta_Collins}
+ \zeta &= (x P^- e^{- y_n})^2  = (x m_P e^{y_P - y_n})^2
+\,,\end{align}
+where $y_P$ is the rapidity of the proton.
+
+% %===============================================================================
+% \subsection{\bf Corrected Functions (to be combined with previous and next sections)}
+% \label{sec:tmddef1}
+% %===============================================================================
+
+% Processes that directly involve TMD correlation functions generally have large $+$ and $-$ rapidity
+% directions. Label those directions by ``$A$" and ``$B$" and define the following four-vectors in light-
+% cone coordinates:
+% \begin{equation}
+% \label{eq:nLLdir}
+% n_{\rm A}(y_A) = (1,-e^{-2 y_{\rm A}},{\bf 0}_T) \, , \quad n_{\rm B}(y_B) = (-e^{2 y_{\rm B}},1,{\bf 0}_T) \, .
+% \end{equation}
+% Note that these are space-like. They become light-like in the plus (minus) directions
+% when $y_A (y_B) \to +(-) \infty$.
+
+% The light-like counterparts are symbolized by $u$:
+% \begin{equation}
+%   u_{\rm A} = (1,0,{\bf 0}_T) \, , \quad u_{\rm B} = (0,1,{\bf 0}_T) \, .
+% \end{equation}
+
+% The light cone divergences mentioned above correspond to partons moving with infinite rapidity opposite to the direction of the parent hadron.
+% This suggests an origin of the problem in soft radiation. However, as explained in~\cite{Collins:2003fm}, even regulating soft infrared behavior
+% fails to regulate the divergences in definitions like \eqref{e.naivedef}. In fact, the problem arises from using literally light-like Wilson lines to impose gauge invariance.
+
+
+
+% In abbreviated form, the steps for setting up the definition are as described below:
+
+% For setting up the definitions, a soft factor needs to be defined first.  It is
+% \begin{align}
+% \label{eq:soft}
+% \tilde{S}_{(0)}({\bf b};y_a,y_b)
+% {}&= \frac{1}{N_C}
+% \langle 0 |W({\bf b}/2,\infty;n_B(y_b))^{\dagger}_{\gamma \alpha} \, W({\bf b}/2,\infty;n_A(y_a))_{\alpha \delta}
+% \times
+% \nonumber \\
+% {}& \times
+% W(-{\bf b}/2,\infty;n_B(y_b))_{\beta \gamma} W(-{\bf b}/2,\infty;n_A(y_a))^{\dagger}_{\delta \beta} | 0
+% \rangle_{\rm No \; S.I.} \, .
+% \end{align}
+% The ``${\rm No \; S.I.}$" indicates that Wilson line self-interactions and interactions with transverse
+% Wilson lines at light-cone infinity are excluded here. (Later the ``${\rm No \; S.I.}$" will be removed.) The ``$(0)$'' subscript indicates that bare quantities are used.
+% The Greek letters are for color indices, which are triplet or octet depending on the TMD
+% function is for quarks or gluons.
+
+% Next, define temporary ``unsubtracted" coordinate space TMD pdfs and ffs ($F$ and $D$), in which the
+% various light-cone and UV regulators are not removed, and there are no subtractions for light-cone
+% divergences, etc:
+% \begin{align}
+% & \tilde{F}_{f/P}^{{\rm unsub},[+]}(x,{\bf b},S;n_B(y_b))
+% = {\rm Tr}_{C,D}  \int \frac{d w^{-} }{2 \pi} e^{-i x P^+ w^-} \times
+% \nonumber \\
+%   & \times \langle P,S | \bar{\psi}_f ( w/2 ) W( w/2,\infty;n_B(y_b))^\dagger
+% \frac{\gamma^+}{2} W( -w/2,\infty;n_B(y_b) ) \psi_f
+% ( -w/2 ) | P,S \rangle_{\rm No \; S.I.} \, , \label{eq:PDFunsub}  \\
+% & \tilde{D}_{H/f}^{\rm unsub}(z,{\bf b},S;n_A(y_a))
+% =  \sum_X \, \frac{1}{4 z N_{C,f}} {\rm Tr}_{C,D}
+%  \int \frac{d w^{+} }{2 \pi} e^{i k^- w^+} \times
+% \nonumber \\
+%  & \times  \langle 0 | \gamma^- \, W ( w/2,\infty;n_A(y_a) )
+% \psi_f ( w/2 ) | H,S, X \rangle
+% \langle H,S, X  | \bar{\psi}_f ( -w/2 )
+% W ( -w/2,\infty;n_A(y_a) )^\dagger | 0 \rangle_{\rm No \; S.I.} \, . \label{eq:FFunsub}
+% \end{align}
+% For clarity, we have written these with a process like semi-inclusive DIS in mind, so that the target hadron $P$ has large ``$+$'' momentum and the produced hadron $H$ has large ``$-$'' momentum. For generality, we keep spin
+% dependence, denoted by $S$.
+% The symbol ${\rm Tr}_{C,D}$ is a trace over both color and Dirac indices. The $[+]$ indicates that
+% the Wilson line is defined to be future-pointing, following the notation of Boer-Mulders-Pijlman~\cite{Boer:2003cm}.
+% In processes like Drell-Yan scattering, the Wilson line should instead be past-pointing, and this would
+% be indicated by a $[-]$. The operators use bare fields.
+
+% The definitions in \eqref{eq:soft} and \eqref{eq:PDFunsub}-\eqref{eq:FFunsub} use literal Wilson
+% lines to maintain exact gauge invariance in $\tilde{S}_{(0)}$, $ \tilde{F}_{f/P}^{{\rm unsub},[+]}$, and
+% $\tilde{D}_{H/f}^{\rm unsub}$ separately.
+
+
+% The full definitions for the TMD PDFs include soft factors, ordinary UV renormalization, and are
+% evaluated in the limits of infinite rapidities for the Wilson lines in the unsubtracted PDFs and FFs:
+% \begin{align}
+%  & \tilde{F}_{f/P}^{[\pm]}(x,{\bf b};\mu,\zeta_{\rm PDF})
+%  =  \lim_{ \substack{ y_A \to +\infty \\ y_B \to -\infty }}
+%  F_{f/P}^{{\rm unsub},[\pm]}(x,{\bf b};n_B(y_B))
+%  	\sqrt{\frac{\tilde{S}_{(0)}({\bf b};y_A,y_s)}{\tilde{S}_{(0)}({\bf b};y_s,y_B)
+% 	\tilde{S}_{(0)}({\bf b};y_A,y_B)}}  Z_2 Z_F \, , \label{eq:PDFfinaldef} \\
+% 	   \nonumber \\
+%  & \tilde{D}_{H/f}(z,{\bf b};\mu,\zeta_{\rm FF})
+%  =  \lim_{\substack{ y_A \to +\infty \\ y_B \to -\infty }}
+%  \tilde{D}_{H/f}^{\rm unsub}(z,{\bf b};n_A(y_A))
+%  	\sqrt{\frac{\tilde{S}_{(0)}({\bf b};y_s,y_B)}{\tilde{S}_{(0)}({\bf b};y_A,y_s)
+% 	\tilde{S}_{(0)}({\bf b};y_A,y_B)}}  Z_2 Z_D \, .  \label{eq:FFfinaldef}
+% \end{align}
+% Here the dependence on the auxiliary rapidity separation variable $y_s$ is expressed through
+% \begin{equation}
+% \zeta_{\rm PDF} = x^2 M_P^2 e^{2(y_P - y_s)} \,
+% \end{equation}
+% and
+% \begin{equation}
+% \zeta_{\rm FF} = \frac{M_H^2}{z^2} e^{2(y_s - y_H)} \, .
+% \end{equation}
+% Thus,
+% \begin{equation}
+% \zeta_{\rm PDF} \zeta_{\rm FF} = Q^4 \, ,
+% \end{equation}
+% where in DIS, $-Q^2$ is the virtuality of the exchanged photon.
+% The $Z_2 Z_F$ and $Z_2 Z_D$ are the UV field strength squared and operator-product renormalization
+% factors for the PDF and FF respectively. Their position to the far right is to symbolize that the limits of
+% infinite $y_A$ and $-y_B$ are to be applied first, before UV renormalization. The order of the limits can
+% be reversed, but an additional UV factor then needs to be included to match the original definition.
+
+% They obey the following system of evolution equations for a quark target:
+% \begin{align}
+% \label{e.CSS.evol}
+%   & \frac{ \partial \ln \tilde{F}^{[\pm]}_{f/P}(x,{\bf b}; \mu, \zeta) }
+%       { \partial \ln \sqrt{\zeta} }
+%   =
+%   \tilde{K}({\bf b};\mu) \, , \\
+% \label{e.RG.K}
+%  &  \frac{ d \tilde{K}({\bf b};\mu) }{ d \ln \mu  }
+%   = -\gamma_K \left(\alpha_s(\mu)\right) \, , \\
+% \label{e.RG.TMD.pdf}
+%   & \frac{ d \ln \tilde{F}^{[\pm]}_{f/P}(x,{\bf b};\mu,\zeta) }{ d \ln \mu }
+%     = \gamma( \alpha_s(\mu); 1 )
+%       - \frac{1}{2} \gamma_K(\alpha_s(\mu)) \ln \frac{ \zeta }{ \mu^2 } \, ,
+% \end{align}
+% and similarly for the TMD FFs.
+% The $\gamma_K$ and $\gamma$ are anomalous dimensions for $\tilde{K}({\bf b};\mu)$ and the TMD PDF/FF
+% respectively. $\tilde{K}$ is called $-2 D$ in~\cite{GarciaEchevarria:2011rb}
+% and $-F_{q\bar{q}}$ in~\cite{Becher:2010tm}. All terms on the right sides
+% of \eqref{e.CSS.evol} and \eqref{e.RG.TMD.pdf} are completely universal including flavor independence, the $\tilde{K}({\bf b};\mu)$ and
+% $\gamma_K$ because they  are associated with a universal soft factor. See Appendix A
+% of~\cite{Collins:2017oxh} for a general proof that the $\gamma( \alpha_s(\mu); 1 )$ is the same for
+% pdfs and ffs. There are a number of equivalent formulations of factorization for the classic transversely
+% differential cross section, but the above is the only one so far that satisfies all of items 1-5 above
+% simultaneously.
+
+% The definitions in~\cite{GarciaEchevarria:2011rb} and~\cite{Li:2016axz} are equivalent to the definitions
+% above, as discussed in Refs.~\cite{Collins:2012uy,Collins:2017oxh}. (For the latter, one must make an
+% identification like Eq.~(B2) of~\cite{Li:2016axz} between beam functions and TMD PDFs.) See also
+% Ref.~\cite{Echevarria:2015usa} for explicit operator definitions corresponding
+% to~\cite{GarciaEchevarria:2011rb}. Apparent differences between various definitions in earlier literature
+% arise only from the convention for how to regulate light-cone divergences.
+
+% Calculations of perturbative parts of \eqref{e.CSS.evol}-\eqref{e.RG.TMD.pdf} have been performed now to very
+% high orders, though notational choices and conventions vary between different authors, and some
+% extensive translation is needed for results to be used in combination. See \cite{Collins:2017oxh} for
+% such a translation prescription.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tocless\subsection{$\delta$ regulator}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The $\delta$ regulator was introduced by Echevariia, Idilbi and Scimemi (EIS) for TMD PDFs in \cite{GarciaEchevarria:2011rb}
+and used to defined TMD PDFs in the notation of \sec{tmdpdfs_new} in \cite{Echevarria:2012js}.
+Here, we briefly present the $\delta$ regulator as modified in \cite{Echevarria:2015usa,Echevarria:2015byo,Echevarria:2016scs}, which is necessary to be applicable beyond next-to-leading order.
+For more details on the regulator, we refer to \cite{Echevarria:2015byo}.
+
+The $\delta$ regularization scheme consists of modifying the lightlike Wilson lines appearing in the collinear and soft matrix elements, while the transverse gauge links are not modified.
+The Wilson lines $W_n$ appearing in the unsubtracted TMD PDF, see \eq{beamfunc}, are modified as
+\begin{align} \label{eq:coll_Wilson_lines_delta}
+ W_n(x^\mu; -\infty, 0) &= P \exp\biggl[ -\img g_s \int_{-\infty}^0 \df s \, n \cdot A^{a\,0}(x^\mu + s n^\mu) t^a e^{\delta^- s x} \biggr]
+\,.\end{align}
+Here, $\delta^-$ is the regulator, which plays the role of $\tau$ in the unsubtracted TMD PDF $f_{i/P}^{0\,\unsub}(x,\bt,\epsilon,\tau,x P^-)$,
+and the $x$ in $e^{\delta^- s x}$ is the Bjorken momentum fraction of the struck parton.
+In the soft function defined in \eq{softfunc}, the lightlike Wilson lines originally defined in \eq{Wilson_lines} are changed as
+%\TODO{Verify: \cite{Echevarria:2015byo} only gives SIDIS kinematics and $x=0$}
+\begin{align} \label{eq:soft_wilson_line_delta}
+ W_n(x^\mu; -\infty,0)
+ =&~ P \exp\biggl[ -\img g_s \int_{-\infty}^0 \df s \, n \cdot A^{a\,0}(x^\mu + s n^\mu) t^a\biggr]
+ \nn\\
+ \to&~ P \exp\biggl[ -\img g_s \int_{-\infty}^0 \df s \, n \cdot A^{a\,0}(x^\mu + s n^\mu) t^a \, e^{\delta^- s}\biggr]
+% \,,\nn\\
+%  W_{\bn}(x; -\infty,0)
+%  =&~ P \exp\biggl[ -\img g_s \int_{-\infty}^0 \df s \, \bn \cdot A^{a\,0}(x^\mu + s \bn^\mu) t^a\biggr]
+%  \nn\\
+%  \to&~ P \exp\biggl[ -\img g_s \int_{-\infty}^0 \df s \, \bn \cdot A^{a\,0}(x^\mu + s \bn^\mu) t^a \, e^{\delta^+ s}\biggr]
+\,,\end{align}
+and likewise for the other lightlike Wilson line $W_\bn$, up to replacing $\delta^- \to \delta^+$.
+
+Note that the $\delta$ regulator violates gauge invariance, but gauge violation is power suppressed in $\delta^\pm$ and thus gauge invariance holds as long as $\delta^\pm$ is kept infinitesimal.
+In perturbation theory, this regularization procedures amounts to shifting Wilson line vertices as
+\begin{align}
+ \frac{1}{(k_1^- +\img0) \, (k_2^- + \img0) \cdots}
+ \quad\to\quad
+ \frac{1}{(k_1^- +\img\delta^-) \, (k_2^- + 2\img\delta^-) \cdots}
+\,,\end{align}
+where the $k_i$ are the momenta of the gluons emitted from a Wilson line $W_n$, ordered such that $k_1$ is closest to $-\infty$.
+The shift in these propagators fully regulates rapidity divergences, such as those in the example integrals in \eqs{beam_nlo_5}{soft_nlo_3} are regulated.
+Note that the exponential form of introducing $\delta^-$ in \eq{soft_wilson_line_delta} is crucial for important properties such as non-Abelian exponentiation, see \cite{Echevarria:2015byo} for more details.
+
+With the $\delta$ regulator, the soft function can be symmetrically split into $n$-collinear and $\bn$-collinear component as
+\begin{align} \label{eq:S_delta_split}
+ S^q_{\rm EIS}\bigl(b_T, \eps, \sqrt{\delta^+ \delta^-}\bigr) &
+ = \sqrt{ S^q_{\rm EIS}(b_T,\eps, \delta^- e^{-y_n})} \sqrt{ S^q_{\rm EIS}(b_T,\eps, \delta^+ e^{+y_n})}
+\,.\end{align}
+Here, $y_n$ is an arbitrary parameter that governs the split of the soft function into the two beam directions.
+With this regulator, the zero-bin subtraction is equal to the soft function itself, $S^{0 subt} = S^0$, and hence one can define the TMD PDF by
+\begin{align}
+  f_{i/p}(x, \bt, \mu, \zeta) &
+ =  \lim_{\substack{\epsilon\to 0 \\ \delta^-\to 0}} Z_{\rm uv}^i(\mu,\zeta,\epsilon) \,
+    \frac{f_{i/P}^{0\,\unsub}\bigl(x, \bt, \epsilon, \delta^-/(x P^-) \bigr)}
+         {\sqrt{ S^q_{\rm EIS}(b_T,\eps, \delta^- e^{-y_n})}}
+\,,\end{align}
+and likewise for the other proton. The Collins-Soper scales are defined as
+\begin{align}
+ \zeta_a = \bigl(x_a P_a^- e^{-y_n} \bigr)^2
+\,,\qquad
+ \zeta_b = \bigl(x_b P_b^+ e^{+y_n} \bigr)^2
+\,,\qquad
+ \zeta_a \zeta_b = Q^4
+\,,\end{align}
+where $x_{a,b}$ and $P_{a,b}$ are the momentum fractions and proton momenta entering the two two TMD PDFs, see \eq{sigma_new}.
+To relate these results to the generic notation used in \sec{tmdpdfs_new}, one can identify $1/\tau = \ln(\delta^- e^{-y_n})$.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tocless\subsection{$\eta$ regulator}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The $\eta$ regulator was introduced by Chiu, Jain, Neill and Rothstein (CJNR) in \cite{Chiu:2011qc,Chiu:2012ir}.
+It is defined to modify Wilson lines in momentum space, i.e.\ the Fourier transforms of \eq{Wilson_lines}.
+The lightlike Wilson lines entering in the unsubtracted beam function and soft functions, \eqs{beamfunc}{softfunc}, are modified as
+\begin{align} \label{eq:eta_regulator}
+ f^{0\unsub}_{i/P}: \qquad &
+ W_n \to \sum_\text{perms} \exp\biggl[ - g_s w^2 \frac{|\bn \cdot {\cal P}_g|^{-\eta}}{\nu^{-\eta}} \frac{\bn \cdot A_n}{\bn \cdot {\cal P}} \biggr]
+ \,,\qquad
+ R(k,\eta) = w^2 \biggl|\frac{k^-}{\nu}\biggr|^{-\eta}
+\,,\nn\\
+ S^0_{n_a n_b}: \qquad &
+ W_n \to \sum_\text{perms} \exp\biggl[ - g_s w \frac{|2 {\cal P}_{g3}|^{-\eta/2}}{\nu^{-\eta/2}} \frac{n \cdot A_s}{n \cdot {\cal P}} \biggr]
+ \,,\qquad R(k,\eta) = w \biggl|\frac{k^z}{\nu}\biggr|^{-\eta/2}
+\,.\end{align}
+Here, the function $R(k,\eta)$ shows the resulting regulating factor as entering the examples in \eqs{beam_nlo_5}{soft_nlo_3}.
+% Note that only Wilson lines along the light-cone directions $n$ and $\bn$ are modified, while the transverse gauge links are not affected.
+In \eq{eta_regulator}, the momentum operator ${\cal P}$ picks up the momentum of the gluon fields $A$, and $\eta$ is the rapidity regulator with an associated rapidity scale $\nu$.
+The different powers of $\eta$ arise because the soft function involves double the number of Wilson lines than the beam function.
+
+A key feature of this regulator is that rapidity divergences manifest themselves as poles in $1/\eta$ as $\eta\to0$, which can be removed with a counterterm at the cost of leaving a dependence on the ``rapidity scale'' $\nu$.
+This is analogous the ultraviolet renormalization, where poles in $1/\eps$ are removed, giving rise to the $\mu$ dependence.
+The bookkeeping parameter $w$ in \eq{eta_regulator} plays the role of running coupling, and will be set to $w\to1$ after renormalization.
+In this approach, the Collins-Soper evolution is identical to the evolution in $\nu$, and the CS kernel is obtained as the anomalous dimension associated with removing poles in $\eta$.
+
+In the $\eta$ regulator, the soft zero-bin subtraction is absent, as $S^{0\,\subt}_{n_a n_b} = 1$.
+In terms of the notation of \sec{TMDforDY}, we have
+\begin{align}
+\eta = \tau \,,\qquad \zeta = (x P^-)^2 \,, \quad y_n = 0
+\,.\end{align}
+The choice of fixing $y_n=0$ arises because of the symmetric treatment of the two beam functions, but can be relaxed as in the other definitions if so desired.
+
+Finally, we remark that while the $\eta$ regulator can be used to combine unsubtracted beam and soft functions into the TMD PDF, as in \eq{tmdpdf_1}, it is usually applied such that these functions are renormalized separately, see \eqs{B_renorm}{S_renorm}.
+%
+% In \eq{tmdpdf_eta}, we combined bare beam and soft functions as usual for TMDPDFs.
+% However, in practice the $\eta$ regulator is often used to define rapidity-renormalized beam and soft functions
+% by first expanding them individually about $\eta\to 0$ and $\epsilon \to 0$ and then absorbing poles in $\eta$ and $\eps$ through separate $\MSbar$ counterterms~\cite{Chiu:2012ir},
+% \begin{align} \label{eq:B_S_renorm}
+%  B_q^{\rm CJNR}(x, \bt, \mu, x P^-/\nu) &= Z_B^{\rm CJNR}(b_T, \mu, \nu, \eps, \eta, x P^-) \, B_q^{\rm CJNR}(x, \bt, \eps, \eta, x P^-)
+% \,,\nn\\
+%  S^q_{\rm CJNR}(b_T,\mu,\nu) &= Z_S^{\rm CJNR}(b_T, \mu, \nu, \eps, \eta) \, S^q_{\rm CJNR}(b_T,\eps,\eta)
+% \,.\end{align}
+% When combined these counterterms give
+% \begin{align} \label{eq:Z_uv_eta_2}
+%  Z_B^{\rm CJNR}(b_T, \mu, \nu, \eps, \eta, x P^-) \sqrt{Z_S^{\rm CJNR}(b_T, \mu, \nu, \eps, \eta)} = Z_{\rm uv}(\mu, x P^-, \eps)
+% \,.\end{align}
+% Using the fact the bare $B_q^{\rm CJNR}$ and $S^q_{\rm CJNR}$ are $\mu$ and $\nu$ independent yields the $\mu$ RGEs
+% \begin{align}
+%  \mu \frac{\df}{\df\mu} B_q^{\rm CJNR}(x, \bt, \mu, x P^-/\nu) &= \gamma_B^q(\mu, x P^-) B_q^{\rm CJNR}(x, \bt, \mu, x P^-/\nu)
+% \,,\nn\\
+%  \mu \frac{\df}{\df\mu} S^q_{\rm CJNR}(b_T,\mu,\nu) &= \gamma_S^q(\mu, \nu) S^q_{\rm CJNR}(b_T,\mu,\nu)
+%  \,,
+% \end{align}
+% and the rapidity RGEs
+% \begin{align}
+%  \nu \frac{\df}{\df\nu} B_q^{\rm CJNR}(x, \bt, \mu, x P^-/\nu) &= -\frac{1}{2} \gamma_\nu^q(\mu, b_T) B_q^{\rm CJNR}(x, \bt, \mu, x P^-/\nu)
+% \,,\nn\\
+%  \nu \frac{\df}{\df\nu} S^q_{\rm CJNR}(b_T,\mu,\nu) &= \gamma_\nu^q(\mu, b_T) S^q_{\rm CJNR}(b_T,\mu,\nu)
+% \,.\end{align}
+% Using Eqs.~\eqref{eq:tmdpdf_eta}, \eqref{eq:B_S_renorm} and \eqref{eq:Z_uv_eta_2} gives the renormalized TMDPDF in terms of the renormalized beam and soft functions as
+% \begin{align} \label{eq:tmdpdf_eta_ren}
+% f^\TMD_q(x, \bt, \mu, \zeta) &=  B_q^{\rm CJNR}\bigl(x, \bt, \mu, \sqrt{\zeta}/\nu\bigr) \sqrt{S^q_{\rm CJNR}(b_T,\mu,\nu)}
+% \,,\end{align}
+% where the $\nu$ independence cancels on the right hand side, and we remind the reader that here $\zeta = (x P^-)^2$.
+% Since $B_q^{\rm CJNR}$ only depends on the ratio $x P^-/\nu$, the Collins-Soper kernel can be extracted as
+% \begin{align}
+%  \gamma_\zeta^q = 2 \frac{\df\ln f_q^\TMD}{\df\ln \zeta} = 2 \frac{\df\ln B_q^{\rm CJNR}}{\df\ln \zeta}
+%  = - \frac{\df\ln B_q^{\rm CJNR}}{\df\ln\nu} = \frac{1}{2} \frac{\df\ln S^q_{\rm CJNR}}{\df\ln\nu}
+% \,.\end{align}
+% This also shows that the rapidity anomalous dimension of Ref.~\cite{Chiu:2012ir} is related to the Collins-Soper kernel by $\gamma_\nu^q(\mu,b_T) = 2 \gamma_\zeta^q(\mu,b_T)$.
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tocless\subsection{Exponential regulator}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+In contrast to the previous regulators, the exponential regulator introduced in \cite{Li:2016axz} does not directly modify the lightlike Wilson lines appearing in \eqs{beamfunc}{softfunc}, but modifies the phase space of each real emissions in the perturbative calculation by a factor
+\begin{equation} \label{eq:R_exp_reg}
+ R(k,\tau) = \exp\Bigl[ - k^0 \tau e^{-\gamma_E} \Bigr]
+\,.\end{equation}
+One then takes the $\tau\to0$ limit, keeping only divergent terms.
+The individual beam and soft functions obtained in this manner are not $\tau$ independent.
+Instead, the $\tau$ evolution is identical to the rapidity RGE of the $\eta$ regulator.
+Hence, similar to a Wilsonian approach, the cutoff $\tau$ plays both the role of regulating divergences and being the evolution variable.
+Of course, as usual the $\tau$ dependence cancels after combining beam and soft functions into the TMD PDF, exposing the standard CS evolution.
+
+The exponential regulator can also be viewed as extending the unsubtracted TMD PDF and soft functions in position space, which only depend on $(b^+,\bt)$ and $\bt$, respectively, to depend on the full four-vector $b^\mu$.
+To be precise, for the soft function one can write
+\begin{align} \label{eq:soft_exp_reg}
+ S^0_{n_a n_b}(b_T,\eps,\tau) = \lim_{\tau\to0} S^0_{n_a n_b}\bigl(b^+ = i \tau e^{-\gamma_E}, b^- = i \tau e^{-\gamma_E}, b_T, \eps, \tau \Bigr)
+\,,\end{align}
+where the soft function of the right-hand sides depends on $b^\mu = (b^+,b^-,\bt)$, and one takes the light-cone momenta to zero. Its definition is analogous to that in \eq{softfunc}, but with all Wilson lines ending at $\bt$ now being shifted to $b^\mu$.
+A similar equation holds for the unsubtracted TMD PDF, where the matrix element is extended to the $b^+ = i \tau e^{-\gamma_E}$ direction.
+In this approach, it is clear that the $\tau$ regulator is equivalent to modifying Wilson lines, and thus by construction is gauge-invariant even before taking the limit $\tau\to0$.
+
+Another advantage of \eq{soft_exp_reg} is that it connects the TMD soft function to the fully-differential soft function, which allowed for the calculation of the soft function using the exponential regulator to three loops~\cite{Li:2016ctv}.
+Recently, also the quark beam functions has been calculated at N$^3$LO in this regulator~\cite{Luo:2019szz}, completing the three-loop calculation of the TMD PDF.
+
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\tocless\subsection{Analytic and pure rapidity regulator}
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+The analytic regulator was first introduced in Becher and Neubert (BN) in \cite{Becher:2010tm} for TMDs and later modified in \cite{Becher:2011dz}.
+In the latter formulation, it is implemented by modifying the phase space for all real emissions by
+\begin{align} \label{eq:R_anal_reg}
+ R(k,\alpha) = \Bigl(\frac{\nu}{k^+}\Bigr)^\alpha
+\,,\end{align}
+and then letting $\alpha\to0$, which exposes poles in $1/\alpha$.
+% Its practical implementation is thus closely related to that of the exponential regulator, see \eq{R_exp_reg}.
+%
+In this approach, the soft function is absent, $S^0_{n_a n_b} \equiv 1$ to all orders in perturbation theory.
+Thus, in order to obtain a well-defined TMD PDF, one has to calculate both the $n_a$-collinear and $n_b$-collinear unsubtracted TMD PDFs, which can be combined to obtain the physical TMD PDFs,
+\begin{align} \label{eq:BBSBN}
+ \lim_{\substack{\eps\to0\\\alpha\to0}} & \Bigl[ f_{q/n_a}^{0 \unsub, \rm BN}(x_1,\bt,\eps,\alpha) f_{q/n_b}^{0 \unsub, \rm BN}(x_2,\bt,\eps,\alpha) \Bigr]
+\nn\\ &
+ = \biggl(\frac{b_T^2 Q^2}{b_0^2}\biggr)^{-\gamma_\zeta^q(\mu,b_T)} f_{q/n_a}^{\rm BN}(x_1, \bt, \mu) f_{q/n_b}^{\rm BN}(x_2, \bt, \mu)
+\,.\end{align}
+Note that in this formulation, the TMD PDFs are explicitly independent of $\zeta$, as the combined $\zeta$ dependence is pulled out in the form of the prefactor depending on $Q^2 = \sqrt{\zeta_a \zeta_b}$.
+In the language of \cite{Becher:2010tm}, the origin of this factor is attributed to the collinear anomaly, which is equivalent to the occurrence of rapidity divergences.
+
+Since \eq{R_anal_reg} only depends on $k^+$, not on $k^-$, the resulting TMD PDFs $f_{q/n_a}^{0 \unsub, \rm BN}$ and $f_{q/n_b}^{0 \unsub, \rm BN}$ are not symmetric.
+A symmetric formulation of \eq{R_anal_reg} was given in \cite{Ebert:2018gsn} as
+\begin{align} \label{eq:R_vita_reg}
+ R(k,\eta) = w^2 \upsilon^2 \biggl|\frac{k^+}{k^-}\biggr|^{-\eta/2}
+\,.\end{align}
+This regulator was named ``pure rapidity regulator'', as the combination $y_k = \frac12 \ln(k^+/k^-)$ precisely corresponds to the rapidity of a real emission with momentum $k$.
+Employing \eq{R_vita_reg}, one obtains symmetric results for the TMD PDFs in the $n_a$ and $n_b$ direction, and poles in $1/\eta$ as $\eta\to0$ can be renormalized, which yields TMD PDFs to obtain TMD PDFs identical to those of \eq{eta_regulator}.
+
+%\tocless\subsection{JMY rapidity regulator}
+%
+%\iain{[Need to add more material]}
+%One-loop result for the soft factor is 
+%\begin{equation}
+%S^{(1)}(b,\mu)=\frac{\alpha_s}{2\pi}C_F\ln\frac{b^2\mu^2}{c_0^2}\left(2-\ln\rho^2\right) \ ,
+%\end{equation}
+%from that we can also derive the evolution equation.
+% 

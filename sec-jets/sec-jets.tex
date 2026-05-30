@@ -1,0 +1,690 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Jet Fragmentation}
+\label{sec:JetFrag}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\index{hadronic jets} Hadronic jets~\cite{Sterman:1977wj}, collimated showers of energetic 
+final-state particles, have long been regarded as an essential tool to understand hard scattering  ($Q^2 \gg \lqcd^2$) processes in $e^+e^-$ collisions,  semi-inclusive deep inelastic scattering, and hadron-hadron collisions  from first principles in QCD. As they are copiously produced~\cite{Feynman:1978dt}, jets are easily accessible by experiment, and their discovery has stimulated some of the most important developments in the perturbation theory of strong interactions. At present,  cross sections for processes involving jets are  routinely calculated at  next-to-leading order, and next-to-next-to-leading order results are also becoming available~\cite{Campbell:2006wx,Ellis:2007ib,Boughezal:2015ded,Boughezal:2015dra}. This remarkable theoretical accuracy combined with careful uncertainty analysis~\cite{Olness:2009qd} has  made precision  jet studies  a promising  method  to search for new physics  beyond the  Standard Model at very high energies. 
+In more complex environments, jet observables can differentiate between models and theories of parton shower formation~\cite{Vitev:2008rz,Vitev:2009rd}. This is exemplified by the recent CMS measurements of the radius dependence of the suppression of inclusive jets~\cite{CMS}.  
+
+
+In addition to inclusive and tagged jet cross sections, studies of \index{jet substructure} jet substructure provide precision tests of perturbative QCD in high energy processes. They originate from the studies of event shapes in $e^+e^-$ collisions, which helped test and confirm the gauge  structure of QCD~\cite{Farhi:1977sg, Georgi:1977sf, PhysRevLett.41.1581, PhysRevLett.41.1585, Heister:2003aj, Abdallah:2003xz, Achard:2004sv, Abbiendi:2004qz}. Accurate event shape calculations have allowed for   some of the most precise extractions of the strong coupling constant~\cite{Becher:2008cf, Chien:2010kc, Davison:2008vx,Abbate:2010xh,Gehrmann:2012sc,Hoang:2015hka,Kardos:2018kqj}. At hadron colliders, due to the presence of beam remnants, underlying event and pileup, the studies  of jet observables  become much more complicated.  Considerable effort  and progress have been made in the direction of  more  efficient jet reconstruction and the development of grooming techniques to  achieve this goal~\cite{Altheimer:2013yza}. 
+In the past decades jets have increasingly been used to constrain essential perturbative and  nonperturbative aspects of QCD. 
+For example,  jets are now routinely used  to constrain the PDFs in hadronic collisions~\cite{Ball:2010de,Dulat:2015mca}.  They are particularly useful in constraining the large-$x$ gluon distributions~\cite{Stump:2003yu}.  
+
+Jets are not  fundamental objects in nature in the way that  hadrons are, but are reconstructed by grouping final-state particles via an algorithm. Different \index{jet algorithms} jet algorithms, so long as they maintain  infrared and collinear safety, provide different opportunities to probe QCD dynamics. It is desirable that such algorithms exhibit reduced sensitivity to the physics of hadronization, are  applicable at the detector level, and can be identically implemented for partons and final-state particles.
+For one of the earliest examples of an analytic calculation with a fixed cone radius see~\cite{Sterman:1977wj}.  It is possible to classify most modern jet algorithms into one of two broad classes:  cone algorithms and  sequential clustering algorithms~\cite{Cacciari:2011ma}. Examples of the former are the Midpoint Cone, Iterative Cone, and Seedless Cone\cite{Salam:2007xv,Cacciari:2008gp}. Only the Seedless Cone is infrared and collinear safe. The sequential recombination algorithms  include the $k_T$, Cambridge/Aachen, and the anti-$k_T$~\cite{Catani:1993hr}. All of these satisfy the above criteria in addition to being clean and simple.      
+
+
+The $k_T$-class of algorithms in $pp$ collisions are based on a pair of distance measures, $d_{ij}$ measuring an inter-particle distance and $d_{iB}$ measuring a particle-beam distance. 
+\begin{align}
+\label{eq:ktmeaspp}
+    d_{ij} &= \min(p_{Ti}^{2p},p_{Tj}^{2p})\frac{\Delta R_{ij}^2}{R^2}\,,\quad\text{where } \Delta R_{ij}^2 = (y_i-y_j)^2+(\phi_i-\phi_j)^2\,, \\
+    d_{iB} &= p_{Ti}^{2p} \,, \nn
+\end{align}
+where $p_{T}$ is the transverse momentum, $y$ is the rapidity, and $\phi$ the azimuthal angle, all with respect to the hadronic beam axis. These measures are designed to be boost-invariant along the beam axis. Here $p$ is a parameter, which we  will choose to be $p=-1$, which yields the \emph{anti-$k_t$} algorithm \cite{Cacciari:2008gp}.
+The anti-$k_t$ algorithm favors grouping energetic collinear particles with one another first, before collecting soft particles into the jets. By finding the minimum distance measure the particles can recombined or identified as a jet if this minimum is given by $d_{iB}$. 
+
+
+What all jets have in common is  a finite radius parameter $R$,  setting a transverse scale $\omega_J R$,  where $\omega_J$ is the light-cone energy of the jet.
+Thus,  evaluation of jet production and jet substructure always requires control over the transverse momentum QCD dynamics.  One important 
+problem related to the use of jets as probes is to develop improved methods to distinguish quark-initiated from gluon-initiated jets~\cite{Gallicchio:2011xq,Gallicchio:2012ez}. The jet charge is one observable~\cite{Berge:1980dx,Albanese:1984nv}
+ that is sensitive to the flavor origin and has recently been measured at the LHC~\cite{Aad:2015cua,Sirunyan:2017tyr}.  Individual 
+flavor jet charges remain distinct even in collisions with heavy nuclei~\cite{Chen:2019gqo,Li:2019dre} and first steps toward their measurement have been taken in such collisions~\cite{CMScharge}.  Jet substructure and jet fragmentation functions in particular can be used to 
+probe the nonperturbative physics of hadronization in ways not possible with more inclusive 
+measurements~\cite{Bain:2017wvk,Anderle:2017cgl}.
+ 
+
+In the presence of nuclear matter, jet production is  sensitive to its transport properties.  In general, jet substructure observables are primarily dependent on the details of the final state  \index{jet-medium interactions} jet-medium interactions. They allow us to disentangle the initial state  cold nuclear matter effects and are cleaner 
+probes of the medium properties when compared to inclusive cross sections~\cite{Chien:2015hda}. 
+At the same time, different jet substructure observables are sensitive to radiation at different energy scales. By measuring jet cross sections, jet shapes and jet fragmentation functions, 
+jet masses and particle multiplicities, the in-medium jet formation mechanism across a wide range of energy scales can be examined~\cite{Adamczyk:2017yhe,Sirunyan:2018gct,Sirunyan:2018qec,Aaboud:2019oac,Sirunyan:2018ncy,Aaboud:2018hpb}. Jet substructure observables and their medium modifications are also highly dependent on the partonic origin of jets. 
+
+
+\subsection{Jets as Probes of TMD PDFs}
+\label{sec:jet-TMDPDFs}
+
+Jet production in unpolarized and polarized $ep$ collisions can be sensitive to the transverse motion of the partons inside the nucleon. For example, recently, production of back-to-back electron+jet in $ep$ collisions has been proposed as a probe of both unpolarized and polarized TMD PDFs~\cite{Liu:2018trl,Arratia:2020nxw,Liu:2020dct,Kang:2021ffh}, such as quark Sivers functions. In such a process, $p(P, \bm{S}_T) + e(\ell)+ \to J(y_J, \bm{P}_{JT})+e(\ell')+X$, one defines the transverse momentum imbalance, $\bm{q}_T = \bm{P}_{JT}+\bm{\ell}'_{T}$ and the average transverse momentum of the electron-jet, $\bm{P}_T = \left(\bm{P}_{JT}-\bm{\ell}'_{T}\right)/2$, as shown in Fig.~\ref{fig:epjet}.
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=3.0in]{sec-jets/figs/epjet.pdf}
+    \caption{Illustration of back-to-back dijet production in transversely polarized $ep$ collisions: $p(P, \bm{S}_T) + e(\ell) \to J(y_J, \bm{P}_{JT})+e(\ell') +X$. The lepton-jet transverse momentum imbalance is defined as $\bm{q}_T = \bm{P}_{JT}+\bm{\ell}'_{T}$.}
+    \label{fig:epjet}
+\end{figure}
+In the back-to-back region where $q_T\ll P_T$, one can derive a TMD factorization as follows~\cite{Kang:2021ffh},
+\begin{align}
+    \frac{d\sigma}{dy_J dP_T^2 d^2\bm{q}_T} =  \hat{\sigma}_0 H(Q, \mu)\,\sum_q e_q^2 \, J_q(P_{T} R, \mu) & \int\frac{d^2\bm{b}_T}{(2\pi)^2}\, e^{i\bm{b}_T\cdot \bm{q}_T}\, x\, \tilde{B}_{q/p}(x, \bm{b}_T, \mu, \zeta/\nu^2) 
+    \nonumber \\
+    &\times \tilde{S}_q^{\rm global}(\bm{b}_T, \mu, \nu)\, \tilde{S}_q^{\rm cs}(\bm{b}_T, R, \mu)\,,
+    \label{eq:jet-bare}
+\end{align}
+for electron-jet production in $ep$ collisions. Here, $\hat{\sigma}_0$ is the Born cross section for the unpolarized electron and quark scattering process, while $H(Q, \mu)$ is the hard function taking into account virtual corrections at the scale $Q$, with $Q^2 = -(\ell - \ell')^2$ denoting the virtuality of the exchanged photon. On the other hand, $J_q(P_{T}R, \mu)$ is the quark jet function~\cite{Ellis:2010rwa} which describes the production of the outgoing jet from a hard interaction. $\tilde{B}_{q/p}(x,b_T, \mu, \zeta/\nu^2)$ is the quark beam function given in Eq.~\eqref{eq:sigma_new_b}, $\tilde{S}_q^{\rm global}(\bm{b}_T, \mu, \nu)$ is a global soft function describing soft gluons of momentum $\sim q_T$ at arbitrary angles while $\tilde{S}_q^{\rm cs}(\bm{b}_T, R, \mu)$ is the collinear-soft function that describes soft gluon radiation close to the jet direction and able to probe the boundary of radius $R$. Note that the global soft function has rapidity divergence as indicated by the $\nu$-dependence, while the collinear-soft function does not. 
+
+In general, the above factorization formula is more complex in its structure in comparison with the standard TMD processes such as SIDIS, Drell-Yan and $e^+e^-$ collisions. In particular, additional soft functions are involved in the formalism where jets are produced, while only a single soft function is required for the standard TMD processes. This provides additional complications in establishing rigorously the relationship between the TMD PDFs probed in the jet process and those standard TMD PDFs, in particular the role of these additional soft functions in the nonperturbative (or small transverse momentum) region. On the other hand it is precisely because of the richer structure in the soft functions that jet production might provide novel insights into TMD dynamics and the TMD PDFs in the nonperturbative region, which otherwise can not be extracted from the standard TMD processes. 
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=4.2in]{sec-jets/figs/HERA.pdf}
+    \caption{Theoretical comparison with the experimental data from HERA for lepton-jet back-to-back production. The prediction of TMD factorization is shown by the dashed blue line.  Figure from Ref.~\cite{H1:2021wkz}.}
+    \label{fig:HERA_ejet}
+\end{figure}
+
+In the perturbative region ($1/b_T \gg \Lambda_{\rm QCD}$), one can show that at the next-to-leading order, 
+\begin{align}
+    \tilde{B}_{q/p}(x, \bm{b}_T, \mu, \zeta/\nu^2) \tilde{S}_q^{\rm global}(\bm{b}_T, \mu, \nu) = \tilde{f}_{q/p}(x, \bm{b}_T, \mu, \zeta) \tilde{S}_q^{\rm global}(\bm{b}_T, \mu)\,,
+\end{align}
+where we have used Eq.~\eqref{eq:fisBS} and redefined a global soft function $\tilde{S}_q^{\rm global}(\bm{b}_T, \mu)$ that is free of rapidity divergence, 
+\begin{align}
+   \tilde{S}_q^{\rm global}(\bm{b}_T, \mu, \nu) =  \tilde{S}_q^{\rm global}(\bm{b}_T, \mu) \,
+    \sqrt{\tilde S_{n_a n_b}(b_T,\mu,\nu)}\,,
+\end{align}
+with the standard soft function $\tilde S_{n_a n_b}(b_T,\mu,\nu)$ given in Eq.~\eqref{eq:fisBS} and the NLO expression for $\tilde{S}_q^{\rm global}(\bm{b}_T, \mu)$ given in~\cite{Kang:2021ffh}. With such a procedure, we can then rewrite the factorization formula in Eq.~\eqref{eq:jet-bare} in terms of a standard TMD PDF $\tilde{f}_{q/p}(x, \bm{b}_T, \mu, \zeta)$ as follows 
+\begin{align}
+    \frac{d\sigma}{dy_J dP_T^2 d^2\bm{q}_T} =  \hat{\sigma}_0 H(Q, \mu)\,\sum_q e_q^2 \, J_q(P_{T} R, \mu) & \int\frac{d^2\bm{b}_T}{(2\pi)^2}\, e^{i\bm{b}_T\cdot \bm{q}_T}\, x\, \tilde{f}_{q/p}(x, \bm{b}_T, \mu, \zeta) 
+    \nonumber \\
+    &\times \tilde{S}_q^{\rm global}(\bm{b}_T, \mu)\, \tilde{S}_q^{\rm cs}(\bm{b}_T, R, \mu)\,.
+    \label{eq:jet-standard-TMD}
+\end{align}
+Most recently, the H1 collaboration at HERA has performed the first measurement of lepton-jet momentum imbalance in lepton-proton scattering~\cite{H1:2021wkz}. As shown in the dashed curve in Fig.~\ref{fig:HERA_ejet}, the above TMD factorization formula gives a decent description of the experimental data at low momentum imbalance $q_T$. 
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=4.2in]{sec-jets/figs/AUT_Sivers_qtbins_theoryerror.pdf}
+    \caption{Theoretical result for the electron-jet asymmetry sensitive to the Sivers distribution (red). The uncertainty band (orange) displays the current uncertainty of the Sivers function. In addition, we show projections of statistical uncertainties for an EIC measurement (black error bars). Figure from Ref.~\cite{Arratia:2020nxw}.}
+    \label{fig:Sivers_ep}
+\end{figure}
+
+In addition, it has been demonstrated in~\cite{Liu:2018trl,Arratia:2020nxw,Liu:2020dct} that lepton-jet production in $ep$ collisions also shows great potential in constraining the quark Sivers functions. 
+\index{Sivers function $f_{1T}^{\perp}$!phenomenology}
+See a recent study as shown in Fig.~\ref{fig:Sivers_ep}. Here the theoretical uncertainty in the Sivers asymmetry $A_{UT}^{\sin(\phi_S-\phi_q)}$ is computed using current knowledge of the quark Sivers functions and is shown as the orange band. On the other hand, the projections of statistical uncertainties for the EIC measurements are also shown as black error bars. Obviously there is much room for improvement in the accuracy of the theoretical predictions in order to meet the challenge of the anticipated experimental precision.  In order to perform flavor separation for different quark Sivers functions at the EIC, jet charge observables have been proposed in~\cite{Kang:2020fka}, which shows that jet charge measurements can substantially enhance the sensitivity of spin asymmetries to different partonic flavors in the nucleon. 
+
+Besides lepton-jet production in $ep$ collisions where TMD factorization holds, one can also study back-to-back dijet and vector-boson-jet (such as $Z+{\rm jet}$ or $\gamma+{\rm jet}$) production in $pp$ collisions. These processes are usually even more involved, and TMD factorization typically breaks~\cite{Collins:2007nk,Rogers:2010dm}. Nevertheless, theoretical studies have been performed~\cite{Buffing:2018ggv,Chien:2019gyf,Kang:2020xez,Liu:2020jjv} and experimental measurements have also been undertaken~\cite{Aaij:2019ctd,bnltalk} for such processes. This would allow for probing potential TMD factorization breaking, or for constraining TMD PDFs if the breaking is relatively small. 
+
+\subsection{Jet Substructure and Jet Fragmentation}
+\label{sec:jetsubjetfrag}
+
+The momentum distribution of hadrons inside a fully reconstructed jet, commonly referred to as the \index{jet fragmentation function (JFF)} jet fragmentation function (JFF)~\cite{Procura:2009vm,Jain:2011xz,Jain:2011iu,Chien:2015ctp,Kang:2019ahe,Arleo:2013tya,Kaufmann:2015hma,Kang:2016ehg,Dai:2016hzf,Kang:2017yde,Bain:2017wvk,Wang:2020kar}, has received increasing attention in recent years. The JFF probes the parton-to-hadron fragmentation function at a differential level and can thus provide new insights for the hadronization process. Jet fragmentation functions can be measured for either {\it inclusive} jet production or {\it exclusive} jet processes. Single inclusive jet production correspond to the process $AB\to \mathrm{jet}+X$, where incoming particles $A$ (or $B$) can be either a lepton or a proton, and one sums over all particles in the final state $X$ besides the observed jet. The factorization formalism for single inclusive jet production has a similar form as that for single inclusive hadron production, where one replaces the usual collinear fragmentation function $D_{h/i}(z, \mu)$ by a \index{semi-inclusive jet function} semi-inclusive jet function $J_i(z,p_T R, \mu)$. For example, the differential cross section for single inclusive jet production in $pp$ collisions can be written as~\cite{Kang:2016mcy,Kaufmann:2015hma}
+\begin{align}
+\frac{d\sigma^{pp\to {\rm jet}X}}{dp_Td\eta}  = &\sum_{a,b,c}
+\int_{\xi_a^{\rm min}}^1\frac{d\xi_a}{\xi_a} f_a(\xi_a,\mu)
+\int_{\xi_b^{\rm min}}^1\frac{d\xi_b}{\xi_b} f_b(\xi_b,\mu) 
+\nonumber\\
+&\times \int^1_{z_c^{\rm min}} \frac{dz_c}{z_c^2} H_{ab\to c}(\hat s,\hat p_T,\hat \eta,\mu) \,J_c(z_c,p_T R,\mu)\,,
+\label{eq:inclusive-jet}
+\end{align}
+where $p_T$ and $\eta$ are the transverse momentum and the rapidity for the jet. The hard function $H_{ab\to c}$ depends on the partonic CM energy $\hat{s} = \xi_a \xi_b s$, the partonic transverse momentum $\hat{p}_T =p_T/z_c$ and the partonic rapidity $\hat{\eta} = \eta - \ln(\xi_a/\xi_b)/2$. The semi-inclusive jet function $J_c(z_c,p_T R,\mu)$ describes the transition from a parton $c$ with transverse momentum $\hat{p}_T$ to the jet with transverse momentum $p_T$ and jet radius $R$. Note that since the only measured hard momentum scale is the jet $p_T$, the process is sensitive to the collinear PDFs $f_a(\xi_a, \mu)$ and $f_b(\xi_b, \mu)$, just like the case for single inclusive hadron production~\cite{Owens:1986mp}. 
+
+On the other hand, for exclusive jet processes $AB\to n\,\mathrm{jets}$, one measures a fixed number of signal jets but vetoes additional jets. For example, when measuring dijet production, by selecting the kinematics to be in the back-to-back configuration, we restrict the events to be those with exactly two jets in the selected kinematic region. Just as shown in \sec{jet-TMDPDFs}, the factorization formalism for such exclusive jet production processes are different from that of single inclusive jet production. For example, we see clearly that the back-to-back dijet production in $ep$ collisions is sensitive to the TMD PDFs. One also notices that the semi-inclusive jet function $J_i(z, p_T R, \mu)$ is replaced with the exclusive jet function $J_i(p_T R, \mu)$ in Eq.~\eqref{eq:jet-standard-TMD}. 
+
+In both single inclusive jet and exclusive jet production cases, one can further measure the distribution of hadrons inside the jet. One usually characterizes such a hadron distribution by the longitudinal momentum fraction $z_h$ of the jet carried by the hadron and the transverse momentum $j_\perp$ with respect to the jet direction. For example, for single inclusive jet production in $pp$ collisions, $pp\to \left({\rm jet}(\eta, p_T, R)\, h(z_h, {\bm j}_\perp)\right)+X$, one measures the hadron distribution inside the jet
+\begin{align}
+F(z_h, {\bm j}_\perp; \eta, p_T, R) = \left.\frac{d\sigma^{pp\to (\text{jet}\,h)X}}{dp_Td\eta dz_h d^2 {\bm j}_\perp}
+\right/\frac{d\sigma^{pp\to\text{jet}X}}{dp_Td\eta }\,, 
+\end{align}
+where $F(z_h, {\bm j}_\perp; \eta, p_T, R)$ is commonly referred to as the JFF, and the numerator and denominator are the differential jet cross sections with and without the reconstruction of the hadron $h$ inside the jet.  
+The large light-cone momentum fraction of the jet carried by the hadron $h$ is denoted by $z_h$ and ${\bm j}_\perp$ is the transverse momentum of the hadron with respect to the standard jet axis. The factorization formula for the hadron distribution inside the single inclusive jet production can be written as
+\begin{align}
+\frac{d\sigma^{pp\to (\text{jet}\,h)X}}{dp_Td\eta dz_h d^2 {\bm j}_\perp}  = &\sum_{a,b,c}
+\int_{\xi_a^{\rm min}}^1\frac{d\xi_a}{\xi_a} f_a(\xi_a,\mu)
+\int_{\xi_b^{\rm min}}^1\frac{d\xi_b}{\xi_b} f_b(\xi_b,\mu) 
+\nonumber\\
+&\times \int^1_{z_c^{\rm min}} \frac{dz_c}{z_c^2} H_{ab\to c}(\hat s,\hat p_T,\hat \eta,\mu)\, {\cal G}_c^h(z_c,p_T R, z_h, {\bm j}_\perp,\mu, \zeta_J)\,.
+\label{eq:inclusive-jet-h}
+\end{align}
+In other words, the factorizations for the numerator and the denominator are very similar to each other. For jet production with hadron distribution inside the jet, one simply replaces the semi-inclusive jet function $J_c(z_c, p_T R, \mu)$ in Eq.~\eqref{eq:inclusive-jet} by the semi-inclusive \index{TMD fragmenting jet function} TMD fragmenting jet function (TMD FJF) ${\cal G}_c^h(z_c, p_T R, z_h, {\bm j}_\perp,\mu, \zeta_J)$ in Eq.~\eqref{eq:inclusive-jet-h} to be defined below. As expected, since this is a TMD observable, we have a Collins-Soper scale $\zeta_J$. 
+
+Jet fragmentation functions have been measured for single inclusive jets produced in unpolarized proton-proton collisions at the Large Hadron Collider (LHC) for light hadrons~\cite{Aad:2011sc,Aaboud:2017tke}, for open heavy flavor mesons~\cite{Aad:2011td,CMS:2018ovh,Acharya:2019zup}, and for heavy quarkonium~\cite{Aaij:2017fak,CMS:2018mjn}. Such measurements have already started to constrain the fragmentation functions for open heavy flavor mesons~\cite{Chien:2015ctp,Anderle:2017cgl}, and to pin down non-relativistic QCD (NRQCD) long-distance matrix elements, which characterize the hadronization process for heavy quarkonium production~\cite{Kang:2017yde,Bain:2017wvk}, see \sec{jetquarkonia}. At the same time, there are also important exclusive-type jet measurements at the LHC, e.g., exclusive jet production associated with vector bosons. See~\cite{Aaboud:2019oac} for a recent JFF measurement for photon-tagged jets. More recently the LHCb collaboration has measured both longitudinal and transverse momentum distributions of charged hadrons produced inside $Z$-tagged jets in the forward rapidity region in proton-proton collisions~\cite{Aaij:2019ctd}, $p+p\to Z+{\rm jet}+X$. At the same time, there have been recent studies for hadron distributions inside the jet in the back-to-back lepton-jet production in $ep$ collisions~\cite{Arratia:2020nxw,Kang:2021ffh}, a process that is very promising at the future EIC.
+
+
+
+\FloatBarrier
+\subsection[Hadron longitudinal distribution inside jets: \texorpdfstring{$z_h$}{zh} dependence]{\boldmath Hadron longitudinal distribution inside jets: $z_h$ dependence}
+\FloatBarrier
+
+
+
+
+If one measures only the longitudinal $z_h$ distribution of hadrons inside a fully reconstructed jet, with $z_h=\omega_h/\omega_J$, where $\omega_h$ and $\omega_J$ are the light-cone energy of the identified hadron and jet, respectively, then the JFF is sensitive to the standard collinear fragmentation functions. See an illustration in Fig.~\ref{fig:jff}. 
+\bef
+\includegraphics[width=0.5\textwidth]{sec-jets/figs/jff.pdf} 
+\caption{Illustration for the distribution of hadrons inside a fully reconstructed jet, that is initiated by a quark.}
+\label{fig:jff}
+\eef
+For inclusive jet production, one further introduces a momentum fraction $z$ of the initiating parton carried by the jet, $z=\omega_J/\omega$, with $\omega$ representing the light-cone energy of the parton which initiates the jet. In this case, one has the so-called \index{semi-inclusive fragmenting jet function} semi-inclusive fragmenting jet function (FJF), ${\cal G}_i^h(z, z_h, \omega_J R, \mu)$,\index{fragmenting jet function (FJF)} whose operator definition is given in~\cite{Kang:2016ehg}. Note that in the $pp$ collisions where usually the jet transverse momentum $p_T$ is measured and particle transverse momenta are used to construct the jets, we have semi-inclusive FJF written as ${\cal G}_i^h(z, z_h, p_T R, \mu)$, just like in Eqs.~\eqref{eq:inclusive-jet} and \eqref{eq:inclusive-jet-h}. We will use both conventions below interchangeably. It can be shown~\cite{Kang:2016ehg} that such a semi-inclusive FJF follows a time-like DGLAP evolution equation, just like the usual collinear fragmentation functions
+\begin{align}
+\mu \frac{d}{d\mu} {\cal G}_i^h(z,z_h, p_TR, \mu) = \frac{\alpha_s(\mu)}{\pi} \sum_j \int_z^1  \frac{dz'}{z'} P_{ji}\left(\frac{z}{z'} \right) {\cal G}_j^h(z',z_h, p_T R,\mu)\,,
+\end{align}
+where $P_{ji}$ are the usual parton splitting functions. At the same time, for the scale $\mu\gg\Lambda_{\mathrm{QCD}}$, we can match the semi-inclusive FJF ${\cal G}_i^j(z,z_h,\omega_J,\mu)$ onto the collinear fragmentation functions $D_i^h(z,\mu)$ as follows:
+\begin{align}
+\label{eq:matching}
+{\cal G}_i^h(z,z_h,p_T R,\mu) = \sum_j \int_{z_h}^1 \frac{dz_h'}{z_h'} {\mathcal J}_{ij}^{\rm incl}\left(z,z_h',p_TR,\mu\right) D_j^h\left(\frac{z_h}{z_h'},\mu\right)\left[1+{\mathcal O}\left(\frac{\Lambda^2_{\rm QCD}}{p_T^2R^2} \right)\right] \, ,
+\end{align}
+where the superscript ``incl'' in the matching coefficients ${\mathcal J}_{ij}^{\rm incl}$ emphasizes that they are for the semi-inclusive FJF, to be distinguished from the matching coefficients to be defined below for exclusive FJF. The expressions for ${\mathcal J}_{ij}^{\rm incl}$ are different for different jet algorithms and are given in~\cite{Kang:2016ehg}.
+
+In exclusive jet production, one has a similar exclusive fragmenting jet function, ${\cal G}_i^h(z_h, p_TR, \mu)$. In such a set-up, one identifies only a certain number of signal jets and vetoes any additional jets. The only difference between the semi-inclusive FJF and the exclusive FJF lies in the fact that any out-of-jet radiation is power suppressed in the calculations of the exclusive FJF and can be neglected. Of course, the contribution of such out-of-jet radiation is characterized by the soft functions, see e.g. Eq.~\eqref{eq:jet-standard-TMD} for exclusive jet production. As a consequence, for the exclusive jet production, the energy of the initiating parton is fully contained inside the final jet, and thus the momentum fraction of the parton carried by the jet, $z$, is equal to one. Hence, $z$ is dropped in the definition and only $z_h$ is maintained. It can be shown that such exclusive FJF satisfies the following renormalization group equation
+\begin{align}
+\mu\frac{d}{d\mu} {\cal G}_i^h(z_h, p_TR,\mu) = \gamma_J^i(\mu) \, {\cal G}_i^h(z_h, p_TR,\mu),
+\end{align}
+The anomalous dimensions $\gamma_J^i$ are given by
+\begin{align}
+\gamma^i_J(\mu) = \Gamma^i_{\rm cusp}\left[\alpha_s(\mu)\right] \ln\left(\frac{\mu^2}{p_T^2R^2}\right)+ \gamma^i \left[\alpha_s(\mu)\right],
+\label{eq:gamma_J}
+\end{align}
+where $\Gamma^i_{\rm cusp}$ and $\gamma^i$ are the cusp and non-cusp anomalous dimensions~\cite{Jain:2011xz,Becher:2006mr,Becher:2009th,Echevarria:2012pw,Moch:2004pa} with their expansions defined in Eq.~\eqref{eq:cusp-non} and they are the same as those for the exclusive jet functions in Eq.~\eqref{eq:jet-standard-TMD}, also referred to as the unmeasured jet function in~\cite{Ellis:2010rwa,Chien:2015cka}. The exclusive FJF can also be matched onto the standard collinear fragmentation functions, 
+\begin{align}
+\label{eq:matching_exc}
+{\cal G}_i^h(z_h,p_T R,\mu) = \sum_j \int_{z_h}^1 \frac{dz_h'}{z_h'} {\mathcal J}_{ij}\left(z_h',p_TR,\mu\right) D_j^h\left(\frac{z_h}{z_h'},\mu\right)\left[1+{\mathcal O}\left(\frac{\Lambda^2_{\rm QCD}}{p_T^2R^2}\right)\right] \, ,
+\end{align}
+where the matching coefficients ${\mathcal J}_{ij}$ can be perturbatively computed~\cite{Procura:2011aq,Waalewijn:2012sv,Chien:2015vja} and are different from ${\mathcal J}_{ij}^{\rm incl}$ in semi-inclusive FJF case in Eq.~\eqref{eq:matching}.
+
+\FloatBarrier
+\subsection[Hadron transverse momentum distribution inside jets: \texorpdfstring{$j_\perp$}{jp}-dependence]{\boldmath Hadron transverse momentum distribution inside jets: $j_\perp$-dependence}
+\FloatBarrier
+ 
+If one measures both the longitudinal $z_h$ and transverse momentum $j_\perp$ distribution of hadrons inside the jet, such a measurement will be sensitive to the TMD FFs introduced in \sec{TMDFFs}. We again distinguish between inclusive jet production and exclusive jet processes. For single inclusive jet production, one introduces the so-called semi-inclusive TMD fragmenting jet functions (TMD FJFs), ${\cal G}_{i}^h(z, p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J)$. In the TMD region where $j_\perp\ll p_T R$, we have the following factorized form for ${\cal G}_{i}^h$~\cite{Kang:2017glf}, 
+\begin{align}
+{\cal G}_{i}^h(z, p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J) =  & {\cal H}_{c\to i}(z, p_T R, \mu) 
+\int d^2 {\bm k}_\perp d^2{\bm \lambda}_\perp \delta^2\left(z_h {\bm \lambda}_\perp + {\bm k}_\perp - {\bm j}_\perp\right)
+\nnu
+&\times D_{h/i}(z_h, {\bm k}_\perp, \mu, \zeta/\nu^2) S_i({\bm \lambda}_\perp, \mu, \nu R)\; ,
+\end{align}
+where $S_i({\bm \lambda}_\perp, \mu, \nu R)$ is a collinear-soft function. One can show at the NLO that the collinear-soft function is related to the standard soft function $S_i({\bm \lambda}_\perp, \mu, \nu)$ in Eq.~\eqref{eq:soft_nlo_3} as follows:
+\begin{align}
+S_i({\bm \lambda}_\perp, \mu, \nu R) = \left.\sqrt{S_i({\bm \lambda}_\perp, \mu, \nu)}\right|_{\nu\to \nu R/2}\,.
+\end{align}
+Taking advantage of this relation, one can eventually show~\cite{Kang:2017glf,Kang:2021ffh}
+\begin{align}
+\label{eq:final-pert-momentum}
+{\cal G}_{i}^h(z, p_T R, z_h, {\bm j}_\perp, \mu, \mu^2)  = {\mathcal C}_{i\to j}(z, p_T R, \mu)\, D_{h/j}(z_h, {\bm j}_\perp, \mu_J, \mu_J^2)\,, 
+\end{align}
+where $D_{h/j}(z_h, {\bm j}_\perp, \mu_J, \mu_J^2)$ on the right-hand side is the standard TMD FF at the scales $\mu_J = \sqrt{\zeta_J} = p_T R$ as probed in the usual semi-inclusive deep inelastic scattering (SIDIS) or $e^+e^-$ collisions in Sec.~\ref{sec:LQTMDFF}. On the other hand, ${\mathcal C}_{i\to j}$ are the coefficient functions that can be computed perturbatively as long as $\mu\gg \Lambda_{\rm QCD}$. It is important to realize that the semi-inclusive TMD FJFs satisfy the DGLAP evolution equations,
+\begin{align}
+\mu \frac{d}{d\mu} {\cal G}_i^h(z, p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J) = \frac{\alpha_s(\mu)}{\pi} \sum_j \int_z^1  \frac{dz'}{z'} P_{ji}\left(\frac{z}{z'} \right) {\cal G}_j^h(z', p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J)\,,
+\end{align}
+and thus when one evolves the above equations from the natural scale $\mu \sim \sqrt{\zeta_J}\sim p_T R$ to the hard scales $\mu \sim \sqrt{\zeta_J} \sim p_T$, one resums the series of logs $\ln R$ for small radius $R\ll 1$ jets. 
+
+On the other hand, for exclusive jet processes, e.g., the hadron transverse momentum distribution inside $Z$-tagged jets, where the $Z$-boson and the jet are produced back-to-back, one introduces the exclusive TMD fragmenting jet function, ${\cal G}_{i}^h(p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J)$~\cite{Kang:2019ahe}. They follow the same renormalization group equation like $ {\cal G}_i^h(z_h, p_TR,\mu)$ above, 
+\begin{align}
+\mu\frac{d}{d\mu} {\cal G}_i^h(p_T R, z_h, {\bm j}_\perp,R,\mu, \zeta_J) = \gamma_J^i(\mu) \, {\cal G}_i^h(p_T R, z_h, {\bm j}_\perp, \mu, \zeta_J)\,.
+\label{eq:fjf-evo-excl}
+\end{align}
+At the same time, it can be related to the TMD fragmentation functions as follows
+\begin{align}
+{\cal G}_{i}^{h}(p_T R, z_h, {\bm j}_\perp, \mu, \mu^2) = D_{h/i}(z_h, {\bm j}_\perp, \mu_J, \mu_J^2) \exp\left[\int_{\mu_J}^{\mu} \frac{d\mu'}{\mu'} \gamma_J^i(\mu')\right]\,,
+\end{align}
+where the exponential factor is simply reflecting the fact that it follows the renormalization group equation as given in Eq.~\eqref{eq:fjf-evo-excl}. 
+
+In general, jet substructure can receive contamination from both underlying event and non-global color correlations. Both types of contamination would lead to complications in establishing the relations between TMD FFs probed via jet substructure and those via standard TMD processes. Modern grooming techniques can be applied to remove these sources of contamination~\cite{Larkoski:2014wba}. For example, Refs.~\cite{Makris:2017arq,Gutierrez-Reyes:2019msa} have investigated how soft-drop grooming can be used to reduce the non-global logarithms. In addition, it has been shown there that the TMD hadron distribution with respect to the groomed jet axis is particularly sensitive to
+nonperturbative physics of the TMD evolution at low values
+of $j_\perp$, which can be probed in the variation of the cut-off parameter, $z_{\rm cut}$, of the groomer.
+
+
+\subsubsection{Polarized jet fragmentation functions}
+
+Our discussion above mainly deals with {\it unpolarized} hadron distributions inside the jet, which allows us to probe unpolarized collinear FFs or TMD FFs via jets. One can naturally ask questions if jets can also be used to study {\it polarized} TMD FFs. Ref.~\cite{Kang:2020xyq} provides a general theoretical framework for studying the distribution of hadrons inside a jet by taking full advantage of the polarization effects. The key development, referred to as polarized jet fragmentation functions, describes the situation where the parton that initiates the jet and the hadron that is inside the jet can both be polarized, as illustrated in Fig.~\ref{fig:jff}. For example, with polarized jet fragmentation functions, one could study $\Lambda$ hyperon polarization inside a jet produced in unpolarized proton-proton collisions, where one would be able to probe the so-called TMD polarized fragmentation functions (TMD PFFs). Such TMD PFFs have been recently measured by the Belle collaboration~\cite{Guan:2018ckx,Callos:2020qtu,DAlesio:2020wjq}. 
+
+\begin{figure}[hbt]
+\centering
+\includegraphics[width=0.86\textwidth]{sec-jets/figs/star_collins.pdf} 
+\caption{Collins asymmetries as a function of pion $z_h$ for jets reconstructed with $22.7 < p_T < 55.0$ GeV and rapidity $0 < \eta < 1$. The asymmetries are shown in comparison with model calculations from Refs.~\cite{DAlesio:2017bvu,Kang:2017btw}. Plot from~\cite{Adamczyk:2017wld}.}
+\label{fig:star_collins}
+\end{figure}
+
+Another well-known example is the so-called Collins hadron asymmetry inside a jet. Here, if one studies the distribution of an unpolarized hadron inside the jet which is initiated by a transversely-polarized quark, then the transverse spin of the quark and the transverse momentum $j_\perp$ of the hadron with respect to the jet would be correlated, resulting in a non-trivial azimuthal modulation for the hadron distribution. This was first proposed in~\cite{Yuan:2007nd} to explore the Collins fragmentation functions, with further developments in~\cite{DAlesio:2010sag,Kang:2017btw}. The STAR collaboration at RHIC has since studied such a Collins asymmetry for $\pi^\pm$ production inside jets in transversely-polarized proton-proton collisions. Theoretical predictions from~\cite{DAlesio:2017bvu,Kang:2017btw} with the Collins fragmentation functions taken from a fit of SIDIS and $e^+e^-$ data has shown to give a good description of the experimental data. This indicates the universality of the Collins function among SIDIS,
+\index{Collins function $H_1^{\perp}$!phenomenology}
+\index{transversity!phenomenology|}
+$e^+e^-$, and $pp$ collisions, although the experimental uncertainty is still quite large. Future measurements with improved statistics have been planned~\cite{Aschenauer:2016our}.
+
+
+
+\subsection{Jets with Heavy Quarkonium}
+\label{sec:jetquarkonia}
+
+ 
+Heavy quarkonia \index{heavy quarkonia} are an interesting laboratory in which to apply the formalism for FJFs, as first pointed out in Ref.~\cite{Baumgart:2014upa}. As shown in \eq{matching} and \eq{matching_exc} the FJF can be written as a convolution of a perturbatively calculable matching coefficient and a fragmentation function. For light hadrons and singly heavy hadrons, the fragmentation functions are nonperturbative and must be extracted from data. 
+An old idea from the 90's is that the Non-Relativistic QCD \index{non-relativistic QCD} factorization formalism (NRQCD)~\cite{Bodwin:1994jh} can be used to calculate heavy quarkonium fragmentation functions because the heavy quark mass provides a large scale justifying the use of perturbation theory~\cite{Braaten:1993rw,Braaten:1993mp,Braaten:1993jn,Braaten:1994kd}. 
+In NRQCD the conjectured factorization for the fragmentation functions take the form (here we use $J/\psi$ as an example)
+\begin{align}
+\label{NRQCD}
+D_i^{J/\psi}(z,m_c,\mu) = \sum_n C^n_i (z, \alpha_S, m_c, \mu) \langle {\cal O}_n^{J/\psi}\rangle
+\end{align} 
+where $n$ denotes the color and angular quantum numbers of the heavy charm-anticharm pair produced in the short distance process, $i\to c\bar{c}(n) + X$, and 
+$\langle {\cal O}_n^{J/\psi}\rangle$ is a
+long-distance matrix element (LDME)
+\index{non-relativistic QCD! long-distance matrix element (LDME)} describing the nonperturbative transition of the $c\bar{c}$ in a state of definite color and angular momentum to the final state including the $J/\psi$. 
+$C^n_i (z, \alpha_S,m_c,\mu)$ is a perturbatively calculable function  of $z$, $\alpha_S$, and $m_c$. 
+
+If we identify a quarkonium inside a jet, we can combine the FJF formalism with NRQCD calculations of fragmentation functions to predict the distribution in $z$, where $z$ is the fraction of the energy carried by the quarkonium in the jet. For example, if we wish to calculate the cross section for $e^+e^-$ to two jets with a $J/\psi$ carrying a fraction $z$ of its jet energy, the cross section
+is
+\begin{eqnarray}
+\frac{1}{\sigma_0}\frac{d\sigma}{dz} = \sum_{i,j} H_{ij}(\mu) \times J_i(\mu)
+\times S^{\rm unmeas}(\mu) \times 
+\int^1_0 \frac{dz'}{z'} S^{\rm meas}\left(\frac{z}{z'},\mu\right) \, {\cal G}_j^{J/\psi}(z',
+ E R,\mu)
+ \,.
+\end{eqnarray}
+Here $H_{ij}(\mu)$ is the hard cross section
+for producing the partons $i$ and $j$ that initiate the jets, $J_i(\mu)$ is the jet function for the jet not containing the quarkonium, $S^{\rm unmeas}(\mu)$
+is the soft function describing soft radiation outside the jets, $S^{\rm meas}(\mu)$ describes soft radiation in the jet with the quarkonium, and ${\cal G}_j^{J/\psi} (z, E R,\mu)$ is the   FJF for a jet of energy $E$ with a $J/\psi$ with energy fraction $z$. (Note that in $e^+e^-$ collisions the jet energy rather than the jet $p_T$ is typically measured.) Then Eq.~(\ref{NRQCD}) is used in \eq{matching_exc} to calculate the quarkonium FJF in terms of the LDME. Ref.~\cite{Baumgart:2014upa} showed that the FJF is well approximated by evaluating the NRQCD fragmentation at the scale $2 m_c$ then evolving that fragmentation function up to the jet energy scale. At that scale, perturbative corrections in the matching coefficients in \eq{matching_exc} are small.
+
+Various extractions of the LDME exist in the literature, for reviews of the status of quarkonium production theory, see \cite{Chapon:2020heu}.
+Global fits to the world's data on $J/\psi$ production provide a reasonable fit, but predict transverse polarization of $J/\psi$ at large $p_T$ at hadron colliders,
+which is not seen in experiments~\cite{Butenschoen:2011yh,Butenschoen:2012qr}. Alternative fits which focus extensively on high $p_T$ data can do a better job of describing $J/\psi$ production in these
+experiments \cite{Chao:2012iv,Bodwin:2014gia} , but at the expense of statistical accuracy as well as ignoring much of the world's data on $J/\psi$ production. Different NRQCD production mechanisms yield
+different $z$ 
+dependence for the $C^n_i (z, \alpha_S,m_c,\mu)$ so the $z$ distribution of $J/\psi$ within a jet is sensitive to the underlying production mechanism.
+Ref.~\cite{Baumgart:2014upa} proposed the study of quarkonium production within jets as an alternative way to test NRQCD at high $p_T$ and extract LDMEs. 
+
+Ref.~\cite{Bain:2016clc} performed analytical studies of heavy mesons and quarkonia produced in jets in an $e^+e^-$ collider using the FJF formalism. These were compared to the results of Monte Carlo simulations using Herwig and \textsc{Pythia}. The dependence of the cross section on the jet angularities~\cite{Berger:2003iw} and the fraction of the energy carried by the heavy meson, $z$, were studied. Ref.~\cite{Bain:2016clc} found agreement between Monte Carlo and the FJF formalism for heavy mesons. However, the $z$ dependence of the cross sections for quarkonia in jets is not well reproduced by Monte Carlo. Monte Carlo predicts a much harder distribution than the FJF formalism. This was attributed to incorrect modelling of radiation from color-octet pairs in default \textsc{Pythia}. These results were later confirmed by experiment when the LHCb experiment \cite{Aaij:2017fak} measured the distribution of $J/\psi$ within a jet for the first time. 
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=1.0\textwidth]{sec-jets/figs/zJpsi_new.png} 
+\caption{Comparisons of $z(J/\psi)$ measured by LHCb with FJF (red) and GFIP (gray) for three different choice of LDME. Figure from Ref.~\cite{Chapon:2020heu}, the plots originally appeared in Ref.~\cite{Bain:2017wvk}. }
+\label{fig:zJpsi}
+\end{figure}
+
+LHCb~\cite{Aaij:2017fak} measured the distribution in $z(J/\psi)$, where $z(J/\psi) =p_T^{J/\psi}/p_T^{\rm jet}$, shown in \fig{zJpsi}.
+The $z(J/\psi)$ distributions predicted by default \textsc{Pythia} (not shown) were much harder than observed, peaking at $z(J/\psi)> 0.8$. A  description of the LHCb data  obtained in Ref.~\cite{Bain:2017wvk} is also shown in \fig{zJpsi}. FJF is the calculation of the $z(J/\psi)$ distribution using the quarkonium FJF, calculated in the approximation mentioned above of evolving  the NRQCD fragmentation function from the scale $2m_c$ to the jet energy scale. Gluon Fragmentation Improved \textsc{Pythia} (GFIP) is a modified implementation of \textsc{Pythia}  described in Refs.~\cite{Bain:2016clc,Bain:2017wvk}.
+NRQCD LDMEs extracted from high $p_T$ data did a better job of describing the $z(J/\psi)$ distributions of $J/\psi$ in jets than LDMEs from global fits.
+
+
+Ref.~\cite{Bain:2016rrv} was the first to consider the transverse
+momentum of the quarkonium within a jet. The TMD FJFs that appeared in Ref.~\cite{Bain:2016rrv} are very similar to those discussed in the previous subsections. The transverse momentum is defined relative to the jet axis. RGE and rapidity RGE (RRGE) were used to resum logarithms. nonperturbative effects were not taken into account in Ref.~\cite{Bain:2016rrv} and this  remains to be done before comparison with experiment can be made. Nonetheless, Ref.~\cite{Bain:2016rrv} showed that different NRQCD production mechanisms give rise to different $j_T$ distributions for the quarkonia within the jet, so the $j_T$ spectrum would allow for novel tests of NRQCD and a framework for extracting LDMEs. At present, the $j_T$ spectrum of quarkonia within jets has not been measured, but it would be interesting to study in the future. 
+
+Finally important recent theoretical developments that merit  attention are the 
+TMD quarkonium shape function
+\index{TMD quarkonium shape function}, introduced in Refs.~\cite{Echevarria:2019ynx,Fleming:2019pzj},
+and the TMD fragmentation function for quarkonia
+\cite{Echevarria:2020qjk}.
+These   objects appear in factorized cross sections that are relevant when the observable is sensitive to soft ($p\sim m_Q v$, where $m_Q$ is the heavy quark mass and $v$ its velocity)  radiation interacting with the heavy quark-antiquark.
+Ref.~\cite{Echevarria:2019ynx} studied the process $pp\to \eta_c$ with only color-singlet mechanisms. 
+Ref.~\cite{Fleming:2019pzj} studied $\Upsilon$ to two jets with identified heavy hadrons whose transverse momentum is measured. The TMD fragmentation function
+was discovered in a study of the transverse momentum distribution of  $J/\psi$ coming from the fragmentation of light partons \cite{Echevarria:2020qjk} in SIDIS. This paper also determined what regions in phase space this process will dominate at the EIC and discusses the role of NRQCD TMD fragmentation. TMD  observables featuring quarkonia will figure prominently at the EIC, so the quarkonium  shape functions and TMD fragmentation functions will be relevant for future studies. For example, Ref.~\cite{Boer:2020bbd} studies asymmetries in $J/\psi$ plus jet production for extracting the gluon TMDs.  For other recent work on quarkonium production which utilizes the TMD formalism, see Refs.~\cite{DAlesio:2020eqo,Boer:2020bbd}.
+
+
+
+
+\subsection{Transverse Energy-Energy Correlations}
+\label{sec:TEEC}
+
+Transverse-energy-energy correlations (TEEC)
+\index{transverse-energy-energy correlations (TEEC)} are event shape observables that provide new ways to probe TMD dynamics. TEEC at hadronic colliders~\cite{Ali:1984yp} is an extension of the 
+energy-energy correlation (EEC)
+\index{energy-energy correlation (EEC)}~\cite{Basham:1978bw} variable introduced decades ago in $e^+e^-$ collisions to describe the global event shape. It is defined as  
+\begin{align} 
+    \text{TEEC} = \sum_{a,b} \int d\sigma_{pp\to a+b+X} \frac{2 E_{T,a} E_{T,b}}{|\sum_{i}E_{T,i}|^2} \delta(\cos\phi_{ab}-\cos\phi)\, ,
+    \label{teec}
+\end{align}
+where $E_{T,i}$ is the transverse  energy of hadron $i$ relative to the collision axis and $\phi_{ab}$ is the azimuthal angle between hadrons $a$ and $b$. The  NLO QCD corrections for the TEEC observable were calculated in Ref.~\cite{Ali:2012rn}. In the back-to-back dijet limit TEEC exhibits remarkable perturbative simplicity~\cite{Gao:2019ojf}.  This observable can be generalized to DIS   by considering the transverse-energy and transverse-energy correlation between the lepton and hadrons in the final state~\cite{Li:2020bub}
+\begin{align}~\label{eq:teec_dis}
+    \text{TEEC} =&  \sum_{a} \int d\sigma_{lp\to l+a+X} \frac{ E_{T,l}  E_{T,a}}{E_{T,l} \sum_{i} E_{T,i}}  \delta(\cos\phi_{la}-\cos\phi)\, ,  
+\end{align}
+where the sum runs over all the hadrons in the final state and $\phi_{la}$ is the  azimuthal angle between the final-state lepton $l$ and hadron $a$.
+
+
+Taking DIS as an example, the underlying partonic Born process is 
+$ e(k_1) + q(k_2) \to e(k_3) + q(k_4) $ and the first order non-trivial contribution to TEEC begins from one order higher. Similarly to TEEC in hadronic collisions, the cross section in the back-to-back limit is factorized into the convolution of a hard function, beam function, soft function, and jet function.
+Specifically, up to leading power in SCET in terms of the variable $\tau = [1+\cos(\phi)]/2$ the cross section can be written as  
+\begin{align}\label{eq:sing}
+    \frac{d\sigma^{(0)}}{d\tau} =& \sum_{f}  \int\frac{d\xi  dQ^2 }{\xi Q^2}  Q_{f}^2 \sigma_0 \frac{p_T}{\sqrt{\tau}}\int \frac{db}{2\pi} e^{-2ib\sqrt{\tau} p_T}  B_{f/N}(b,E_2, \xi, \mu, \nu ) H(Q, \mu )
+    \nonumber \\ & \times 
+    S\left(b,\frac{n_2\cdot n_4}{2},\mu,\nu\right)J_{f}(b,E_4, \mu, \nu) \,,
+\end{align}
+where $\sigma_0= \frac{2 \pi \alpha^2}{Q^2}[1+(1-y)^2] $,  $b$ is the conjugate variable to $k_y$,  $Q^2$ is the invariant mass of the virtual photon, and $y=Q^2/(\xi s)$.  Four-vectors  $n_2$ and $n_4$ represent the momentum directions of the momenta $k_2$ and $k_4$, respectively. $E_2$ and $E_4$ are the energies of $k_2$ and $k_4$. $\nu$ is the rapidity scale associated with the rapidity regulator for which we adopt the exponential regulator  introduced in Ref.~\cite{Li:2016axz} and reviewed in \sec{tmd_defs}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.49 \textwidth]{sec-jets/figs/nnnll_141.pdf}
+    \includegraphics[width=0.49 \textwidth]{sec-jets/figs/phi_141.pdf}
+    \caption{Left: resummed distributions in the back-to-back limit up to N$^3$LL accuracy. Note that results are not normalized by $\sigma$ in the $\tau$ interval shown.
+ Right: TEEC $\phi$ distribution matched with a nonperturbative model. The orange, blue and green bands are the final predictions with scale uncertainties up to N$^3$LL+NLO. Plots are from Ref.~\cite{Li:2020bub}. }
+    \label{fig:TEEC}
+\end{figure}
+
+
+The TMD beam functions have been calculated up to three loops for quark beam functions and two loops for gluon beam functions~\cite{Luo:2019hmp,Luo:2019bmw,Lubbert:2016rku,Luo:2019szz}  
+The jet function $J_f$ is defined as the second Mellin  moment of the matching coefficients of the TMD fragmentation function. The soft function $S$ is the same as the TMD soft function. In addition to the close connection to TMD physics, TEEC in DIS has the advantage that it can be computed to high accuracy. The left panel of \fig{TEEC} presents the resummed predictions at NLL, NNLL,  and N$^3$LL accuracy in the back-to-back limit with scale uncertainties~\cite{Li:2020bub}. Ref.~\cite{Li:2020bub} finds good perturbative convergence 
+There is about 30\% suppression in the peak region from NLL to NNLL, while it is about 5-6\% from NNLL to N$^3$LL. The reason is that these are absolute cross sections rather than ones normalized over a finite $\tau$ interval. The NLL uncertainty might also be underestimated. In general  the nonperturbative  (NP) corrections can be important in the infrared region and can be studied with the help of TEEC in DIS. The results  for the normalized TEEC $\phi$ distributions are shown in the right panel of Fig.~\ref{fig:TEEC}, where the nonperturbative Sudakov factor is also implemented~\cite{Li:2020bub}. The matching region is  chosen to be $160^{o}<\phi<175^{o}$ and for $\phi<160^{o}$ the distributions are generated by fixed-order calculations. The fixed-order predictions are calculated with $\mu_r=\mu_f=\kappa Q$ with $\kappa=(0.5,1,2)$. In the back-to-back limit, the predictions are significantly improved. 
+
+
+Measurements of QCD observables in DIS are often done in the Breit frame. 
+Recently, a new definition of EEC in the
+Breit frame
+\index{Breit frame}, which is a natural frame for the study of TMD physics~\cite{Collins:2011zzd}, was presented~\cite{Li:2021txc}.
+In this frame, the target hadron moves along $\hat{z}$ and the  virtual photon  moves in the opposite direction. The Born-level process is described by the lepton-parton scattering $e+q_i\to e+q_f$, 
+where the outgoing quark $q_f$ back-scatters in the direction opposite to the proton.  Hadronization of the struck quark will form a collimated spray of radiation close to the $- \hat{z}$ direction. On the other hand, initial state radiation and beam remnants are moving in the opposite direction close to the proton's direction of motion.  It is this feature of the Breit frame, which leads to the clean separation of target and current fragmentation that we utilize to construct the novel EEC observable in DIS.
+The kinematics,  together with the contributions from the collinear and soft momenta to the transverse momentum of the hadron $q_\perp$ is illustrated in Figure~\ref{fig:measurment}.    
+
+\begin{figure}
+\includegraphics[width = 1.\textwidth]{sec-jets/figs/measurement.pdf}
+ \caption{Illustration of the measurement of the transverse momentum $\boldmath{q}_{\perp}$ of the hadron-$a$ w.r.t. the proton axis in the Breit frame. }
+\label{fig:measurment} 
+\end{figure}
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{sec-jets/figs/eta_cuts_TEEC.pdf}
+\;\;\hspace{0.2cm}
+    \includegraphics[width=0.45\textwidth]{sec-jets/figs/eta_cuts_EEC.pdf}
+    \vspace{-0.2cm}
+    \caption{TEEC (left) and EEC (right) distributions from \textsc{Pythia} 8 with different rapidity cuts in the lab frame.  The ratio relative to the  
+    $|\eta| < 4.5$ case is also shown. Plots originally appeared in Refs.~\cite{Li:2021txc}.}
+    \label{fig:pythia}
+\end{figure}
+
+
+We denote the new event shape variable EEC$_{\text{DIS}}$ to avoid confusion with the conventional observable. Our definition reads,
+\begin{equation} \label{eq:definition-DIS}
+    \text{EEC}_{\text{DIS}}= \sum_a \int\, \frac{d\sigma_{e p \to e+ a+X}}{\sigma}\, z_a\, \delta(\cos\theta_{ap} - \cos\theta)\;,
+\end{equation}
+where
+\begin{equation}\label{eq:weigth-DIS}
+    z_a \equiv \frac{P\cdot p_a}{P\cdot (\sum_i p_i)}\;,
+\end{equation}
+and $p_a^{\mu}$ and $P^{\mu}$ are the momenta of the hadron $a$ and the incoming proton respectively. The sum over $i$ includes all final state hadrons,  including $a$. The angle $\theta_{ap}$ is the polar angle of hadron $a$, which is measured with respect to the incoming proton. Note that the asymmetric weight function, $z_a$, is Lorentz invariant and is suppressed for soft radiation and radiation close to the beam direction. Furthermore, this definition of EEC in the Breit frame naturally separates the contribution to the $\cos\theta$ spectrum from: i) wide angle soft radiation, ii) initial state radiation and beam remnants, and iii)  radiation from the hadronization of the struck quark. This unique feature makes the new observable in the back-to-back limit ($\theta \to \pi$) insensitive to experimental cuts on the particle pseudorapidity (in the Laboratory frame) due to detector acceptance limitations in the backward and forward regions, making the comparison of theory and experiment in this region even more accurate. This definition of EEC is spherically invariant, however, definitions that are fully Lorentz invariant and can be measured directly in any frame are also possible. 
+
+
+
+
+
+To illustrate the reduced sensitivity of the new observable to kinematics, we present the TEEC$_{\rm Lab}$~\cite{Li:2020bub} and EEC$_{\rm DIS}$ distributions predicted by \textsc{Pythia} 8~\cite{Sjostrand:2007gs,Sjostrand:2014zea} in Fig.~\ref{fig:pythia}. The  red,  blue, and  green lines represent the results with pseudorapidity cuts $|\eta|<5.5$, $|\eta|<4.5$, and $|\eta|<3.5$ in the lab frame, respectively, which imitates detector limitations in the backward and forward regions. In order to compare the results with different pseudorapidity cuts,  all the distributions in Fig.~\ref{fig:pythia} are normalized by the event number with $|\eta|<5.5$.   Because TEEC measures the correlation between hadrons and the final state lepton in the lab frame, pseudorapidity cuts have an impact on the full $\cos\phi$ range, as shown in left panel of Fig.~\ref{fig:pythia}. EEC is defined as the correlation between the final state hadrons and incoming proton in the Breit frame, and the pseudorapidity cuts only remove particles in the forward region where the weighted cross section is small. In the backward region the distribution is independent of the pseudorapidity cuts.
+
+
+\subsection{Medium Modification of Jets}
+\label{sec:mediumjets}
+
+\begin{figure}[t!]
+\vspace{-1em}
+\begin{picture}(0,155)(0,185)
+\hspace*{.8in}\includegraphics[width=5.5in]{sec-jets/figs/modes}
+\end{picture}
+\vspace*{0cm}
+\caption{\small Degrees of freedom in jet cross sections in p+p, p+A or A+A collisions.  At short distance there is the partonic hard collision described by the hard function $H(\mu_H)$, obtained from matching full QCD onto an EFT of collinear and soft modes. The collinear splitting and emissions of partons in jets are described by jet and beam functions $J(\mu_J)$, $B(\mu_B)$. Low energy soft particles connect beams and jets and mediate color exchange, described by the soft function $S(\mu_S)$. Nonperturbative dynamics of binding in the initial or final state are described by PDFs or nonperturbative matrix elements at the scale $\mu_p$. When a dense medium is created in heavy-ion collisions, interactions between the collinear or soft modes and the quarks/gluons in the medium occur through exchange of Glauber modes, which must be included in the EFT.}
+\vspace{-0.1cm}
+\label{fig:modes}
+\end{figure}
+
+
+The key theoretical tool to disentangle the different physics effects on jets and predict each of their contributions to high accuracy is factorization \cite{Collins:1985ue}.  The cross sections with a jet final state  in vacuum can be written in the form~\cite{Bauer:2008dt,Jouttenus:2011wh}
+\begin{equation}
+\label{eq:factorization}
+\sigma = \mathrm{Tr}(HS) \otimes \prod_{i=1}^{n_B} B_i \otimes \prod_{j=1}^N J_j + \text{power corrections}\,,
+\end{equation}
+for a process with $n_B$ incoming hadronic beams and $N$ outgoing hadronic jets. The hard function $H$ is perturbative and contains information on the partonic hard scattering of $n_B$ incoming and $N$ outgoing partons, and the soft function $S$ contains the soft radiation between these hard partons. They are in general color matrices, and the trace is over color indices. The beam functions $B_i$ contain the PDFs for the colliding hadrons and also the effects of perturbative collinear radiation from them, while the jet functions $J_j$ contain the collinear splittings of the outgoing hard partons. These functions and the hierarchy of their scales in a typical $p+p$ or heavy-ion collisions are illustrated in Figure~\ref{fig:modes}. The same extension of the perturbative theory can be achieved from $e+p$ to $e+A$ collisions. 
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width= 0.8\textwidth]{sec-jets/figs/Jet_Kinematics.pdf} 
+\caption{Illustration of parton splitting processes in matter  for SIDIS case in the Breit frame.  The dark box represents the medium and the red cone represents the jet.}
+\label{f:Jet_Kinematics}
+\end{center}
+\end{figure}
+
+
+Historically, first studies in the field focused on the production cross section of energetic particles and jets in high energy reactions with nuclei. This is one of the primary signatures of inelastic parton scattering in dense nuclear matter~\cite{Gyulassy:1990ye,Gyulassy:2003mc}. The rapid development of heavy ion programs at fixed target and collider experiments fueled tremendous interest in 
+medium-induced bremsstrahlung
+\index{medium-induced bremsstrahlung} processes and radiative 
+parton energy loss
+\index{parton energy loss} in QCD~\cite{Gyulassy:1993hr}, often discussed in analogy with the 
+\index{Landau-Pomeranchuk-Migdal (LPM) effect \phantom{Landau} } Landau-Pomeranchuk-Migdal (LPM) effect 
+for photon emission in QED~\cite{Landau:1953um,Migdal:1956tc}.  Radiative energy loss in QCD is synonymous with soft gluon bremsstrahlung, a process in which hard quarks and gluons shed energy in small quanta during propagation in a nuclear medium. As a result, the leading parton always remains the most energetic. This does not preclude the possibility  that it may  dissipate a sizable fraction of its  energy, but this is achieved through multiple gluon emission. All radiative parton energy loss approaches rely on perturbative techniques and treat the interactions of the jet with the quasi-particles of the medium primarily through $t$-channel  gluon exchanges~\cite{Gyulassy:1993hr}. Theoretical calculations differ in their assumptions about the kinematic regimes in which the parton system is produced and the size of the nuclear medium~\cite{Zakharov:1996fv,Zakharov:1997uu,Baier:1996sk,Baier:1998kq,Arnold:2002ja,Gyulassy:1999zd,Gyulassy:2000fs,Gyulassy:2000er,Wang:2001ifa,Guo:2006kz}.
+
+
+
+In the past decade important progress was made in understanding the full longitudinal and transverse structure of in-medium parton showers. 
+The Altarelli-Parisi splitting functions~\cite{Altarelli:1977zs} are the key ingredients in all modern high-precision calculations in QCD and in Monte-Carlo event generators.  For jet physics, quark and gluon branching processes play an essential role in understanding the radius dependence of inclusive  and tagged jet cross sections and of jet substructure. In Eq.~(\ref{eq:factorization}) the splitting kernels enter into the calculation of  beam and jet functions.  
+The collision of ions introduces additional variables, such as the centrality and the nuclear species, in addition to the transverse momentum and rapidity 
+of the jets. More importantly,  the vacuum splitting kernels receive medium-induced contributions~\cite{Wang:2009qb,Ovanesyan:2011xy,Ovanesyan:2011kn,Blaizot:2012fh,Fickinger:2013xwa,Apolinario:2014csa,Ovanesyan:2015dop,Kang:2016ofv,Sievert:2018imd,Sievert:2019cwq,Sadofyev:2021ohn} which depend on the centrality and the colliding system, see Figure~\ref{f:Jet_Kinematics}.  To the lowest non-trivial order for the double differential branching distributions  we have 
+\begin{eqnarray}
+&&\frac{dN^{\rm vac}(x,{\bf k}_\perp)}{ dxd^2\vc{k}_{\perp}     }
+\rightarrow 
+\frac{dN^{\rm vac}(x,{\bf k}_\perp)}{ dxd^2\vc{k}_{\perp} }
++  \frac{dN^{\rm med}(x,{\bf k}_\perp)}{ dxd^2\vc{k}_{\perp} } \, , 
+\label{eq:medsplit}
+\end{eqnarray} 
+where $x$ is the longitudinal momentum fraction and ${\bf k}_\perp$ is the transverse momentum of the splitting relative to the
+parent parton direction. 
+
+One way of calculating in-medium branching processes is in terms of the correlations between multiple scattering centers, known as the 
+opacity expansion \index{opacity expansion} or the \index{Gyulassy-Levai-Vitev (GLV) approach} Gyulassy-Levai-Vitev (GLV) approach. 
+To first order in opacity defined as $L/\lambda$, where $L$ is the typical medium size and $\lambda$ is the scattering length,  the 
+in-medium splitting kernels 
+\index{in-medium splitting kernels} were explicitly
+calculated  in~\cite{Ovanesyan:2011xy,Ovanesyan:2011kn} and shown to be gauge invariant:
+\begin{eqnarray}
+ &&  \left( \frac{dN^{\rm med}}{ dxd^2\vc{k}_{\perp} }\right)_{q\rightarrow qg}  =  \frac{\alpha_s}{2\pi^2}
+C_F  \frac{1+(1-x)^2}{x}  
+\int \frac{d\Delta z}{\lambda_g(z)}  
+\int d^2{\bf q}_\perp  \frac{1}{\sigma_{el}} \frac{d\sigma_{el}^{\; {\rm medium}}}{d^2 {\bf q}_\perp} \; 
+ \Bigg[  \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2} \mcdot \left( \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}  -  \frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}   \right)
+   \nonumber \\
+&&  \qquad \qquad  
+  \times \big( 1-\cos[(\Omega_1 -\Omega_2)\Delta z] \big)  + \frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2} \mcdot \left( 2 \frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}   
+-    \frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2} - \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}  \right) \big(1- \cos[(\Omega_1 -\Omega_3)\Delta z] \big) \nonumber \\  
+&&
+   \qquad \qquad    + \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2} \mcdot \frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2} 
+\big( 1 -  \cos[(\Omega_2 -\Omega_3)\Delta z] \big)  
++ \frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2} \mcdot \left( \frac{\vc{D}_{\perp}}{\vc{D}_{\perp}^2} - \frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2} \right) 
+\big(1-\cos[\Omega_4\Delta z]\big)  \nonumber \\
+&& \qquad \qquad  -\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2} \mcdot \frac{\vc{D}_{\perp}}{\vc{D}_{\perp}^2}\big(1-\cos[\Omega_5\Delta z]\big)   
++  \frac{1}{N_c^2}  \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2} \mcdot  \left( \frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}  -   
+\frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}      \right)
+\big( 1-\cos[(\Omega_1 -\Omega_2)\Delta z] \big)   \Bigg] \, .  \qquad   \quad    \label{CohRadSX1} 
+\end{eqnarray} 
+Here,  $x$ is the large light-cone momentum fraction taken by the daughter parton. This choice corresponds to having the soft gluon emission limit when   $x\ll 1$.
+In Eq.~(\ref{CohRadSX1})  $\lambda_g(z)$ is the scattering length of a gluon in the medium and $\left(1/\sigma_{el}\right) \,{d\sigma_{el}^{\; {\rm medium}}}/{d^2 {\bf q}_\perp}$ stands for normalized elastic scattering cross section of a parton in nuclear matter. The kinematics of the LO branching processes and interactions with the medium mediated by Glauber gluons 
+enter through 
+\begin{eqnarray}
+&&\vc{A}_{\perp}=\vc{k}_{\perp},\,\, \vc{B}_{\perp}=\vc{k}_{\perp} + x \vc{q}_{\perp} , \,\,
+\vc{C}_{\perp}=\vc{k}_{\perp} -  (1-x)\vc{q}_{\perp},  \,\,
+\vc{D}_{\perp}=\vc{k}_{\perp}-\vc{q}_{\perp},\,\, \\
+&&\Omega_1-\Omega_2=\frac{\vc{B}_{\perp}^2}{p_0^+ x(1-x)}, \, \, \Omega_1-\Omega_3=\frac{\vc{C}_{\perp}^2}{p_0^+x(1-x)},
+\Omega_2-\Omega_3=\frac{\vc{C}_{\perp}^2-\vc{B}_{\perp}^2}{p_0^+x(1-x)}, \nonumber\\
+&&  \,\,
+\Omega_4=\frac{\vc{A}_{\perp}^2}{p_0^+x(1-x)}, \, \,
+ \Omega_5=\frac{\vc{A}_{\perp}^2-\vc{D}_{\perp}^2}{p_0^+x(1-x)}.
+\end{eqnarray}
+The medium-induced 
+splitting for $q \rightarrow gq$ can be obtained from Eq.~(\ref{CohRadSX1}) with the substitution 
+$x\rightarrow 1-x$. 
+The gluon splitting kernels are:   
+{\allowdisplaybreaks
+\begin{eqnarray}
+&&   \left( \frac{dN^{\rm med}}{ dxd^2\vc{k}_{\perp} }\right)_{ \left\{ \begin{array}{c}   g \rightarrow gg\\     g\rightarrow q\bar{q}  \end{array} \right\} } 
+= 
+ \left\{ \begin{array}{c}     \frac{\alpha_s}{2\pi^2} \, 2 C_A \left(\frac{x}{1-x}+\frac{1-x}{x}+x(1-x) \right)  \\[1ex]
+                           \frac{\alpha_s}{2\pi^2}  T_R \left( x^2+(1-x)^2 \right)  \end{array} \right\}
+\int {d\Delta z}   \left\{ \begin{array}{c}    \frac{1}{\lambda_g(z)} \\[1ex]  \frac{1}{\lambda_q(z)}    \end{array} \right\}
+\nonumber \\
+&& \qquad \qquad
+\times \int d^2{\bf q}_\perp  \frac{1}{\sigma_{el}} \frac{d\sigma_{el}^{\; {\rm medium}}}{d^2 {\bf q}_\perp} \;  
+\Bigg[  2\, \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2} \mcdot \left(\frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}-\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\right) \big( 1-\cos[(\Omega_1 -\Omega_2)\Delta z]  \big)  \nonumber \\ 
+&& \qquad \qquad +2\, \frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2} \mcdot \left(\frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}-\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\right) \big( 1-\cos[(\Omega_1 -\Omega_3)\Delta z]  \big)
+\nonumber \\
+ &&\qquad \qquad +  \left\{ \begin{array}{c}   - \frac{1}{2}   \\[1ex] \frac{1}{N_c^2-1} \end{array} \right\}
+\Bigg(2 \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}\mcdot\left(\frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}-\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\right)\big(1-\cos[(\Omega_1-\Omega_2)\Delta z ]\big)
+\nonumber\\
+ &&\qquad \qquad  +2\,\frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}\mcdot\left(\frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}-\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\right)\big(1-\cos[(\Omega_1-\Omega_3)\Delta z]\big)-2\,\frac{\vc{C}_{\perp}}{\vc{C}_{\perp}^2}\mcdot \frac{\vc{B}_{\perp}}{\vc{B}_{\perp}^2}\big(1-\cos[(\Omega_2-\Omega_3)\Delta z]\big)
+\nonumber\\
+ &&\qquad \qquad +2\,\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\mcdot\left(\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}-\frac{\vc{D}_{\perp}}{\vc{D}_{\perp}^2}\right)\big(1-\cos[\Omega_4\Delta z]\big)+2\,\frac{\vc{A}_{\perp}}{\vc{A}_{\perp}^2}\mcdot \frac{\vc{D}_{\perp}}{\vc{D}_{\perp}^2}\big(1-\cos[\Omega_5\Delta z]\big)\Bigg) \Bigg] \, ,      
+\label{CohRadSX2} 
+\end{eqnarray} 
+}Note that the longitudinal and transverse momentum dependencies of the branching processes in matter do not factorize 
+and for phenomenological applications $dN^{\rm med}(x,{\bf k}_\perp)/dxd^2\vc{k}_{\perp} $ are usually obtained as numerical  grids. Analytic studies of the $x\rightarrow 0, 1$  endpoint divergences have  recently appeared~\cite{Ke:2023ixa}, allowing to write down renormalization group equations for the evolution of medium-induced parton showers and to identify the large QCD matter-specific logarithms being resummed.  
+
+One example that illustrates how medium induced showers can affect the TMD structure of jets is shown in Fig.~\ref{f:KTspectra}. It presents the ratio of the transverse momentum $k_T$ dependence of the medium-induced splitting kernel to the vacuum Altarelli-Parisi one - $ \frac{dN^{\rm med}}{dx d^2k_T} \Big/ \frac{dN^{\rm vac}}{dx d^2k_T}$. The blue and cyan symbols represent calculations to different orders in the interaction of the jet with the medium (opacity) and the grey line is the average. In all parton branching channels $i\rightarrow jk$  there is distinct broadening in the transverse momentum and, correspondingly, angular distributions of parton showers and jet constituents. These will manifest themselves in jet cross section and jet substructure modification in reactions with nuclei.  
+
+
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width= 0.8\textwidth]{sec-jets/figs/KTspectra1020.png} 
+\caption{The transverse momentum distribution of the medium-induced radiation, as a ratio to the vacuum radiation spectrum.  Here the distribution is shown for a $100\, \mathrm{GeV}$ jet and $x = 0.3$.  We have chosen a $10-20\%$ centrality cut of $\sqrt{s_{NN}} = 2.76 \, \mathrm{TeV}$ PbPb collisions \cite{Sievert:2019cwq}. }
+\label{f:KTspectra}
+\end{center}
+\end{figure}
+
+\subsubsection{Jet cross sections }
+A recently developed framework to calculate jet cross sections is based on semi-inclusive jet functions  $J_{i}\left(z, p_T R, \mu \right)$, which describe the fragmentation of parton $i$  into a jet of radius $R$~\cite{Kang:2016mcy}, see Sec.~\ref{sec:jetsubjetfrag}.
+Since medium induced parton showers emerge from branching processes that have longitudinal and transverse momentum structure different from the one in the vacuum, 
+the essential many-body QCD physics is captured in the ratio of observables measured in nucleus collisions relative to the simpler proton ones. 
+\begin{align}
+R_{eA}^{\langle {\cal O} \rangle} (PS) &=   \langle {\cal O}_{eA} \rangle (PS) / \langle {\cal O}_{ep} \rangle (PS)  \quad : & &  \text{$e+A$ relative to $e+p$} \;,  \\
+R_{AB}^{\langle {\cal O} \rangle} (PS) &=   \langle {\cal O}_{AB} \rangle (PS) / \langle {\cal O}_{pp} \rangle (PS) \quad :  & & \text{$A+B$ relative to $p+p$} \;, 
+\label{eq:observables}
+\end{align}
+where $\langle {\cal O} \rangle$ is the observable, $e$, $p$, $A$ and  $B$ are the incoming leptons, hadrons or nuclei, and $PS$ is the phase space variable, such as the transverse momentum, 
+rapidity,  subject radius or  fragmentation fraction.
+The in-medium splitting functions in Eq.~(\ref{eq:medsplit}) have been used to obtain the  suppression of inclusive 
+light and heavy meson production in  heavy ion collision using fixed-order~\cite{Kang:2016ofv}  and resummed calculations~\cite{Chang:2014fba,Kang:2014xsa,Chien:2015vja}.   For the
+case of jets, the in-medium effects have been included at fixed order in the semi-inclusive jet functions~\cite{Kang:2017frl,Li:2018xuv,Li:2020rqj,Li:2021gjw}.  
+
+If we denote for brevity
+$   f_{i \rightarrow j k }^{\mathrm{med}} \left(z, \mathbf{k}_{\perp}\right) = {dN_{i \rightarrow j k }^{\mathrm{med}} }/{d^2\mathbf{k}_{\perp}  dz}$,  
+at one loop the medium correction to the semi-inclusive jet functions read
+
+{\allowdisplaybreaks
+\begin{align}\label{eq:sp}
+   J_{q}^{\rm{med}}\left(z, p_T R, \mu \right)&=\left[\int_{z(1-z) p_T R}^{\mu} d^2\mathbf{k}_{\perp} f_{q \rightarrow q g}^{\mathrm{med}} \left(z, \mathbf{k}_{\perp}\right)\right]_{+}
+ +\int_{z(1-z) p_T R}^{\mu} d^2\mathbf{k}_{\perp} f_{q \rightarrow gq}^{\mathrm{med}} \left(z, \mathbf{k}_{\perp}\right)  \;, 
+     \\
+    J_{g}^{\rm{med}}\left(z, p_T R, \mu \right)&=
+    \left[\int_{z(1-z) p_T R}^{\mu} d^2\mathbf{k}_{\perp} \left(h_{gg} \left(z, \mathbf{k}_{\perp}\right)\left(\frac{z}{1-z}+z(1-z)\right)\right)\right]_{+}
+    \nonumber \\ & 
+  \ \   + n_f \left[ \int_{z(1-z) p_T R}^{\mu} d^2\mathbf{k}_{\perp} f_{g\to q\bar{q}} \left(z, \mathbf{k}_{\perp}\right) \right]_+ 
+    \nonumber \\& 
+  \ \   + \int_{z(1-z) p_T R}^{\mu}d^2\mathbf{k}_{\perp} \Bigg( h_{gg}(z, \mathbf{k}_{\perp})\left(\frac{1-z}{z}+\frac{z(1-z)}{2} \right)
+    + n_f  f_{g\to q\bar{q}}(z,\mathbf{k}_{\perp}) \Bigg) \;. \label{eq:sp1} 
+\end{align}
+}Recall that the plus prescription definition is given in Eq.~(\ref{eq:plusdef}).
+Here we give the gluon semi-inclusive jet function explicitly and  note that
+\begin{align}
+    h_{gg} \left(z, \mathbf{k}_{\perp}\right)  =& \frac{ f_{g \rightarrow gg }^{\mathrm{med}}
+   \left(z, \mathbf{k}_{\perp}\right)}{ \frac{z}{1-z} + \frac{1-z}{z}+z(1-z)} \;.  
+\end{align}
+The result for $J_q^{\mathrm{med}}$ $J_g^{\mathrm{med}}$ written in this form is finite for $z\to 1$ and we only need the upper UV cut-off $\mu$, which is suitable for numerical 
+implementations and integrations. The contribution of the in-medium shower to jet cross sections depends on its transverse momentum structure.
+
+ 
+The  formalism of semi-inclusive jet functions in nuclear matter has been applied to light jet cross sections~\cite{Kang:2017frl,Li:2020rqj}. Very recently, the semi-inclusive jet 
+functions for partons fragmenting into heavy flavor jets were computed for proton collisions~\cite{Dai:2018ywt}. This approach has also been extended to 
+$c$-jet and $b$-jet production in heavy ion collisions~\cite{Li:2018xuv}.  
+Examples of  jet cross section modification in different types of collisions including nuclei is shown in Fig.~\ref{fig:RpA}. These are defined as
+\begin{equation}
+R_{AA}= \frac{1}{\langle N_{\rm bin} \rangle}\frac{d\sigma_{AA}/dy dp_T}{d\sigma_{pp}/dy dp_T}\,, \qquad   R_{eA}= \frac{1}{A}\frac{d\sigma_{eA}/dy dp_T}{d\sigma_{ep}/dy dp_T}\,, 
+\end{equation}
+for heavy ion and electron-nucleus reactions. To study cold 
+nuclear matter transport properties
+\index{nuclear matter transport properties} with jets at the Electron-Ion Collider, it is essential reduce the role of nuclear PDFs and enhance the effects due to final-state interactions.  An efficient strategy  is to measure the ratio of the modifications with different jet radii, $R_{ eA}(R)/R_{eA}(R=1)$,  which is also an observable  very sensitive to the details of  in-medium branching processes~\cite{Vitev:2008rz} and greatly discriminating with respect to theoretical models~\cite{CMS:2019btm}.  Furthermore, it is  very beneficial  to explore smaller center-of-mass energies.  Predictions for the ratio of jet cross section suppressions for different radii at the EIC  is presented in Fig.~\ref{fig:RpA} (left),  where the upper and lower panels correspond to  results for 10 GeV ($e$) $\times$ 100 GeV ($A$) and 18 GeV ($e$) $\times$ 275 GeV ($A$) collisions, respectively.  The plot in the upper panel is truncated around $p_T \sim 20$~GeV because of phase space  constraints  in the lower energy  collisions. The red, blue, and green bands denote ratios with $R=0.3\,,0.5\,,0.8$, respectively. 
+Since medium-induced parton showers are broader than the ones in the vacuum, for smaller jet radii the suppression from final-state interactions is more significant.   
+Even though the scale uncertainties also grow,  the nuclear effect is clear and its magnitude is further enhanced  by the steeper $p_T$ spectra at lower $\sqrt{s}$. Centrality-dependent measurements can provide further insights into the path length dependence of final-state interactions in nuclear matter~\cite{Li:2023dhb} and  centrality class determination has been shown to be feasible via neutron tagging~\cite{Chang:2022hkt}  at the EIC.
+
+
+A different type of nuclear modification is  shown in Fig.~\ref{fig:RpA} (right) --- $R_{AA}$ in lead-lead collisions at the LHC at $\sqrt{s} = 2.76$~TeV. 
+Numerical calculations of $b$-jet suppression are compared to data~\cite{Chatrchyan:2013exa}  from the CMS collaboration. The properly normalized cross section in $A+A$ relative to $p+p$ collisions denoted $R_{AA}$ decreases, indicating larger suppression, with increasing collision centrality. The attenuation factor is less dependent on the  centrality when compared to the  light jet modification. Theoretical predictions agree very well with the data for both  the inclusive cross sections and the nuclear modification factors. Importantly, this framework can also be applied to heavy flavor in DIS and provide further insight to the transport properties of large nuclei and the physics of hadronization~\cite{Li:2020rqj,Li:2020zbk}.
+
+
+
+\begin{figure}[t]
+    \centering
+       \includegraphics[width=0.5\textwidth]{sec-jets/figs/ratio.pdf}
+       \includegraphics[width=0.47\textwidth]{sec-jets/figs/pbpb_RAA_pt.pdf}
+    \vspace{-0.1cm}
+    \caption{Left: ratio of jet  cross section modifications for different  radii $R_{eA}(R)/R_{eA}(R=1.0)$ in 10 $\times$ 100 GeV (upper) and  18 $\times$ 275 GeV (lower) $e+Au$ collisions, where the smaller jet radius is $R=0.3, 0.5$, and $0.8$,  and the jet rapidity  interval is $2<\eta<4$.  Right: the nuclear modification factor  $R_{AA}$  of  $b$-jets , defined as the ratio of the inclusive cross section in heavy ion reactions normalized by the number of binary collisions
+    to the cross section in  proton collisions,   for different centrality classes (0-100\%, 0-10\% and 30-50\% ), as indicated  in the legend.  Data is from CMS measurements~\cite{Chatrchyan:2013exa}. Figures originally appeared in Refs.~\cite{Li:2020rqj,Li:2018xuv}.    }
+    \label{fig:RpA}
+\end{figure}
+
+\subsubsection{Jet substructure }
+
+The transverse and longitudinal structure of parton showers can further be studied with jet substructure. One such observable is the average jet charge, defined as the transverse momentum $p_T^{i}$  weighted sum of the charges $Q_i $ of the jet constituents
+\begin{equation} \label{eq:charge}
+    Q_{\kappa, {\rm jet}}  =  \left( p_T^{\rm jet} \right)^{-\kappa } \sum_{\rm i\in jet} Q_i \left(p_T^{i} \right)^{\kappa } \; ,  \quad \kappa > 0 \; .
+\end{equation}
+Studies in proton and heavy-ion collisions~\cite{Krohn:2012fg,Li:2019dre,Sirunyan:2020qvi} have found that the jet charge is strongly correlated with the electric charge of the  parent parton and can be used to separate  quark jets from anti-quark jets and to pinpoint their flavor origin. In the framework of soft-collinear effective theory the average jet charge can be expressed as follows \cite{Krohn:2012fg,Li:2019dre}:
+\begin{align} \label{eq:Q}
+     \langle Q_{\kappa, q} \rangle =& \frac{\tilde{\mathcal{J}}_{qq}(E,R,\kappa,\mu)}{J_{q}(E,R,\mu)} \tilde{D}_q^{Q}(\kappa) 
+\  \exp\left[\int_{1{\rm GeV}}^{\mu}\frac{d{\mu'}}{{\mu'}}\frac{\alpha_s({\mu'})}{\pi} \tilde{P}_{qq}(\kappa) \right] \;, 
+\end{align}
+where $J_{q}(E,R,\mu)$ is a jet function and $\tilde{\mathcal{J}}_{qq}(E,R,\kappa,\mu)$ is the $(\kappa +1)$-th  Mellin moment of the Wilson coefficient for  matching  the quark  fragmenting  jet  function  onto a quark fragmentation  function. Note that up to NLO gluons do not contribute to the average jet charge. The $p_T$ dependence of $\langle Q_{\kappa, q} \rangle$ arises from scaling violations in QCD and comparison of theory~\cite{Aad:2015cua} to ATLAS experimental measurements~\cite{Aad:2015cua} for $\kappa = 0.3, 0.5,0.7$ is shown in the left panel of Fig.~\ref{fig:charge}.
+ 
+
+
+\begin{figure}[!t]
+    \centering
+        \includegraphics[width=0.45\textwidth]{sec-jets/figs/atlas.pdf}
+    \includegraphics[width=0.45\textwidth]{sec-jets/figs/charge_RAA_medium.pdf}
+    \caption{Left: theoretical calculations of up and down jet charges in p+p collisions for various values of $\kappa$ are compared to ATLAS measurements~\cite{Aad:2015cua}.  Right: modifications of the jet charge in $e+Au$ collisions. The upper panel is the modification for up-quark jet with $\eta=3$ 
+    in the lab frame. The lower panel is the results for inclusive jet with $2<\eta<4$ in 18 $\times$ 275 GeV $e+Au$ collisions. These figures originally appeared in Refs.~\cite{Li:2019dre,Li:2020rqj}. }
+    \label{fig:charge}
+\end{figure}
+
+Nuclear matter effects on the jet charge were studied in Refs.~\cite{Chen:2019gqo,Li:2019dre} for the case of heavy-ion collisions. Following  the derivations in Ref.~\cite{Li:2019dre} the average jet charge at the EIC can also be calculated and written as
+\begin{align} \label{eq:AAQ}
+    \langle Q_{q, \kappa}^{\rm eA} \rangle = &\langle Q_{q, \kappa}^{\rm ep} \rangle  \exp\left[ \int_{\mu_0}^{\mu} \frac{d{\mu'}}{{\mu'}}  
+      \frac{\alpha_s({\mu'})}{2\pi^2} (2 \pi {\mu'}^2) \tilde{f}^{\rm med}_{qq}(\kappa,{\mu'}) \right] 
+    \left(1+\tilde{\mathcal{J}}^{\rm med}_{qq}-J_{q}^{\rm med}\right) 
+   + \mathcal{O}(\alpha_s^2)\,.
+\end{align}
+Here,  the exponential term comes from the medium-modified DGLAP evolution from $\mu_0\approx \Lambda_{\rm QCD}$ to the jet scale 
+and $\tilde{f}^{\rm med}_{qq}(\kappa,\mu)=\int_0^1\,dx\, (x^\kappa-1) \, f^{\rm med}_{qq}(x,\mu)$. 
+Finally, for the medium-induced jet functions contributions   in Eq.~(\ref{eq:AAQ}) we have explicitly
+\begin{equation}
+    \tilde{\mathcal{J}}^{\rm med}_{qq}-J_{q}^{\rm med} = 
+    \int_{0}^{2 E x(1-x)\tan R/2} d^2 \mathbf{k}_{\perp} 
+    f_{q \rightarrow  qg }^{\rm{med}}\left(x, \mathbf{k}_{\perp} \right)\,.
+\end{equation}
+Fig.~\ref{fig:charge} (right) presents the jet charge results at the EIC   in 18 GeV $\times$ 275 GeV $e+Au$ collision and for radius parameter $R=0.5$.  
+The red, blue and green bands correspond to the jet charge parameter $\kappa=0.3\,,1.0\,,2.0$, see Eq.~(\ref{eq:charge}),   respectively.  
+The upper panel shows the modification for the average charge of up-quark initialed jets, where the rapidity is fixed to be  $\eta=3$. It  is defined as  $\langle Q_{q, \kappa}^{\rm eA} \rangle/\langle Q_{q, \kappa}^{\rm ep} \rangle$ and predicted by Eq.~(\ref{eq:AAQ}),  which is independent of the jet flavor and 
+originates purely  from final-state interactions.  Flavor separation for jets has  been accomplished at the LHC~\cite{Aad:2015cua} and can be pursued at the EIC.
+For a larger $\kappa$, the $(\kappa+1)$-th Mellin moment of the splitting function is more sensitive to  soft-gluon emission, this is the  $x\sim 1$ region in the splitting function where medium enhancement for soft-gluon radiation is the largest.  As shown in the upper panel of Fig.~\ref{fig:charge}, the modification is more significant for larger $\kappa$. The overall corrections are of order 10\% or smaller and  decrease with increasing $p_T$. Measurements of jet charge modification in reactions with nuclei open the possibility for direct observation of medium-induced scaling violations in QCD. 
+The modification of the average charge for inclusive jets behaves very differently because there is a  cancellation between contributions from jets initiated by  different flavor partons, in particular from up quarks and down quarks. The lower panel of Fig.~\ref{fig:charge} shows the ratio of average charges for inclusive jets with $R=0.5$ and $2<\eta<4$ for $e+A$ and $e+p$ collisions.  The modification is about 30\% and the $\kappa$ dependence is small due to the large difference between up/down quark density between proton and gold PDFs. Precision measurement of the charge for inclusive jets will be an excellent way to constrain isospin effects and  the up/down quark PDFs in the nucleus.  
+
+
+
+Another illuminating observable is the
+groomed soft-dropped momentum sharing distribution
+\index{groomed jet observable} $z_g$ of the two leading subjets inside a reconstructed jet~\cite{Larkoski:2017bvj},
+as it can give first-hand information about  the QCD splitting   functions. Given a jet reconstructed using the anti-$k_T$ algorithm with radius $R$, one reclusters the jet using the Cambridge/Aachen algorithm and goes through the branching history, grooming away the soft branch at each step until the following condition is satisfied,
+\begin{equation}
+    z_\text{cut} < \frac{\min(p_{T_1},p_{T_2})}{p_{T_1}+p_{T_2}} \equiv z_g\;,
+    \label{SD}
+\end{equation}
+i.e., the soft branch must carry more than a $z_\text{cut}$ fraction of the sum of the transverse momenta to not  be dropped. Note that by definition $z_\text{cut}<z_g<\frac{1}{2}$ and the groomed momentum sharing is not sensitive to soft radiation by design. Due to detector granularity one also demands that the angular separation between the two branches $\Delta R_{12} \equiv r_g$, which is also called the groomed jet radius, be greater than the angular detector resolution.
+More generally, one can also study the subjet distribution as a function of  the angular separation $r_g$ as proposed in~\cite{Chien:2016led}.  This generalization provides access to the transverse momentum dependent physics of the branching processes. If one can distinguish the splitting process involving heavy flavor, for example by tagging jets and subjets 
+with leading charm and beauty mesons ($D$, $B$),  such studies can be extended to heavy quark splitting processes~\cite{Ilten:2017rbd,Li:2017wwc}. It is convenient to rewrite the groomed jet radius $r_g=\theta_g R$ and the double differential 
+distribution of subjets inside a reconstructed jet of radius $R$ can be calculated as follows
+\begin{equation} \label{eq:mll}
+    \frac{dN_j^{\rm vac,MLL}}{ dz_g d\theta_g} = \sum_{i} \left(\frac{dP^{\rm vac}}{dz_g d\theta_g}\right)_{j\to i \bar{i}}
+     \underbrace{\exp \left[-\int_{\theta_g}^1 d\theta \int_{z_{\rm cut}}^{1/2} dz  \sum_{i} \left(\frac{dN^{\rm vac}}{dz d\theta}\right)_{j\to i \bar{i}}  \right]}_{\rm Sudakov~Factor}~.
+\end{equation}
+By integrating over the angular variable one can recover the subjet momentum sharing observable Eq.~(\ref{SD}). In the presence of QCD matter the full splitting functions include both a vacuum and medium-induced components.  Fig.~\ref{fig:cms_all} (left)  presents the modifications for jets of different transverse momenta $p_T$, defined as the ratio of the $z_g$ distributions in the medium and the vacuum. The groomed light jet momentum sharing distributions  are compared to CMS measurements over different kinematic ranges in 0-10\% central $Pb+Pb$ collisions  at $\sqrt{s_{\rm NN}}=5.02$~TeV~\cite{CMS:2017qlm}.  Jets are reconstructed using anti-$k_T$ algorithm with $R=0.4$ and $|\eta|<1.3$ in both $p+p$ and $Pb+Pb $ collisions.  Besides the jet $p_{T}$ and rapidity cut, an additional cut on the distance between the two subjets $\Delta R_{12}>0.1$ is applied due  to the detector resolution effect on the measurements. Thus, the data can be described  by both fixed order~\cite{Chien:2016led} and resummed predictions.  
+For heavy flavor jets of relatively small energy, this observable provides a unique opportunity to understand the effects of the heavy quark mass on in-medium parton showers~\cite{Li:2017wwc}. This is illustrated in the left panel of  Fig.~\ref{fig:cms_all} on the example of  a calculation for the EIC~\cite{Li:2021gjw}, where both the shape and magnitude   of the  $z_g$ distribution modification are sensitive to the quark mass.  
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[scale=0.50]{sec-jets/figs/CMS_data.pdf} \; 
+        \includegraphics[scale=0.5]{sec-jets/figs/zg_R1_10+100_pT_10_eta24.pdf}
+    \vspace{-0.1cm}
+    \caption{Left: theoretical predictions for the in-medium $z_g$ distribution modification  in $Pb+Pb$ collisions with different jet $p_T$ intervals at $\sqrt{s_{\rm NN}}=5.02$ TeV
+    are compared to  CMS measurements~\cite{CMS:2017qlm}. Right: calculated light and heavy flavor jet $z_g$ modification in $e+A$ relative to e+p reactions at the EIC at forward rapidity $\eta =2.4$. Note the difference in shape relative to heavy ion collisions and the dependence on the heavy quark mass. Plots are taken from Refs.~\cite{Li:2017wwc,Li:2021gjw}.   }
+    \label{fig:cms_all}
+\end{figure*}
+
+To gain further insight into the transverse and longitudinal physics of parton showers and fragmentation,  calculations of jet substructure in matter can be extended to other observables such as jet shapes or jet fragmentation functions~\cite{Chien:2015hda,Sirunyan:2018ncy,Acharya:2018edi,Aaboud:2018hpb,Aaboud:2019oac,Li:2019dre}. We finally point out that an effective field theory of quarkonia in matter, 
+NRQCD with Glauber gluons,
+\index{non-relativistic QCD!with Glauber gluons}  has been developed~\cite{Makris:2019ttx,Makris:2019kap}. Applications to $e+A$ collisions at the EIC are being investigated. 
+Furthermore, an intriguing description of the jet and the medium as an open quantum system has been proposed~\cite{Vaidya:2020cyi} - a direction that can be further pursued.     
+
+\subsection{Outlook}
+In this Chapter we discussed jet production and correlated observables. We further showed examples of their longitudinal and transverse substructure in more elementary hadronic collisions as well as nuclear collisions. 
+
+In the introduction to this chapter we gave an introduction to jets and a  description of the algorithms used to define jets. We then described a cross section for jets recoiling against a lepton in SIDIS which gives an alternative way to extract the TMD PDFs. We emphasized that the lepton jet asymmetry is sensitive to the Sivers distribution. Identifying a hadron with a jet is one way to explore jet substructure. Depending on whether the jet is measured exclusively or inclusively this gives rise to distributions such as the Jet Fragmentation Function (JFF) and the Fragmenting Jet Function (FJF). These can be studied in a collinear approximation or the hadron's momentum transverse to the jet axis can also be measured. In the latter case the factorization is similar to that of the TMDs and similar evolution equations can be derived. Measuring these distributions gives novel ways of extracting the fragmentation functions of hadrons. If the identified hadron is heavy quarkonium, these functions can be calculated in the NRQCD factorization formalism, enabling novel tests of this theory of quarkonium production. Finally, we discussed TEEC correlators with jets as well as the modification of jet properties within a nuclear medium.
+
+
+Jet studies are also of great interest in reactions with a nucleus in the initial state. We showed explicitly analytic and numerical results for the in-medium parton branching processes in the GLV approach,  and discussed selected applications to phenomenology.
+In the future, it will be important to study further the modification of jet substructure in collisions involving nuclei relative to simpler reactions (for example $e+A$ relative to $e+p$). Such observables may include jet shapes and transverse to the jet axis distribution of fragmentation functions. The opportunities that the EIC offers in this respect are particularly interesting. In contrast to heavy ion collisions, the energy of the jet's parent parton, which determines the characteristics and relative contribution of the medium-induced parton shower, and the jet transverse momentum, which determines together with the jet radius the available phase space for jet substructure development, are very different. This, in turn may lead to a very different modification, as was shown in the right panel of  Fig.~\ref{fig:cms_all} for heavy flavor jet splitting functions at the EIC~\cite{Li:2021gjw}. Even though jet substructure modification is noticeably smaller that the modification of jet cross sections, we hope that the high-luminosity nature of the future EIC will enable these important measurements. Last but not least the first renormalization group analysis of in-medium parton shower evolution has become available~\cite{Ke:2023ixa}, bringing analytic insight  into the resummation of medium-induced radiation.
+

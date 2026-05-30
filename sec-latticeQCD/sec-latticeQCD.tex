@@ -1,0 +1,1144 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Lattice QCD calculations of TMDs and related aspects of hadron structure}
+\label{sec:lattice}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\subsection{Lattice QCD}
+\label{sec:lqcd}
+\index{lattice QCD|(}
+As discussed in Chapter \ref{sec:Intro}, many aspects of hadron structure can not be addressed using perturbative QCD. In Chapter \ref{sec:phenoTMDs} experimental data is used to determine the nonperturbative contributions to the TMD PDFs and FFs. However, aspects of hadron structure can also be calculated from the underlying theory of QCD using lattice field theory techniques, referred to as {lattice QCD} (LQCD).   There are many excellent introductions to LQCD, see for example Refs.~\cite{Rothe:1992nt,Gattringer:2010zz}, to which the reader is referred for full details. In this brief overview, we present relevant aspects of LQCD as they impact the discussion of TMD and hadron structure studies.
+
+LQCD was introduce by Wilson in Ref.~\cite{Wilson:1974sk}, and in this approach,  physical information is extracted from QCD correlation functions that are evaluated from their functional integral representation. At an intermediate stage, a Euclidean spacetime lattice is used to regulate the theory, rendering the functional integral finite-dimensional. The theory is formulated on a discrete, spacetime geometry which in almost all cases is taken to be  a regular four-dimensional hypercubic lattice, $\Lambda_4=\{n_\mu=(n_1,n_2,n_3,n_4) | n_i \in a [0,1,\ldots L_i-1]\}$ where $a$ is the lattice spacing and $L_i$ is the lattice extent in the $i$ direction. Periodic spatial boundary conditions are typically imposed on all fields, and  periodic temporal boundary conditions on the gauge fields and anti-periodic temporal boundary conditions for fermions are used. In some cases an anisotropy is introduced, providing a finer discretization in the temporal direction; furthermore, other geometries have been considered in the past~\cite{Celmaster:1982ht} but are not in current use.  Noting that the exponential of the discretized QCD action is a Boltzmann probability distribution, importance sampling Monte-Carlo methods are then used to stochastically evaluate the requisite integrals. Physics is recovered in the limit that the lattice regulator is removed (the {\it continuum limit})  and the spacetime volume is taken to infinity (the {\it infinite volume limit}).
+
+The QCD action must be implemented approximately on the lattice geometry, with derivatives replaced by finite differences.  For the gauge fields, the simplest action is the Wilson action 
+\begin{equation}
+    S_{\rm gauge} = \frac{2}{g^2} \sum_{x\in\Lambda_4} \sum_{\mu<\nu} (1-{\rm Re\ Tr}[P_{\mu\nu}(x)]),
+\end{equation}
+where $P_{\mu\nu}(x)$ defines the elementary plaquette which corresponds to products of gauge link variables $U_\mu(x)$ around a $1\times1$ elementary cell, 
+$$
+P_{\mu\nu}(x)=U_\mu(x)U_\nu(x+\hat\mu)U_\mu^\dagger(x+\hat \nu) U_\nu^\dagger(x).
+$$ 
+Here, the link variables $U_\mu(x)=\exp[i a A_\mu(x)]$ are associated with the site $x$ and extend one lattice spacing to the site $x+\hat\mu$, where $\hat\mu$ is a unit vector in the $\mu$ direction. Expanding the LQCD action around the limit $a\to0$ reproduces the continuum QCD action up to ${\cal O}(a^2)$ effects. Variants of the action introduce additional terms that can cancel higher powers of $a$, providing a closer-to-continuum action \cite{Gattringer:2010zz}. 
+
+Naive implementations of lattice fermions have multiple zero-modes for massless fermions, corresponding to ``doubling'' of the light degrees of freedom. These are avoided with the Wilson~\cite{Wilson:1974sk}, the Kogut-Susskind~\cite{Kogut:1974ag} and twisted-mass~\cite{Frezzotti:2003ni} quark actions, but at the expense of  explicitly breaking the chiral symmetry of the massless QCD action. Chirally-symmetric fermion formulations such as the domain-wall fermion (DWF) action~\cite{Kaplan:1992bt}, which avoid this issue by introducing an additional spacetime dimension, and the overlap action~\cite{Narayanan:1994gw}, maintain a lattice chiral symmetry. As with gauge actions, the fermion actions can also be improved to reduce lattice artifacts; in this case, there is a unique dimension-five operator to add to the action~\cite{Sheikholeslami:1985ij}, $i\overline\psi \sigma_{\mu\nu}G^{\mu\nu}\psi$, known as the clover term. Since the (lattice) QCD action is bilinear in the fermion fields, $S_{\rm fermion} \sim\int dx \overline\psi {\cal M} \psi$ where ${\cal M}$ depends on the choice of action and on the gauge field. For the given action encoded in ${\cal M}$, this results in an effective action $S_{\rm fermion}= {\rm Tr\, Ln}[{\cal M}]$.
+
+Given a particular lattice action, LQCD calculations proceed by evaluating the QCD path integrals defining appropriate correlation functions using importance sampling Monte Carlo based on that action.  For a generic multi-local operator ${\cal O}(x_1,x_2,\ldots)$ built from quark and gluon fields,
+\begin{equation}
+    \langle {\cal O}(x_1,x_2,\ldots)\rangle = \frac{1}{\cal Z}\int {\cal D}U \tilde{\cal O}(x_1,x_2,\ldots) \det[{\cal M}[U]] e^{-S_{\rm gauge}} ,
+\end{equation}
+where the partition function ${\cal Z} = \int {\cal D}U  \det[{\cal M}[U]] e^{-S_{\rm gauge}}$.  The field operator $\tilde{\cal O}(x_1,x_2,\ldots)$ corresponds to the original operator ${\cal O}$ after fermions are integrated out; this integration results in the ``contraction'' of fermion--anti-fermion pairs in all possible ways, replacing them with quark propagators $S[U]={\cal M}[U]^{-1}$. By sampling the gauge fields according to the probability distribution  ${\cal P}[U] = {\cal Z}^{-1}\det[{\cal M}[U]] e^{-S_{\rm gauge}}$, this can be approximated as
+
+
+\begin{equation}
+    \langle {\cal O}(x_1,x_2,\ldots)\rangle = \frac{1}{N} \sum_{c=1}^N \tilde{\cal O}(x_1,x_2,\ldots)[U_i] 
+    + {\cal O}\left(1/\sqrt{N}\right) , 
+\end{equation}
+where $\{U_1,\ldots U_N\}$ correspond to a properly sampled set (ensemble) of gauge fields. These requisite configurations are produced with the correct distribution through a  Markov chain Monte Carlo process, with the standard algorithm being hybrid Monte Carlo~\cite{Duane:1987de}. Before the year 2000, many studies were performed in the quenched version of QCD in which the quark determinant was neglected for computational expediency. This approximation is not typical in modern calculations, although the freedom 
+of using a different quark mass in the quark determinant (referred to as sea quarks in the LQCD context) and the quark propagators (valence quarks in the LQCD context) is sometimes used and referred to as partial quenching.
+
+To undertake a LQCD calculation, the quark masses and the gauge couplings to be used must be specified (along with the values of the coefficients of irrelevant operators used to improve the action) in some way, typically by matching computations of  simple quantities such as the pion and kaon masses to their experimental values. Once this is done, other quantities that are computed are predictions of the theory.
+Having performed a set of simulations at different values of the bare parameters, the continuum and infinite volume limits must be taken before physical results are obtained. In addition to the statistical uncertainties of the simulations, the uncertainties implicit in taking these limits must be carefully investigated and accounted for. As discussed above, typical LQCD actions differ from the continuum QCD action by terms of ${\cal O}(a)$ or in some cases ${\cal O}(a^2)$, while for many properties of individual hadrons volume effects are controlled by terms ${\cal O}(e^{-m_\pi L})$ where $L$ is the smallest dimension of the lattice geometry and $m_\pi$ is the mass of the lightest hadron. With few exceptions, LQCD calculations are performed ignoring the up and down quark mass splitting and do not include the effects of electromagnetism, as these contributions are small effects in most cases. Precision calculations must account for these additional systematic effects and do so in relevant contexts~\cite{Aoki:2019cca}.
+
+An important application of LQCD that is centrally relevant to this review is computing the matrix elements of  currents in hadronic states such as the proton. In the continuum, the  currents one might consider are operators such as the axial current $\overline\psi\gamma_\mu\gamma_5\psi$, twist-two operators $i^{n-1}\overline \psi \gamma_{\{\mu_1}D_{\mu_2}\ldots D_{\mu_n\}}\psi$ (where the braces denote symmetrization and trace-subtraction of the enclosed indices), or four-quark operators $\overline\psi\Gamma\psi \overline\psi\widetilde\Gamma\psi$ (where $\Gamma$ and $\widetilde\Gamma$ are Dirac and flavor structures) that typically arise from integrating out physics far above the hadronic scale. As will be discussed below, matrix elements of more complicated nonlocal operators are now also commonly studied. In a discretized lattice theory, these operators must be implemented using the lattice degrees of freedom and differ from the continuum operators by terms ${\cal O}(a)$ (as with the action, improved lattice operators can be constructed that eliminate lattice artifacts to a particular order). 
+Since the operators used in lattice calculations are necessarily formulated in terms of the discretized variables, an additional step that must be undertaken to connect to physics in the continuum limit is renormalization of the operators. Even for operators that are scale-independent, such as the isovector axial charge, a finite renormalization is required. This renormalization can be implemented using lattice perturbation theory (see Ref.~\cite{Capitani:2002mp} for an overview) for the appropriate lattice action. Alternatively, nonperturbative renormalization based on momentum subtraction schemes~\cite{Martinelli:1994ty} can also be used and are subject to smaller uncertainties. In such schemes, renormalization constants are fixed by demanding quark and/or gluon two and three point correlation functions take their tree-level values at a particular kinematic point. Ultimately, continuum perturbation theory is then used to convert to standard perturbative schemes such as $\MSbar$. This nonperturbative approach is now standard for local operators and the effects of mixing between operators with the same quantum numbers, such as isoscalar quark operators and corresponding gluon operators, can be incorporated (the more intricate problem of renormalization of nonlocal operators is discussed below).
+\index{lattice QCD calculations!nonperturbative renormalization}
+
+
+
+
+
+
+To define the notation used below and further introduce LQCD methods, it is useful to overview the calculation of the proton mass. In particular, the proton mass can be determined from the calculations of the two-point correlation function, which can be expressed (assuming an infinite temporal extent of the lattice geometry for simplicity and making use of translational invariance) as
+\begin{eqnarray}
+C_{\alpha\beta}(t,{\bf p})= a^3 \sum_{\bf x} e^{-i{\bf p \cdot x}} C_{\alpha\beta}(t,{\bf x})= a^3\sum_{\bf x} e^{-i{\bf p \cdot x}}\langle 0 |\chi_\alpha({\bf x},t) \overline\chi_\beta({\bf 0},0) |0\rangle  ,
+\label{eq:c2pt}
+\end{eqnarray}
+where 
+\begin{eqnarray}
+\chi_\alpha({\bf x},t) = \epsilon^{ijk} u^i_\alpha({\bf x},t) u^j_\gamma({\bf x},t) [C^{-1}\gamma_5]_{\gamma\delta} d^k_\delta({\bf x},t) 
+\end{eqnarray}
+is an interpolating operator with the quantum numbers of the proton and $C=\gamma_0\gamma_2$ is the charge conjugation matrix ($C\gamma_0^T C^{-1}=-\gamma_0$). In the above expressions, greek indices refer to the Dirac structure while roman indices label color components.
+
+After integrating out the quark fields in the path integral formulation, this correlator is expressed in terms of products of the inverse of the Dirac operator 
+\begin{eqnarray}
+ C_{\alpha\beta}(t,{\bf p})    &=&  - a^3  \sum_{\bf x} e^{-i{\bf p \cdot x}}
+ \epsilon^{ijk} \epsilon^{i'j'k'} [C^{-1}\gamma_5]_{\alpha'\alpha''} [\gamma_5 C]_{\beta'\beta''}
+ \\ \nonumber && \hspace*{5mm}\times
+\left\langle \left[{\cal M}_d^{-1}\right]_{\alpha''\beta'}^{ki'} \left\{ \left[{\cal M}_u^{-1}\right]_{\alpha'\beta''}^{jj'}\left[{\cal M}^{-1}_u\right]_{\alpha\beta}^{ik'} - \left[{\cal M}_u^{-1}\right]_{\alpha\beta''}^{ij'}\left[{\cal M}^{-1}_u\right]_{\alpha'\beta}^{jk'} \right\}  \right\rangle ,
+\end{eqnarray}
+where the quark propagator ${\cal M}_f^{-1}={\cal M}^{-1}_f(x,0)$ is the inverse of the Dirac operator for flavor $f$. This correlation function can be evaluated as an average over representative gluon field configurations as discussed above.
+
+Inserting a complete set of states\footnote{Continuum infinite volume states are normalized as ${}_c\langle n, {\bf p}, \sigma| n, {\bf p}, \sigma \rangle_c=2 E({\bf p}) \delta^3(p-p')$, with the lattice states defined from these as $|n, {\bf p}, \sigma\rangle = \sqrt{2V_3 E_n({\bf p})}|n, {\bf p}, \sigma\rangle_c$ where $V_3$ is the spatial volume and $n$ labels excitations.} between the interpolating operators in Eq.~\eqref{eq:c2pt}, it is  straightforward to see that the two-point correlator has time dependence governed by the energies of states with the quantum numbers of the proton and with three-momentum ${\bf p}$:
+\begin{eqnarray}
+C_{\alpha\beta}(t,{\bf p})&=& a^3 \sum_{n,\sigma} \frac{e^{-E_n({\bf p}) t}}{2 E_n({\bf p})} \langle 0 | \chi_\alpha | n; {\bf p}, \sigma \rangle_c\ {}_c\langle n; {\bf p},\sigma  | \overline\chi_\beta |0\rangle 
+\\
+&=& a^3 Z({\bf p}) \sum_\sigma u_\alpha(n=0, {\bf p},\sigma) \overline{u}_\beta(n=0, {\bf p},\sigma) \frac{e^{-E_n({\bf p}) t}}{2 E_n({\bf p})} + \ldots
+\end{eqnarray}
+where $Z({\bf p})$ is an overlap factor\footnote{Defining spinors such that $\overline u(n,{\bf p},\sigma) u(n,{\bf p},\sigma')=2M_n\delta_{\sigma\sigma'}$, the overlap matrix elements are given by $\langle 0 | \chi_\alpha | n; {\bf p}, \sigma \rangle_c = \sqrt{Z({\bf p})} u_\alpha(n,{\bf p},\sigma) e^{i{\bf p\cdot x}}$.} and higher excited states are ignored. Tracing this correlator against a given Dirac structure, often chosen to be $\Gamma^+=\frac{1}{2}(1+\gamma_4)$, leads to
+\footnote{Here,  Euclidean $\gamma$-matrices  $\gamma_i^E= -i  \gamma_i^M$ for $i\in\{1,2,3\}$ and $\gamma_4= \gamma_0^M$, written in terms of Minkowski space matrices, are used and satisfy $\left\{\gamma_{\mu}^E, \gamma_{\nu}^E\right\}=2 \delta_{\mu \nu} I$.}
+\begin{eqnarray}
+\label{eq:CGamma}
+C_{\Gamma^+}(t,{\bf p})=\Gamma^+_{\beta\alpha} C_{\alpha\beta}(t,{\bf p}) \stackrel{t\to\infty}{\longrightarrow} 
+C e^{-E_n({\bf p}) t},
+\end{eqnarray}
+where $C$ is a time-independent constant.
+Given the discrete time series $C_{\Gamma}(t,{\bf p})$ from the Monte Carlo sampling, the proton mass dispersion relation can be extracted from fits to the time dependence of Eq.~\eqref{eq:CGamma}, either in the asymptotic region where the lowest energy state dominates, or from more general time ranges where excited states must also be accounted for.
+\index{lattice QCD|)}
+
+ 
+\subsection{Lattice Hadron Structure}
+\label{sec:lattice:structure}
+
+\subsubsection{Static structure of hadrons}
+
+While the focus of this handbook is on transverse momentum dependent hadron structure, we begin by discussing lattice calculations of hadron structure in a more general context. 
+Since its early days, LQCD has been used as a tool with which to investigate the structure of the proton and other hadrons. Early works focused on static properties such as the magnetic moment~\cite{Martinelli:1982cb} and axial charge~\cite{Fucito:1982ff}, but methods with which to study more complex quantities such as the electromagnetic form factors were initially developed in the 1980s~\cite{Martinelli:1987zd,Martinelli:1988rr,Martinelli:1988xs}. By now, form factors of the vector and axial currents have been studied quite  precisely, and  state-of-the-art calculations make use of the physical values of the quark masses and include multiple lattice spacings and volumes in the calculations~\cite{Aoki:2019cca}. Recent calculations~\cite{Kronfeld:2019nfb} are also providing important insights into understanding weak current interactions of nucleons that are relevant in long-baseline neutrino experiments. 
+
+The collinear PDFs are another key pillar of hadron structure. As discussed above, these are extracted from global fits to experimental data and are known with remarkable precision for the unpolarized and helicity  PDFs, but are less well constrained in the case of the transversity distributions. As an independent theory approach, LQCD has the potential to provide complimentary information to experimental measurements and even has the potential to improve constraints on global fits~\cite{Lin:2017snn}. For partonic structure, the Euclidean metric of LQCD imposes a challenge for direct evaluation of lightlike separated operators. To evade this issue, LQCD studies have i) made use of the operator product expansion (OPE), or more recently ii) considered quantities defined off the light-cone that can be connected to light-cone physics perturbatively as will be discussed  in detail in Sec.~\ref{sec:lattice:xdep}.
+
+The traditional LQCD approach based on the OPE expands nonlocal operators (such as the current-current correlator relevant in DIS) in terms of an infinite sum of local operators
+\begin{equation}
+J_{\mu}(x) J_{\nu}(0) = \sum_{i,n}  C_{i,n} (x, \mu) x_{\rho_1}...x_{\rho_n} {\cal O}_i^{\mu\nu\rho_1...\rho_n}(\mu),
+\end{equation}
+where $C_{i,n}(x,\mu)$ are Wilson coefficients and ${\cal O}_i (\mu)$ are  local operators involving quark and gluon fields and covariant derivatives. Hadronic matrix elements of the local operators on the right-hand side are calculable in Euclidean space, and their analytic continuation back to Minkowski space is straightforward. While the Wilson coefficients and the operator matrix elements separately depend on the renormalization scale $\mu$, their product does not. Based on their relevance in high-energy processes such as DIS, the tower of operators is usually expressed in terms of operators of fixed twist (mass dimension minus spin), with the leading twist (twist-two) operators dominating. In particular, the Mellin moments of the leading-twist collinear quark PDFs are given by matrix elements of local gauge-covariant twist-two operators,
+\begin{align}
+\langle x^n \rangle_{i/H} \equiv \int_{-1}^1 dx\ x^n f_{i/H}(x) \quad \Longleftrightarrow \quad \langle H | {\cal O}_{i,n}(0)|H\rangle = \langle x^n \rangle_{i/H} (p_H\cdot n)^{n+1}\,,
+\label{eq:pdfmoments}
+\end{align}
+where $H$ labels a hadron state of momentum $p_H$, and the leading twist operators
+\begin{align}
+    {\cal O}_{i,n}(x) = n^{\mu_0}n^{\mu_1}\cdots n^{\mu_n} \bar{\psi}_i \gamma_{\{\mu_0} i\overleftrightarrow{D}_{\mu_1}\cdots i\overleftrightarrow{D}_{\mu_n\}}\psi_i
+\end{align}
+as in Eq.~\eqref{eq:twistOps}. Here,  $n_{\mu}$ is a lightlike vector such that $n^2=0$, $\overleftrightarrow{D}_\mu= (\overrightarrow{\partial}_\mu - \overleftarrow{\partial}_\mu)/2 + igA_\mu$, and $\{\cdots\}$ indicates symmetrization and trace subtraction of the included Lorentz indices (note that the contraction with the $n$ vectors implies this). Similarly, local twist-2 gluonic operators define moments of gluon PDFs and the off-forward matrix elements of the same sets of operators define the generalized form factors that describe the Mellin moments of generalized parton distributions (GPDs)  \cite{Ji:1996ek,Ji:1996nm,Muller:1994ses,Radyushkin:1997ki,Ji:1998pc,Diehl:2003ny,Belitsky:2005qn,Boffi:2007yc,Kumericki:2016ehc}.
+
+
+Following the pioneering approach of Refs.~\cite{Martinelli:1987zd,Martinelli:1998hz}, matrix elements of these operators can be determined from three-point correlation functions (suppressing operator indices) 
+\begin{eqnarray}
+C_{\alpha\beta}^{{\cal O}}(t,\tau,{\bf p},{\bf q})
+= a^6\sum_{\bf x} \sum_{\bf y} e^{-i{\bf p \cdot x}}e^{-i{\bf q \cdot y}}\langle 0 |\chi_\alpha({\bf x},t) {\cal O}({\bf y},\tau) \overline\chi_\beta({\bf 0},0) |0\rangle.
+\label{eq:c3pt}
+\end{eqnarray}
+By inserting complete sets of energy eigenstates, this quantity can be expressed in terms of the desired hadronic matrix elements, eigenenergies and  overlap factors that can be determined from corresponding two-point functions (Eq.~\eqref{eq:c2pt}). Fits to the time dependencies of Eqs.~\eqref{eq:c2pt} and \eqref{eq:c3pt} allow the matrix elements to be extracted.
+
+In the context of Eq.~\eqref{eq:pdfmoments}, the LQCD approach is limited to operators of low Lorentz spin because the lattice geometry is invariant under only hypercubic symmetry transformations, elements of $H(4)$, rather than under those of ${\cal O}(4)$ symmetry~\cite{Martinelli:1987zd,Martinelli:1998hz,Gockeler:2000ja,Detmold:2005gg}. Consequently, the operators $O_{i,n}(\mu)$ for $n>3$  mix with lower dimensional operators in the same $H(4)$ irreducible representation with coefficients that diverge with inverse powers of  the lattice spacing as the continuum limit is approached. In order to relate the matrix elements $ \langle p|O_{i,n}(\mu)|p\rangle$ to the moments of PDFs,  the power divergences must be removed which is a significant challenge for $n>3$ operators~\cite{Martinelli:1996pk}. A method to improve this approach through an approximate restoration of the full symmetry has been proposed in Ref.~\cite{Davoudi:2012ya}. Additionally, matrix elements of twist-two operators are statistically more difficult to determine as the number of Lorentz indices, and therefore derivatives, increases.  Recent calculations are reviewed in Refs.~\cite{Lin:2017snn,Aoki:2019cca}.
+
+
+\subsubsection{Decomposition of the proton momentum and spin} 
+\label{decom_spin}
+
+The low moments of PDFs that are accessible in LQCD calculations are already useful to understand various aspects of hadron structure. In particular the $n=1$ moments correspond to matrix elements of the energy momentum tensor (EMT) \index{energy-momentum tensor}and provide insight into the decomposition of the momentum and spin of the proton into its constituent contributions. Understanding these decompositions is a central question in nuclear physics and a major goal for the EIC~\cite{AbdulKhalek:2021gbh}.  As shown in Ref.~\cite{Ji:1996ek}, the matrix elements of the quark and gluon contributions to the EMT in the Belinfante form
+\begin{eqnarray}  \label{eq:EMT}
+    {\mathcal T}^{\mu\nu}_{q}&=&  \frac{i}{4} \sum_f \bar{\psi}_f \gamma^{\{\mu}\!\stackrel{\leftrightarrow}{D}\!{}^{\nu\}}\psi_f = \frac{i}{4} \sum_f \bar{\psi}_f (\stackrel{\rightarrow}{D}\!{}^{\mu}\gamma^{\nu} + \stackrel{\rightarrow}{D}\!{}^{\nu}\gamma^{\mu} - \stackrel{\leftarrow}{D}\!{}^{\mu}\gamma^{\nu} - \stackrel{\leftarrow}{D}\!{}^{\nu}\gamma^{\mu})\psi_f \\
+    {\mathcal T}^{\mu\nu}_{g} &=& - G^{\mu\alpha} G^{\nu}_{\,\,\alpha} + \frac{1}{4} g^{\mu\nu} G^{\alpha\beta} G_{\alpha\beta},
+\end{eqnarray}
+ between nucleon states can be 
+written in terms of gravitational form factors as 
+\begin{eqnarray}
+\langle p(P',S') | {\mathcal T}^{\mu\nu}_{q,g} | p(P,S),\rangle
+  &=&\bar{u}(P',S') \big[T_{1_{q,g}}(q^2)\,\gamma^{\{\mu}\bar{P}^{\nu\}} 
+   +\, \frac{i}{2m}T_{2_{q,g}}(q^2)\,\bar{P}^{\{\mu} \sigma^{\nu\}\alpha} q_{\alpha} \nonumber \\
+  &+& D_{q,g}(q^2)\, \frac{q^{\mu}q^{\nu}- g^{\mu\nu} q^2}{m} + \bar{C}_{q,g}(q^2) \,g^{\mu\nu}\, m \big] u(P,S) , 
+\label{eq:mat_element_1}
+\end{eqnarray}
+where $P$ and $P'$ are the initial and final momenta of the nucleon,\ respectively,\ and  $\bar{P} = \displaystyle\frac{1}{2}\, (P' + P)$.\ The sum of $\bar{C}_q$ and $\bar{C}_g$ is zero, but not so individually.
+The momentum  transfer to the nucleon is $q = P' - P$.\footnote{The nucleon spinor, $u(P,S)$, satisfies the  following normalization conditions $\bar{u}(P,S)\, u(P,S)\, =\, 2m\, , \, \displaystyle\sum_S  u(P,S)\, \bar{u}(P,S)\, = \, P\!\!\!/ + m$.}
+In the  $q^2 \rightarrow 0$ limit,\ one obtains
+\begin{eqnarray}    \label{eq:momentum_fraction}
+   \langle x\rangle_{q,g} &=& T_{1_{q,g}}(0), \\
+   \label{eq:angmom}
+   J_{q,g} &=& \frac{1}{2} \left[T_{1_{q,g}}(0) + T_{2_{q,g}}(0)\right].
+\end{eqnarray}
+where $\langle x\rangle_{q,g}$, the second moment of unpolarized PDF, is the momentum fraction carried by the quarks or gluons inside a nucleon.\ The other form factor, $T_{2_{q,g}}(0)$, can be interpreted as anomalous gravitomagnetic moment for quarks and gluons in an analogy to the anomalous magnetic moment~\cite{Teryaev:1999su}. The combination in Eq.~\eqref{eq:angmom} is the total angular momentum $J_{q,g}$ carried by the quarks or gluons.
+
+There are two widely-used formulations of the decomposition of the total angular momentum of the proton.
+\begin{itemize}
+    \item The Jaffe and Manohar (JM) decomposition~\cite{Jaffe:1989jz}\index{spin decomposition!Jaffe-Manohar} is
+ \begin{equation}  \label{eq:JM}
+J = J_q + J_g = \frac{1}{2} \Delta \Sigma + L_q^{JM} + \Delta{G} + L_g,
+\end{equation}
+where $ \frac{1}{2} \Delta \Sigma$ and $\Delta{G}$ are the quark and gluon spin contributions, and $L_q^{JM}$ and $L_g$ are the quark and gluon orbital angular momentum (OAM) contributions. In this case, the energy momentum tensor is defined in the canonical form, not the Belinfante form in Eq.~\eqref{eq:EMT}.
+This form is derived in the infinite momentum frame in light-cone gauge where $A^+ =0$. Furthermore, while $\Delta{G}$ can be extracted from high energy experiments, it can not be obtained from a matrix element based on a local operator, rather only from nonlocal correlation functions that are separated along the light-cone. The OAM contributions can be determined from GTMDs~\cite{Lorce:2011kd,Zhao:2015kca,Engelhardt:2017miy} and a corresponding lattice calculation is discussed in Sec.~\ref{sec:GTMD_OAM_lattice}, cf.~also Refs.~\cite{Engelhardt:2017miy,Engelhardt:2020qtg}.
+
+\item The Ji decomposition~\cite{Ji:1996ek}\index{spin decomposition!Ji} is
+\begin{equation}  \label{eq:Ji}
+J = \frac{1}{2} \Delta \Sigma + L_q^{Ji} + J_g,
+\end{equation}
+where $\frac{1}{2}\Delta \Sigma$ is the same quark spin as in Eq.~\eqref{eq:JM}, $L_q^{Ji}$ is the quark OAM which can
+be obtained from subtracting the quark spin from the quark angular momentum $J_q$ in Eq.~\eqref{eq:angmom}, and $J_g$ is the total gluon angular momentum contribution. Both $J_q$ and $J_g$ can be obtained from the gravitational form factors in Eq.~\eqref{eq:angmom} with the Belinfante energy-momentum tensor in Eq.~\eqref{eq:EMT}. 
+Each term in Eq.~\eqref{eq:Ji} is gauge invariant and  defined covariantly by a local operator. The quark OAM can also be calculated as a GTMD observable, which is discussed in Secs.~\ref{sec:GTMD_OAM} and \ref{sec:GTMD_OAM_lattice}, cf.~also Refs.~\cite{Engelhardt:2017miy,Engelhardt:2020qtg}; the GTMD approach allows for a continuous, gauge-invariant interpolation between the Jaffe-Manohar and Ji definitions of OAM.
+
+\end{itemize}
+
+Except for the quark spin, these two decompositions have  different operators for the quark and gluon angular momenta.
+This has lead the community to explore their physical meanings, possible relations among them, and respective realizations in experiments for many years.  See Refs.~\cite{Leader:2013jra,Liu:2015xha} for an overview and Ref.~\cite{Ji:2020ena} for a recent review.
+
+The so-called ``proton spin crisis''\index{proton spin crisis} arose from the experimental observation in DIS experiments~\cite{Ashman:1987hv} that the quark spin $\Delta \Sigma$, defined through 
+\begin{equation} 
+\langle p(P,S)|A_i^0 |p(P,S) \rangle = S_{i} \Delta \Sigma,
+\label{eq:singletaxial}
+\end{equation}
+where $A_i^0$ is the flavor-singlet axial-vector current $ A_i^0 =\sum_{f = u,d,s}\overline{\psi}_f \gamma_i \gamma_5 \psi_f$
+contributes only $\sim 30-40\%$ to the total proton spin~\cite{deFlorian:2009vb}. This result is at odds with expectation of the quark model where the proton spin is saturated by the sum of the quark spins. 
+
+Several LQCD calculations  of the forward flavor-singlet axial-vector current matrix element in Eq.~\eqref{eq:singletaxial} have been carried out. Because of the flavor-singlet nature, these calculations necessarily involve the disconnected insertion of the current in nucleon three-point functions which is numerically challenging and is usually undertaken using a stochastic noise estimator such as in Ref.~\cite{Dong:1993pk}. For a recent compilation and evaluation of lattice calculations of $\Delta \Sigma$ and the individual flavor contributions $\Delta u, \Delta d$ and $\Delta s$, see Refs.~\cite{Lin:2017snn,Aoki:2019cca}. It is found that the disconnected insertion contributions are negative which makes the total $g_A^0$ to be $\sim 0.3 - 0.4$. 
+
+
+
+
+
+
+Analyses~\cite{deFlorian:2014yva,Nocera:2014gqa} of the high-statistics 2009 STAR~\cite{Djawotho:2013pga} and PHENIX~\cite{Adare:2014hsq} {experiments at RHIC} showed evidence of nonzero gluon helicity distribution, $\Delta g(x,Q^2)$, in the proton. For $Q^2=10$ GeV$^2$, the gluon helicity distribution was found to be positive over the region $0.05\leq x \leq0.2$. However, outside this region the results have very large uncertainties that preclude definitive conclusions on $\Delta G=\int_0^1 dx \Delta g(x,Q^2)$. 
+
+The gap between the light-front formulation of  $\Delta G$ and the Euclidean metric of lattice calculations has prevented direct calculation. However, it has been shown in Ref.~\cite{Ji:2013fga} that the matrix elements of appropriate equal-time local operator, when boosted to the infinite momentum frame, are the same as those of the gauge-invariant but nonlocal operator on the light-cone that defines $\Delta G$. However, it is found~\cite{Hatta:2013gta}  that the infinite boost ($P_z \rightarrow \infty$) and infinite
+loop momentum ($k_{\mu} \rightarrow \infty$) limit in the renormalization of the operator do not commute. Since lattice calculation can only be carried out at finite nucleon momentum $P_z$, the large momentum effective field theory (LaMET)~\cite{Ji:2013fga,Ji:2014gla,Ji:2014lra} is formulated to match the finite $P_z$ matrix elements to those at the infinite momentum frame perturbatively.   In particular, a lattice calculation of large momentum matrix elements of the local operator $\vec{S}_G = \int d^3 x\, {\rm Tr} (\vec{E}\times \vec{A}_{\rm phys})$ is needed, where $\vec{A}_{\rm phys}$ satisfies the non-Abelian transverse condition $\mathcal{D}^i A_{\rm phys}^i = 0$~\cite{Chen:2008ag}. Noting that $A_{\rm phys}^i$ is related to $A_{c}^i$ in the Coulomb gauge via a gauge transformation~\cite{Zhao:2015kca}, matrix elements of the gluon spin operator
+\begin{equation}
+\vec{S}_G = \int d^3 x\, {\rm Tr} (\vec{E}\times \vec{A}_{\rm phys}) = \int d^3 x\, {\rm Tr} (\vec{E}_c\times \vec{A}_c)
+\end{equation}
+can be calculated with both $\vec{E}$ and $\vec{A}$ in the Coulomb gauge. A first lattice calculation in Ref.~\cite{Yang:2016plb}, when extrapolated to the infinite momentum limit, determined $\Delta G = 0.251(47)(16)$, which suggests that the gluon spin contributes about half of the proton spin. However in this calculation, the finite piece in the one-loop LaMET matching coefficient is very large, which indicates a  convergence problem for the perturbative series even after resummation of large logarithms and further investigation is required.
+\index{lattice QCD calculations!matching}
+
+An alternative way to determine $\Delta G$ is to calculate the polarized gluon distribution function $\Delta g(x,Q^2)$  through the quasi-PDF approach that is discussed below and then integrate to obtain $\Delta G$. 
+
+Besides the quark and glue spins, there are quark and gluon orbital angular momenta (OAM) as part of the proton spin. The OAM can be extracted experimentally from GPDs and 
+GTMDs~\cite{Liu:2015xha}. Ji's quark OAM $L_q^{Ji}$ can be obtained from the form factors of the
+energy-momentum tensor (EMT) by subtracting the spin
+from $J_q^{Ji}$ in Eq.~\eqref{eq:angmom}~\cite{Mathur:1999uf,Hagler:2003jd,Bratt:2010jn}, and the calculation of Jaffe-Manohar's
+$L_q^{JM}$ and $L_g$ on the lattice from GTMDs has been formulated in Refs.~\cite{Zhao:2015kca,Engelhardt:2017miy}.
+More details on OAM and lattice calculations of TMD and GTMD observables are discussed in Secs.~\ref{sec:lattice_tmd_calcs} and \ref{sec:GTMD_OAM_lattice}. 
+
+
+
+
+When the normalized and renormalized quark angular momentum $Z_{T,q} J_q^{\overline{MS}}$ is calculated, the quark OAM can be obtained by subtracting the quark spin from it. The nonperturbative renormalization of the EMT operator has been carried out in the context of proton mass decomposition~\cite{Yang:2018nqn} where the quark and gluon momentum fractions $\langle x\rangle_q$ and $\langle x\rangle_g$ are calculated. It would be essential to have lattice calculations of the momentum and angular momentum fractions  of the quarks and gluons in the nucleon with both renormalization and normalization taken into account. 
+
+
+
+
+
+\begin{figure}[t!]   
+\centering
+{
+\includegraphics[width=0.4\hsize]{sec-latticeQCD/figs/ETMC-2.pdf}
+  \label{nf2}}
+{
+\includegraphics[width=0.5\hsize]{sec-latticeQCD/figs/J_vbar_2+1+1.pdf}
+  \label{nf2+1+1}}
+\caption{Proton spin decomposition in terms of the angular momentum $J_q$ for the $u,d$ and $s$ quarks and 
+the gluon angular momentum $J_g$ in Ji's decomposition. Left panel is for $n_f =2$ calculation~\cite{Alexandrou:2017oeh}
+and right panel is for $n_f = 2+1+1$ calculation. Plot taken from Ref.~\cite{Alexandrou:2020sml}. \label{fig.nf2-4}}
+\end{figure}
+There have been lattice calculations to tackle Ji's
+proton spin decomposition\index{spin decomposition!Ji} in Eq.~\eqref{eq:Ji}. The quark angular momenta $J_q^{Ji}$ for the $u,d$ and $s$ quarks and the gluon angular momentum $J_g$ are plotted in the left panel of Fig.~\ref{fig.nf2-4} for the $n_f =2$ case~\cite{Alexandrou:2017oeh}
+and right panel for the $n_f = 2+1+1$ case~\cite{Alexandrou:2020sml}.
+
+
+\begin{figure}[t!]     
+\centering
+{
+\includegraphics[width=0.4\hsize]{sec-latticeQCD/figs/x_decomp.pdf}
+  \label{x}}
+{
+\includegraphics[width=0.45\hsize]{sec-latticeQCD/figs/spin_total.png}
+  \label{2+1_AM}}
+\caption{Left panel: The momentum fractions for the $u,d,s$ quarks and the gluon at $\mu = 2$ GeV from a lattice calculation of $n_f = 2+1$~\cite{Yang:2018nqn}. Right panel: The quark spins $\Delta u, \Delta d, \Delta s$, the total quark spin $\Delta \Sigma$, the gluon angular momentum $J_g$, and quark orbital angular momentum $L_q^{Ji}$ from the
+same $n_f = 2+1$ configurations. Plot taken from Ref.~\cite{Yang:2019dha}. \label{fig.nf2+1}}
+  \end{figure}
+
+The momentum fractions $\langle x\rangle$ for the quarks and gluons are plotted in the left panel of Fig.~\ref{fig.nf2+1}. The quark spins for the $u,d,s$ flavors, the total quark spin $\Delta \Sigma$, the gluon
+angular momentum $J_g$, and the quark orbital angular momentum $L_q^{Ji}$ are plotted in the right panel. They are
+from lattice calculations with $2+1$ flavors~\cite{Yang:2018nqn,Yang:2019dha}
+
+
+
+\subsection{Structure Functions and PDFs}
+\label{sec:lattice:xdep}
+
+There are several approaches to calculating the structure
+functions and PDFs on the lattice. Calculating the structure functions from the hadronic tensor~\cite{Liu:1993cv,Liu:1998um,Liu:1999ak,Aglietti:1998mz,Detmold:2005gg,Liu:2016djw} or from the Compton amplitude~~\cite{Chambers:2017dov,Can:2020sxc} require confronting an inverse problem, either through a Laplace transform or from reconstruction of the moments.
+Over the past few years, several new approaches have been proposed to directly extract the $x$-dependence of PDFs on the lattice. In this section, these approaches are  reviewed  since methods to access TMDs and TMD related quantities are built upon them. When the PDFs
+are successfully calculated with these approaches, their moments can be cross-checked against those from the three-point functions as discussed in Sec.~\ref{sec:lattice:structure}.
+
+
+
+\subsubsection{Hadronic tensor}  \label{sec:hadronic:tensor}
+
+Since deep inelastic scattering measures the absorptive part of the 
+Compton scattering amplitude, i.e. the hadronic tensor $W_{\mu\nu}$, it is the imaginary part of the forward amplitude and
+can be expressed in terms of the current-current commutator in the nucleon,
+\begin{equation}
+ W_{\mu\nu} = \frac{1}{4\pi} \int d^4 x e^{i q\cdot x}\langle p(P,S)|[J_{\mu} (x), J_{\nu}(0)] | p(P,S)\rangle 
+\end{equation}
+
+
+Being related to an inclusive reaction, the hadronic tensor includes all intermediate states 
+\begin{equation}   \label{eq:w}
+W_{\mu\nu}(q^2, \nu) = \frac{1}{4\pi}  \sum_n \int \prod_{i =1}^n \left[\frac{d^3 p_i}{(2\pi)^3 2E_{pi}}\right]  \langle p(P,S)|J_{\mu}(0)|n\rangle
+\langle n|J_{\nu}(0) | p(P,S)\rangle(2\pi)^3 \delta^{(4)} (p_n - P - q) . 
+\end{equation}
+It has been shown~\cite{Liu:1993cv,Liu:1998um,Liu:1999ak,Aglietti:1998mz,Detmold:2005gg,Liu:2016djw,Chambers:2015bka,Chambers:2017dov} that the 
+hadronic tensor $W_{\mu\nu}(q^2, \nu)$ can be obtained from the Euclidean path-integral formalism through an inverse problem. 
+In this case, one first defines an Euclidean hadronic tensor ${W}_{\mu\nu}^E(\vec{q},\tau)$ which involves a 3-momentum transfer and is defined from a ratio of a 4-point function to a 2-point function  
+
+\begin{eqnarray}  \label{wmunu_tilde}
+{W}_{\mu\nu}^E(\vec{q},\tau) &=&
+ \frac{E_p }{m_N} \frac{{\rm Tr} (\Gamma^+ G_{pWp})}{{\rm Tr} (\Gamma^+ G_{pp})}
+ \begin{array}{|l} \\  \\  t _f -t_2,  t_1 - t_0 \gg 1/\Delta E_p \end{array} \nonumber \\  
+ &=& \frac{1}{2} \sum_S\left\langle p(P,S)\left|\sum_{\vec{x}} \frac{e^{-i \vec{q}\cdot \vec{x}}}{4\pi}
+J_{\mu}(\vec{x},\tau) J_{\nu}(0,0)\right|p(P,S)\right\rangle,
+\end{eqnarray}
+where $G_{pWp}$ is the 4-pt function for the current-current correlator in the nucleon and $G_{pp}$ is the 2-pt function for the nucleon correlator. $\Gamma^+$ is the projector for the positive parity nucelon state as before, and  $t_0$ and $t_f$ are the source and sink times of the nucleon interpolation field, $t_1$ and the $t_2$ are the
+ current insertion time slices, and $\tau = t_2 - t_1$. $\Delta E_p$ is the energy gap between the nucleon energy $E_p$ and that of the first excited state with the same quantum numbers  (i.e., the threshold of a nucleon and a pion in the $p$-wave). 
+ Inserting intermediate states, 
+${W}_{\mu\nu}^E(\vec{q},\tau)$ becomes
+\begin{equation}   \label{eq:wtilde}
+{W}_{\mu\nu}^E(\vec{q}^{\,2},\tau)
+= \frac{1}{2} \sum_S \frac{1}{4 \pi}\sum_n \left(\frac{ m_N}{ E_n}\right)  \langle p(P,S)|J_{\mu}(0)|n\rangle
+\langle n|J_{\nu}(0) | p(P,S)\rangle \delta (\vec{p}_n - \vec{P} - \vec{q})e^{- (E_n - E_p) \tau}.
+\end{equation}
+This approach does not require the initial nucleon momentum $\vec{P}$ to be large, and no renormalization is needed for the hadronic tensor constructed from conserved currents.
+
+
+Formally, to recover the delta function $\delta(E_n - E_p - \nu)$ in Eq.~\eqref{eq:angle_integral} in  Minkowski space, one can consider the inverse Laplace transform with $\tau$ being treated as a dimensionful continuous variable
+\begin{equation}  \label{eq:wmunu} 
+W_{\mu\nu}(q^2,\nu) = \frac{1}{2m_Ni} \int_{c-i \infty}^{c+i \infty} d\tau\,
+e^{\nu\tau} {W}_{\mu\nu}^E(\vec{q}, \tau),
+\end{equation} 
+with $c > 0$.  However, as there is no lattice data on the integration contour parallel to the imaginary $\tau$ axis, this can not be done. Instead, one can address it through an inverse problem with Laplace transform.  The task is to ``solve'' the inverse problem in order to find  the spectral density $W_{\mu\nu}(q^2,\nu)$ from its spectral representation in the Laplace integral
+\begin{equation}   \label{eq:inverse}
+  {W}_{\mu\nu}^E(\vec{q},\tau) = \int e^{- \nu\, \tau} \,W_{\mu\nu}(q^2,\nu)\, d \nu.
+\end{equation}
+Some  approaches to this inverse problem include the Maximum Entropy Method (MEM)~\cite{Bryan1990,Jarrell:1996rrw},
+ the Bayesian Reconstruction (BR)~\cite{Burnier:2013nla} and 
+ the Backus-Gilbert Method (BG)~\cite{Backus1968}.  All three approaches have been investigated in Ref.~\cite{Liang:2019frk}.
+
+In order to study parton physics, another challenge of this approach is to access energy transfers such that the calculation can access the DIS region. To determine how large a $\nu$ is needed for DIS, one can look at $W$, the total invariant mass of the hadronic state for the nucleon target at rest
+\begin{equation}
+W^2 = (q+p)^2 = m_p^2 - Q^2 + 2 m_p \nu
+\end{equation}
+The global analyses of the high energy lepton-nucleon and Drell-Yan experiments to extract the parton distribution functions (PDFs) usually make a cut with $W^2 > 10\, {\rm GeV^2}$ to avoid the
+ elastic and inelastic regions. Thus, to be in the DIS region, the energy transfer $\nu > 7$ GeV is needed  
+ for $Q^2 = 4\, {\rm GeV^2}$ and a small lattice spacing (e.g. $a \le 0.04$ fm) is needed to reach such high energy 
+ excitations~\cite{Liang:2019frk}. 
+ Another aspect of the hadronic tensor is that it is valid in all  energy ranges from elastic scattering to inelastic scattering and on to deep inelastic scattering.
+ It can be employed to study the neutrino-nucleon scattering
+ cross section at low energies, such as at neutrino energies relevant to the DUNE experiments. 
+
+ For elastic scattering, the structure function from the hadronic tensor, a 4-point function, is the sum of the products of elastic nucleon form factors for the currents involved~\cite{Liang:2019frk}.
+The elastic form factors can be calculated in  nucleon
+3-pt functions. As a check of the lattice calculation, the
+structure function for the $J_{4} J_{4}$ correlator is calculated for the elastic scattering case which can be obtained from the ground state of $W_{44}^E$ in Eqs.~(\ref{eq:wtilde}) and (\ref{eq:inverse}) with $E_n - E_p= \sqrt{m_N^2 + |\vec{q}|^2}$ for $\vec{P} =0$.
+This should correspond to the product to the electric form factor $G_E(q^2)$. Fig.~{\ref{fig:check}} shows the lattice
+calculation of the electric form factors (connected insertions only) calculated by means of the  3-point functions for both $u$ and $d$ quarks and compared that those from the corresponding structure functions of the elastic scattering from the hadronic tensor. As can be seen, they agree for the $u$ and $d$ quark within errors.
+
+
+\begin{figure}[t!]
+  \centering
+  \includegraphics[width=.5\textwidth,page=5]{sec-latticeQCD/figs/FF_HT.pdf}
+  \caption{Comparison of the electric form factors (connected insertions only) calculated by using three-point functions (3PF) and four-point functions (4PF) for the lowest four momentum transfers (including zero) and for both $u$ and $d$ quarks. Plot taken from Ref.~\cite{Liang:2019frk}.
+  \label{fig:check}}
+\end{figure}
+
+\vspace{0.75cm}
+\noindent
+\textit{\textbf{{Auxiliary heavy quark}}}
+\vspace{0.25cm}
+
+Another method to access PDFs is via fermion  bilinear currents which couple light quarks with a purely fictitious valence heavy quark~\cite{Detmold:2005gg,Detmold:2020lev,Detmold:2021uru}, and have the form:
+\begin{equation}
+  \label{eq:DLcurrent}
+  J_{\Psi,\psi}^{\mu}(x)=\overline{\Psi}(x)\Gamma^\mu \psi(x) +  \overline{\psi}(x)\Gamma^\mu \Psi(x)\,, 
+\end{equation}
+with $\psi(x)$ ($\Psi(x)$) the light (fictitious heavy) quark field, and a general Dirac structure $\Gamma^\mu$. This approach has the advantage that in the continuum limit it removes power divergent mixing with lower-dimensionality operators, which is unavoidable with standard techniques. Also, the presence of the heavy fictitious quark results in suppression of the long-range correlations between the currents and  higher-twist contamination. One of the technical constraints of this method is the requirement of small lattice spacings (considerably smaller than 0.1 fm), so that heavy quark discretization effects are controllable.
+
+In this approach, the Euclidean Compton  tensor with heavy quark currents is written as
+\begin{eqnarray}
+\label{eq:DLtensor}
+  T^{\mu\nu}_{\Psi,\psi}(P,q)&\equiv& \sum_{S} \langle p(P^\prime, S)|\hspace*{0.03cm}
+  t^{\mu\nu}_{\Psi,\psi}(q)|p(P, S)\rangle \\\nonumber
+&=& \sum_{S} \int d^4x\ {\mathrm e}^{i q\cdot x} \langle p(P^\prime, S)|
+  T \left [ J_{\Psi,\psi}^{\mu}(x) J_{\Psi,\psi}^{\nu}(0)\right ] |p(P, S) \rangle\,,
+\end{eqnarray}
+with certain constraints on the momenta so that the momentum transfer $q$ is $\simeq {\cal O}(m_\Psi)$, and $(p_M+q_M)^2<(m_\Psi+{\Lambda_{\rm QCD}})^2$, the latter in Minkowski space as indicated by the subscript ${}_M$. With such constraints, analytic continuation of the hadronic tensor to Euclidean spacetime is achieved with $q_4 \to i q_0$. LQCD calculations of the tensor $ T^{\mu\nu}_{\Psi,\psi}$ can be extrapolated to the continuum and then related to moments of the PDFs via the OPE. The Wilson coefficients entering this  OPE depend on the heavy quark mass and are presented at one loop in Ref.~\cite{Detmold:2021uru}.
+
+This approach has been recently studied in Ref.~\cite{Detmold:2018kwu,Detmold:2021qln} for the pion distribution amplitude (DA), using three quenched ensembles at different lattice spacings so that the continuum limit can be taken. The Euclidean hadronic tensor defined by 
+\begin{equation}
+{U}^{[\mu\nu]}_A(q,p){=}\int_{\tau_{{\mathrm{min}}}}^{\tau_{{\mathrm{max}}}} \mbox{ } d\tau ~ e^{iq_4\tau}~R_3^{[\mu\nu]}(\tau,\vec{q},\vec{p})\,,
+\end{equation}
+where the quantity $R^{\mu\nu}_3(\vec{p},\vec{q},\tau)$ is accessed by spatial Fourier transform of three-point functions of two heavy-light currents separated in spacetime with temporal separation of $\tau$. One can then obtain the moments of the DA by variation of $q_4$.
+
+\vspace{0.75cm}
+\noindent
+\textit{\textbf{{OPE without OPE}}}
+\vspace{0.25cm}
+
+An alternative method to access hadronic structure functions is proposed in Refs.~\cite{Chambers:2017dov,Can:2020sxc} and uses elements of earlier ideas~\cite{Martinelli:1998hz,Aglietti:1998ur}. In such an approach one calculates the time-ordered product of two currents, which have a small enough spacetime separation for perturbation theory to be valid, but at the same time large enough to suppress discretization effects.
+
+In this method one utilizes the forward Compton amplitude, $T_{\mu\nu}$, which can be decomposed into the structure functions $F_1$ and $F_2$. For example, the $\mu=\nu=3$ component
+\begin{equation}
+\label{eq:OPE1}
+T_{33}(p,q) = \sum_{n=2,4,\cdots}^\infty 4\omega^n \int_0^1 dx\, x^{n-1} F_1(x,q^2) = 4\omega \int_0^1 dx\, \frac{\omega x}{1-(\omega x)^2} F_1(x,q^2) \,, \quad 
+\end{equation}
+where $ \omega = 2p\cdot q/q^2$.
+This can be used to extract the moments of $F_1(x,q^2)$. By construction, the computation of $T_{33}$ requires four-point functions, which makes the calculation computationally very demanding. To avoid such difficulties, the Feynman-Hellmann \index{Feynman-Hellmann method} method~\cite{Horsley:2012pz} is utilized in Ref.~\cite{Chambers:2017dov}, which adds a term $\lambda \mathcal{J}_{3f}(x;q)$ in the QCD Lagrangian, where $\lambda$ is a parameter which is treated perturbatively, and $\mathcal{J}_{3f}(x;q)=Z_V\cos(\vec{q}\cdot\vec{x})\; e_f \,\bar{\psi}_f(x)\gamma_3 \psi_f(x)$.
+Taking the derivative of the nucleon energy with respect to $\lambda$ gives $T_{33}$ as shown in Ref.~\cite{Chambers:2017dov}:
+\begin{equation}
+\label{eq:FH}
+T_{33}(p,q) = -2 E_\lambda(p,q)\, \frac{\partial^2}{\partial\lambda^2}  E_\lambda(p,q)\,\big|_{\lambda=0} \,.
+\end{equation}
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/T33L.pdf}
+\vspace*{-0.5cm}
+\end{center}  
+\caption{Compton amplitude obtained from the lattice computation of Ref.~\cite{Chambers:2017dov} (blue points), fitted to a sixth order polynomial (solid line). Plot taken from Ref.~\cite{Chambers:2017dov}.
+}
+\label{fig:OPEwOPE}
+\end{figure}
+
+Note that the addition of the extra term in the Lagrangian requires dedicated simulations for each value of $\lambda$, with multiple values needed in order to take the $\lambda\to0$ limit. 
+This approach has been investigated numerically in Refs.~\cite{Chambers:2015bka,Chambers:2017dov,Can:2020sxc}; Fig.~\ref{fig:OPEwOPE} shows an example of the hadronic tensor and fits to it to extract moments of the structure function $F_1(x)$.
+
+
+\subsubsection{Quasi-PDFs\index{quasi-PDF} in large-momentum effective theory approach}
+\label{sec:lamet}
+
+As mentioned in \sec{latt_def_qtmd}, the large-momentum effective theory (LaMET)\index{large-momentum effective theory (LaMET)} has been proposed to calculate the TMD and its soft function from lattice QCD.
+In fact, LaMET is a generic approach to calculate parton physics on the light-cone from Euclidean LQCD  correlation functions (see recent reviews in Refs.~\cite{Cichy:2018mum,Ji:2020ect,Constantinou:2020pek}). The idea is to approximate a light-cone observable by boosting a static or time-independent quasi observable (a Euclidean space  matrix element of a operator) to a large-momentum frame, and then perform a systematic expansion of the latter in inverse powers of the momentum to extract the observable of interest.
+
+One of the first applications of LaMET has been to the lattice calculation of gluon helicity contribution to the proton spin~\cite{Ji:2013fga,Hatta:2013gta,Yang:2016plb}, as was discussed in Sec.~\ref{decom_spin}. A method to calculate the canonical parton orbital angular momentum has also been proposed in Refs.~\cite{Ji:2014lra,Zhao:2015kca} based on the LaMET approach. However, the best-studied development so far is in the lattice calculation of the $x$-dependence of collinear PDFs.
+
+We focus first on the unpolarized quark PDF as an illustrative example. One can calculate the so called quasi-PDF \index{quasi-PDF} which is defined from an equal-time spatial correlator~\cite{Ji:2013dva},
+\begin{align}\label{eq:qpdf}
+\hat{f}(y,P^z,\Lambda) &\equiv \!\int\!\! \frac{dz}{4\pi} \, e^{iyP^z z} 
+\! \big\langle p(P,S) \big| \tilde{O}_{\Gamma}(z,0)\Big|_{\Lambda}\big|p(P,S)\big\rangle \,,\\
+\tilde{O}_\Gamma(z,0)&=\bar{\psi} (z) \Gamma W_{\hat{z}}(0;0,z)\psi(0)\,,\label{eq:quasio}
+\end{align}
+where $\Gamma=\gamma^t$ or $\gamma^z$, $\Lambda$ is the ultraviolet (UV) momentum cutoff, and the spacelike Wilson line is
+\begin{align}\label{eq:qwl}
+W_{\hat{z}}(0;0,z) &= P \exp\bigg(ig_0 \int_0^{z}dz' A^z(z'\hat{z}) \bigg) \,.
+\end{align}
+Under a Lorentz boost in the longitudinal direction, the spatially separated operator $\tilde{O}_\Gamma(z,0)$ will approach the light-cone direction, and the quasi-PDF depends dynamically on the hadron momentum $P^z$ accordingly. Unlike the light-cone PDF where  Bjorken-$x$ is restricted to the interval $x\in[-1,1]$, the quasi-PDF has a support for $y\in (-\infty,\infty)$. 
+
+In LQCD, the UV divergences are regulated in momentum space by the  cutoff $\Lambda\sim a^{-1}$, and one can only calculate hadron matrix elements at $P^z\ll \Lambda$. The light-cone PDF, however, corresponds to the limit $P^z\gg \Lambda$ which does not commute with the lattice regularization. Nevertheless, as long as $P^z\gg \Lambda_{\rm QCD}$, the relative magnitudes of $P^z$ and $\Lambda\sim 1/a$  do not affect the contributions from infrared (IR) degrees of freedom, thus the difference between them are in the UV region which is under perturbative control. This separation gives rise to a factorization formula relating the PDF and the quasi-PDF, which has been studied extensively in the literature~\cite{Xiong:2013bka,Ma:2014jla,Ma:2017pxb,Izubuchi:2018srq}.
+In the $\MSbar$ scheme, the factorization formula for the non-singlet quasi-PDF has been proven~\cite{Ma:2014jla,Ji:2020ect} and rigorously derived as~\cite{Izubuchi:2018srq}
+\begin{align} \label{eq:msfac}
+\hat{f} \left( y, P^z,\mu\right)
+= \int_{-1}^1 \frac{dx}{|x|}\: C \Bigl(
+\frac{y}{x}, \frac{\mu}{|x|P^z} \Bigr)\: f \left(x,\mu\right)+ \ldots
+\,,
+\end{align}
+where $\mu$ is the $\overline{\rm MS}$ scale, and for $y<0$, $q(x)=-\bar{q}(-x)$ with $\bar{q}$ being the antiquark. $C$ is the perturbative matching coefficient which depends on the logarithm of the parton momentum. The relative power corrections indicated by the ellipsis include target mass $M$ corrections which are known to all orders of $M^2/(P^z)^2$~\cite{Chen:2016utp}, as well as higher-twist contributions of ${\cal O}(\Lambda_{\rm QCD}^2/(y^2P_z^2),\Lambda_{\rm QCD}^2/((1-y)^2P_z^2))$, whose enhancement at $y=0$ and $y=1$ has been argued in Refs.~\cite{Braun:2018brg,Ji:2020brr}. Similar factorization formulas have also been rigorously derived for the gluon and singlet quark quasi-PDFs~\cite{Wang:2019tgg}, as well as for the quasi-GPDs~\cite{Liu:2019urm}.
+\index{lattice QCD calculations!matching}
+
+The above factorization formula can be inverted order by order in perturbation theory~\cite{Ji:2020ect},
+\begin{align} \label{eq:msfac2}
+f \left( x, \mu\right)
+= \int_{-\infty}^\infty \frac{dy}{|y|}\: C^{-1} \Bigl(
+\frac{x}{y}, \frac{\mu}{|y|P^z} \Bigr)\: \hat{f} \left(y,P^z,\mu\right)+ \ldots
+\,,
+\end{align}
+where $C^{-1}$ is the inverse of the matching coefficient $C$, and the power corrections take similar forms to Eq.~\eqref{eq:msfac} except that $y$ is replaced by $x$. Therefore, Eq.~\eqref{eq:msfac2} provides a point-by-point determination of the PDF, which has controlled power corrections within a range of $x$, i.e., $x\in [x_{\rm min}, x_{\rm max}]$.
+Based on Eq.~\eqref{eq:msfac2}, the systematic procedure to calculate the PDFs can be laid out as the following: 1) calculate the lattice matrix elements for the bare quasi-PDF; 2) renormalize the quasi-PDF and extrapolate to the physical quark mass, continuum and infinite volume limits; 3) perturbatively match to the light-cone PDF in the $\overline{\rm MS}$ scheme; 4) estimate the power corrections. For the target mass correction, step 3) can be done before step 4), while for the genuine higher-twist correction, one can extrapolate to the $P^z\to\infty$ limit for each $x$ after matching. The renormalization and matching procedures are closely related to each other, which will be elaborated in the following subsection.
+
+\vspace{0.75cm}
+\noindent
+\textit{\textbf{{{Renormalization and matching}}}}
+\vspace{0.25cm}
+\index{lattice QCD calculations!matching}
+
+
+The self-energies of spacelike Wilson lines are subject to linear power divergences with a lattice regulator and must be renormalized before one can take the continuum limit of matrix elements of the operators in Eq.~\eqref{eq:quasio}. The renormalization of Wilson lines has been well studied in th literature~\cite{Dotsenko:1979wb,Craigie:1980qs,Dorn:1986dt}. For the nonlocal quark bilinear operator $\tilde O_\Gamma(z,0)$ in Eq.~\eqref{eq:quasio}, it has been rigorously proven~\cite{Ji:2017oey,Green:2017xeu,Ishikawa:2017faj} that it can be multiplicatively renormalized in coordinate space as
+\beq \label{eq:ren}
+\tilde{O}^B_\Gamma(z,0) = \left[\bar{\psi}_i (z) \Gamma W_{\hat{z}}(0;0,z)\psi_i(0)\right]^B = Z_{\tilde O}\ e^{-\delta m|z|} \left[\bar{\psi_i} (z) \Gamma W_{\hat{z}}(0;0,z)\psi_i(0)\right]^R\,.
+\eeq
+where $i$ is an unsummed quark flavor index,
+$\delta m$ has mass dimension one and absorbs the linear power divergence from the Wilson-line self-energy, and $Z_{\tilde O}$ includes additional logarithmic divergences associated with the end points as well as the wavefunction renormalizations. The superscripts $B$ and $R$ indicate bare and renormalized quantities.
+Moreover, the renormalization is independent of the quark flavor and Dirac matrix $\Gamma$, and there is no mixing between quark and gluon sectors.
+The proof has also been generalized to the gluon quasi-PDF, as the nonlocal gluon bilinear operator is shown to be multiplicatively renormalizable~\cite{Zhang:2018diq,Li:2018tpe} up to a contact term~\cite{Zhang:2018diq}.
+
+\index{lattice QCD calculations!nonperturbative renormalization}
+Based on Eq.~\eqref{eq:ren}, one can renormalize the quasi-PDF in lattice perturbation theory or perform a nonperturbative renormalization. In the former case, there have been a number of one-loop studies of the quasi-PDF with lattice regularization~\cite{Ishikawa:2016znu,Xiong:2017jtn,Constantinou:2017sej}, and then one can match the lattice regularized quasi-PDF to the $\MSbar$ scheme in continuum theory. However, lattice perturbation theory is known to converge slowly, while renormalization of $\tilde O_\Gamma$ or the quasi-PDF is now available in the $\MSbar$ scheme up to three loops~\cite{Chen:2020arf,Chen:2020iqi,Li:2020xml,Chen:2020ody,Braun:2020ymy}.
+
+In order to implement a nonperturbative renormalization, one approach is to determine $\delta m$ in Eq.~\eqref{eq:ren} independently from the static quark-antiquark potential~\cite{Musch:2010ka,Ishikawa:2016znu,Zhang:2017bzy,Green:2017xeu,Green:2020xco,Alexandrou:2020qtt}. After the nonperturbative subtraction of linear power divergences from the quasi-PDF, one can then renormalize the logarithmic divergences using either lattice perturbation theory~\cite{Ishikawa:2016znu} or other nonperturbative schemes for local composite operators~\cite{Green:2017xeu}.
+
+As has been mentioned in Sec.~\ref{sec:lqcd}, one can perform a nonperturbative renormalization in the regularization-independent momentum subtraction (RI/MOM) scheme~\cite{Martinelli:1994ty}, which has been widely used for local composite operators. Since the nonlocal quark bilinear $\tilde{O}_\Gamma(z,0)$ is of the lowest mass dimension, it does not have power divergent mixings resulting from the reduced symmetry of the hypercubic lattice. Therefore, it remains multiplicatively renormalizable. A RI/MOM scheme can be implemented as first proposed in Refs.~\cite{Constantinou:2017sej,Alexandrou:2017huk}, and an independent formalism to renormalize the quasi-PDF in the RI/MOM scheme and match it to the PDF was developed and carried out in Refs.~\cite{Stewart:2017tvs,Chen:2017mzz}. However, because of the breaking of chiral symmetry in certain fermion actions, there is additional operator mixing between  $\tilde{O}_\Gamma(z,0)$~\cite{Constantinou:2017sej,Green:2017xeu,Chen:2017mie} for different $\Gamma$ structures. For $\Gamma=\gamma^z$, the operator mixes with the scalar case with $\Gamma= I$ at ${\cal O}(a^0)$, while for $\Gamma=\gamma^t$, there is no mixing at ${\cal O}(a^0)$. To avoid such mixing, $\Gamma=\gamma^t$should be chosen instead of $\Gamma=\gamma^z$.
+
+In the RI/MOM scheme, one defines the renormalization factor $Z_{\rm OM}(z,p^R_z,\mu_R,a)$ by imposing a momentum subtraction condition on the matrix element of $\tilde{O}_{\gamma^t}(z,0)$ at some kinematic point for each value of $z$,
+\beq \label{eq:Z}
+\left.Z^{-1}_{\rm OM}(z,p^R_z,\mu_R,a)\langle p|\tilde{O}^B_{\gamma^t}(z,0)|p\rangle \right|_{\tiny\begin{matrix}p^2=-\mu_R^2 \\ \!\!\!\!p_z=p^R_z\end{matrix}}= \langle p|\tilde{O}_{\gamma^t}(z,0)|p\rangle_{\rm tree}\,,
+\eeq
+where the condition is defined at an off-shell quark momentum $p^R_\mu=(p^R_t,p^R_x,p^R_y,p^R_z)$, and the renormalization scale $\mu_R^2=-p_R^2\gg \Lambda_{\rm QCD}^2$.
+In the LQCD calculation, the momentum $p_\mu^R=(p^R_4,p^R_x,p^R_y,p^R_z)$ is Euclidean, and $\mu_R^2 = (p^R_4)^2+(p^R_x)^2+(p^R_y)^2+(p^R_z)^2\ge (p_z^R)^2$.
+The bare matrix element $\langle p|\tilde{O}^B_{\gamma^t}(z,0)|p\rangle$ is defined from the amputated Green's function $\Lambda_{\gamma^t}(p,z)$ of $\tilde{O}^B_{\gamma^t}(z,0)$ with a  projection operator $\cal P$,
+\begin{align}
+\Lambda_{\Gamma}(z,p,a) & \equiv \left[S^{-1}_0(p,a)\right]^\dagger \sum_{x,y}e^{ip\cdot (x-y)} \langle 0| T\left[\psi_0(x) \tilde O^B_{\Gamma}(z,0) \bar{\psi}_0(y)\right]|0\rangle S^{-1}_0(p,a)\,,
+\end{align}
+\begin{align}
+\sum_s\langle p,s|\tilde{O}^B_{\gamma^t}(z,0)|p,s\rangle &= \mbox{Tr}\left[ \Lambda_{\gamma^t}(z,p){\cal P}\right]\,.
+\end{align}
+Then, the bare hadron matrix element of $\tilde{O}^B_{\gamma^t}(z,0)$
+\begin{align}
+\tilde{h}_B(z,P_z,a^{-1}) 
+  = \frac{1}{2P^t} 
+  \langle P |\tilde{O}_{\gamma^t}^B(z,0)| P \rangle
+\end{align}
+is renormalized in coordinate space as
+\beq \label{eq:rimomh}
+\tilde{h}_R(z,P_z, p^R_z,\mu_R)=\lim_{a\to0}Z^{-1}_{\rm OM}(z,p^R_z,a^{-1},\mu_{\tiny R})\tilde{h}_B(z,P_z,a^{-1}) \,,
+\eeq
+where $\tilde{h}_R(z,P_z, p^R_z,\mu_R)$ is the renormalized matrix element. At finite lattice spacing, $\tilde{h}_R$  still has discretization errors, so calculations at different spacings are required extrapolate to the continuum limit, as indicated in Eq.~\eqref{eq:rimomh}.
+
+Given the renormalized matrix elements in position space, the quasi-PDF can be constructed through the Fourier transform of Eq.~\eqref{eq:rimomh}.
+The next step is to match the renormalized quasi-PDF to the $\overline{\rm MS}$ PDF. According to UV regularization independence, the RI/MOM matrix elements should be the same in dimensional regularization with $D=4-2\epsilon$,
+\beq
+\lim_{a\to0}Z^{-1}_{\rm OM}(z,p^R_z,\mu_R,a^{-1})\tilde{h}_B(z,P_z,a^{-1}) = \lim_{\epsilon\to0}Z^{-1}_{\rm OM}(z,p^R_z,\mu_R,\mu,\epsilon)\tilde{h}_B(z,P_z,\mu,\epsilon)\,,
+\eeq
+where $\tilde{h}_B(z,P_z,\mu,\epsilon)$ and $Z_{\rm OM}(z,p^R_z,\mu_R,\mu,\epsilon)$ are the bare matrix element and RI/MOM renormalization factor in the continuum theory, and $\mu$ is the UV scale introduced in dimensional regularization.
+In this way, the matching coefficients can be computed in continuum perturbation theory, which is much easier than that in lattice regularization.
+
+There are two strategies developed to carry out the matching for the RI/MOM quasi-PDF~\cite{Constantinou:2017sej,Stewart:2017tvs}. One is to convert $\tilde{h}_R(z,P_z, p^R_z,\mu_R)$ from RI/MOM to the $\overline{\rm MS}$ scheme first,
+\begin{align}	\label{eq:conversion}
+	\tilde{h}_{\overline{\rm MS}}(z,P_z, \mu) = \tilde{h}_R(z,P_z, p^R_z,\mu_R)\frac{Z_{\rm OM}(z,p^R_z,\mu_R,\mu,\epsilon)}{ Z_{\overline{\rm MS}}(\epsilon)}\,,
+\end{align}
+where $Z_{\overline{\rm MS}}$ is the $\MSbar$ renormalization factor, and $Z_{\rm OM}$ has been calculated at one-loop order~\cite{Constantinou:2017sej} in $z$-space and at two-loop order in the Fourier space of $z$~\cite{Chen:2020ody}. Then, one transforms the $\overline{\rm MS}$ matrix element $\tilde{h}_{\overline{\rm MS}}(z,P_z, \mu)$ into momentum space to obtain the quasi-PDF and match the latter to the $\overline{\rm MS}$ PDF using Eq.~\eqref{eq:msfac}, where the matching coefficient has been calculated at two-loop order~\cite{Chen:2020arf,Chen:2020iqi,Li:2020xml,Chen:2020ody}. Since the conversion factor in Eq.~\eqref{eq:conversion} is logarithmically divergent as $|z|\to0$, and the $\overline{\rm MS}$ quasi-PDF does not satisfy vector current conservation~\cite{Izubuchi:2018srq}, it was also proposed that one can modify the $\overline{\rm MS}$ scheme renormalization constant by a perturbative factor that cancels the singular terms in the $|z|\to0$ limit and restores the conservation law. Such schemes include the ratio scheme in Refs.~\cite{Izubuchi:2018srq,Zhao:2018fyu} and the modified $\overline{\rm MS}$ (MMS) scheme in Ref.~\cite{Alexandrou:2019lfo}. Since the $\overline{\rm MS}$ matrix element $\tilde{h}_{\overline{\rm MS}}(z,P_z, \mu)$ should be independent of the RI/MOM scales $\mu_R$ and $p_z^R$, its remnant dependence on them can in principle be fitted as polynomial lattice discretization effects~\cite{Alexandrou:2017huk}.
+This two-step matching procedure has been implemented in the lattice calculations of iso-vector quark PDFs in Refs.~\cite{Alexandrou:2017huk,Alexandrou:2018pbm,Alexandrou:2018eet,Alexandrou:2019lfo,Bhattacharya:2020cen,Alexandrou:2020uyt}.
+
+The other strategy for matching the quasi-PDF in the RI/MOM scheme is more straightforward~\cite{Stewart:2017tvs}. First, one Fourier transforms the RI/MOM matrix element $\tilde{h}_R(z,P_z, p^R_z,\mu_R)$ to momentum space to obtain the quasi-PDF $\tilde{f}(x,P_z, p^R_z,\mu_R)$, and then directly matches it onto the $\overline{\rm MS}$ PDF~\cite{Stewart:2017tvs,Liu:2018uuj,Wang:2019tgg,Liu:2018tox} through the formula below,
+\begin{align}
+	f \left(x,\mu\right)
+	= \int_{-\infty}^\infty \frac{dy}{|y|}\: C_{\rm OM}\left(\frac{x}{y},\frac{\mu_R}{p_z^R},\frac{yP_z}{\mu},\frac{yP_z}{p_z^R}\right)\: \hat{f} \left(y,P_z, p^R_z,\mu_R\right)+\ldots
+	\,,
+\end{align}
+where $C_{\rm OM}$ is the matching coefficient and the ellipsis denotes the power corrections.
+
+This strategy was implemented in the lattice calculations of the isovector quark PDFs in the proton and pion in Refs.~\cite{Chen:2017mzz,Lin:2017ani,Chen:2018fwa,Liu:2018uuj}, as well as in recent calculations in Refs.~\cite{Zhang:2020gaj,Fan:2020nzz,Zhang:2020dkn,Lin:2020ssv,Lin:2020fsj} 
+
+Apart from the RI/MOM scheme, it has also been proposed to renormalize the operator $\tilde O_\Gamma(z,0)$ by forming ratios of bare matrix elements in different external states, for example, the $P^z=0$ hadron state~\cite{Orginos:2017kos} or the vacuum~\cite{Braun:2018brg,Li:2020xml} in the denominator, and the corresponding matching coefficients to light-cone PDF has been derived up to two-loop order~\cite{Li:2020xml}. Since all these matrix elements become nonperturbative at large $z$, such ratio schemes only work at small distances when $z\ll \Lambda_{\rm QCD}^{-1}$. Therefore, they are only applicable in coordinate space based on an equivalent short-distance factorization or OPE of the equal-time correlation in Eq.~\eqref{eq:qpdf}, such as the pseudo-distribution approach to be discussed below.
+
+Since the factorization formula for the quasi-PDF is proven in the $\overline{\rm MS}$ scheme in momentum space, while the lattice renormalization is performed in the coordinate space, any scheme that can not be perturbatively matched to the $\MSbar$ scheme will affect the validity of factorization. 
+In fact, both the ratio and RI/MOM schemes suffer from this issue, for their conversion factors to $\overline{\rm MS}$ include logarithms of $z^2$ that become IR at large $z$~\cite{Constantinou:2017sej,Izubuchi:2018srq}.
+Additionally, the ratio and RI/MOM schemes could introduce nonperturbative effects at large $z$ which can not be controlled systematically.
+In contrast, the Wilson-line mass-subtraction scheme avoids this issue. Nevertheless, lattice discretization effects at $z\sim a$ will obscure the continuum limit of the renormalized matrix element to reproduce the divergent $\ln z^2$ behavior at small $z$ in the $\MSbar$ scheme. Such discretization effects, however, are cancelled in the RI/MOM and ratio schemes, which leads to a finite $z\to0$ limit of the renormalized matrix elements. 
+
+To reconcile the advantages and disadvantages of the above schemes, the hybrid scheme was proposed in Ref.~\cite{Ji:2020brr} to renormalize the bare matrix elements at small and large $z$. At short distance $z\le z_{\rm S}$ where $z_{\rm S}\sim 0.2-0.3\ {\rm fm} \ll \Lambda_{\rm QCD}^{-1}$ is smaller than the distance at which the uncertainty in perturbation theory becomes too large, one uses either the RI/MOM or ratio scheme where the lattice discretization effects cancel; for $z>z_{\rm S}$, one uses the Wilson-line-mass-subtraction scheme, with the logarithmic renormalization factor determined by a continuity condition at $z=z_{\rm S}$. After the subtraction, one needs to match the lattice hybrid scheme to the continuum theory, which can be done using the method developed in Ref.~\cite{LatticePartonCollaborationLPC:2021xdx}. The $z_{\rm S}$-dependence will be cancelled by the perturbative matching in the final result. The perturbative matching for the hybrid renormalized quasi-PDF with ratio scheme at short distance has been derived at one-loop order~\cite{Ji:2020brr}.
+
+Due to finite lattice size and decreasing signal-to-noise ratios at large $z$, the lattice results are only well determined for distances less than a truncation scale, $z_{\rm L}$, which causes difficulties in the Fourier transform required to obtain the quasi-PDF. Since the spacelike correlations in the $\overline{\rm MS}$ quantity must decay exponentially at large distance due to confinement, a physically motivated extrapolation model beyond $z_{\rm L}$ can be used to remove the unphysical oscillations in a truncated Fourier transform. In return this will introduce systematic uncertainties in the small-$x$ region, but it generally does not overlap with the region $x\in [x_{\rm min}, x_{\rm max}]$ where the LaMET expansion in Eq.~\eqref{eq:msfac2} has systematic control.
+A comparison of ratio, RI/MOM and hybrid scheme analyses is shown in \fig{comparison_ren}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.9\textwidth]{sec-latticeQCD/figs/comp_ren.pdf}
+\caption{Comparison of the ratio, RI/MOM and hybrid renormalization schemes in the lattice calculation of PDFs.
+}
+\label{fig:comparison_ren}
+\end{figure}
+
+There is a further way to renormalize the quasi-PDF on lattice, which is based on a redefinition of the quasi-PDF using the gradient flow method~\cite{Monahan:2016bvm}. The redefined quasi-PDF remains finite in the continuum limit, which is free from the power divergences on the lattice and can be perturbatively matched onto the $\overline{\rm MS}$ PDF~\cite{Monahan:2017hpu}.
+
+
+\vspace{0.75cm}
+\noindent
+\textit{\textbf{{{Lattice Calculations}}}}
+\vspace{0.25cm}
+
+The LaMET methodology has been studied intensively on the lattice soon after its proposal~\cite{Lin:2014zya,Alexandrou:2014pna,Alexandrou:2015rja}. A lot of improvementshave been made regarding the renormalization, the matching, and the parameters of the ensembles employed. To date, lattice calculations are well beyond the exploratory phase, with investigations of twist-2 and twist-3 PDFs, as well as GPDs and TMDs. Systematic uncertainties such as excited-states contamination, volume effects, and cutoff effects are being addressed carefully. Also, the $x$-dependence of PDFs have been calculated directly at the physical quark masses~\cite{Alexandrou:2018pbm,Alexandrou:2018eet,Lin:2018pvv}.
+
+
+The first complete calculations at the physical point for the unpolarized, helicity and transversity isovector PDFs appear in Refs.~\cite{Alexandrou:2018pbm,Alexandrou:2018eet}, followed by an analysis of selected sources of systematic uncertainties~\cite{Alexandrou:2019lfo}. These calculations use an $N_f=2$ ensemble of the twisted-mass~\cite{Frezzotti:2000nk,Shindler_2008} lattice discretization with physical light-quark mass and spatial extent of 4.5 fm. The results for all types of collinear PDFs using quasi-PDFs at $P_3=1.38$ GeV are shown in Fig.~\ref{fig:PDFpheno}. 
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/g0_p5_pheno.pdf}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/hel_p5_pheno.pdf}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/tra_p5_pheno.pdf}
+\caption{The proton unpolarized (top left), helicity (top right) and transversity (bottom) PDFs at the physical point and $P_3=1.38$ GeV from Ref.~\cite{Alexandrou:2019lfo}. A comparison with with global fits~\cite{Alekhin:2017kpj,Ball:2017nwa,Accardi:2016qay,deFlorian:2009vb,Nocera:2014gqa,Ethier:2017zbq,Lin:2017stx} is also shown. Plot taken from Ref.~\cite{Constantinou:2020hdm}.}
+\label{fig:PDFpheno}
+\end{center}
+\end{figure}
+The helicity PDFs are extracted in Ref.~\cite{Lin:2018pvv} using a mixed action setup of clover fermions on a $N_f=2+1+1$ HISQ ensemble with spatial lattice extent $L\approx 5.8$~fm and a pion mass ${\approx}135$~MeV are shown in Fig.~\ref{fig:finalPDF}. 
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=.975]{sec-latticeQCD/figs/24b_a09m130-helicity-comp.pdf}
+\caption{The helicity PDF calculated in Ref.~\cite{Lin:2018pvv} using $P_3=3$~GeV (red curve), compared to global fits~\cite{Nocera:2014gqa,deFlorian:2014yva,Ethier:2017zbq}. Plot taken from Ref.~\cite{Lin:2018pvv}.}
+\label{fig:finalPDF}
+\end{figure}
+
+In the aforementioned calculations at the physical quark masses, various nonperturbative renormalization schemes were applied as discussed above, followed by a matching kernel appropriate for the choice of renormalization. However, the calculations differ in the reconstruction of the $x$-dependence. This is an important aspect of the calculation that may introduce systematic uncertainties due to the limited number of lattice data entering the Fourier transform (FT). Refs.~\cite{Alexandrou:2018pbm,Alexandrou:2018eet,Alexandrou:2019lfo} use a standard discretized FT, while Ref.~\cite{Lin:2018pvv} applies the ``derivative method'' which relies on integration by parts and neglecting the surface term~\cite{Lin:2017ani}. While none of the methods overcomes the ill-defined inverse problem, the derivative method has been shown to lead to uncontrolled uncertainties in the small-$x$ region~\cite{Karpie:2019eiq,Alexandrou:2019lfo}.
+
+The quasi-distributions formulation has been used to calculate the PDFs of other particles, such as the pion~\cite{Izubuchi:2019lyk,Gao:2020ito,Lin:2020ssv,Zhang:2020gaj}, kaon and $\Delta^+$~\cite{Chai:2020nxw}. Sources of systematic uncertainties using ensembles with quark masses larger than their physical values have been studied in Refs.~\cite{Lin:2019ocg,Alexandrou:2020qtt}. Another direction is the inclusion of the disconnected diagram contributions for the strange and charm unpolarized PDFs~\cite{Zhang:2020dkn} and the up, down and strange unpolarized, helicity and transversity PDFs~\cite{Alexandrou:2020uyt,Alexandrou:2021oih}. The flavor decomposition of the up and down quark PDFs, as well as the strange quark PDFs, are presented in Fig.~\ref{fig:flavor_decomposition} obtained in Ref.~\cite{Alexandrou:2020uyt} using an ensemble corresponding to a pion mass of 260 MeV. Results for $|x| \Delta q^+(x)\equiv |x| \left(\Delta q + \Delta\bar{q}\right)$ and $|x| \Delta q^-(x)\equiv |x| \left(\Delta q - \Delta\bar{q}\right)$ are shown for $q=u,\,d,\,s$, and compared with the JAM17~\cite{Ethier:2017zbq} and NNPDF$_{\rm POL}$1.1~\cite{Nocera:2014gqa,Buckley:2014ana} global fits. As can be seen, there is a tension for the case of $\Delta u^-$, and a mild disagreement for $\Delta d^-$. $\Delta s^+$ is compatible with the global fits and is more precise, suggesting a nonzero value for small values of $x$ which would be valuable input to global fits. 
+\begin{figure}[t!]
+    \centering
+\includegraphics[scale=0.65]{sec-latticeQCD/figs/flavor_decomposition_plus_minus.pdf}
+    \caption{Lattice data on the $|x| \Delta u$ (top), $|x| \Delta d$ (center), and $|x| \Delta s^+$ (bottom) quark helicity PDFs (blue) with momentum boost $P_3$ = 1.24 GeV renormalized in the $\MSbar$ scheme at a scale of $2\,{\rm GeV}$. The global fits JAM17~\cite{Ethier:2017zbq} (green) and NNPDF$_{\rm POL}$1.1~\cite{Buckley:2014ana,Nocera:2014gqa} (red) are shown for comparison.  Plot taken from Ref.~\cite{Alexandrou:2020uyt}.}
+    \label{fig:flavor_decomposition}
+\end{figure}
+
+
+The quasi-PDFs approach has also been extended to the twist-3 PDFs, in particular for $g_T(x)$~\cite{Bhattacharya:2020cen,Bhattacharya:2020xlt}, $h_L(x)$~\cite{Bhattacharya:2021moj} and $e(x)$~\cite{Bhattacharya:2020jfj}. One of the important uses of the lattice results is as a test of the Wandzura-Wilczek (WW) approximation~\cite{Wandzura:1977qf}, according to which the twist-3 $g_T(x)$ and its corresponding twist-2 $g_1(x)$ are connected through
+\begin{equation}
+\label{eq:gT_WW}
+g_T^{\rm WW}(x)=\int_x^1 \frac{dy}{y} g_1(y)\,.
+\end{equation}
+In the WW approximation, $g_T(x)$ is fully determined by the twist-2 $g_1(x)$. 
+\index{Wandzura-Wilczek (type) approximation}
+An analogous relation exists for $h_L(x)$~\cite{Jaffe:1991ra,Jaffe:1991kp}. The WW approximation has been implemented for both $g_T(x)$ and $h_L(x)$, which may provide qualitative understanding on the significance of the contribution due to quark-gluon correlations. The results are shown in Fig.~\ref{fig:WW_approx} for the quark region. The  lattice data for $g_T(x)$ are consistent with $g_T^{\rm WW}(x)$ for a considerable $x$-range, even though the uncertainties permit violations up to 40\% for $x\lesssim0.4$. Also, the slopes of $g_T$ and $g_T^{\rm WW}$ are the same up to $x\approx0.4$. The lattice results on $g_T^{\rm WW}$ are also compared to the estimate obtained using $g_1$ from global fits by the NNPDF \cite{Nocera:2014gqa} and JAM17 \cite{Ethier:2017zbq} collaborations, and a good agreement is found up to $x\approx 0.3$. For the $h_L(x)$ case, there is an agreement between  $h_L(x)$ and $h^{\rm WW}_L(x)$ for $x\lesssim 0.55$. Furthermore, the lattice results on $h^{\rm WW}_L(x)$ in the region $0.15 \lesssim x\lesssim 0.55$ are in agreement with $h^{\rm WW}_L(x)$ obtained from the JAM17 global fit~\cite{Cammarota:2020qcw}. It should be mentioned that the lattice calculations of twist-3 PDFs do not consider the mixing with quark-gluon-quark correlators, which requires considerable theoretical development, as well as computational resources. Exploration of twist-3 GPDs is a natural development given the progress in twist-3 PDFs, as well as twist-2 GPDs~\cite{Alexandrou:2020zbe,Alexandrou:2021bbo}. Preliminary results can be found in Ref.~\cite{Dodson_Lattice:2021}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[scale=0.56]{sec-latticeQCD/figs/WW_approximation_systematics.pdf}
+\includegraphics[scale=0.56]{sec-latticeQCD/figs/WW_P4_isovector_JAM.pdf}
+	\caption{Left: Comparison of lattice results on $g_T(x)$ (blue band) with its WW estimates: lattice-extracted $g_T^{\rm WW}$ (red band) and global fits-extracted (NNPDF1.1pol~\cite{Nocera:2014gqa} orange band, JAM17~\cite{Ethier:2017zbq} purple band). Plot taken from Ref.~\cite{Bhattacharya:2020cen}. Right: The WW approximation for $h_L(x)$, for boosts $P_3=1.67$ GeV. The lattice estimate of $h_L(x)$ (red band) is compared with its WW-approximation (orange band) extracted on the same gauge ensemble and the one obtained from global fits (violet band) from the JAM collaboration~\cite{Cammarota:2020qcw}.  Plot taken from Ref.~\cite{Bhattacharya:2021moj}.}
+ 	\label{fig:WW_approx}
+ \end{figure}
+
+
+\subsubsection{Pseudo-distributions}
+\label{sec:pseudo}
+\index{pseudo-PDF|(}
+An approach closely related to the quasi-distributions discussed above, is that of the pseudo-distributions introduced  in a series of publications~\cite{Radyushkin:2016hsy,Radyushkin:2017ffo,Radyushkin:2017cyf}. In this approach,  one calculates the same matrix elements as for  quasi-distributions, but now views them as functions of two Lorentz invariants, the ``Ioffe time''~\cite{Ioffe:1969kf}, $\nu{\equiv} p\cdot z$, and $z^2 $. The matrix element is written as ${\cal M}(\nu,z^2)=\langle P\vert \, \overline{\psi}(0,z)\,\gamma_0 W(z,0)\,\psi(0,0)\,\vert P\rangle$
+and the ratio 
+\begin{equation}
+\label{eq:reduced}
+\mathfrak{M}(\nu,z^2) = \frac{\mathcal{M}(\nu,z^2)\,/\,\mathcal{M}(\nu,0)}
+{\mathcal{M}(0,z^2)\,/\,\mathcal{M}(0,0)},\,
+\end{equation}
+is called reduced Ioffe time pseudo-distribution (pseudo-ITD), and defines a gauge-invariant renormalization scheme. $\mathfrak{M}(\nu,z^2)$ is matched to the light-cone ITDs, $Q(\nu,\mu^2)$ via
+\begin{eqnarray}
+\mathfrak{M}(\nu,z^2) &=& Q(\nu,\mu^2) + \frac{\alpha_s C_F}{2\pi} \int_0^1 du \\
+&\times& \left[ \ln \left(z^2\mu^2 \frac{e^{2\gamma_E +1}}4\right) B(u)
++ L(u) \right] Q(u\nu,\mu^2)\,,\nonumber
+\end{eqnarray}
+in which the kernel $B(u)$ evolves the pseudo-ITDs to a common scale $\mu$ and  $L(u)$ converts to the $\MSbar$ scheme. For more details see Refs.~\cite{Radyushkin:2018cvn,Zhang:2018ggy,Izubuchi:2018srq,Radyushkin:2018nbf}. Note that unlike in the quasi-distributions approach, here one relies on short-distance factorization. The light-cone PDFs may be extracted via a Fourier transform in Ioffe time.
+\begin{equation}
+\label{eq:PDF2ITD}
+ q(x,\mu^2)  =\int d\nu \, e^{-i\nu x}Q(\nu,\mu^2),
+\end{equation}
+
+
+
+The pseudo-distribution approach has been studied in several publications with promising results~\cite{Orginos:2017kos,Radyushkin:2017sfi,Karpie:2017bzm,Radyushkin:2018cvn,Karpie:2018zaz,Karpie:2019eiq,Joo:2019bzr,Joo:2019jct,Joo:2020spy}.  Results on the nucleon pseudo-PDFs are presented in Ref.~\cite{Joo:2020spy} for the valence unpolarized PDF. Three ensembles have been used with the lightest quark mass corresponding to a pion mass of  170 MeV. Fig.~\ref{fig:pdf_extrap} shows the  results extrapolated to the physical quark masses compared to the phenomenological fits~\cite{Accardi:2016qay,Martin:2009iq,Ball:2017nwa}. Agreement is seen for $x \sim 0.25$, with the lattice results being significantly larger than the global fits at intermediate and large $x$ values. It is interesting to compare data at the physical point from different lattice formulations and/or  methodologies. In Fig.~\ref{fig:pdf_extrap} we show the unpolarized isovector valence PDF for the proton as obtained from the pseudo-PDFs method: HadStruc '20~\cite{Joo:2020spy},  ETMC '20~\cite{Bhat:2020ktg}, and the quasi-PDFs method: ETMC '18~\cite{Alexandrou:2018pbm}. The results exhibit agreement for a wide range of values for $x$. However, systematic effects are not fully quantified that potentially causes some tension in the large $x$ region.
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/physPointAndPheno.pdf}
+\includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/hadstruc_etmc.pdf}
+\caption{Left: The nucleon isovector valence PDF (gray band) and the phenomenological determinations from CJ15~\cite{Accardi:2016qay} (green), MSTW2008~\cite{Martin:2009iq} (red) and NNPDF31~\cite{Ball:2017nwa} (blue). Plot taken from Ref.~\cite{Joo:2020spy}. Left: Lattice results on the unpolarized PDF using the quasi-PDFs method~\cite{Alexandrou:2019lfo} (red band) and pseudo-ITDs from Ref.~\cite{Joo:2020spy} (gray band) and Ref.~\cite{Bhat:2020ktg} (blue band).}
+\label{fig:pdf_extrap}
+\end{center}
+\end{figure}
+
+The full and sea-quark  PDFs have been obtained in Ref.~\cite{Bhat:2020ktg} using the pseudo-ITD method using one ensemble at the physical quark masses. Three reconstruction methods were implemented,  the standard FT, the Backus-Gilbert method, and fitting reconstruction~\cite{Bhat:2020ktg}. The latter performs better than the other approaches, and the increase in the uncertainties at small $x$ reflects the challenges of the inverse problems. The final results are shown in Fig.~\ref{fig:final}, and agreement is found with the phenomenological PDFs for both distributions.
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[scale=0.6]{sec-latticeQCD/figs/ETMC_pseudo.pdf}
+\caption{Lattice estimates for the unpolarized PDFs for the full (left) and sea (right) contributions~\cite{Bhat:2020ktg}. The global fits of NNPDF~\cite{Ball:2017nwa} are shown with a dark grey band. The bands in the lattice data represent: the statistical error (purple), the combination of statistical and systematic due to the choice of $\nu_{\rm max}$ and $\alpha_s$ (blue), and the total error including also an estimate for the uncertainties related to cutoff effects, finite-volume effects, excited states contamination, truncation and higher-twist effects (cyan). Plot taken from Ref.~\cite{Bhat:2020ktg}.}
+\label{fig:final}
+\end{center}
+\end{figure}
+\index{pseudo-PDF|)}
+
+
+
+\subsubsection{Current-current correlator}
+\label{sec:auxlq}
+
+A different method to extract parton structure  was proposed in Ref.~\cite{Braun:2007wv} using an auxiliary light quark field, and applied for the pion distribution amplitude~\cite{Bali:2017gfr,Bali:2018spj}. The calculation relies on current-current correlators, with the currents positioned at points $z$ and $-z$ and the pion boosted with momentum $p$. An OPE may be used for small values of $z$ and in such a case the correlator is related to the Fourier transform of the pion DA. The momentum $p$ can be in any spatial direction, and ideally with a large component in the direction of the current separation ($z$), so that the Ioffe time $p\cdot z$, can take large values, which is an important condition to access the full pion DA. 
+
+In the work of Ref.~\cite{Bali:2017gfr}, a first study is performed using $N_f{=}2$ clover fermions and a pion mass of 295 MeV, with a pion momentum $\sim2$ GeV, with the pion DA being extracted from the scalar-pseudoscalar channel. From this study, it is seen that there is a need to boost the pion to higher momentum to reach higher values $p\cdot z$. Having larger values for $p$ will allow smaller $z$ while still keeping the Ioffe time large. This is crucial, as the approach relies on small values of $z$, so that the perturbative expansions are meaningful. However, $p$ can not be increased arbitrarily due to the lattice cutoff, and thus, smaller values of the lattice spacing are needed.
+In Ref.~\cite{Bali:2018spj} the pion DA was studied using different channels, that is, vector-vector, axial-axial, vector-axial, axial-vector, scalar-pseudoscalar and pseudoscalar-scalar, and their linear combinations. Given the findings of Refs.~\cite{Bali:2017gfr,Bali:2018spj}, the constraint  $|\vec{z}|>3a$ is imposed to suppress lattice artifacts, and the values used for $|\vec{z}|$ are relatively small. 
+Results from these exploratory studies show that further investigation is needed to eliminate systematic uncertainties related to the unphysical quark masses, momentum boost, finite lattice spacing, and truncation of the perturbative expansion.
+
+
+
+\subsubsection{Good lattice cross-sections}
+\label{sec:goodlattxsec}
+\index{good lattice cross-sections}
+
+Light-cone distribution functions from LQCD can be related to matrix elements calculable on the lattice using the ``lattice cross sections'' (LCSs) approach~\cite{Ma:2014jla,Ma:2014jga,Ma:2017pxb}. The main idea of this approach is to calculate a large class of factorizable matrix elements within LQCD, which can be used in a global fit to extract PDFs, as done with experimental data and phenomenological fits. The matrix elements must be calculable in LQCD, renormalizable, and share the same factorizable logarithmic collinear divergences as the light-cone distribution functions. Quasi-PDFs, pseudo-PDFs and the Compton amplitude $T_{\mu\nu}$ are examples of good LCSs~\cite{Ma:2017pxb}. In general, good LCSs are related to hadronic matrix elements of operators  ${\cal O}_n$, where the hadron $h$ has momentum $P$ :
+\begin{equation}
+\label{eq:LCS}
+{\sigma}_{n}(\omega,\xi^2,P^2,S,\mu)=\langle h(P,S)| {T}\{{\cal O}_n({\xi},\mu)\}|h(P,S)\rangle\,,\quad \omega{\equiv} P\cdot\xi\,.
+\end{equation}
+One possibility explored for the operator is a current-current correlators separated by distance $\xi$ ($\xi^2\neq0$), that is
+\begin{equation}
+\label{eq:JJ}
+{\cal O}_{J_1 J_2}(\xi) \equiv \xi^{D_{J_1}+D_{J_2}-2}\, J_1^R(\xi)J_2^R(0)\, ,
+\end{equation}
+with $D_{J_i}$ the dimension of the renormalized current $J_i^R{=}Z_{J_i}J_i$, with $Z_{J_i}$ the renormalization function of $J_i$. This particular case is similar to the hadronic tensor approaches discussed above, but more general scenarios can also be considered.
+
+The method was employed in Ref.~\cite{Sufian:2019bol} for an ensemble of $N_f=2+1$ clover fermions with pion mass of 430 MeV, to calculate current-current correlators for the vector and axial currents, and momentum boost up to $\sim$1.5 GeV. The work focuses on the antisymmetric combination of vector and axial-vector operators, which is directly linked to the pion quark distribution. More recently, the calculation improved with four ensembles with three pion masses (278, 358, 413 MeV) and two volumes~\cite{Sufian:2020vzb}. A chiral, continuum, volume, and higher-twist extrapolation has been applied, followed by the factorization and a parameterization of the lattice data on the PDF. The fits are in agreement within errors and are shown in the left panel of Fig.~\ref{fig:evolPDF}, and are compared with using E615 data~\cite{Conway:1989fs,Aicher:2010cb}. 
+
+
+\subsubsection{Comparison of methods}
+
+It is interesting to compare results for the quark distribution in the pion using the various different approaches. Note that some the calculations use different fermion actions and analysis approach, such as the quasi-PDFs~\cite{Chen:2018fwa,Izubuchi:2019lyk}, pseudo-ITDs~\cite{Joo:2019bzr} and current-current correlators~\cite{Sufian:2019bol}. 
+
+Ref.~\cite{Chen:2018fwa} uses an $N_f=2+1+1$ mixed-action ensemble of clover on HISQ fermions with a pion mass of 310 MeV and volume $24^3\times 64$. The analysis follows the quasi-PDF approach, and the $x$-dependence reconstruction is performed using the derivative method~\cite{Lin:2017ani}. The derivative method is based on integration by parts of the Fourier transform and neglects the surface term, which introduces uncontrolled uncertainties~\cite{Karpie:2018zaz}. Ref.~\cite{Izubuchi:2019lyk} makes use of the quasi-PDFs method on a mixed action of clover fermions in the valence sector and $N_f=2+1$ HISQ fermions with pion mass 300 MeV. The volume is $48^3\times 64$, corresponding to a spatial extent of $2.9$ fm ($a=0.06$ fm). Instead of a standard Fourier transform, two types of fits are applied to the lattice data in the coordinate space, similar to the methods of Refs.~\cite{Sufian:2019bol,Joo:2019bzr,Sufian:2020vzb}. Ref.~\cite{Joo:2019bzr} combines two $N_f=2+1$ ensembles of clover fermions with a pion mass of 415 MeV and different volumes (3 fm and 4 fm). Ref.~\cite{Sufian:2019bol} uses the same large-volume ensemble (4 fm). The comparison of the two calculation is shown in the left panel of Fig.~\ref{fig:evolPDF}, where an excellent agreement is observed.
+
+The results from  the four different calculations are shown in the right panel of Fig.~\ref{fig:evolPDF}. The pseudo and current-current correlators data of Refs.~\cite{Sufian:2019bol,Joo:2019bzr} are in reasonable agreement with the calculation of Ref.~\cite{Izubuchi:2019lyk}. A tension is observed with the results of Ref.~\cite{Chen:2018fwa}, which uses the quasi-PDFs approach. This tension could possibly originate from the use of the derivative method to reconstruct the $x$-dependence, which neglects the surface term. Note that the calculations are evolved to different scales. However, the scale dependence is expected to be small for the values used. 
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[scale=0.62]{sec-latticeQCD/figs/evoXPDF-2.pdf}
+\includegraphics[scale=0.4]{sec-latticeQCD/figs/XPDF4GeV_new.pdf}
+\end{center}
+\caption{
+Left: Lattice data of pion $xq^\pi_{\rm v}(x)$-distribution using two parameterizations (cyan and red bands), and the E615 data from Ref.~\cite{Conway:1989fs} (blue) and Ref.~\cite{Chang:2014lva} (black). Plot taken from Ref.~\cite{Sufian:2020vzb}. Right: Lattice data for the pion PDF from Ref.~\cite{Chen:2018fwa} using quasi-PDF (pink band), Ref.~\cite{Izubuchi:2019lyk} also with quasi-PDF (green band), Ref.~\cite{Joo:2019bzr} using pseudo-ITDs (red band), and Ref.~\cite{Sufian:2019bol} using current-current correlators (cyan band). Plot taken from Ref.~\cite{Joo:2019bzr}. }
+\label{fig:evolPDF}
+\end{figure}
+
+\subsection{Lattice QCD Calculations of TMD Observables}
+\label{sec:lattice_tmd_calcs}
+
+Having presented an overview of progress on understanding the longitudinal momentum dependence  of PDFs, a basis has been laid for discussing LQCD approaches to transverse momentum-dependent hadron structure. A number of different aspects have been investigated. They include a longer-established calculational program employing the Lorentz-invariant approach introduced in Sec.~\ref{sec:latt_def_lorentz}, focusing on 
+TMD ratios, as well as calculations of TMD soft functions, and calculations of the Collins-Soper kernel.
+
+\subsubsection{Lorentz-invariant approach}
+\label{sec:TMDratios}
+\index{lattice QCD calculations!TMDs}
+
+\vspace{0.35cm}
+\noindent
+\textit{\textbf{{{Calculational scheme}}}}
+\vspace{0.25cm}
+
+As already indicated in Sec.~\ref{sec:latt_def_connection}, lattice calculations of TMD (and GTMD) observables are based on the evaluation of the fundamental hadronic matrix elements, cf. Eq.~\eqref{eq:latt_corr_def},
+\begin{equation}
+\widetilde{\Phi}^{[\Gamma ]}_{i} (b,P^{\prime },P,S,v,\eta,a) = \frac{1}{2}
+\Bigl\langle p(P^{\prime },S) \Big| \bar\psi^{0}_{i} (b^{\mu }/2) \Gamma W_{\sqsupset \eta}^{v} (b^{\mu }/2,-b^{\mu }/2) \psi^{0}_{i} (-b^{\mu }/2) \Big| p(P,S) \Bigr\rangle
+\label{eq:latt_corr_def_2}
+\end{equation}
+in states characterized by their momentum and spin; TMDs are derived from diagonal matrix elements, $P^{\prime } =P$, whereas GTMDs, to be discussed further in Chap.~\ref{sec:gtmd}, additionally depend on the momentum transfer $\Delta = P^{\prime } -P$. $\Gamma $ stands for an arbitrary Dirac matrix structure and $i$ labels the quark flavor.
+As discussed in detail in Chap.~\ref{sec:TMDdefn}, the presence of the gauge connection $W_{\sqsupset\eta}^v$ introduces divergences additional to the wave function renormalizations of the quark operators; these can be absorbed into a multiplicative soft factor. In the calculational scheme described in the following, the explicit evaluation of soft factors is avoided by considering appropriate ratios in which they cancel. A method to evaluate soft factors in LQCD, which would allow one to extend lattice calculations beyond ratio observables, is discussed in Sec.~\ref{sec:latt_soft_func}.
+
+As laid out in Chap.~\ref{sec:TMDdefn}, standard TMDs describing, e.g., the SIDIS and Drell-Yan processes are obtained using a staple-shaped gauge connection path,\footnote{More complex paths can also become relevant when one extends considerations beyond the simplest processes~\cite{Boer:2015kxa}.} as exhibited in Fig.~\ref{fig:stapleLattice}.
+The path is characterized not only by the separation of the quark operators $b$, but also the direction of the staple $v$, and the length of the staple $\eta $. In a LQCD calculation, $\eta $ is finite, and one must extrapolate the data to the $\eta \rightarrow \infty$ limit.
+In addition, $v$ is chosen to be space-like, in order to be able to connect the definition in Eq.~\eqref{eq:latt_corr_def_2} to a Lorentz frame in which $v$ is purely spatial, and in which therefore the lattice calculation can be performed.
+As already discussed in Sec.~\ref{sec:latt_def_connection}, a useful parameter characterizing the rapidity of the staple direction $v$ relative to the average hadron momentum $\bar{P} =(P^{\prime } +P)/2$ is the Collins-Soper type evolution parameter $\hat{\zeta } = v\cdot \bar{P} / (\sqrt{|v^2 |} \, \sqrt{\bar{P}^{2} }) $. The connection with the modern Collins definition of TMDs is established in the limit $\hat{\zeta } \rightarrow \infty $.
+
+
+
+In practice, reaching values of $\hat{\zeta } $ in the range 1--2 in
+lattice calculations appears to be sufficient to enter a regime in which
+the data fit a power law behavior that can be extrapolated to the
+$\hat{\zeta } \rightarrow \infty $ limit;
+an illustration is provided by Fig.~\ref{bmfig}.
+For a light particle such as the pion, this regime has been reached,
+whereas for the nucleon, current calculations as of this writing are still concentrated at lower values and only beginning to enter the aforementioned regime. The extrapolation $\hat{\zeta } \rightarrow \infty $ therefore
+appears feasible with continually improving calculations, but does figure among the chief systematic uncertainties of lattice TMD calculations. It persists as a challenge for future LQCD TMD investigations.
+
+To facilitate the transformation of the results obtained in the Lorentz frame in which the lattice calculation is performed back to the original frame in which TMDs are defined, it is useful to employ a decomposition of Eq.~\eqref{eq:latt_corr_def_2} into Lorentz invariants. Once determined in the lattice frame from the lattice data, these invariants are immediately valid also in the original frame. The full decomposition is discussed in Ref.~\cite{Musch:2011er}; it is analogous to the decomposition defining TMDs in momentum space. For a nucleon, at leading twist, one has the forms\footnote{Note that the convention for the operator separation $b$ used here has the opposite sign relative to the convention used in Ref.~\cite{Musch:2011er}.}
+{\allowdisplaybreaks
+\begin{eqnarray}
+\frac{1}{2P^{+} }
+\widetilde{\Phi }^{[\gamma^{+} ]}
+&=& \widetilde{A}_{2B} -im_N \epsilon_{ij} b_i S_j
+\widetilde{A}_{12B} , \label{adecomp1} \\
+\frac{1}{2P^{+} }
+\widetilde{\Phi }^{[\gamma^{+} \gamma^{5} ]}
+&=& -S_L \widetilde{A}_{6B} -i((b\cdot P) S_L -m_N (b_T \cdot S_T ))
+\widetilde{A}_{7B} ,  \\
+\frac{1}{2P^{+} }
+\widetilde{\Phi }^{[i\sigma^{i+} \gamma^{5} ]}
+&=& -im_N \epsilon_{ij} b_j \widetilde{A}_{4B} -S_i
+\widetilde{A}_{9B}
++im_N S_L b_i \widetilde{A}_{10B} \nonumber \\*
+& & +m_N ((b\cdot P) S_L
+-m_N (b_T \cdot S_T )) b_i \widetilde{A}_{11B} .
+\end{eqnarray}
+}The Lorentz invariant amplitude combinations $\widetilde{A}_{iB} $ are already suitable linear combinations of the amplitudes one finds in the most general decomposition~\cite{Musch:2011er}. They essentially correspond to Fourier-transformed TMDs, cf.~also Eq.~\eqref{eq:tmd_decomposition_2}. For the following, it is useful to introduce a notation for Mellin moments of Fourier-transformed TMDs, where $f(x,k_T^2 ,\ldots )$ stands for a generic TMD,
+\begin{equation}
+\tilde{f}^{[m](n)} ( b_T^2 ,\ldots ) \equiv
+n!\left( -\frac{2}{m_N^2 }\partial_{b_T^2 } \right)^n \
+\int_{-1}^{1} dx\, x^{m-1} \int d^2 k_T \,
+e^{-ib_T \cdot k_T } f(x,k_T^2 ,\ldots ) \ .
+\end{equation}
+Through the invariant amplitudes $\widetilde{A}_{iB} $, one can then finally define observables constructed as ratios; for example, for transverse polarization, the following quantities have been studied~\cite{Musch:2011er}:
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/bm_u_sidis_vsb.pdf}
+\end{center}
+\caption{Pion $u$-quark SIDIS generalized Boer-Mulders shift as a function of $b_T $, for several values of $\hat{\zeta } $. Only connected contributions to the Boer-Mulders shift were included. \index{Boer-Mulders effect}
+Plot taken from Ref.~\cite{Engelhardt:2015xja}.}
+\label{bdepfig}
+\end{figure}
+\begin{itemize}
+\item
+The generalized Sivers shift
+\index{Sivers effect}
+\begin{equation}
+\langle k_{\perp } \rangle_{TU} (b_T^2 , \ldots )
+= m_N \frac{\tilde{f}_{1T}^{\perp[1](1)} }{\tilde{f}_1^{[1](0)} }
+= -m_N \frac{\widetilde{A}_{12B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}{\widetilde{A}_{2B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}  , 
+\label{gsshift}
+\end{equation}
+which formally, in the $b_T \rightarrow 0$ limit, represents the average transverse momentum $k_{\perp } $ of unpolarized (``$U$'') quarks orthogonal to the transverse (``$T$'') spin of the proton, normalized to the corresponding number of valence quarks. It is ``generalized'' in the sense of being defined for arbitrary $b_T^2 $, not only $b_T \rightarrow 0$. This regulates ultraviolet divergences associated with the latter limit; also, the dependence on $b_T^2 $ of course encodes information about the $k_T $-dependence of the TMDs appearing in the ratio. Note that, in the numerator, the contributions from quarks and antiquarks are summed over~\cite{Mulders:1995dh}, whereas the denominator corresponds to the difference of quark and antiquark contributions (thus, the number of valence quarks in the $b_T \rightarrow 0$ limit). The generalized Sivers shift is T-odd, i.e., differs in sign between the SIDIS and Drell-Yan limits, cf.~Fig.~\ref{etafig} (left). A compilation of existing LQCD results for the generalized Sivers shift, compared to a phenomenological extraction, is presented in Fig.~\ref{sivcomp}~\cite{Yoon:2017qzo}.
+
+\item
+The generalized Boer-Mulders shift \index{Boer-Mulders effect}
+\begin{equation}
+\langle k_{\perp } \rangle_{UT} (b_T^2 , \ldots )
+= m_N \frac{\tilde{h}_{1}^{\perp[1](1)} }{\tilde{f}_1^{[1](0)} }
+= m_N \frac{\widetilde{A}_{4B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}{\widetilde{A}_{2B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}
+\label{gbmshift}
+\end{equation}
+akin to the Sivers shift, is T-odd and formally, in the $b_T \rightarrow 0$ limit, represents the average transverse momentum $k_{\perp } $ of transversely polarized (``$T$'') quarks in the direction orthogonal to their spin, in an unpolarized (``$U$'') hadron. It can therefore also be defined for spinless hadrons such as the pion. Fig.~\ref{bdepfig} shows results for the pion generalized Boer-Mulders shift in the SIDIS limit~\cite{Engelhardt:2015xja}. The generalized Boer-Mulders shift is again normalized to the
+corresponding number of valence quarks.
+
+\item
+The generalized $g_{1T} $ worm-gear shift
+\index{worm-gear functions!lattice}
+\begin{equation}
+\langle k_{\perp } \rangle_{TL} (b_T^2 , \ldots )
+= m_N \frac{\tilde{g}_{1T}^{[1](1)} }{\tilde{f}_1^{[1](0)} }
+= -m_N \frac{\widetilde{A}_{7B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}{\widetilde{A}_{2B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}
+\label{gwgshift}
+\end{equation}
+formally, in the $b_T \rightarrow 0$ limit, represents the average transverse momentum $k_{\perp } $ of longitudinally polarized (``$L$'') quarks in the direction of the transverse (``$T$'') spin of the proton, again normalized to the corresponding number of valence quarks. Unlike the Sivers and the Boer-Mulders shifts, this is a T-even quantity, i.e., the SIDIS and Drell-Yan limits coincide, cf.~Fig.~\ref{etafig} (right) from Ref.~\cite{Yoon:2017qzo}. In the displayed case, the bulk of the $g_{1T} $ worm-gear shift is induced already in the presence of a straight gauge link, and there is only a moderate modification through the final state interactions encoded in the SIDIS/Drell-Yan staple link structures.
+
+\item
+The generalized tensor charge
+\index{tensor charge}
+\begin{equation}
+\frac{\tilde{h}_{1}^{[1](0)} }{\tilde{f}_1^{[1](0)} }
+= -\frac{\widetilde{A}_{9B} (-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P) -\frac{1}{2} m_N^2 b^2 \widetilde{A}_{11B}
+(-b_T^2 ,b\cdot P=0,\hat{\zeta } ,\eta v\cdot P)}{\widetilde{A}_{2B}
+(-b_T^2 ,b\cdot P=0,\hat{\zeta } ,
+\eta v\cdot P)}
+\label{gtcharge}
+\end{equation}
+is also a T-even quantity. In contradistinction to the previous observables, it does not involve any weighting with $k_T $ and is directly related to the well-known transversity and unpolarized distribution functions. It is interpreted as a generalized tensor charge because, in the formal $b_T \rightarrow 0$ limit, the numerator corresponds to the  integral of the transversity distribution, i.e., the standard tensor charge. It is again normalized to the corresponding number of valence quarks. It should however be emphasized that the additional divergences that arise in the $b_T \rightarrow 0$ limit require further renormalization, as a consequence of which the ratio of tensor to vector renormalization constants, $Z_T /Z_V $, has to be accounted for when connecting the generalized tensor charge to the standard tensor charge.
+\end{itemize}
+
+\begin{figure}[t!]
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_Sivers_lsqr-9_zetasqrlat4_DWF.pdf}
+\hspace{0.4cm}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_g1Trat_lsqr-9_zetasqrlat4_DWF.pdf}
+\caption{Dependence of TMD observables on the staple length.  
+Left: T-odd isovector ($u-d$ quark) generalized Sivers shift at fixed $b_T $
+and $\hat{\zeta } $.
+Right: T-even isovector generalized $g_{1T} $ worm-gear shift at fixed $b_T $ 
+and $\hat{\zeta } $.
+Data were obtained on a domain wall fermion (DWF) ensemble at pion mass
+$m_{\pi } \approx 300\, \mbox{MeV} $ and lattice spacing
+$a=0.084\, \mbox{fm} $.
+Horizontal lines indicate averages of the data points in the ranges $\eta |v| \ge 6a$ and $\eta |v| \le -6a$, respectively, where plateau behavior is expected. Extrapolations at $\eta |v| = \pm \infty $ are obtained as mean values of the aforementioned averages (with a relative minus sign in the case of the Sivers shift). Plot taken from Ref.~\cite{Yoon:2017qzo}.}
+\label{etafig}
+\end{figure}
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/evol_comb_pheno.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{Compilation of LQCD results for the Sivers shift, compared to a phenomenological estimate obtained by constructing the Sivers shift from the results of the phenomenological analysis~\cite{Echevarria:2014xaa}, as described in Ref.~\cite{Yoon:2017qzo}. Lattice results from several studies combine to a consistent picture, with no significant dependence on the pion mass apparent in the range covered. The trend of the lattice data as a function of the Collins-Soper-type parameter $\hat{\zeta} $ suggests that agreement between lattice and phenomenological estimates is within reach as lattice studies progress towards larger $\hat{\zeta } $. Plot taken from Ref.~\cite{Yoon:2017qzo}.}
+\label{sivcomp}
+\end{figure}
+
+Note, in particular, that the ratios considered in Eqs.~\eqref{gsshift}-\eqref{gtcharge} cancel any multiplicative renormalization and soft factors associated with the $\widetilde{A}_{iB} $ amplitudes at finite $b_T $. It should be emphasized, however, that the multiplicative nature of the renormalization and soft factors obtained in the continuum theory is not immediately guaranteed to transfer to the lattice formulation; the renormalization pattern of the lattice quantities requires separate consideration depending on the concrete discretization employed, as is discussed below in connection with Fig.~\ref{fig:mixing_ps}. 
+
+
+
+\vspace{0.75cm}
+\noindent
+\textit{\textbf{{{Systematic behavior of lattice TMD observables -- numerical studies}}}}
+\vspace{0.25cm}
+
+As already indicated in the above discussion, a number of challenges have to
+be addressed in order to arrive at controlled predictions for TMD observables
+that can be connected to phenomenology. For one, whereas the extrapolation
+to infinite staple length $\eta $ is fairly straightforward, accessing the
+relevant $\hat{\zeta } $ regime is more difficult, since it requires data
+at sufficiently high hadron momenta. Secondly, the purported cancellation
+of renormalization and soft factors in ratios such as in Eqs.~\eqref{gsshift}-\eqref{gtcharge} requires
+reexamination in the context of LQCD. Thirdly, progress towards the
+physical quark masses must be made in lattice TMD calculations; initial studies
+were performed at artificially large quark masses for reasons of computational
+cost. In addition, early explorations of TMD observables focused on the
+point $b\cdot P=0$, see Eqs.~\eqref{gsshift}-\eqref{gtcharge}; since the
+longitudinal component of $b$ is Fourier conjugate to the longitudinal
+momentum fraction $x$, setting $b\cdot P=0$ corresponds to evaluating only
+the $x$-integral of TMDs. To access the $x$-dependence of TMD observables,
+the numerical studies must be extended to include scans of the $b\cdot P$
+direction. Furthermore, it is necessary to buttress these lattice TMD
+investigations by performing quantitative studies of the scaling with the
+lattice spacing $a$, in order to gain nonperturbative understanding of
+TMD evolution (lattice calculations of the CS kernel governing rapidity evolution are discussed in Section \ref{sec:latticeCS}). In addition, the finite lattice size effects influencing the behavior
+of nonlocal operators such as the one in Eq.~\eqref{eq:latt_corr_def_2} remain to be
+understood, cf.~related considerations in Ref.~\cite{Briceno:2018lfj}.
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/new_bm_u_sidis_b0p36_vszetahat_extrap_pow1.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{Pion $u$-quark SIDIS generalized Boer-Mulders shift as a
+function of $1/\hat{\zeta } $ at a fixed $b_T $. Full symbols show full
+shift, open symbols a partial contribution that dominates the shift at large
+$\hat{\zeta } $; extrapolations of the two data sets (blue data points at $1/\hat{\zeta } =0$) coincide, indicating
+that a stable description of the large $\hat{\zeta } $ evolution has been
+achieved. Red data point at $1/\hat{\zeta } =0$ results from a combined fit to both data sets. Only connected contributions to the Boer-Mulders shift were included. Plot taken from  Ref.~\cite{Engelhardt:2015xja}.}
+\label{bmfig}
+\end{figure}
+
+\begin{figure}[t!]
+\begin{center}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_SiversRat_bT-0p34_evolution_comb.pdf}
+\end{center}
+\vspace{-0.4cm}
+\caption{Nucleon isovector ($u-d$ quark) SIDIS generalized Sivers
+shift as a function of $\hat{\zeta } $ at a fixed $b_T $. Shown are results
+for an $a=0.114\, \mbox{fm} $ clover ensemble and an $a=0.084\, \mbox{fm} $
+domain wall fermion ensemble at pion masses near 300 MeV; the results
+are compatible with one another, indicating that the effects of
+renormalization and soft factors are successfully canceled in the
+Sivers shift ratio in Eq.~\eqref{gsshift}. Plot taken from Ref.~\cite{Yoon:2017qzo}.}
+\label{siv2ens}
+\end{figure}
+
+Significant progress has been made in addressing these challenges. Fig.~\ref{bmfig} displays a result of a dedicated study~\cite{Engelhardt:2015xja} of the large $\hat{\zeta } $ regime using the example of the Boer-Mulders shift in the pion. \index{Boer-Mulders effect} The Boer-Mulders shift measures the average transverse momentum of quarks polarized in the transverse direction orthogonal to the given momentum, in an unpolarized hadron. The pion, by virtue of its lower mass compared with that of the nucleon, allows one to access higher $\hat{\zeta } $ (note that the hadron mass enters the denominator of $\hat{\zeta } $). This case demonstrates a stable extrapolation to the large $\hat{\zeta } $ limit, with the signal surviving in the limit. To obtain data of similar quality for the nucleon, it is necessary to employ
+the momentum smearing method~\cite{Bali:2016lva}. Lattice TMD studies underway at the time of this writing incorporate this technique.  
+
+
+
+On the other hand, the question to what extent the multiplicative nature of renormalization and soft factors carries over from the continuum theory to the lattice formulation was investigated empirically in Ref.~\cite{Yoon:2017qzo} by varying the lattice discretization scheme. If lattice calculations are beset by deviations from purely multiplicative behavior of the renormalization factors, then the latter would cease to cancel in TMD ratios such as Eqs.~(\ref{gsshift})-(\ref{gtcharge}). Being a discretization effect, this would be expected to depend significantly on the type of discretization employed, and therefore manifest itself in a dependence of TMD ratios on the discretization scheme. In Ref.~\cite{Yoon:2017qzo}, calculations were performed on two ensembles at pion masses close to 300 MeV which differ substantially in discretization: A domain wall fermion ensemble with lattice spacing $a=0.084\, \mbox{fm} $, and a clover fermion ensemble with $a=0.114\, \mbox{fm} $. Fig.~\ref{siv2ens} displays a result obtained for the Sivers shift, exhibiting consistent results, corroborating the cancellation of renormalization factors in the ratio in Eq.~\eqref{gsshift} expected from continuum QCD. On the other hand, cf.~Fig.~\ref{mixfig}, in the case of the $g_{1T} $ worm-gear shift, a significant discrepancy is observed at small separations $b_T $, which is exacerbated, extending to all $b_T $, if one instead uses an operator with a straight gauge connection, as employed, e.g., in the PDF studies discussed in Sec.~\ref{sec:lattice:xdep}.
+
+\begin{figure}[t!]
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_g1TRat_zetahat-0p35_bdepend_comb.pdf}
+\hspace{0.4cm}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_g1TRat_etahat-0p0_bdepend_comb.pdf}
+\caption{Left: Isovector ($u-d$ quark) SIDIS generalized $g_{1T} $
+worm-gear shift as a function of $b_T $ at a fixed $\hat{\zeta } $,
+comparing results obtained using clover and domain wall fermions.
+Right: Isovector straight-link generalized $g_{1T} $ worm-gear shift
+as a function of $b_T $, comparing results
+obtained using clover and domain wall fermions; the two panels were obtained using the same nucleon momenta in the lattice calculation. The shaded areas indicate the regions which may be subject to significant lattice artefacts even in the absence of operator mixing. Plot taken from Ref.~\cite{Yoon:2017qzo}.}
+\label{mixfig}
+\end{figure}
+
+\begin{figure}[t!]
+\includegraphics[width=0.95\textwidth]{sec-latticeQCD/figs/staple32bt3o8o13.pdf}
+\caption{Mixing pattern in the RI'/MOM scheme for quark bilinear operators with staple-shaped gauge links constructed using improved Wilson fermions. The quark operator separation $b$ is purely transverse, with $b_T/a=3,7,11$ from left to right, where $a=0.06$~fm denotes the lattice spacing. The staple length is given by $\eta /a =14$. Colors indicate mixing strengths. White circles indicate mixings already obtained in one-loop lattice perturbation theory~\cite{Constantinou:2019vyb}. Plot taken from Ref.~\cite{Shanahan:2019zcq}.}
+\label{fig:mixing_ps}
+\end{figure}
+
+Significant progress has been made in understanding the operator mixing effects underlying these observations in more detail. Triggered by the breaking of chiral symmetry in fermion discretization schemes such as the clover discretization, operator mixing invalidates the simple cancellation of renormalization factors in TMD ratios such as in Eqs.~\eqref{gsshift}-\eqref{gtcharge}. The mixing pattern for clover fermions in lattice perturbation theory was derived both for the straight gauge link~\cite{Constantinou:2017sej} and the staple-link~\cite{Constantinou:2019vyb} cases; the fact that a discrepancy between clover fermion and domain wall fermion results is seen specifically in the $g_{1T} $ worm gear shift, as discussed above and displayed in Fig.~\ref{mixfig}, is consistent with this mixing pattern obtained in lattice perturbation theory.  The pattern of mixing can be further understood using an auxiliary field approach to recast bilocal quark operators in terms of local operators, as laid out for straight gauge links in Ref.~\cite{Green:2017xeu}, and extended to staple links in Ref.~\cite{Green:2020xco}. The nonperturbative mixing pattern for quark bilinear operators with staple-shaped gauge connections in the RI'/MOM scheme was explored in Ref.~\cite{Shanahan:2019zcq} where mixing patterns were found that extend beyond those found in one-loop perturbative calculations; a sample result for purely transverse quark operator separation $b$ is shown in Fig.~\ref{fig:mixing_ps}.
+Lattice TMD calculations must take into account these more complex renormalization patterns. One avenue is the use of chirally symmetric formulations such as domain wall fermions in order to avoid certain operator mixings, another is to use a scheme along the lines put forward in Refs.~\cite{Green:2017xeu,Green:2020xco} to correctly incorporate mixing effects in clover fermion calculations.
+
+
+
+Progress has also been achieved in terms of extending lattice TMD calculations to the physical quark masses. Recent calculations have yielded the first results for TMD observables at the physical values of the quark masses, employing a RBC/UKQCD domain wall fermion ensemble with a lattice spacing $a=0.114\, \mbox{fm} $ \cite{Engelhardt:tobepublished.1}. Results from a preliminary analysis are exhibited in Fig.~\ref{fig:mpi139}.
+Comparing the left panel with the left panel of Fig.~\ref{etafig}, displayed at similar values of $b_T $ and $\hat{\zeta } $, there appears to be no marked dependence of the isovector generalized Sivers shift on the quark masses in the explored range, extending all the way to the physical quark masses. The right panel of Fig.~\ref{fig:mpi139} shows results for the generalized tensor charge, cf. Eq.~\eqref{gtcharge}, in the SIDIS limit as a function of $b_T $.
+\begin{figure}[t]
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_Sivers_lsqr-4_zetasqrlat16.pdf}
+\hspace{0.3cm}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/UminusD_h1Rat_zetasqrlat4_bdepend.pdf}
+\caption{Preliminary analysis of nucleon lattice TMD data at the physical quark masses. Left: Isovector generalized Sivers shift \index{Sivers effect} as a function of staple length $\eta $ at fixed $b_T $ and $\hat{\zeta } $. Right: Isovector generalized tensor \index{tensor charge} in the SIDIS limit as a function of $b_T $ for fixed $\hat{\zeta } $. Shaded area indicates
+region which may be subject to significant lattice artefacts. Data were obtained using domain wall fermions at lattice spacing $a=0.114\, \mbox{fm} $. Plot taken from Ref.~\cite{Engelhardt:tobepublished.1}.}
+\label{fig:mpi139}
+\end{figure}
+
+Lattice TMD calculations have also been extended to include the dependence
+on the longitudinal momentum fraction $x$, by performing scans of the matrix element in Eq.~\eqref{eq:latt_corr_def_2} in the $b\cdot P$ direction;
+$b\cdot P$ is Fourier conjugate to $x$. The geometries employed in performing this scan must obey the relation~\cite{Musch:2011er}
+\begin{equation}
+\frac{v\cdot b}{v\cdot P} = \frac{b\cdot P}{m_N^2 } \left( 1-\sqrt{1+1/\hat{\zeta }^{2} } \right)    , 
+\end{equation}
+which constitutes a Lorentz-invariant expression of the standard TMD kinematics. This forces one to use general off-axis directions on the lattice, which significantly complicates the analysis. On the other hand, an important simplification that arises is that the soft factors depend only on the transverse separation $b_T $. This is due to the staple-link structure of the gauge connection for TMDs. Consequently, the soft factors can be factored outside the longitudinal Fourier transformation to $x$-space. As a result, the cancellation of soft factors in ratios in $b$-space extends to ratios of longitudinal Fourier transforms, i.e., one can obtain renormalized $x$- and $b_T $-dependent TMD ratios, without having to construct the soft factors explicitly. The results of a preliminary exploration displayed in Fig.~\ref{figsiversx} indicate that it is feasible to obtain the $x$-dependence of TMD ratios in this fashion. This has motivated a new calculation underway as of this writing~\cite{Engelhardt:tobepublished.2}.
+\begin{figure}[t]
+\centering
+\includegraphics[width=9.4cm]{sec-latticeQCD/figs/Sivers_d.pdf}
+\caption{Nucleon SIDIS $d$-quark generalized Sivers shift as a function of
+momentum fraction $x$, multiplied by $x$, evaluated at $b_T =0.34\, \mbox{fm} $ at fixed
+$\hat{\zeta } =0.225$. Data were obtained using a clover fermion
+ensemble at $m_{\pi } =317\, \mbox{MeV} $.
+This preliminary analysis, performed at rather low $\hat{\zeta } $, still significantly violates constraints such as the limit of support to $x\leq 1$; comprehensive studies in progress as of this writing are anticipated to properly account for these properties.}
+\label{figsiversx}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/flavor_d.pdf}
+\hspace{0.2cm}
+\includegraphics[width=8.4cm]{sec-latticeQCD/figs/flavorb_sym_d.pdf}
+\caption{Ratio of unpolarized TMD moments of different flavor content $f_{1,d}^{[1](0)} / f_{1,u-d}^{[1](0)} $ obtained at the physical quark masses for $\hat{\zeta } =0.23$. Left: as a function of staple length $\eta $, for selected $|b_T |$; right: as a function of $|b_T |$ for selected $|\eta |$, where for each choice of $|\eta |$, the data for $\eta =\pm |\eta |$ have been averaged. Disconnected contributions to the $d$-quark distribution are omitted, cf.~main text. Data were obtained using domain wall fermions at lattice spacing $a=0.114\, \mbox{fm}$ \cite{Engelhardt:tobepublished.1}.}
+\label{fig:flav_latt}
+\end{figure}
+
+
+The above discussion has focused on TMD spin structure, evaluating ratios of TMD moments of different spin content, chiefly for the isovector, $u-d$, flavor combination. The reason for the isovector combination being favored in the presentation of results lies in the fact that the computationally expensive contributions from disconnected diagrams, which have hitherto not been evaluated in the lattice TMD program, exactly cancel in the isovector case. Flavor-separated quantities are subject to an additional systematic uncertainty unless these contributions are evaluated.
+Nonetheless, input on the relative $u$-quark vs.~$d$-quark behavior of TMDs is highly desirable for phenomenological studies~\cite{Bacchetta:2018lna}, and can be presented in the form of ratios of TMD moments of different flavor content rather than spin content. Taking recourse to the recently obtained lattice TMD data at the physical quark masses~\cite{Engelhardt:tobepublished.1} already highlighted above, obtained using domain wall fermions at lattice spacing $a=0.114\, \mbox{fm} $, Fig.~\ref{fig:flav_latt} displays preliminary results for the ratio of unpolarized TMD moments $f_{1,d}^{[1](0)} / f_{1,u-d}^{[1](0)} $. Note that the ratio $f_{1,u}^{[1](0)} / f_{1,u-d}^{[1](0)}$ contains no additional independent information, since
+\begin{equation}
+\frac{f_{1,u}^{[1](0)} }{f_{1,u-d}^{[1](0)} } = \frac{f_{1,d}^{[1](0)} }{f_{1,u-d}^{[1](0)} } +1
+\label{eq:latt_flav_rat}
+\end{equation}
+Note furthermore that the correction due to the omitted disconnected contributions would be identical for both flavors, such that Eq.~\eqref{eq:latt_flav_rat} would continue to hold. Fig.~\ref{fig:flav_latt} implies that the $d$-quark distribution is suppressed compared to the $u$-quark distribution as either $|b_T |$ or $|\eta |$ increases. For $\eta $ close to zero, i.e., in the absence of final state interactions, the dependence on $b_T $ appears fairly weak, whereas it strengthens as final state interactions are included. Conversely, in terms of transverse momentum $k_T $, one therefore expects the $d$-quark distribution to decay more slowly with rising $k_T $ than the $u$-quark distribution. The displayed data were obtained for $\hat{\zeta } = 0.23$, but analogous results for $\hat{\zeta } = 0.47$ and $\hat{\zeta } = 0.70$ do not differ significantly from those shown. In contrast to ratios with different spin content, the large-$|\eta |$ asymptotic limit is not readily reached in these ratios with different flavor content. This behavior remains to be understood and calls for further investigation.
+
+TMD observables, as discussed in this section, are derived from the matrix element in Eq.~\eqref{eq:latt_corr_def_2} in the forward limit, $P^{\prime } =P$. On the other hand, lattice studies of the type presented here can also be generalized to nonzero momentum transfer in the transverse direction utilizing largely the same techniques, thus yielding GTMD observables. Such studies have been carried out, e.g., with a view to extracting information about quark orbital angular momentum in the proton. They are discussed in further detail in Sec.~\ref{sec:GTMD_OAM_lattice}. 
+
+
+
+
+\subsubsection{Calculation of soft function and TMDs}
+\label{sec:latt_soft_func}
+
+Over the past few years, much progress has been made towards the theoretical development of direct calculations of TMDs using the \index{large-momentum effective theory (LaMET)}LaMET approach~\cite{Ji:2014hxa,Ji:2018hvs,Ebert:2018gzl,Ebert:2019okf,Ebert:2019tvc,Ji:2019sxk,Ji:2019ewn,Vladimirov:2020ofp,Ebert:2020gxr,Ji:2020jeb}.
+To calculate TMDs in this approach, one starts by constructing a quasi TMD\index{quasi TMD}~\cite{Ji:2014hxa,Ji:2018hvs,Ebert:2019okf}. For example, for quark of flavor $i$, the (naive) $\MSbar$ quasi TMD is defined in Eq.~\eqref{eq:qtmd0} as 
+\begin{align}
+ \hat{f}_i^{\rm n}(x, \bt,\mu,P^z) = \int \frac{\df b^z}{2\pi} \, e^{\img b^z (x P^z)}\,
+ &\hat{Z}'_i(b^z,\mu,\tilde \mu) \hat{Z}_{\rm uv}^i(b^z,\tilde \mu, a)
+ \nn\\&\times
+ \hat{B}_i(b^z, \bt, a, P^z, \eta) \Big/\sqrt{{\hat S}^i(b_T, a, \eta)}
+\, ,\nn\end{align}
+where $b^\mu = (0, \bt, b^z)$. Here, $\hat{B}_i $ and ${\hat S}^i$ are the quasi beam and quasi soft functions, which are the analogs of the unsubtracted beam and soft functions.
+The lattice renormalization factor is $\hat{Z}_{\rm uv}^i$, and $\hat{Z}^\prime_i$ converts from the lattice renormalization scheme to the $\MSbar$ scheme. 
+Here ${\hat S}^i$ is naively defined from a Eulcidean Wilson loop~\cite{Ji:2018hvs,Ebert:2019okf}, we label $\hat{f}_i^{\rm n}$ with the superscript ``n'' indicating the choice of $\hat{S}^i$.
+The lattice renormalization scale $\tilde \mu$ is distinguished from the $\MSbar$ scale $\mu$.
+In lattice calculations, the Wilson lines that enter $\hat{B}_i $ and ${\hat S}^i$ necessarily have a finite extension $\eta$ chosen to be in the $\hat{z}$ direction, which is associated with rapidity regularization and its dependence cancels between $\hat{B}_i $ and ${\hat S}^i$.
+Finally, $\hat{f}_i$ also depends on the proton momentum $P^z$ which acts as the analog of the Collins-Soper scale $\zeta$, and it was suggested that one can access information of the Collins-Soper evolution through the $P^z$-dependence~\cite{Ji:2014hxa}.
+
+The quasi beam function is defined in Eq.~\eqref{eq:qbeam_def1} as
+\begin{align} 
+	\hat B_i(b^z,\bt,a,P^z,\eta) &= \frac{1}{2} \Bigl\langle p(P,S) \Big| 
+    \bar\psi^{0}_i (b^{\mu }/2) \Gamma W_{{\sqsupset}\eta}^{\hat{z}} 
+    (b^{\mu }/2,-b^{\mu }/2) \psi^{0}_i (-b^{\mu }/2) 
+     \Big| p(P,S) \Bigr\rangle \,,\nn
+\end{align}
+where $\Gamma$ can be chosen as either $\Gamma = \gamma^0$ or $\Gamma = \gamma^z$.
+As for the quasi soft function, its definition is not unique, and a naive choice is the vacuum matrix element of a rectangle-shaped Wilson loop along the $z$ direction,
+\begin{align} \label{eq:qsoft}
+ \hat{S}^q(b_T, a, \eta) &= \frac{1}{N_c} \bigl< 0 \big|
+  {\rm Tr} \bigl\{ W_{-\hat z}(\bt;0,-\eta) W_{-\hat z}(\bt;\eta,0)
+   W_{\hat{b}_T}(\eta \hat z;0,b_T)
+   \nn\\&\hspace{2cm}\times
+ W_{\hat z}(0;0,\eta) W_{\hat z}(0;-\eta,0)
+ W_{\hat{b}_T}\bigl(-\eta \hat z;b_T,0\bigr) \bigr\}
+ \bigl|0 \bigr>
+\,,\end{align}
+where the soft Wilson lines $W_{\pm\hat z}$ and $W_{\hat{b}_T}$ are along the $\pm z$ and transverse directions respectively.
+
+\index{lattice QCD calculations!matching}
+According to the boost argument in LaMET, the quasi beam function approaches the unsubtracted beam function in the infinite momentum limit, so a perturbative matching is possible between the two. However, the naive quasi soft
+function fails this argument as it can only be boosted along  a single light-cone direction, which is not related to any soft function in TMD factorization. This is demonstrated by an explicit one-loop check~\cite{Ji:2018hvs,Ebert:2019okf}, where one finds that the quasi and physical TMD differs by an IR logarithm of $b_T$, which becomes nonperturbative when $b_T\sim \Lambda_{\rm QCD}^{-1}$. Although by bending the soft Wilson lines by ninety degrees removes this IR logarithm at one loop~\cite{Ji:2014hxa,Ebert:2019okf}, it was argued that it still exists at two loops due to the mismatch of cusp anomalous dimensions~\cite{Ji:2019sxk}.
+
+Nevertheless, with the constraints from RG and Collins-Soper evolutions, as well as from one-loop results~\cite{Ebert:2019okf}, it was argued that the non-singlet naive quasi TMD is related to the physical TMD through
+\begin{align} \label{eq:matching_result}
+ \hat{f}_{\rm ns}^{\rm n}(x, \bt, \mu, P^z)
+ = &~C^\TMD_{\rm ns}\bigl(\mu, x P^z\bigr)
+   g^S_{q}(b_T, \mu)
+   \exp\biggl[ \frac12  \gamma_\zeta^q(\mu, b_T) \ln\frac{(2 x P^z)^2}{\zeta} \biggr]
+ \nn\\&\times
+ \tilde f_{\rm ns}(x, \bt, \mu, \zeta)+ \cO\biggl(\frac{b_T}{\eta}, \frac{1}{b_T P^z}, \frac{1}{P^z \eta}\biggr)
+\,,\end{align}
+where $\gamma_\zeta^q(\mu, b_T)$ is the Collins-Soper evolution kernel. The perturbative matching coefficient $C^\TMD_{\rm ns}$ is diagonal in $x$-space and is also independent of the spin structure~\cite{Vladimirov:2020ofp,Ebert:2020gxr,Ji:2020jeb,Ebert:2022fmh}, and has been derived at one-loop order~\cite{Ji:2014hxa,Ebert:2018gzl,Ebert:2019okf}. The nonperturbative factor $g^S_{q}(b_T, \mu)$ reflects the failure of the naive quasi soft function, but is independent of the external hadron state or quark flavor. The power corrections follow from the hierarchy of scales $b^z\sim 1/P^z \ll b_T \ll \eta$.
+
+With the above relation, it was proposed that one can calculate the Collins-Soper kernel~\cite{Ebert:2018gzl} and ratios of spin-dependent TMDs by forming ratios of the quasi TMDs in different hadron momentum states and with different spin structures~\cite{Ebert:2019okf,Ebert:2020gxr}, as both $g^S_{q}(b_T, \mu)$ and the quasi soft function cancel out.
+
+Later on, it was found out that by replacing ${\hat S}^i$ with the Collins soft function the revised quasi TMD is equivalent to the LR scheme (see \sec{latt_schemes}) under a large proton rapidity expansion~\cite{Ebert:2022fmh}. Since the LR and Collins schemes differ by the $\eps\to0$ an $y_B\to -\infty$ limits~\cite{Ebert:2022fmh}, they can be perturbatively matched to each other according to the LaMET formalism, which is also the general EFT principle. This allows one to derive and generalize the factorization formula for the quasi TMD $\hat f_i$ as~\cite{Ebert:2022fmh},
+\begin{align} \label{eq:qTMD_fact}
+\hat{f}_i(x, \bt, \mu, P^z)\equiv \frac{ \hat{f}_i^{\rm n}(x, \bt, \mu, P^z)}{g^S_{\kappa_i}(b_T, \mu)}
+ = &~C^\TMD_{\kappa_i}\bigl(\mu, x P^z\bigr)
+   \exp\biggl[ \frac12  \gamma_\zeta^{\kappa_i}(\mu, b_T) \ln\frac{(2 x P^z)^2}{\zeta} \biggr]
+ \nn\\&\times
+ \tilde f_i(x, \bt, \mu, \zeta)+ \cO\biggl(\frac{b_T}{\eta}, \frac{1}{b_T P^z}, \frac{1}{P^z \eta}\biggr)
+\,,\end{align}
+where $i$ refers to either a gluon ($i=g$) or a specific quark flavor ($i=u,d,s,\ldots$), and $\kappa_i=q$ is universal for all quarks, but differs from $\kappa_i=g$ for gluons. Motivated by this derivation, the matching coefficient $C^\TMD_g\bigl(\mu, x P^z\bigr)$ for gluon quasi TMDs has also been recently derived at one-loop order~\cite{Schindler:2022eva}, which is different from $C^\TMD_q$ by replacing the SU(3) Casimir $C_F$ with $C_A$. Using the momentum RG equation, one can resum the matching coefficient $C^\TMD_{\kappa_i}\bigl(\mu, x P^z\bigr)$ at NLL accuracy~\cite{Ji:2019ewn,Ebert:2022fmh}. Notably, there is no mixing between the gluon and singlet quark channels, which will greatly simplify the lattice calculation of gluon TMDs.
+
+Moreover, the function $g^S_{\kappa_i}(b_T, \mu)$ was found to be~\cite{Schindler:2022eva}
+\begin{align}\label{eq:gs}
+    g^S_{\kappa_i}(b_T, \mu) = \lim_{y_B\to-\infty} e^{-\gamma_\zeta^{\kappa_i}(\mu, b_T)(y_n-y_B)}\sqrt{\frac{\tilde S^i_{n_A(y_n)n_B(y_B)}(b_T,\mu,2y_n-2y_B)}{{\hat S}^i(b_T,\mu)}}
+\,,\end{align}
+where $\tilde S^i$ is the Collins soft function in \eq{ColinsSoft}, and ${\hat S}^i(b_T,\mu)$ is the $\MSbar$ renormalized naive quasi soft function in the continuum with $\eta=\infty$. This result exactly agrees with the reduced soft function $S^q_r(b_T,\mu)$ proposed in Ref.~\cite{Ji:2019sxk} as the rapidity-independent part of the CSS soft function.
+
+More recently, an important step forward has been made with the proposal~\cite{Ji:2019sxk} to calculate the reduced soft function $S^q_r(b_T,\mu)$ through a time-like soft factor in heavy-quark effective theory on the lattice or through the pion form factor of a current-current correlator.
+The latter method features a form factor defined as
+\begin{align}
+    F(b_T, P^z)&=\langle \pi(-P)|j_1(b_T)j_2(0)|\pi(P)\rangle\,,
+\end{align}
+where $j_1$ and $j_2$ are light-quark currents separated in the transverse plane, and the initial- and final-state pions travel with opposite momenta. In the large momentum limit, it is proposed that the above form factor can be factorized as~\cite{Ji:2019sxk}
+\begin{align}
+    F(b_T, P^z)&= S^q_r(b_T,\mu)\int dx dx'\ H(x,x',\mu)\ \Phi^\dagger(x,b_T,P^z,\mu)\ \Phi(x',b_T,P^z,\mu) + \ldots\,,
+\end{align}
+where $H(x,x',\mu)$ is a matching coefficient, $\Phi$ is a quasi TMD wave function defined with the same operator for the quasi beam function, and $\ldots$ are power corrections. The square root of the reduced soft function $S^q_r(b_T,\mu)$ can be identified as $g^S_{q}(b_T, \mu)$.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=0.6\textwidth]{sec-latticeQCD/figs/sr.pdf}
+    \caption{The first lattice results of the TMD soft function extracted from the pion form factor at different momentum $P^z$ with tree-level matching~\cite{Zhang:2020dbb}. The dashed line is the one-loop perturbative prediction, which becomes unreliable at $b_T\sim 0.3$ fm due to reaching the Landau pole. Plot taken from Ref.~\cite{Zhang:2020dbb}.}
+    \label{fig:sr}
+\end{figure}
+
+This method has been applied for the first lattice calculation of the reduced soft function in Ref.~\cite{Zhang:2020dbb}, with the result shown in \fig{sr}. The result was obtained with tree-level matching at different pion momentum. The agreement with perturbative prediction at small $b_T$ and insensitivity to the pion momentum $P^z$ is a  promising sign of the effectiveness of this method. 
+A new calculation with reduced operator mixing was carried out in Ref.~\cite{Li:2021wvl}, and similar agreement with perturbation theory has also been observed.
+Finally, with the calculation of the quasi TMD, the physical TMD as well as the Drell-Yan cross section can be completely determined from LQCD~\cite{Ji:2019ewn}. This has also facilitated the method to calculate phenomenologically interesting TMDs such as the Sivers function~\cite{Ji:2020jeb}, as well as light-cone wavefunctions~\cite{Ji:2021znw}.
+
+
+\subsubsection{Lattice QCD input to TMD evolution}
+\label{sec:latticeCS}
+
+\index{Collins-Soper evolution kernel!lattice calculations|(}
+In addition to calculations of key TMD observables, as described in the preceding subsections, LQCD can provide important constraints on the Collins-Soper evolution kernel, also known as the rapidity anomalous dimension, which governs TMD evolution as discussed in \chap{evolution}. This kernel is nonperturbative for small parton transverse momentum $q_T\sim\Lambda_\text{QCD}$, and first-principles calculations of this quantity would provide insight into the  discrepancies in phenomenological determinations of the kernel in this region~\cite{Vladimirov:2020umg}.
+ 
+Methods to determine the Collins-Soper kernel from LQCD have been developed in Refs.~\cite{Ebert:2018gzl,Ebert:2019okf,Ebert:2019tvc,Vladimirov:2020ofp}, based on the identification of the kernel with the ratio of quasi TMDs $\hat f_{\text{ns}}$:
+%
+\begin{align}\label{eq:gamma_zeta1}
+	\gamma^q_\zeta(\mu, b_T) = \frac{1}{\ln(P^z_1/P^z_2)} \ln \frac{C^\TMD_q (\mu,x P_2^z)\, \hat f_{\text{ns}}(x, \bt, \mu, P_1^z)}	{C^\TMD_q (\mu,x P_1^z)\, \hat f_{\text{ns}}(x, \bt, \mu, P_2^z)}+\mathcal{O}\left({1}/({b_T P^z_i})\right)\,.
+\end{align}
+%
+In this expression, $P^z_i \gg \Lambda_\text{QCD}$ are the $z$-components of the hadron momenta and $C^\TMD_\text{ns}$ is a perturbative matching coefficient that has been obtained at one-loop order~\cite{Ebert:2018gzl,Ebert:2019okf}. 
+The quasi TMD $\hat f_i$ is defined as
+%
+\begin{align}\label{eq:quasiTMD}
+&\hat{f}_{i}\big(x, \bt, \mu, P^{z}\big)\equiv  \lim_{\substack{a\to 0 \\ \eta\to \infty}}
+\int \frac{\mathrm{d} b^{z}}{2 \pi} e^{-\mathrm{i}b^{z}\left(x P^{z}\right)} \mathcal{Z}^{\MSbar}_{\gamma^4\Gamma}(\mu,b^z\!,a){P^z\over E_{\vec{P}}}\hat{B}^{\Gamma}_{i}\big(b^{z},\bt,a,\eta,P^{z}\big) \hat{\Delta}_{S}\left(b_{T},a,\eta\right)\,.
+\end{align}
+%
+Here $a$ denotes the lattice spacing, the subscript $i$ is the flavor index, and summation over Dirac structures $\Gamma$, is implied. 
+The quasi beam function $\hat B^\Gamma_{i}(b^\mu,a,\eta,P^z)$ is defined as the matrix element of a quark bilinear operator with a staple-shaped Wilson line and Dirac structure as in Eq.~\eqref{eq:latt_corr_def_2}, where in this context the spacetime coordinates have been shifted and the closure of the staple is effected in an asymmetric fashion, as illustrated in Fig.~\ref{fig:staple}. 
+The quasi soft factor $\hat{\Delta}_S$~\cite{Ji:2014hxa,Ji:2018hvs,Ebert:2018gzl,Ebert:2019okf} is also calculable in LQCD, but cancels in the ratio of Eq.~\eqref{eq:gamma_zeta1}.
+The factor $\mathcal{Z}^{\MSbar}_{\gamma^4\Gamma}(\mu,b^z,a)$ renormalizes the quasi TMD and matches it to the $\overline{\text{MS}}$-scheme quasi TMD with Dirac structure $\gamma^4$ (where `4' indexes the temporal direction) at scale $\mu$~\cite{Constantinou:2019vyb,Ebert:2019tvc,Shanahan:2019zcq} (the Dirac structure $\gamma^3$ can also be used to match to the spin-independent TMD in the infinite-momentum limit).
+%
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.45\textwidth]{sec-latticeQCD/figs/staple.pdf}
+    \caption{Illustration of the staple-shaped Wilson line structure of the nonlocal quark bilinear operators defining quasi beam functions $\hat B^\Gamma_{i}(b^\mu,a,\eta,P^z)$.}
+    \label{fig:staple}
+\end{figure}
+
+
+\begin{figure*}[t!]
+        \centering
+\includegraphics[width=0.6\textwidth]{sec-latticeQCD/figs/CSKernelComparison.pdf}
+        \label{CSvsbT}
+        \caption{\label{fig:CS} Comparison between the Collins-Soper evolution kernel obtained from LQCD calculations in Ref.~\cite{Shanahan:2020zxr} (SWZ 20), Ref.~\cite{Zhang:2020dbb} (LPC 20), Ref.~\cite{Schlemmer:2021aij} (Regensburg/NMSU 21), and Ref.~\cite{Li:2021wvl} (ETMC/PKU 21), and Ref.~\cite{Shanahan:2021tst} (SWZ 21). Different sets of points with the same color show different sets of results from the same collaboration. Figure adapted from Ref.~\cite{Shanahan:2021tst}. }
+\end{figure*}
+
+In Refs.~\cite{Shanahan:2020zxr,Shanahan:2019zcq}, an exploratory calculation of the nonperturbative Collins-Soper kernel was undertaken in quenched LQCD, based on the method developed in Refs.~\cite{Ebert:2018gzl,Ebert:2019okf,Ebert:2019tvc}. In that calculation, the kernel was extracted over a range of scales $b_T\in (0.1,0.8)~\text{fm}$. The final results relied on modeling the $b^z$-space quasi beam functions to control truncation effects in the Fourier transform; nevertheless, the determination of the Collins-Soper kernel was found to be robust under the variation of models considered. More recently, the calculation of Ref.~\cite{Shanahan:2021tst} refined that exploratory study with an updated investigation following the same approach, but using dynamical fermions and more general functional forms as models in $b^z$-space.
+
+Complementing the approach of determining the Collins-Soper kernel directly from Eq.~\eqref{eq:gamma_zeta1}, an alternative strategy using the Mellin moments of the expressions was proposed in Ref.~\cite{Vladimirov:2020ofp} and implemented in a fully-dynamical calculation in Ref.~\cite{Schlemmer:2021aij} in a study in which the Collins-Soper kernel was determined from three different TMDs $(f_1, g_{1T} , h_1)$ for the first time. In that approach, one only needs to calculate the quasi beam function or its derivatives at $b^z=0$. In comparison to the more direct approach of Refs.~\cite{Ebert:2018gzl,Ebert:2019okf,Ebert:2019tvc}, which requires the numerically-challenging integral over $b^z$ in the Fourier transform of Eq.~\eqref{eq:quasiTMD}, this reduces the computational cost and has the advantage that renormalization factors cancel in the ratio. However, this approach also requires a non-trivial integration over the TMD that is extracted from experiments, or theory, over a limited kinematic range. Similar methods~\cite{Ji:2021znw} have been pursued in Ref.~\cite{Zhang:2020dbb}, which presented the first dynamical calculation of the Collins-Soper kernel, and in Ref.~\cite{Li:2021wvl}, each of which also obtained the kernel via (different) ratios of bare quasi TMD wave functions at $b^z=0$ (i.e., under the assumption that mixing between quasi beam functions with different Dirac structures is negligible, and using leading-order matching). Comparison of results of the various methods will be valuable as calculations advance to phenomenologically relevant precision; the analysis of Ref.~\cite{Shanahan:2021tst} includes an analysis of several approaches, revealing significant systematic differences between the methods even when applied to the same LQCD beam function dataset. Very recently, an improved calculation of the Collins-Soper kernel with the quasi TMD wave function approach and with NLO matching was reported in Ref.~\cite{LPC:2022ibr}.
+
+\begin{figure*}[t!]
+        \centering
+        \includegraphics[width=0.9\textwidth]{sec-latticeQCD/figs/comp_methods.pdf}
+\vspace{-0.4cm}
+        \caption{\label{fig:comp_methods} Comparison of different approaches to calculate the PDFs and TMDs from lattice QCD.}
+\end{figure*}
+
+
+Fig.~\ref{fig:CS} summarizes the existing state-of-the-art LQCD calculations of the Collins-Soper kernel. Although the systematic uncertainties remain to be fully controlled, a qualitative conclusion can also already be drawn from the existing results; all LQCD calculations exhibit mild $b_T$ dependence in the Collins-Soper kernel at large values approaching $b_T\sim 1$fm, and it is clear that controlled first-principles calculations of the Collins-Soper kernel at nonperturbative scales as large as $b_T\sim 1$~\text{fm} are tractable with current methods.
+
+\index{Collins-Soper evolution kernel!lattice calculations|)}
+
+\subsubsection{Summary}
+\label{sec:lattice:tmd:summary}
+To summarize LQCD approaches to TMDs and the relation of those used to access PDFs, the different methods are compared in Fig.~\ref{fig:comp_methods}. With further development, it is expected that  lattice QCD will provide systematically controlled predictions for TMD physics.
+
+

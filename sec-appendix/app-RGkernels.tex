@@ -1,0 +1,127 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Expansions for evolution kernels}
+\label{app:kernelexpansions}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%\subsection{Expansions for anomalous dimensions and evolution kernels}
+%\label{sec:kernelexpansions}
+
+%\markus{It would be good to show the key steps on how these kernels are obtained. And of course cite \cite{Ebert:2021aoo} ;-) }
+
+%\emph{[more steps and results still to be added in this appendix. ]}
+
+In this appendix we collect formulas for perturbative expansions of the evolution kernels that enter the solution of RGEs and rapidity RGEs in \sec{evolution}. The key anomalous dimensions controlling TMD evolution are the RG anomalous dimension $\gamma_q=\gamma_\mu$ in \eq{RG.TMD.pdf}, rapidity anomalous dimension $\tilde K = \gamma_\zeta^q$ in \eq{CSS.evol}, and the Collins-Soper kernel or cusp anomalous dimension $\gamma_K = 2\GammaC$ in \eq{RG.K}. The RG anomalous dimension takes the form \eq{mu_anom_dim}, containing both a cusp and a ``non-cusp'' part, which have perturbative expansions in $\as$:
+\begin{equation}\label{eq:cusp-non}
+\GammaC[\as(\mu)] = \sum_{n=0}^\infty \Bigl(\frac{\as(\mu)}{4\pi}\Bigr)^{n+1} \Gamma_n\,,\quad 
+    \gamma_\mu[\as(\mu)] = \sum_{n=0}^\infty \Bigl(\frac{\as(\mu)}{4\pi}\Bigr)^{n+1} \gamma_n\,,
+\end{equation}
+where the coefficients $\Gamma_n,\gamma_n$ are constants. Equivalently,
+\begin{equation}
+\label{eq:gamma.CSS.expansions}
+\gamma_K =\sum_{n=1}^\infty \gamma_K^{(n)} \left(\frac{\alpha_s}{\pi}\right)^n\,,\quad
+\gamma_q =\sum_{n=1}^\infty \gamma_q^{(n)} \left(\frac{\alpha_s}{\pi}\right)^n \,.
+\end{equation}
+Note the difference in indexing by 1 in \eqs{cusp-non}{gamma.CSS.expansions}, an accident of history in the CSS and SCET literatures.
+The solutions to the RG and RRGE evolution equations in \eq{TMD.evol} are expressed in terms of integrals over these anomalous dimensions in $\mu$ or $\zeta$, for which we will give explicit expressions below. The accuracy of resummation that is achieved, then, is determined by the accuracy to which these anomalous dimensions \eq{cusp-non} or \eq{gamma.CSS.expansions} are known and the integrals over them are evaluated. We summarized these orders of accuracy in Table~\ref{tbl:resum_orders}; for instance, to next-to-leading-log (NLL) accuracy the required anomalous dimension coefficients are $\Gamma_{0,1}$ and $\gamma_0$, or equivalently, $\gamma_K^{(1,2)}$ and $\gamma_i^{(1)}$.
+They are spin-independent~\cite{Collins:1984kg,Qiu:2000ga,Landry:2002ix,Moch:2005id,Kang:2011mr,Aybat:2011zv,Echevarria:2012pw,Grozin:2014hna,Collins:2014jpa},  and are given for quark TMD PDFs by
+\bea
+ \gamma_K^{(1)} = \frac{\Gamma_0^q}{2} = 2 C_F,
+\quad
+\gamma_K^{(2)} = \frac{\Gamma_1^q}{8} ={C_F}\left[C_A\left(\frac{67}{18}-\frac{\pi^2}{6}\right)-\frac{10}{9}T_F \, n_f\right],
+\quad
+\gamma_q^{(1)} = \frac{\gamma_0^{q}}{4} = \frac{3}{2} C_F
+\, ,
+\eea
+where $C_F=4/3$, $C_A=3$, $T_F=1/2$ and $n_f$ is the number of active flavors. Higher-order coefficients and results for gluons TMD PDFs are given below. 
+%\clee{[need to add]}
+
+The solutions to the TMD evolution equations \eq{TMD.evol}, developed in \sec{CoordEvol} and \sec{evolution_SCET}, are all expressed in terms of integrals of anomalous dimensions, e.g.,
+\begin{align}
+\label{eq:Keta}
+K_\Gamma(\mu_L,\mu) &= \int_{\mu_L}^\mu \frac{d\mu'}{\mu'} \GammaC[\as(\mu')]\ln\frac{\mu'}{\mu_L} \\
+\eta_\Gamma(\mu_L,\mu) &= \int_{\mu_L}^\mu \frac{d\mu'}{\mu'} \GammaC[\as(\mu')] \,,\quad K_\gamma(\mu_L,\mu) = \int_{\mu_L}^\mu \frac{d\mu'}{\mu'} \gamma[\as(\mu')]\,. \nn
+\end{align}
+Direct integration of these expressions is complicated by the $\mu$ evolution of $\as(\mu)$, which must be taken into account to all orders when there are large logs. 
+
+
+
+The integrals over $\mu$ in \eq{Keta} can be evaluated nicely in closed form at each order of resummed accuracy by changing integration variables\footnote{See \cite{Bell:2018gce,Billis:2019evv} for commentary on how using \eq{dmu} at a truncated perturbative order may affect explicit RG invariance (i.e. $\mu$ independence) \cite{Bell:2018gce} or numerical accuracy \cite{Billis:2019evv} of a resummed cross section using resulting expansions of \eq{Keta}. See also \cite{Ebert:2021aoo} for a beautiful method to evaluate the integrals over $\alpha_s$ fully analytically with no such truncation errors.
+%\markus{Also cite/comment on \cite{Billis:2019evv}.}
+} in \eq{Keta} \cite{Ligeti:2008ac,Abbate:2010xh}:
+\begin{equation}
+\label{eq:dmu}
+\frac{d\mu}{\mu} = \frac{d\as}{\beta[\as]}\,,\qquad \ln\frac{\mu}{\mu_L} = \int_{\as(\mu_L)}^{\as(\mu)}\frac{d\as}{\beta[\as]} \,.
+\end{equation}
+The $\beta$ function has the expansion
+\begin{equation}
+\label{eq:beta_expansion}
+\beta[\as(\mu)] = -2\as(\mu)\sum_{n=0}^\infty \Bigl(\frac{\as(\mu)}{4\pi}\Bigr)^{n+1} \beta_n\,.
+\end{equation}
+Using these expansions, we can evaluate \eq{Keta} order by order (see, e.g., \cite{Abbate:2010xh,Almeida:2014uva,Bell:2018gce}). For example, to evaluate $\eta_\Gamma$ in \eq{Keta}, we evaluate:
+\begin{align}
+\label{eq:eta_integral}
+\eta_\Gamma(\mu_L,\mu) &= \int_{\as(\mu_L)}^{\alpha_s(\mu)} \frac{d\alpha_s}{-2\alpha_s}\frac{\Gamma_0 (\as/4\pi) + \Gamma_1(\as/4\pi)^2 + \Gamma_2(\as/4\pi)^3 + \cdots }{\beta_0 (\as/4\pi)+ \beta_1(\as/4\pi)^2+ \beta_2(\as/4\pi)^3 + \cdots} \\
+&= -\frac{\Gamma_0}{2\beta_0}\int_{\as(\mu_L)}^{\alpha_s(\mu)} d\alpha_s \biggl[ \frac{1}{\alpha_s} +\Bigl(\frac{\Gamma_1}{\Gamma_0} - \frac{\beta_1}{\beta_0}\Bigr) + \Bigl(\frac{\Gamma_2}{\Gamma_0} + B_2 - \frac{\Gamma_1\beta_1}{\Gamma_0\beta_0} \Bigr)\alpha_s + \cdots\biggr]\,,
+\end{align}
+up to higher-order terms. This integrand, resulting from Taylor expanding the denominator in \eq{eta_integral}, is truncated at the desired order (but see the footnote above, in particular \cite{Ebert:2021aoo} for a method to avoid such truncation). Performing the integral then yields:
+\begin{align}
+\label{eq:etaexp}
+\eta_\Gamma(\mu_L,\mu) &= -\frac{\Gamma_0}{2\beta_0}\biggl[\ln r + \frac{\as(\mu_L)}{4\pi}\biggl(\frac{\Gamma_1}{\Gamma_0}-\frac{\beta_1}{\beta_0}\biggr)(r-1) + \biggl(\frac{\as(\mu_L)}{4\pi}\biggr)^2 \biggl(B_2 + \frac{\Gamma_2}{\Gamma_0}-\frac{\Gamma_1\beta_1}{\Gamma_0\beta_0}\biggr)\frac{r^2-1}{2} \\
+&\qquad\qquad +\biggl(\frac{\as(\mu_L)}{4\pi}\biggr)^3 \biggl(B_3 + \frac{\Gamma_1}{\Gamma_0}B_2  - \frac{\Gamma_2\beta_1}{\Gamma_0\beta_0} + \frac{\Gamma_3}{\Gamma_0}\biggr)\frac{r^3-1}{3} + \cdots\biggr]\,, \nn
+\end{align}
+the coefficients $B_{2,3}$ are given by
+\begin{equation}
+B_2 \equiv \frac{\beta_1^2}{\beta_0^2}-\frac{\beta_2}{\beta_0}\,,\qquad B_3 \equiv -\frac{\beta_1^3}{\beta_0^3}+\frac{2\beta_1\beta_2}{\beta_0^2}-\frac{\beta_3}{\beta_0}\,.
+\end{equation}
+Performing the similar steps for $K_\Gamma$ in \eq{Keta}, which involves one more integral using \eq{dmu} twice, yields
+\begin{align}
+\label{eq:Kexp}
+K_\Gamma(\mu_L,\mu) &=\frac{\Gamma_0}{4\beta_0^2}  \biggl\{ \frac{4\pi}{\as(\mu_L)}\Bigl(\ln r + \frac{1}{r} -1\Bigr) + \biggl(\frac{\Gamma_1}{\Gamma_0} - \frac{\beta_1}{\beta_0}\biggl) (r - 1 -\ln r) - \frac{\beta_1}{2\beta_0}\ln^2 r \\
+&+ \frac{\as(\mu_L)}{4\pi} \biggl[ B_2 \Bigl( \frac{r^2 - 1}{2}-\ln r\Bigr) + \biggl(\frac{\beta_1\Gamma_1}{\beta_0\Gamma_0} - \frac{\beta_1^2}{\beta_0^2}\biggr) (r-1-r\ln r) + \biggl(\frac{\Gamma_2}{\Gamma_0}-\frac{\beta_1\Gamma_1}{\beta_0\Gamma_0}\biggr)\frac{(1- r)^2}{2}\biggr] \nn\\
+&+ \biggl(\frac{\as(\mu_L)}{4\pi}\biggr)^2 \biggl[ \biggl( \frac{\Gamma_3}{\Gamma_0}-\frac{\Gamma_2\beta_1}{\Gamma_0\beta_0}+\frac{\Gamma_1}{\Gamma_0}B_2 + B_3\biggr) \frac{r^3-1}{3} - \frac{B_3}{2}\ln r - B_2\biggl(\frac{\Gamma_1}{\Gamma_0}-\frac{\beta_1}{\beta_0}\biggr)(r-1)\nn \\
+&\quad - \frac{\beta_1}{2\beta_0}\biggl(\frac{\Gamma_2}{\Gamma_0} - \frac{\Gamma_1\beta_1}{\Gamma_0\beta_0} + B_2\biggr)r^2\ln r + \biggl(-\frac{2\Gamma_3}{\Gamma_0} + \frac{3\Gamma_2\beta_1}{\Gamma_0\beta_0} - \frac{\Gamma_1\beta_1^2}{\Gamma_0\beta_0^2} + \frac{\beta_3}{\beta_0}-\frac{\beta_1\beta_2}{\beta_0^2}\biggr)\frac{r^2\minus 1}{4}\biggr] \plus \cdots\biggr\}.\nn
+\end{align}
+organized in groups of terms of order $1/\as$ (LL), 1 (NLL), $\as$ (NNLL), and $\as^2$ (N$^3$LL) in log counting, with the $\cdots$ denoting terms of higher order. Large logs of $\mu/\mu_L$ are essentially captured in the ratio $r$:
+\begin{equation}
+    r \equiv r(\mu_L,\mu) = \frac{\as(\mu)}{\as(\mu_L)}\,.
+\end{equation}
+
+Note that the terms in $\eta_\Gamma$ in \eq{etaexp} are one power of $\as$ smaller than the corresponding terms in $K_\Gamma$ in \eq{Kexp}, but should be kept to the same corresponding order, i.e. in $\eta_\Gamma$, we keep the $\cO(1)$ term at LL, the $\cO(\as)$ terms at NLL, $\cO(\as^2)$ at NNLL, and $\cO(\as^3)$ at N$^3$LL. This is because of the way the combination of $K_\Gamma$ and $\eta_\Gamma$ appears in the evolution kernels, e.g. \eq{UBS} or \eq{UH}, with $\eta_\Gamma$ always multiplied by another log. See also \cite{Almeida:2014uva}.
+
+The non-cusp kernel $K_\gamma$ in \eq{Keta} has the same expansion as \eq{etaexp} with $\Gamma_n\to \gamma_n$. For $K_\gamma$, the expansion can be truncated according to the standard counting, $\cO(1/\as)$ at LL (in this case, zero), $\cO(1)$ at NLL, $\cO(\as)$ at NNLL, etc.
+
+Finally, we collect expressions for the cusp and non-cusp anomalous dimension coefficients above needed to N$^3$LL accuracy, and beta function coefficients. For the cusp~\cite{Korchemsky:1987wg, Moch:2004pa},
+\begin{subequations}
+\begin{align}
+\Gamma_0 &= 4C_i \\
+\Gamma_1 &= 4C_i\Bigl[ \Bigl(\frac{67}{9} - \frac{\pi^2}{3}\Bigr) C_A - \frac{20}{9}T_Fn_f\Bigr] \\
+\Gamma_2 &= 4C_i \Bigl[ \Bigl( \frac{245}{6} - \frac{134}{27}\pi^2 + \frac{11}{45}\pi^4 + \frac{22}{3}\zeta_3\Bigr) C_A^2 + \Bigl(-\frac{418}{27} + \frac{40}{27}\pi^2 - \frac{56}{3}\zeta_3\Bigr) C_A T_F n_f \\
+& \quad + \Bigl(-\frac{55}{3}+16\zeta_3\Bigr)C_F T_F n_f - \frac{16}{27}T_F^2 n_f^2\Bigr]\,, \nonumber
+\end{align}
+\end{subequations}
+where $C_i = C_{F,A}$ for quark or gluon TMD PDFs. The exact analytic four-loop coefficient $\Gamma_3$ has also been recently obtained in \cite{Henn:2019swt}, while the 5-loop has been obtained approximately in \cite{Herzog:2018kwj}. The non-cusp part of the $\mu$-anomalous dimension of the quark TMD PDF in \eq{SCET.mu.anomdim} has the coefficients
+\begin{subequations}
+\begin{align}
+\gamma_{0}^q &= 6C_F \\
+\gamma_1^q &= C_F \Bigl[ \Bigl( \frac{146}{9} - 80\zeta_3\Bigr)C_A + (3-4\pi^2+48\zeta_3)C_F + \Bigl(\frac{121}{9} + \frac{2}{3}\pi^2\Bigr)\beta_0\Bigr]\,,
+\end{align}
+\end{subequations}
+up to two loops \cite{Becher:2006mr}.  Also up to two loops, the coefficients of the non-cusp part of the rapidity anomalous dimension in \eq{gammanuBS} are given by:
+\begin{subequations}
+\begin{align}
+\gamma_{\nu,0} &= 0 \\
+\gamma_{\nu,1} &= C_i \Bigl[ \Bigl( \frac{64}{9} - 28\zeta_3\Bigr)C_A +\frac{56}{9}\beta_0\Bigr]\,,
+\end{align}
+\end{subequations}
+where $C_i=C_{F,A}$ for quarks or gluons. The three-loop expression has been found in \cite{Li:2016ctv}, and even the four-loop in \cite{Duhr:2022yyp}.
+
+For completeness we also collect the coefficients of the beta function in \eq{beta_expansion}, in the $\MSbar$ scheme,
+\begin{subequations}
+\begin{align}
+\beta_0 &= \frac{11}{3}C_A - \frac{4}{3}T_F n_f \\
+\beta_1 &= \frac{34}{3} C_A^2 - \Bigl(\frac{20}{3}C_A + 4C_F\Bigr) T_F n_f \\
+\beta_2 &= \frac{2857}{54} C_A^3 + \Bigl( C_F^2 - \frac{205}{18} C_F C_A - \frac{1415}{54}C_A^2\Bigr) + \Bigl(\frac{11}{9} C_F + \frac{79}{54}C_A\Bigr)4T_F^2 n_f^2 \,,
+\end{align}
+\end{subequations}
+up to three loops~\cite{Tarasov:1980au,Larin:1993tp}. The four-loop expression has been found and confirmed in \cite{vanRitbergen:1997va,Czakon:2004bu}, and even the five-loop in \cite{Baikov:2016tgj}.
